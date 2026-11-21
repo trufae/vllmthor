@@ -7,7 +7,7 @@ MODEL_PROFILES=(qwen qwen36 ornith nemotron nemotron35 glm45air gemma4 glm47flas
 load_profile() {
 	MODEL_PROFILE="${1:-qwen}"
 
-	DEFAULT_SERVER_IMAGE="vllm/vllm-openai:v0.32.0"
+	DEFAULT_SERVER_IMAGE="vllm/vllm-openai:v0.34.0"
 	DEFAULT_ENGINE="vllm"
 	DEFAULT_DRAFT_MODEL=""
 	DEFAULT_SERVED_MODEL="$MODEL_PROFILE"

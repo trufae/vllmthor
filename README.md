@@ -6,7 +6,7 @@ Thor-optimized llama.cpp container, download the required models, and reuse the
 Hugging Face cache between launches.
 
 The default is Qwen3.8-27B with DFlash2 speculative decoding. vLLM profiles
-use `vllm/vllm-openai:v0.32.0`, except Inkling 2 Mini, which needs the dedicated
+use `vllm/vllm-openai:v0.34.0`, except Inkling 2 Mini, which needs the dedicated
 `vllm/vllm-openai:inkling-2-mini` image.
 
 ## Available models
