@@ -31,7 +31,7 @@ variables override that profile's defaults:
 | `GPU_MEMORY_UTILIZATION` | `0.35` | Unified-memory fraction available to vLLM |
 | `MAX_CONCURRENT_REQUESTS` | `4` | Active generation slots (`--max-num-seqs`) |
 | `MAX_NUM_SEQS` | unset | Backwards-compatible alias for `MAX_CONCURRENT_REQUESTS` |
-| `MAX_NUM_BATCHED_TOKENS` | unset | Optional per-iteration token budget; Ornith defaults to `8192` |
+| `MAX_NUM_BATCHED_TOKENS` | unset | Optional per-iteration token budget; Ornith defaults to `8192`, Inkling to `2048` |
 | `PORT` | `8000` | OpenAI-compatible API port |
 | `HF_CACHE` | `$HOME/.cache/huggingface` | Host model-cache directory |
 | `VLLM_CACHE` | `$HOME/.cache/vllm/<profile>` | Persistent vLLM compile cache |
@@ -43,7 +43,8 @@ variables override that profile's defaults:
 The table shows the default Qwen3.8 values. Each wrapper selects its own model,
 draft, image, context, concurrency, memory fraction, and container name before
 applying overrides. `GPU_MEMORY_UTILIZATION` is ignored by Muse because that
-profile uses llama.cpp. The older `VLLM_IMAGE` variable remains accepted as an
+profile uses llama.cpp. Inkling uses `vllm/vllm-openai:inkling-2-mini` for its
+looped architecture. The older `VLLM_IMAGE` variable remains accepted as an
 alias for `SERVER_IMAGE`.
 
 Shared profile defaults, including the vLLM image tag, are defined in
@@ -396,6 +397,39 @@ a verifier-specific checkpoint is published and tested. Treat the entire
 profile as experimental because this new checkpoint has not been validated on
 Jetson AGX Thor.
 
+### Inkling 2 Mini
+
+This profile serves Thinking Machines Lab's official mixed NVFP4/MXFP8
+checkpoint with text and image inputs. The roughly 20.2 GB download includes
+the DSpark draft in `mtp.safetensors`; no separate `DRAFT_MODEL` is needed.
+It follows the [vLLM launch recipe](https://vllm-project.github.io/2026/11/20/inkling2-mini.html)
+with Inkling reasoning and tool-call parsers, seven speculative tokens, and
+probabilistic draft sampling.
+
+```bash
+./run-inkling-mini.sh
+```
+
+The API model name is `inkling-mini` and the management profile is `inkling`.
+The dedicated `vllm/vllm-openai:inkling-2-mini` image has a Linux ARM64 build.
+Keep that image unless an override also supports `Inkling2LoopForConditionalGeneration`;
+the regular vLLM image pinned by this project predates Mini's release.
+
+Thor defaults are a 65,536-token context, four active requests, 50% GPU-memory
+utilization, BF16 KV cache, and a 2,048-token scheduler budget. The smaller
+batch budget limits the looped model's convolution-state cache requirements.
+The model advertises a 1,048,576-token window, but longer contexts need more
+cache memory. Start with one active request when increasing context:
+
+```bash
+MAX_MODEL_LEN=131072 MAX_CONCURRENT_REQUESTS=1 ./run-inkling-mini.sh
+MODEL_PROFILE=inkling ./clean.sh
+```
+
+Upstream validates Blackwell, Hopper, and DGX Spark. The image and exact
+kernels remain unvalidated on Thor's SM110a GPU, so this profile is
+experimental and has no published Thor throughput result.
+
 ### Nemotron 3.5 Lightning
 
 This profile follows NVIDIA's Jetson recipe: NVFP4 target, matching DSpark
@@ -564,6 +598,9 @@ du -sh "${HF_CACHE:-$HOME/.cache/huggingface}"
 - [NVIDIA Nemotron Nano 9B v2 NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2-NVFP4)
 - [Liquid AI LFM2.5 24B-A2B](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B)
 - [Liquid AI LFM2.5 24B-A2B FP8](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-FP8)
+- [Thinking Machines Inkling 2 Mini checkpoint](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
+- [vLLM Inkling 2 Mini launch recipe](https://vllm-project.github.io/2026/11/20/inkling2-mini.html)
+- [Inkling 2 Mini Docker image manifests](https://hub.docker.com/v2/repositories/vllm/vllm-openai/tags/inkling-2-mini)
 - [NVIDIA Nemotron 3.5 Lightning NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4)
 - [NVIDIA Jetson reasoning-model deployment guide](https://developer.nvidia.com/blog/frontier-reasoning-reaches-the-edge-how-to-deploy-and-optimize-models-on-nvidia-jetson/)
 - [Jetson AI Lab Gemma 4 recipe](https://github.com/NVIDIA-AI-IOT/jetson-ai-lab/blob/main/src/content/models/gemma4-26b-a4b.md)
@@ -579,5 +616,6 @@ du -sh "${HF_CACHE:-$HOME/.cache/huggingface}"
 - [Experimental Bonsai 2 vLLM plugin](https://github.com/wonder-dot-ai/bonsai2-vllm-plugin)
 
 Model cards and runtime flags were last checked on 2026-10-05; the LFM2.5 24B
-profile was checked on 2026-10-17. Recheck the linked source before downloading
-a large checkpoint after upgrading vLLM or JetPack.
+profile was checked on 2026-10-17 and Inkling 2 Mini on 2026-11-21. Recheck the
+linked source before downloading a large checkpoint after upgrading vLLM or
+JetPack.

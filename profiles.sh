@@ -2,7 +2,7 @@
 # Shared profile defaults and overrides for the server management scripts.
 
 SERVER_LABEL="vllmqwen.profile"
-MODEL_PROFILES=(qwen qwen36 ornith nemotron nemotron35 glm45air gemma4 glm47flash lfm25 muse)
+MODEL_PROFILES=(qwen qwen36 ornith nemotron nemotron35 glm45air gemma4 glm47flash lfm25 inkling muse)
 
 load_profile() {
 	MODEL_PROFILE="${1:-qwen}"
@@ -79,6 +79,15 @@ load_profile() {
 			DEFAULT_GPU_MEMORY_UTILIZATION="0.40"
 			DEFAULT_MAX_NUM_BATCHED_TOKENS="8192"
 			PROFILE_TITLE="LFM2.5 24B-A2B FP8 (experimental)"
+			;;
+		inkling)
+			DEFAULT_SERVER_IMAGE="vllm/vllm-openai:inkling-2-mini"
+			DEFAULT_MODEL="thinkingmachines/Inkling-2-Mini"
+			DEFAULT_SERVED_MODEL="inkling-mini"
+			DEFAULT_MAX_MODEL_LEN="65536"
+			DEFAULT_GPU_MEMORY_UTILIZATION="0.50"
+			DEFAULT_MAX_NUM_BATCHED_TOKENS="2048"
+			PROFILE_TITLE="Inkling 2 Mini NVFP4/MXFP8 + DSpark (experimental)"
 			;;
 		muse)
 			DEFAULT_SERVER_IMAGE="ghcr.io/nvidia-ai-iot/llama_cpp:latest-jetson-thor"

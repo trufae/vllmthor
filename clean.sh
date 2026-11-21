@@ -11,6 +11,7 @@
 #   MODEL_PROFILE=gemma4 ./clean.sh
 #   MODEL_PROFILE=glm47flash ./clean.sh
 #   MODEL_PROFILE=lfm25 ./clean.sh
+#   MODEL_PROFILE=inkling ./clean.sh
 #   MODEL_PROFILE=muse ./clean.sh
 #
 # The Hugging Face Xet cache is shared between repositories. It is removed by

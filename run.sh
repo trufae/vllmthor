@@ -12,6 +12,7 @@
 #   gemma4     Gemma 4 26B-A4B NVFP4 + MTP
 #   glm47flash GLM-4.7-Flash NVFP4 (experimental on Thor)
 #   lfm25      LFM2.5 24B-A2B FP8 (experimental on Thor)
+#   inkling    Inkling 2 Mini NVFP4/MXFP8 + DSpark (experimental on Thor)
 #   muse       Muse Glimmer 30B K-Quant + DFlash (llama.cpp)
 #
 # The profile wrappers are the easiest entry points:
@@ -24,6 +25,7 @@
 #   ./run-gemma4.sh
 #   ./run-glm47flash.sh
 #   ./run-lfm25.sh
+#   ./run-inkling-mini.sh
 #   ./run-muse-glimmer.sh
 
 set -euo pipefail
@@ -219,6 +221,19 @@ case "$MODEL_PROFILE" in
 		if [ -n "${LFM25_SPECULATIVE_CONFIG:-}" ]; then
 			model_args+=(--speculative-config "$LFM25_SPECULATIVE_CONFIG")
 		fi
+		;;
+	inkling)
+		# The looped architecture needs the dedicated Inkling 2 Mini image.
+		# Its DSpark draft is bundled in the target repository (mtp.safetensors),
+		# so there is no separate DRAFT_MODEL to download or configure.
+		model_args+=(
+			--kv-cache-dtype bfloat16
+			--reasoning-parser inkling
+			--enable-auto-tool-choice
+			--tool-call-parser inkling
+			--speculative-config
+			'{"method":"dspark","num_speculative_tokens":7,"draft_sample_method":"probabilistic"}'
+		)
 		;;
 	muse)
 		# Muse is started below with NVIDIA's Thor llama.cpp container.

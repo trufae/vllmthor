@@ -5,8 +5,9 @@ Kit. The scripts start an OpenAI-compatible API using vLLM or NVIDIA's
 Thor-optimized llama.cpp container, download the required models, and reuse the
 Hugging Face cache between launches.
 
-The default is Qwen3.8-27B with DFlash2 speculative decoding. All vLLM profiles
-use `vllm/vllm-openai:v0.32.0`.
+The default is Qwen3.8-27B with DFlash2 speculative decoding. vLLM profiles
+use `vllm/vllm-openai:v0.32.0`, except Inkling 2 Mini, which needs the dedicated
+`vllm/vllm-openai:inkling-2-mini` image.
 
 ## Available models
 
@@ -20,11 +21,12 @@ use `vllm/vllm-openai:v0.32.0`.
 | `./run-nemotron-lightning.sh` | Nemotron 3.5 Lightning NVFP4 + DSpark | **23.0 GB** | **123.01–138.02 tok/s** |
 | `./run-gemma4.sh` | Gemma 4 26B-A4B NVFP4 + MTP | **17.3 GB** | **50 tok/s** c1; **180 tok/s** aggregate c8 |
 | `./run-lfm25.sh` | LFM2.5 24B-A2B FP8 | **24.8 GB** | Not published for Thor |
+| `./run-inkling-mini.sh` | Inkling 2 Mini NVFP4/MXFP8 + DSpark | **20.2 GB** | Not published for Thor |
 | `./run-muse-glimmer.sh` | Muse Glimmer 30B K-Quant + DFlash | **19.8 GB** | **up to 36 tok/s** |
 | `./run-glm47flash.sh` | GLM-4.7-Flash 30B-A3B NVFP4 | **20.5 GB** | Not published for Thor |
 | `./run-glm45air.sh` | GLM-4.5-Air NVFP4 | **62 GB** | Not published for Thor |
 
-The Ornith, LFM2.5, and GLM profiles are experimental because their exact
+The Ornith, LFM2.5, Inkling, and GLM profiles are experimental because their exact
 checkpoints have not been validated or benchmarked on Jetson Thor. Published
 speeds come from different workloads and are not a controlled head-to-head
 comparison.
@@ -91,6 +93,7 @@ Or select another model from the table, for example:
 ```bash
 ./run-gemma4.sh
 ./run-lfm25.sh
+./run-inkling-mini.sh
 ./run-ornith.sh
 ./run-muse-glimmer.sh
 ./run-glm47flash.sh
@@ -227,6 +230,7 @@ MODEL_PROFILE=nemotron ./clean.sh
 MODEL_PROFILE=nemotron35 ./clean.sh
 MODEL_PROFILE=gemma4 ./clean.sh
 MODEL_PROFILE=lfm25 ./clean.sh
+MODEL_PROFILE=inkling ./clean.sh
 MODEL_PROFILE=muse ./clean.sh
 MODEL_PROFILE=glm47flash ./clean.sh
 MODEL_PROFILE=glm45air ./clean.sh
