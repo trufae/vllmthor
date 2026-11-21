@@ -424,6 +424,44 @@ the regular vLLM image pinned by this project predates Mini's release.
 Thor defaults are a 65,536-token context, four active requests, 50% GPU-memory
 utilization, BF16 KV cache, and a 2,048-token scheduler budget. The smaller
 batch budget limits the looped model's convolution-state cache requirements.
+On Thor, the launcher applies a compatibility fix inside each new container
+to select FlashAttention 2 for the vision encoder. The dedicated image otherwise
+hard-codes Hopper's FlashAttention 3 on SM110, causing
+`hopper/flash_fwd_launch_template.h:172: no kernel image is available for execution on the device`
+during image-encoder profiling. Inkling uses a custom vision implementation, so
+`--mm-encoder-attn-backend` does not change this selection. The fix preserves
+image inputs and leaves other GPUs on their existing paths; it does not rebuild
+the Docker image or clear the model cache. A small BF16 vision-attention CUDA
+check runs before model loading. The patch stops with an explanation if the
+upstream source no longer matches a known version.
+See the [upstream vision implementation](https://github.com/vllm-project/vllm/blob/refs/pull/69028/head/vllm/models/inkling2/nvidia/vision.py)
+and [FlashAttention build configuration](https://github.com/vllm-project/flash-attention/blob/main/CMakeLists.txt).
+
+The native fused `inkling2_conv_mix` kernel is also built only for SM90a and
+SM10x. On Thor it fails at `csrc/inkling2/conv_mix.cu` during decoder profiling.
+The same startup helper enables upstream's existing Triton `short_conv` plus
+`attn_res` fallback for SM110, preserving the convolution cache, residual
+updates, and FP32 loop-message outputs. A small CUDA check exercises both the
+normalized BF16 and raw FP32 output paths before model loading. See the
+[upstream convolution dispatch](https://github.com/vllm-project/vllm/blob/refs/pull/69028/head/vllm/models/inkling2/nvidia/ops/conv_mix.py).
+
+DSpark's cache writes also use vLLM's Triton writer on Thor, preserving the
+interleaved K/V layout and skipping padded slots. This avoids the native
+`reshape_and_cache_flash` kernel, whose missing architecture coverage is
+reported for this exact image digest in [vLLM issue #69081](https://github.com/vllm-project/vllm/issues/69081).
+A CUDA check verifies both real and padded cache slots before model loading.
+
+The helper also replaces Inkling's native MoE row-alignment call with a
+fixed-shape PyTorch implementation on Thor. An unsupported native alignment
+launch can leave uninitialized row indices for Humming and surface later as
+a CUDA error in `swiglu` or an allocation. The replacement retains expert
+grouping, block padding, flattened route indices, and invalid-route filtering
+without CPU transfers or data-dependent output shapes. Humming still performs
+the quantized GEMMs. Startup checks cover NVFP4 and MXFP8 expert projections
+with synchronization between stages, so any remaining GPU error is localized
+before model loading. The portable alignment may be slower than a native
+Thor build; throughput has not been measured.
+
 The model advertises a 1,048,576-token window, but longer contexts need more
 cache memory. Start with one active request when increasing context:
 

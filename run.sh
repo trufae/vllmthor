@@ -75,7 +75,8 @@ fi
 
 # Profile-specific container environment and vLLM arguments. These are arrays
 # so every value remains one argument even when an override contains spaces.
-container_env=(-e "HF_TOKEN=${HF_TOKEN:-}")
+container_args=(-e "HF_TOKEN=${HF_TOKEN:-}")
+entrypoint_args=()
 model_args=(
 	--served-model-name "$SERVED_MODEL"
 	--host 0.0.0.0
@@ -93,7 +94,7 @@ fi
 
 case "$MODEL_PROFILE" in
 	qwen)
-		container_env+=(-e VLLM_GDN_DECODE_KERNEL=triton)
+		container_args+=(-e VLLM_GDN_DECODE_KERNEL=triton)
 		model_args+=(
 			--kv-cache-dtype fp8
 			--language-model-only
@@ -107,7 +108,7 @@ case "$MODEL_PROFILE" in
 	qwen36)
 		# Thor's SM110a does not have a FlashInfer FP4 MoE kernel. Marlin is
 		# the fastest proven backend for this 256-expert checkpoint.
-		container_env+=(
+		container_args+=(
 			-e VLLM_USE_FLASHINFER_MOE_FP4=0
 			-e LD_PRELOAD=/usr/lib/aarch64-linux-gnu/nvidia/libcuda.so.1
 		)
@@ -130,7 +131,7 @@ case "$MODEL_PROFILE" in
 		# native FP4 MoE kernels require a W4A4 checkpoint. Override the
 		# checkpoint's FP8 KV-cache metadata because FlashAttention only
 		# supports it on SM90/SM100, not Thor's SM110a GPU.
-		container_env+=(
+		container_args+=(
 			-e VLLM_USE_FLASHINFER_MOE_FP4=0
 			-e "VLLM_MARLIN_USE_ATOMIC_ADD=${VLLM_MARLIN_USE_ATOMIC_ADD:-1}"
 			-e LD_PRELOAD=/usr/lib/aarch64-linux-gnu/nvidia/libcuda.so.1
@@ -169,7 +170,7 @@ case "$MODEL_PROFILE" in
 		)
 		;;
 	glm45air)
-		container_env+=(-e VLLM_USE_FLASHINFER_MOE_FP4=1)
+		container_args+=(-e VLLM_USE_FLASHINFER_MOE_FP4=1)
 		model_args+=(
 			--dtype auto
 			--enforce-eager
@@ -192,7 +193,7 @@ case "$MODEL_PROFILE" in
 		# This community mixed-precision checkpoint is Blackwell-compatible,
 		# but has not been benchmarked on Thor. Avoid the unsupported SM110a
 		# FlashInfer FP4 MoE path and let vLLM use its fallback kernels.
-		container_env+=(-e VLLM_USE_FLASHINFER_MOE_FP4=0)
+		container_args+=(-e VLLM_USE_FLASHINFER_MOE_FP4=0)
 		model_args+=(
 			--dtype auto
 			--reasoning-parser glm45
@@ -226,6 +227,13 @@ case "$MODEL_PROFILE" in
 		# The looped architecture needs the dedicated Inkling 2 Mini image.
 		# Its DSpark draft is bundled in the target repository (mtp.safetensors),
 		# so there is no separate DRAFT_MODEL to download or configure.
+		# Adapt vision, convolution, draft-cache writes, and MoE alignment for
+		# Thor inside the disposable container before workers start.
+		container_args+=(
+			-v "$SCRIPT_DIR/inkling-thor.py:/opt/vllmqwen/inkling-thor.py:ro"
+			--entrypoint python3
+		)
+		entrypoint_args+=(/opt/vllmqwen/inkling-thor.py)
 		model_args+=(
 			--kv-cache-dtype bfloat16
 			--reasoning-parser inkling
@@ -413,7 +421,8 @@ exec docker run --rm -it \
 	--ipc=host \
 	-v "$HF_CACHE:/root/.cache/huggingface" \
 	-v "$VLLM_CACHE:/root/.cache/vllm" \
-	"${container_env[@]}" \
+	"${container_args[@]}" \
 	"$SERVER_IMAGE" \
+	"${entrypoint_args[@]}" \
 	"$MODEL" \
 	"${model_args[@]}"
