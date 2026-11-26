@@ -421,7 +421,7 @@ The dedicated `vllm/vllm-openai:inkling-2-mini` image has a Linux ARM64 build.
 Keep that image unless an override also supports `Inkling2LoopForConditionalGeneration`;
 the regular vLLM image pinned by this project predates Mini's release.
 
-Thor defaults are a 65,536-token context, four active requests, 50% GPU-memory
+Thor defaults are a 127,536-token context, four active requests, 50% GPU-memory
 utilization, BF16 KV cache, and a 2,048-token scheduler budget. The smaller
 batch budget limits the looped model's convolution-state cache requirements.
 On Thor, the launcher applies a compatibility fix inside each new container
@@ -460,7 +460,100 @@ without CPU transfers or data-dependent output shapes. Humming still performs
 the quantized GEMMs. Startup checks cover NVFP4 and MXFP8 expert projections
 with synchronization between stages, so any remaining GPU error is localized
 before model loading. The portable alignment may be slower than a native
-Thor build; throughput has not been measured.
+Thor build.
+
+The Inkling wrapper enables Triton alignment and INT8 draft projections,
+including draft layers. Explicit environment values override these choices.
+The fallback defaults in `run.sh` are:
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `INKLING_MOE_ALIGNMENT` | `torch` | Set `triton` for stable expert grouping in two kernel launches for up to 256 routed rows, or three launches for larger batches |
+| `INKLING2_DRAFT_QUANT` | `off` | Set `int8` for separate INT8 copies of the draft LM head and Markov-fold projection |
+| `INKLING2_DRAFT_QUANT_LAYERS` | `0` | With INT8 enabled, set `1` to include the draft attention and MLP projections |
+
+Enable both optimizations, including the draft layers:
+
+```bash
+INKLING_MOE_ALIGNMENT=triton INKLING2_DRAFT_QUANT=int8 \
+  INKLING2_DRAFT_QUANT_LAYERS=1 ./run-inkling-mini.sh
+```
+
+The target model's weights remain unchanged. The draft keeps its original
+BF16 weights for larger batches and creates separate quantized copies for
+batches of at most 64 rows. Derived copies are refreshed in place when model
+weights are reloaded, preserving addresses used by CUDA graphs. The extra
+copies consume memory and can reduce the available KV cache.
+
+The INT8 port uses the
+[DGX Spark recipe](https://github.com/sxuff/inkling-2-mini-spark), with its exact
+DSpark source changes checked before application and the Thor cache-writer
+fix preserved. Attribution and the Apache license are in `inkling_kernels/`.
+For a baseline run through the wrapper, explicitly set `INKLING_MOE_ALIGNMENT=torch`,
+`INKLING2_DRAFT_QUANT=off`, and `INKLING2_DRAFT_QUANT_LAYERS=0`.
+
+On older Thor BSPs, memory can stay occupied after a CUDA server exits.
+NVIDIA tracks this as issue 5661165 in the
+[Jetson Linux release notes](https://docs.nvidia.com/jetson/archives/r38.4/ReleaseNotes/Jetson_Linux_Release_Notes_r38.4.pdf#page=11).
+After stopping the server, reclaim those cached pages before restarting:
+
+```bash
+sudo ./reclaim-thor-memory.sh
+```
+
+This runs NVIDIA's `sync` and `drop_caches=3` workaround and prints memory
+before and after reclamation. In this setup it recovered available RAM from
+49 GiB to 119 GiB without restarting the machine. For controlled comparisons,
+reclaim memory before every server arm and report cold and warm requests
+separately; cached compilation can otherwise look like an inference speedup.
+
+Validation on Thor: 29 routing cases matched the portable implementation
+exactly on the GPU, including invalid routes, skewed expert counts, chunk
+boundaries, and 16,384 routed rows. CUDA graph replay with changed routes
+passed for decode and prefill sizes. Ten INT8 projections with and without
+bias matched the dequantized reference within BF16 tolerance. Offline SM110
+compilation and routing through Triton's CPU interpreter also passed.
+These checks do not establish full-server throughput or sampled-generation
+behavior. Run the CUDA/PyTorch integration tests in the model image:
+
+```bash
+docker run --rm --runtime nvidia --ipc=host \
+  -v "$PWD:/work" -w /work --entrypoint python3 \
+  vllm/vllm-openai:inkling-2-mini -m unittest discover -s tests -v
+
+docker run --rm --runtime nvidia --ipc=host \
+  -v "$PWD:/work" -w /work --entrypoint python3 \
+  vllm/vllm-openai:inkling-2-mini bench-inkling-kernels.py
+```
+
+`tests/check_inkling_kernels.py --interpret` and `--compile` run the offline
+checks with PyTorch and Triton installed. `tests/check_inkling_driver.py`
+executes the compiled kernels directly through libcuda and needs only CPU
+PyTorch, Triton, and access to the NVIDIA device.
+
+For a server comparison, keep the image, context, concurrency, batch budget,
+prompt set, and temperature fixed. Run the original configuration first:
+
+```bash
+python3 bench-inkling.py /tmp/inkling-baseline.json
+```
+
+Restart with only Triton alignment enabled, then with INT8 heads enabled,
+then with INT8 draft layers enabled as well. Benchmark each configuration:
+
+```bash
+python3 bench-inkling.py /tmp/inkling-candidate.json \
+  --compare /tmp/inkling-baseline.json
+```
+
+The benchmark sends three prompts three times, with greedy sampling and
+512 generated tokens per request, and checks hashes of both reasoning and
+answer text. It reports first-token latency, end-to-end throughput, and a
+decode-rate estimate. The estimate uses first/last text-chunk timestamps;
+SSE can group speculative tokens, so it is not an exact per-token timer.
+Repeat the baseline after the candidates to check clock/temperature drift.
+Sampled workloads can be timed separately with `--temperature 1` and no
+hash comparison; the speedup on greedy prompts need not carry over.
 
 The model advertises a 1,048,576-token window, but longer contexts need more
 cache memory. Start with one active request when increasing context:

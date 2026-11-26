@@ -229,8 +229,21 @@ case "$MODEL_PROFILE" in
 		# so there is no separate DRAFT_MODEL to download or configure.
 		# Adapt vision, convolution, draft-cache writes, and MoE alignment for
 		# Thor inside the disposable container before workers start.
+		INKLING_MOE_ALIGNMENT="${INKLING_MOE_ALIGNMENT:-torch}"
+		INKLING2_DRAFT_QUANT="${INKLING2_DRAFT_QUANT:-off}"
+		INKLING2_DRAFT_QUANT_LAYERS="${INKLING2_DRAFT_QUANT_LAYERS:-0}"
+		if [[ ! "$INKLING_MOE_ALIGNMENT" =~ ^(torch|triton)$ ]] ||
+			[[ ! "$INKLING2_DRAFT_QUANT" =~ ^(off|int8)$ ]] ||
+			[[ ! "$INKLING2_DRAFT_QUANT_LAYERS" =~ ^[01]$ ]]; then
+			echo "Inkling requires INKLING_MOE_ALIGNMENT=torch|triton, INKLING2_DRAFT_QUANT=off|int8, and INKLING2_DRAFT_QUANT_LAYERS=0|1." >&2
+			exit 2
+		fi
 		container_args+=(
 			-v "$SCRIPT_DIR/inkling-thor.py:/opt/vllmqwen/inkling-thor.py:ro"
+			-v "$SCRIPT_DIR/inkling_kernels:/opt/vllmqwen/inkling_kernels:ro"
+			-e "INKLING_MOE_ALIGNMENT=$INKLING_MOE_ALIGNMENT"
+			-e "INKLING2_DRAFT_QUANT=$INKLING2_DRAFT_QUANT"
+			-e "INKLING2_DRAFT_QUANT_LAYERS=$INKLING2_DRAFT_QUANT_LAYERS"
 			--entrypoint python3
 		)
 		entrypoint_args+=(/opt/vllmqwen/inkling-thor.py)

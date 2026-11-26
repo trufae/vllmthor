@@ -84,7 +84,7 @@ load_profile() {
 			DEFAULT_SERVER_IMAGE="vllm/vllm-openai:inkling-2-mini"
 			DEFAULT_MODEL="thinkingmachines/Inkling-2-Mini"
 			DEFAULT_SERVED_MODEL="inkling-mini"
-			DEFAULT_MAX_MODEL_LEN="65536"
+			DEFAULT_MAX_MODEL_LEN="127536"
 			DEFAULT_GPU_MEMORY_UTILIZATION="0.50"
 			DEFAULT_MAX_NUM_BATCHED_TOKENS="2048"
 			PROFILE_TITLE="Inkling 2 Mini NVFP4/MXFP8 + DSpark (experimental)"

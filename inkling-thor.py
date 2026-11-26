@@ -5,6 +5,7 @@ import importlib.util
 import inspect
 import os
 from pathlib import Path
+import shutil
 import sys
 
 
@@ -201,7 +202,7 @@ def thor_moe_align_block_size(topk_ids, block_size, num_experts, ignore_invalid_
     return sorted_ids, expert_ids, ends[-1:].clone()
 
 
-def patch_moe_alignment(source):
+def patch_moe_alignment(source, implementation="torch"):
     # Humming JITs its GEMMs for the active device, but Inkling's alignment
     # helper calls the image's precompiled _moe_C kernel without a launch check.
     # A failed launch leaves uninitialized row indices for the following GEMM.
@@ -210,9 +211,14 @@ def patch_moe_alignment(source):
         "    moe_align_block_size,\n"
         ")"
     )
-    replacement = inspect.getsource(thor_moe_align_block_size) + (
-        "\nmoe_align_block_size = thor_moe_align_block_size\n"
-    )
+    if implementation == "triton":
+        replacement = "from .thor_alignment import moe_align_block_size"
+    elif implementation == "torch":
+        replacement = inspect.getsource(thor_moe_align_block_size) + (
+            "\nmoe_align_block_size = thor_moe_align_block_size\n"
+        )
+    else:
+        raise ValueError("INKLING_MOE_ALIGNMENT must be torch or triton")
     if source.count(replacement) == 1:
         return source
     if source.count(original) != 1:
@@ -221,6 +227,39 @@ def patch_moe_alignment(source):
             "Review this image's moe_sm90 implementation before updating the patch."
         )
     return source.replace(original, replacement, 1)
+
+
+def check_alignment():
+    import torch
+    from vllm.models.inkling2.nvidia.ops.thor_alignment import moe_align_block_size
+
+    with torch.inference_mode():
+        ids = torch.arange(64, device="cuda", dtype=torch.int32).reshape(8, 8) % 13
+        ids[0, :3] = -1
+        ids[-1, -1] = 128
+        for tokens in (ids, ids.repeat(5, 1)):
+            expected = thor_moe_align_block_size(tokens, 64, 128, True)
+            actual = moe_align_block_size(tokens, 64, 128, True)
+            for got, want in zip(actual, expected):
+                torch.testing.assert_close(got, want, atol=0, rtol=0)
+
+
+def check_draft_int8():
+    import torch
+    from vllm.models.inkling2.nvidia.ops.gemv_q8 import gemv_q8, quantize_rows
+
+    with torch.inference_mode():
+        # Test both the LM-head and biased Markov-fold call contracts.
+        weight = torch.linspace(-1, 1, 257 * 256, device="cuda").reshape(257, 256).bfloat16()
+        q, scales = quantize_rows(weight, "int8")
+        x = torch.linspace(-0.5, 0.5, 8 * 256, device="cuda").reshape(8, 256).bfloat16()
+        bias = torch.linspace(-1, 1, 257, device="cuda").bfloat16()
+        for b in (None, bias):
+            actual = gemv_q8(x, q, scales, bias=b)
+            expected = (x.float() @ q.float().T) * scales
+            if b is not None:
+                expected += b.float()
+            torch.testing.assert_close(actual, expected.bfloat16(), atol=0.0625, rtol=0.01)
 
 
 def check_moe():
@@ -276,25 +315,51 @@ def main():
         raise RuntimeError("Inkling requires a CUDA GPU inside the container.")
 
     if torch.cuda.get_device_capability() == (11, 0):
+        from inkling_kernels.draft import patch_draft_int8
+
+        alignment = os.environ.get("INKLING_MOE_ALIGNMENT", "torch")
+        draft = os.environ.get("INKLING2_DRAFT_QUANT", "off")
+        if alignment not in ("torch", "triton"):
+            raise ValueError("INKLING_MOE_ALIGNMENT must be torch or triton")
+        if draft not in ("off", "int8"):
+            raise ValueError("INKLING2_DRAFT_QUANT must be off or int8")
+        if os.environ.get("INKLING2_DRAFT_QUANT_LAYERS", "0") not in ("0", "1"):
+            raise ValueError("INKLING2_DRAFT_QUANT_LAYERS must be 0 or 1")
         spec = importlib.util.find_spec("vllm")
         if spec is None or not spec.submodule_search_locations:
             raise RuntimeError("Cannot locate the vLLM package for the Inkling Thor fix")
         model_dir = Path(spec.submodule_search_locations[0]) / "models/inkling2/nvidia"
+        kernel_dir = Path(__file__).resolve().parent / "inkling_kernels"
+        if alignment == "triton":
+            shutil.copyfile(kernel_dir / "alignment.py", model_dir / "ops/thor_alignment.py")
+        if draft == "int8":
+            shutil.copyfile(kernel_dir / "gemv_q8.py", model_dir / "ops/gemv_q8.py")
         for path, patch in (
             (model_dir / "vision.py", patch_vision_attention),
             (model_dir / "ops/conv_mix.py", patch_conv_mix),
             (model_dir / "dspark.py", patch_draft_cache),
-            (model_dir / "ops/moe_sm90.py", patch_moe_alignment),
+            (model_dir / "ops/moe_sm90.py", lambda s: patch_moe_alignment(s, alignment)),
         ):
             source = path.read_text(encoding="utf-8")
             patched = patch(source)
             if patched != source:
                 path.write_text(patched, encoding="utf-8")
+        if draft == "int8":
+            path = model_dir / "dspark.py"
+            path.write_text(patch_draft_int8(path.read_text(encoding="utf-8")), encoding="utf-8")
+            check_draft_int8()
+        if alignment == "triton":
+            check_alignment()
         check_vision_attention()
         check_conv_mix()
         check_draft_cache()
         check_moe()
         print("==> Inkling Thor: vision, convolution, draft-cache, and MoE CUDA checks passed", flush=True)
+        print(f"==> Inkling Thor: alignment={alignment}, draft={draft}, "
+              f"draft layers={os.environ.get('INKLING2_DRAFT_QUANT_LAYERS', '0')}", flush=True)
+
+    if sys.argv[1:] == ["--check-only"]:
+        return
 
     os.execvp("vllm", ["vllm", "serve", *sys.argv[1:]])
 

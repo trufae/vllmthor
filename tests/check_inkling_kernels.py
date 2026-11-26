@@ -1,0 +1,110 @@
+"""Offline checks: --interpret routing on CPU, or --compile for Thor SM110."""
+
+import argparse
+import os
+from pathlib import Path
+import random
+import runpy
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def interpret():
+    import torch
+    import triton
+    from inkling_kernels.alignment import (
+        _count_routes, _finish_decode, _prefix_chunks, _scatter_routes,
+    )
+
+    reference = runpy.run_path(str(ROOT / "inkling-thor.py"))["thor_moe_align_block_size"]
+    rng = random.Random(110)
+    cases = [(n, e, b, None) for n in (1, 8, 64, 255, 256, 257, 1024, 16384)
+             for e, b in ((1, 1), (17, 16), (128, 64))]
+    cases += [(257, 128, 64, fill) for fill in (-2, -1, 0, 127, 128)]
+    for n, e, b, fill in cases:
+        ids = torch.tensor([rng.randrange(-2, e + 2) for _ in range(n)], dtype=torch.int32)
+        if fill is not None:
+            ids.fill_(fill)
+        capacity = n + e * (b - 1)
+        if n < e:
+            capacity = min(n * b, capacity)
+        rows = torch.empty(capacity, dtype=torch.int32)
+        experts = torch.empty(triton.cdiv(capacity, b), dtype=torch.int32)
+        total = torch.empty(1, dtype=torch.int32)
+        ranks = torch.empty(n, dtype=torch.int32)
+        chunks = triton.cdiv(n, 256)
+        counts = torch.empty((chunks, e), dtype=torch.int32)
+        _count_routes[(e, chunks)](
+            ids, ranks, counts, rows, experts, n, e, b, capacity, 256, chunks,
+            triton.next_power_of_2(triton.cdiv(capacity, e * chunks)),
+        )
+        if chunks == 1:
+            _finish_decode[(1,)](ids, ranks, counts, rows, experts, total,
+                                 n, e, b, triton.next_power_of_2(e), triton.next_power_of_2(n))
+        else:
+            offsets = torch.empty_like(counts)
+            _prefix_chunks[(1,)](counts, offsets, total, e, chunks,
+                                 triton.next_power_of_2(e), triton.next_power_of_2(chunks), b)
+            _scatter_routes[(chunks,)](ids, ranks, offsets, rows, experts, n, e, b, 256)
+        for got, want in zip((rows, experts, total), reference(ids, b, e, True)):
+            torch.testing.assert_close(got, want, atol=0, rtol=0)
+        print(f"PASS routing n={n} experts={e} block={b} fill={fill}", flush=True)
+    print(f"{len(cases)} routing cases passed in Triton's CPU interpreter.")
+
+
+def compile_sm110():
+    import triton
+    from triton.compiler import ASTSource
+    from triton.backends.compiler import GPUTarget
+    from inkling_kernels.alignment import (
+        _count_routes, _finish_decode, _prefix_chunks, _scatter_routes,
+    )
+    from inkling_kernels.gemv_q8 import _gemv_q8_kernel
+
+    target = GPUTarget("cuda", 110, 32)
+
+    def compile_one(kernel, pointers, constants, warps=4):
+        result = triton.compile(ASTSource(kernel, pointers, constants), target=target,
+                                options={"num_warps": warps})
+        assert result.asm.get("ptx") and result.asm.get("cubin")
+        print(f"PASS SM110 compilation: {kernel.__name__} {constants}", flush=True)
+
+    for n, e, b in ((8, 1, 1), (64, 128, 64), (256, 17, 16), (16384, 128, 64)):
+        capacity = n + e * (b - 1)
+        if n < e:
+            capacity = min(n * b, capacity)
+        chunks = triton.cdiv(n, 256)
+        compile_one(_count_routes, dict.fromkeys(("Ids", "Ranks", "Counts", "Rows", "Experts"), "*i32"),
+                    dict(N=n, E=e, BLOCK=b, CAPACITY=capacity, CHUNK=256, CHUNKS=chunks,
+                         INIT=triton.next_power_of_2(triton.cdiv(capacity, e * chunks))))
+        if chunks == 1:
+            compile_one(_finish_decode,
+                        dict.fromkeys(("Ids", "Ranks", "Counts", "Rows", "Experts", "Total"), "*i32"),
+                        dict(N=n, E=e, BLOCK=b, EP=triton.next_power_of_2(e), RP=triton.next_power_of_2(n)))
+        else:
+            compile_one(_prefix_chunks, dict.fromkeys(("Counts", "Offsets", "Total"), "*i32"),
+                        dict(E=e, CHUNKS=chunks, EP=triton.next_power_of_2(e),
+                             CP=triton.next_power_of_2(chunks), BLOCK=b), 8)
+            compile_one(_scatter_routes,
+                        dict.fromkeys(("Ids", "Ranks", "Offsets", "Rows", "Experts"), "*i32"),
+                        dict(N=n, E=e, BLOCK=b, CHUNK=256))
+    for mp, bn, bk in ((16, 64, 256), (16, 32, 512), (32, 32, 256), (64, 32, 256)):
+        compile_one(_gemv_q8_kernel,
+                    {"X": "*bf16", "W": "*i8", "S": "*fp32", "B": "*bf16", "Y": "*bf16",
+                     **dict.fromkeys(("M", "N", "K", "SX", "SW", "SY"), "i32")},
+                    dict(HAS_BIAS=True, BN=bn, BK=bk, MP=mp))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--interpret", action="store_true")
+    mode.add_argument("--compile", action="store_true")
+    args = parser.parse_args()
+    if args.interpret:
+        os.environ["TRITON_INTERPRET"] = "1"
+        interpret()
+    else:
+        compile_sm110()
