@@ -1,0 +1,462 @@
+{
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "auto",
+        "copy_max_tokens": 512
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512
+      }
+    }
+  },
+  "client": "1.16.3",
+  "sqlite": "3.45.1",
+  "max_tokens": 1536,
+  "timeout": 150,
+  "fixture_sha256": "7eee0c7dac4aa540376885ddfaa992a64ce1e398159ecc5ea38d17c18b90256e",
+  "runs": [
+    {
+      "task": "invoice_totals",
+      "first": {
+        "passed": true,
+        "cli_s": 15.5206,
+        "wall_s": 15.5216,
+        "returncode": 0,
+        "error": "",
+        "calls": [
+          "files_read",
+          "files_read",
+          "files_patch",
+          "files_patch"
+        ],
+        "prompt": "Return one row per account ordered by id: account id, total face value of its open invoices, and total payments against those open invoices. Use zero for absent amounts. Keep accounts that have no open invoice. Different invoices can have the same face value. Read schema.sql and report.sql, then patch report.sql on disk. It must contain one SQLite query. The test runner will check the file after you finish.",
+        "answer": "Patched `report.sql`. It now returns one row per account (including accounts with no open invoices), ordered by `id`, with `total_face_value` and `total_payments` as zero when absent. The original query dropped accounts with no open invoices and double-counted payments via the join; the rewrite uses correlated subqueries to avoid that.",
+        "diff": "--- a/report.sql\n+++ b/report.sql\n@@ -1,5 +1,5 @@\n-SELECT a.id, SUM(i.value), SUM(p.amount)\n-FROM accounts a JOIN invoices i ON i.account_id = a.id\n-LEFT JOIN payments p ON p.invoice_id = i.id\n-WHERE i.state = 'open'\n-GROUP BY a.id ORDER BY a.id;\n+SELECT a.id,\n+       COALESCE((SELECT SUM(value) FROM invoices WHERE account_id = a.id AND state = 'open'), 0) AS total_face_value,\n+       COALESCE((SELECT SUM(p.amount) FROM payments p JOIN invoices i ON i.id = p.invoice_id WHERE i.account_id = a.id AND i.state = 'open'), 0) AS total_payments\n+FROM accounts a\n+ORDER BY a.id;\n",
+        "source": "SELECT a.id,\n       COALESCE((SELECT SUM(value) FROM invoices WHERE account_id = a.id AND state = 'open'), 0) AS total_face_value,\n       COALESCE((SELECT SUM(p.amount) FROM payments p JOIN invoices i ON i.id = p.invoice_id WHERE i.account_id = a.id AND i.state = 'open'), 0) AS total_payments\nFROM accounts a\nORDER BY a.id;\n",
+        "changed": true,
+        "scope_intact": true,
+        "diagnostic": {
+          "passed": true,
+          "observed": [
+            [
+              1,
+              80,
+              20
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        "heldout": {
+          "passed": true,
+          "observed": [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              8,
+              12,
+              0
+            ],
+            [
+              9,
+              9,
+              6
+            ],
+            [
+              10,
+              0,
+              0
+            ]
+          ]
+        },
+        "usage": {
+          "callCount": 5,
+          "inputTokens": 13118,
+          "outputTokens": 861
+        }
+      },
+      "retries": {}
+    },
+    {
+      "task": "coverage_islands",
+      "first": {
+        "passed": false,
+        "cli_s": 20.6472,
+        "wall_s": 20.6483,
+        "returncode": 0,
+        "error": "",
+        "calls": [
+          "files_read",
+          "files_read",
+          "files_patch",
+          "files_patch"
+        ],
+        "prompt": "Merge overlapping or touching integer intervals transitively for each device. A gap starts a new span. Return device, start, end for each span, ordered by device then start. Duplicates and intervals contained in another interval are valid input. Read schema.sql and report.sql, then patch report.sql on disk. It must contain one SQLite query. The test runner will check the file after you finish.",
+        "answer": "Patched `report.sql` with a single SQLite query that merges overlapping/touching intervals per device using a running group key over `lo, hi`, then aggregates each group.",
+        "diff": "--- a/report.sql\n+++ b/report.sql\n@@ -1,4 +1,13 @@\n-SELECT device, MIN(lo), MAX(hi)\n-FROM coverage\n-GROUP BY device\n+WITH ordered AS (\n+  SELECT device, lo, hi,\n+    SUM(CASE WHEN lo > prev_hi + 1 THEN 1 ELSE 0 END) OVER (PARTITION BY device ORDER BY lo, hi) AS grp\n+  FROM (\n+    SELECT device, lo, hi,\n+      LAG(hi) OVER (PARTITION BY device ORDER BY lo, hi) AS prev_hi\n+    FROM coverage\n+  )\n+)\n+SELECT device, MIN(lo) AS start, MAX(hi) AS end\n+FROM ordered\n+GROUP BY device, grp\n ORDER BY device, MIN(lo);\n",
+        "source": "WITH ordered AS (\n  SELECT device, lo, hi,\n    SUM(CASE WHEN lo > prev_hi + 1 THEN 1 ELSE 0 END) OVER (PARTITION BY device ORDER BY lo, hi) AS grp\n  FROM (\n    SELECT device, lo, hi,\n      LAG(hi) OVER (PARTITION BY device ORDER BY lo, hi) AS prev_hi\n    FROM coverage\n  )\n)\nSELECT device, MIN(lo) AS start, MAX(hi) AS end\nFROM ordered\nGROUP BY device, grp\nORDER BY device, MIN(lo);\n",
+        "changed": true,
+        "scope_intact": true,
+        "diagnostic": {
+          "passed": false,
+          "observed": [
+            [
+              "a",
+              1,
+              10
+            ],
+            [
+              "a",
+              8,
+              13
+            ],
+            [
+              "a",
+              15,
+              17
+            ],
+            [
+              "b",
+              2,
+              4
+            ]
+          ]
+        },
+        "heldout": {
+          "passed": false,
+          "observed": [
+            [
+              "s",
+              -8,
+              0
+            ],
+            [
+              "t",
+              0,
+              20
+            ],
+            [
+              "t",
+              20,
+              22
+            ],
+            [
+              "t",
+              24,
+              24
+            ],
+            [
+              "z",
+              3,
+              8
+            ]
+          ]
+        },
+        "usage": {
+          "callCount": 5,
+          "inputTokens": 12816,
+          "outputTokens": 1016
+        }
+      },
+      "retries": {
+        "retry_only": {
+          "passed": false,
+          "cli_s": 41.3021,
+          "wall_s": 41.3028,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read",
+            "files_patch",
+            "files_read",
+            "files_patch"
+          ],
+          "prompt": "The diagnostic test failed. Re-read and repair report.sql on disk. The original requirements still apply.",
+          "answer": "I made an invalid edit attempt; let me fix the file properly.",
+          "diff": "--- a/report.sql\n+++ b/report.sql\n@@ -1,9 +1,9 @@\n WITH ordered AS (\n   SELECT device, lo, hi,\n-    SUM(CASE WHEN lo > prev_hi + 1 THEN 1 ELSE 0 END) OVER (PARTITION BY device ORDER BY lo, hi) AS grp\n+    SUM(CASE WHEN lo > run_max_hi_prev + 1 THEN 1 ELSE 0 END) OVER (PARTITION BY device ORDER BY lo, hi) AS grp\n   FROM (\n     SELECT device, lo, hi,\n-      LAG(hi) OVER (PARTITION BY device ORDER BY lo, hi) AS prev_hi\n+      MAX(hi) OVER (PARTITION BY device ORDER BY lo, hi ROWS UNBOUNDED PRECEDING) AS run_max_hi\n     FROM coverage\n   )\n )\n",
+          "source": "WITH ordered AS (\n  SELECT device, lo, hi,\n    SUM(CASE WHEN lo > run_max_hi_prev + 1 THEN 1 ELSE 0 END) OVER (PARTITION BY device ORDER BY lo, hi) AS grp\n  FROM (\n    SELECT device, lo, hi,\n      MAX(hi) OVER (PARTITION BY device ORDER BY lo, hi ROWS UNBOUNDED PRECEDING) AS run_max_hi\n    FROM coverage\n  )\n)\nSELECT device, MIN(lo) AS start, MAX(hi) AS end\nFROM ordered\nGROUP BY device, grp\nORDER BY device, MIN(lo);\n",
+          "changed": true,
+          "scope_intact": true,
+          "diagnostic": {
+            "passed": false,
+            "error": "no such column: run_max_hi_prev"
+          },
+          "heldout": {
+            "passed": false,
+            "error": "no such column: run_max_hi_prev"
+          },
+          "usage": {
+            "callCount": 5,
+            "inputTokens": 18710,
+            "outputTokens": 2642
+          }
+        },
+        "feedback": {
+          "passed": false,
+          "cli_s": 25.0565,
+          "wall_s": 25.0576,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read",
+            "files_patch",
+            "files_patch"
+          ],
+          "prompt": "The diagnostic test failed. Re-read and repair report.sql on disk. The original requirements still apply.\nDiagnostic input:\nINSERT INTO coverage VALUES ('a',1,10),('a',2,3),('a',8,12),('a',12,13),('a',15,17),('b',2,4);\nExpected rows: [[\"a\", 1, 13], [\"a\", 15, 17], [\"b\", 2, 4]]\nActual result: {\"passed\": false, \"observed\": [[\"a\", 1, 10], [\"a\", 8, 13], [\"a\", 15, 17], [\"b\", 2, 4]]}",
+          "answer": "Fixed. The bug was using `LAG(hi)` (only the immediately preceding row's `hi`), which breaks transitive merging when an interval bridges a gap through an earlier interval. Now it uses the running maximum of `hi` over all preceding rows, so `(1,10)`, `(2,3)`, `(8,12)`, `(12,13)` collapse into one span `1\u201313`.",
+          "diff": "--- a/report.sql\n+++ b/report.sql\n@@ -3,7 +3,7 @@\n     SUM(CASE WHEN lo > prev_hi + 1 THEN 1 ELSE 0 END) OVER (PARTITION BY device ORDER BY lo, hi) AS grp\n   FROM (\n     SELECT device, lo, hi,\n-      LAG(hi) OVER (PARTITION BY device ORDER BY lo, hi) AS prev_hi\n+      MAX(hi) OVER (PARTITION BY device ORDER BY lo, hi ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_hi\n     FROM coverage\n   )\n )\n",
+          "source": "WITH ordered AS (\n  SELECT device, lo, hi,\n    SUM(CASE WHEN lo > prev_hi + 1 THEN 1 ELSE 0 END) OVER (PARTITION BY device ORDER BY lo, hi) AS grp\n  FROM (\n    SELECT device, lo, hi,\n      MAX(hi) OVER (PARTITION BY device ORDER BY lo, hi ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_hi\n    FROM coverage\n  )\n)\nSELECT device, MIN(lo) AS start, MAX(hi) AS end\nFROM ordered\nGROUP BY device, grp\nORDER BY device, MIN(lo);\n",
+          "changed": true,
+          "scope_intact": true,
+          "diagnostic": {
+            "passed": true,
+            "observed": [
+              [
+                "a",
+                1,
+                13
+              ],
+              [
+                "a",
+                15,
+                17
+              ],
+              [
+                "b",
+                2,
+                4
+              ]
+            ]
+          },
+          "heldout": {
+            "passed": false,
+            "observed": [
+              [
+                "s",
+                -8,
+                0
+              ],
+              [
+                "t",
+                0,
+                22
+              ],
+              [
+                "t",
+                24,
+                24
+              ],
+              [
+                "z",
+                3,
+                8
+              ]
+            ]
+          },
+          "usage": {
+            "callCount": 4,
+            "inputTokens": 16403,
+            "outputTokens": 1553
+          }
+        }
+      }
+    },
+    {
+      "task": "asof_price",
+      "first": {
+        "passed": true,
+        "cli_s": 6.9857,
+        "wall_s": 6.9866,
+        "returncode": 0,
+        "error": "",
+        "calls": [
+          "files_read",
+          "files_read",
+          "files_patch"
+        ],
+        "prompt": "Return order id and the price that applied when that order was placed. Consider only its SKU and prices effective at or before the order time. At the latest effective time, the largest revision wins. Keep orders without an applicable price, with SQL NULL. Sort by order id. Read schema.sql and report.sql, then patch report.sql on disk. It must contain one SQLite query. The test runner will check the file after you finish.",
+        "answer": "Patched `report.sql`. It now returns each order id with the price from the latest effective time at or before the order time (largest revision wins at that time), using a correlated subquery so orders without an applicable price get SQL NULL, sorted by order id.",
+        "diff": "--- a/report.sql\n+++ b/report.sql\n@@ -1,3 +1 @@\n-SELECT o.id, p.amount FROM orders o\n-JOIN prices p ON p.sku = o.sku AND p.effective = o.placed\n-ORDER BY o.id;\n+SELECT o.id, (SELECT p.amount FROM prices p WHERE p.sku = o.sku AND p.effective <= o.placed ORDER BY p.effective DESC, p.revision DESC LIMIT 1) AS amount FROM orders o ORDER BY o.id;\n",
+        "source": "SELECT o.id, (SELECT p.amount FROM prices p WHERE p.sku = o.sku AND p.effective <= o.placed ORDER BY p.effective DESC, p.revision DESC LIMIT 1) AS amount FROM orders o ORDER BY o.id;\n",
+        "changed": true,
+        "scope_intact": true,
+        "diagnostic": {
+          "passed": true,
+          "observed": [
+            [
+              1,
+              null
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              null
+            ]
+          ]
+        },
+        "heldout": {
+          "passed": true,
+          "observed": [
+            [
+              10,
+              2
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              30,
+              null
+            ],
+            [
+              40,
+              19
+            ],
+            [
+              50,
+              null
+            ]
+          ]
+        },
+        "usage": {
+          "callCount": 4,
+          "inputTokens": 11724,
+          "outputTokens": 413
+        }
+      },
+      "retries": {}
+    },
+    {
+      "task": "outage_minutes",
+      "first": {
+        "passed": true,
+        "cli_s": 21.4718,
+        "wall_s": 21.4731,
+        "returncode": 0,
+        "error": "",
+        "calls": [
+          "files_read",
+          "files_read",
+          "files_patch",
+          "files_patch"
+        ],
+        "prompt": "Report total minutes offline for every monitored device during the half-open window [10,30), ordered by device id. Initially every device is up. An event sets its state until the next event. For simultaneous events the greatest sequence number wins. A repeated state has no effect. Include devices with zero downtime. Read schema.sql and report.sql, then patch report.sql on disk. It must contain one SQLite query. The test runner will check the file after you finish.",
+        "answer": "Patched `report.sql`. It now computes, for each device and each minute in `[10,30)`, the state from the latest event at or before that minute (ties broken by greatest `seq`), treating devices with no prior event as up (`state` is NULL, counted as not down). It returns every device ordered by id, including zero-downtime devices.\n\nOne note: the \"repeated state has no effect\" rule is naturally handled because the state is derived from the latest event, not by counting down events.",
+        "diff": "--- a/report.sql\n+++ b/report.sql\n@@ -1,4 +1,20 @@\n-SELECT d.id, COUNT(e.minute) FROM devices d\n-LEFT JOIN events e ON e.device = d.id AND e.state = 'down'\n-  AND e.minute >= 10 AND e.minute < 30\n-GROUP BY d.id ORDER BY d.id;\n+WITH RECURSIVE mins(m) AS (\n+  SELECT 10\n+  UNION ALL\n+  SELECT m + 1 FROM mins WHERE m < 29\n+),\n+states AS (\n+  SELECT d.id AS device, mins.m AS minute,\n+    (SELECT e.state\n+     FROM events e\n+     WHERE e.device = d.id AND e.minute <= mins.m\n+     ORDER BY e.minute DESC, e.seq DESC\n+     LIMIT 1) AS state\n+  FROM devices d\n+  CROSS JOIN mins\n+)\n+SELECT device AS id,\n+       SUM(CASE WHEN state = 'down' THEN 1 ELSE 0 END) AS total_minutes_offline\n+FROM states\n+GROUP BY device\n+ORDER BY device;\n",
+        "source": "WITH RECURSIVE mins(m) AS (\n  SELECT 10\n  UNION ALL\n  SELECT m + 1 FROM mins WHERE m < 29\n),\nstates AS (\n  SELECT d.id AS device, mins.m AS minute,\n    (SELECT e.state\n     FROM events e\n     WHERE e.device = d.id AND e.minute <= mins.m\n     ORDER BY e.minute DESC, e.seq DESC\n     LIMIT 1) AS state\n  FROM devices d\n  CROSS JOIN mins\n)\nSELECT device AS id,\n       SUM(CASE WHEN state = 'down' THEN 1 ELSE 0 END) AS total_minutes_offline\nFROM states\nGROUP BY device\nORDER BY device;\n",
+        "changed": true,
+        "scope_intact": true,
+        "diagnostic": {
+          "passed": true,
+          "observed": [
+            [
+              "a",
+              10
+            ],
+            [
+              "b",
+              20
+            ],
+            [
+              "c",
+              0
+            ]
+          ]
+        },
+        "heldout": {
+          "passed": true,
+          "observed": [
+            [
+              "r",
+              0
+            ],
+            [
+              "s",
+              20
+            ],
+            [
+              "t",
+              5
+            ],
+            [
+              "u",
+              3
+            ],
+            [
+              "v",
+              0
+            ]
+          ]
+        },
+        "usage": {
+          "callCount": 5,
+          "inputTokens": 13265,
+          "outputTokens": 1306
+        }
+      },
+      "retries": {}
+    }
+  ],
+  "summary": {
+    "first": {
+      "passed": 3,
+      "tasks": 4,
+      "wall_s": 64.63,
+      "solved_per_hour": 167.11
+    },
+    "retry_only": {
+      "passed": 3,
+      "tasks": 4,
+      "wall_s": 105.932,
+      "solved_per_hour": 101.95
+    },
+    "feedback": {
+      "passed": 3,
+      "tasks": 4,
+      "wall_s": 89.687,
+      "solved_per_hour": 120.42
+    }
+  }
+}

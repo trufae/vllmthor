@@ -1,0 +1,54 @@
+{
+  "invoice_totals": {
+    "request": "Return one row per account ordered by id: account id, total face value of its open invoices, and total payments against those open invoices. Use zero for absent amounts. Keep accounts that have no open invoice. Different invoices can have the same face value.",
+    "schema": "CREATE TABLE accounts(id INTEGER PRIMARY KEY); CREATE TABLE invoices(id INTEGER PRIMARY KEY, account_id INTEGER, value INTEGER, state TEXT); CREATE TABLE payments(invoice_id INTEGER, amount INTEGER);",
+    "original": "SELECT a.id, SUM(i.value), SUM(p.amount)\nFROM accounts a JOIN invoices i ON i.account_id = a.id\nLEFT JOIN payments p ON p.invoice_id = i.id\nWHERE i.state = 'open'\nGROUP BY a.id ORDER BY a.id;\n",
+    "diagnostic": {
+      "data": "INSERT INTO accounts VALUES (1),(2),(3); INSERT INTO invoices VALUES (10,1,40,'open'),(11,1,40,'open'),(12,2,100,'closed'); INSERT INTO payments VALUES (10,9),(10,11),(12,55);",
+      "rows": [[1,80,20],[2,0,0],[3,0,0]]
+    },
+    "heldout": {
+      "data": "INSERT INTO accounts VALUES (7),(8),(9),(10); INSERT INTO invoices VALUES (1,8,12,'open'),(2,8,30,'closed'),(3,9,3,'open'),(4,9,3,'open'),(5,9,3,'open'),(6,10,0,'open'); INSERT INTO payments VALUES (2,14),(3,1),(3,1),(4,2),(5,2);",
+      "rows": [[7,0,0],[8,12,0],[9,9,6],[10,0,0]]
+    }
+  },
+  "coverage_islands": {
+    "request": "Merge overlapping or touching integer intervals transitively for each device. A gap starts a new span. Return device, start, end for each span, ordered by device then start. Duplicates and intervals contained in another interval are valid input.",
+    "schema": "CREATE TABLE coverage(device TEXT, lo INTEGER, hi INTEGER);",
+    "original": "SELECT device, MIN(lo), MAX(hi)\nFROM coverage\nGROUP BY device\nORDER BY device, MIN(lo);\n",
+    "diagnostic": {
+      "data": "INSERT INTO coverage VALUES ('a',1,10),('a',2,3),('a',8,12),('a',12,13),('a',15,17),('b',2,4);",
+      "rows": [["a",1,13],["a",15,17],["b",2,4]]
+    },
+    "heldout": {
+      "data": "INSERT INTO coverage VALUES ('t',11,13),('t',0,4),('t',0,20),('t',0,4),('t',21,22),('t',20,20),('t',24,24),('z',3,4),('z',4,8),('s',-8,-5),('s',-4,0),('s',-5,-4);",
+      "rows": [["s",-8,0],["t",0,20],["t",21,22],["t",24,24],["z",3,8]]
+    }
+  },
+  "asof_price": {
+    "request": "Return order id and the price that applied when that order was placed. Consider only its SKU and prices effective at or before the order time. At the latest effective time, the largest revision wins. Keep orders without an applicable price, with SQL NULL. Sort by order id.",
+    "schema": "CREATE TABLE orders(id INTEGER PRIMARY KEY, sku TEXT, placed INTEGER); CREATE TABLE prices(sku TEXT, effective INTEGER, revision INTEGER, amount INTEGER);",
+    "original": "SELECT o.id, p.amount FROM orders o\nJOIN prices p ON p.sku = o.sku AND p.effective = o.placed\nORDER BY o.id;\n",
+    "diagnostic": {
+      "data": "INSERT INTO orders VALUES (1,'x',2),(2,'x',5),(3,'x',7),(4,'other',5); INSERT INTO prices VALUES ('x',4,9,99),('x',5,1,7),('x',5,2,8),('x',9,1,11);",
+      "rows": [[1,null],[2,8],[3,8],[4,null]]
+    },
+    "heldout": {
+      "data": "INSERT INTO orders VALUES (20,'b',5),(10,'a',4),(30,'b',-1),(40,'a',11),(50,'c',5); INSERT INTO prices VALUES ('b',0,3,0),('a',3,10,4),('a',3,12,2),('a',10,1,19),('c',6,1,14),('b',7,1,9);",
+      "rows": [[10,2],[20,0],[30,null],[40,19],[50,null]]
+    }
+  },
+  "outage_minutes": {
+    "request": "Report total minutes offline for every monitored device during the half-open window [10,30), ordered by device id. Initially every device is up. An event sets its state until the next event. For simultaneous events the greatest sequence number wins. A repeated state has no effect. Include devices with zero downtime.",
+    "schema": "CREATE TABLE devices(id TEXT PRIMARY KEY); CREATE TABLE events(device TEXT, minute INTEGER, seq INTEGER, state TEXT);",
+    "original": "SELECT d.id, COUNT(e.minute) FROM devices d\nLEFT JOIN events e ON e.device = d.id AND e.state = 'down'\n  AND e.minute >= 10 AND e.minute < 30\nGROUP BY d.id ORDER BY d.id;\n",
+    "diagnostic": {
+      "data": "INSERT INTO devices VALUES ('a'),('b'),('c'); INSERT INTO events VALUES ('a',3,1,'down'),('a',12,1,'down'),('a',15,1,'up'),('a',20,1,'up'),('a',20,2,'down'),('a',25,1,'up'),('b',5,1,'down'),('b',40,1,'up');",
+      "rows": [["a",10],["b",20],["c",0]]
+    },
+    "heldout": {
+      "data": "INSERT INTO devices VALUES ('r'),('s'),('t'),('u'),('v'); INSERT INTO events VALUES ('r',9,1,'down'),('r',9,9,'up'),('r',30,1,'down'),('s',10,1,'down'),('s',30,1,'up'),('t',2,1,'down'),('t',8,1,'up'),('t',25,7,'down'),('t',25,6,'up'),('u',0,1,'down'),('u',10,4,'up'),('u',11,2,'down'),('u',12,3,'up'),('u',14,1,'down'),('u',16,1,'up');",
+      "rows": [["r",0],["s",20],["t",5],["u",3],["v",0]]
+    }
+  }
+}

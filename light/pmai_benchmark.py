@@ -18,6 +18,16 @@ EDIT_PROMPT = ("Read workers.toml. Change the default retry_limit from 4 to 7. R
                "file in one code block. Preserve every other line and value. Leave the file on disk unchanged.")
 
 
+def agent_config(url, model, tool_names, max_tokens, **fields):
+    agent = dict(id="main", provider="local", model=model, instructions="Help with this repository.",
+                 toolNames=tool_names, toolGroupNames=[], useToolProxy=False, subagentNames=[],
+                 stream=True, options=dict(includeStreamUsage=True, reasoningEffort="low",
+                                           additional={"max_tokens": max_tokens, "temperature": 0, **fields}))
+    return dict(defaultAgent="main", providers=[dict(id="local", kind="openAICompatible", baseURL=url)],
+                agents=[agent], toolSources=[dict(id="standard", kind="standard-tools")],
+                memory={"enabled": False}, use={"plan": False, "agentsmd": "off"})
+
+
 def edit_source(sections):
     nodes = [f"[relay.node_{i:02}]\nport = {8103 + i * 7}\nworkers = {i % 5 + 1}" for i in range(sections)]
     return "retry_limit = 4\n\n" + "\n\n".join(nodes) + "\n"
@@ -117,21 +127,16 @@ def main():
         parser.error("repeats, timeout, edit sections and output budget must be positive")
     # The fixture exposes only read operations. Both engines get exactly the same agent,
     # tool schemas, output limit and message. The model chooses whether and what to call.
-    agent = dict(id="main", provider="local", model=args.model, instructions="Help with this repository.",
-                 toolNames=READ_TOOLS, toolGroupNames=[], useToolProxy=False, subagentNames=[],
-                 stream=True, options=dict(includeStreamUsage=True, reasoningEffort="low",
-                                           additional={"max_tokens": args.max_tokens, "temperature": 0}))
+    fields = {}
     if args.serial_tools:
-        agent["options"]["additional"]["parallel_tool_calls"] = False
+        fields["parallel_tool_calls"] = False
     if args.parallel_tools:
-        agent["options"]["additional"]["parallel_tool_calls"] = True
+        fields["parallel_tool_calls"] = True
     if args.sampler:
-        agent["options"]["additional"]["sampler"] = args.sampler
+        fields["sampler"] = args.sampler
     if args.copy_max_tokens is not None:
-        agent["options"]["additional"]["copy_max_tokens"] = args.copy_max_tokens
-    config = dict(defaultAgent="main", providers=[dict(id="local", kind="openAICompatible", baseURL=args.url)],
-                  agents=[agent], toolSources=[dict(id="standard", kind="standard-tools")],
-                  memory={"enabled": False}, use={"plan": False, "agentsmd": "off"})
+        fields["copy_max_tokens"] = args.copy_max_tokens
+    config = agent_config(args.url, args.model, READ_TOOLS, args.max_tokens, **fields)
     editing = args.task != "readme"
     source = edit_source(args.edit_sections).encode() if editing else README.read_bytes()
     name = "workers.toml" if editing else "README.md"

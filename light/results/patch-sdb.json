@@ -1,0 +1,404 @@
+{
+  "repository": "https://github.com/radareorg/sdb",
+  "diagnose_first": false,
+  "client": "1.16.3",
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "auto",
+        "copy_max_tokens": 512
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512
+      }
+    }
+  },
+  "max_tokens": 2048,
+  "timeout": 180,
+  "turns": 7,
+  "tool_calls": 6,
+  "runs": [
+    {
+      "task": "terminal_flags",
+      "parent": "24edf75066dbf8cba4e5c2e720586e7a9424e943",
+      "fix": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+      "target": "src/main.c",
+      "upstream_test": "test/cli.sh",
+      "upfront_diagnostic_s": 0,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.3147
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4986
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 117.5923,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read",
+            "files_read",
+            "call-tool",
+            "call-tool",
+            "files_grep"
+          ],
+          "prompt": "Fix the command-line handling of terminal options. Version, help, base64 encode/decode and stdin JSON formatting should finish with the correct output and success status. An invalid option or missing required argument should fail. Preserve ordinary database queries. Edit src/main.c on disk. The external runner will build sdb and test it.",
+          "answer": "",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 83747,
+            "outputTokens": 6599
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4951,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 118.1749
+        },
+        {
+          "stage": "repair",
+          "cli_s": 102.2933,
+          "returncode": 0,
+          "error": "",
+          "calls": [],
+          "prompt": "The diagnostic failed. Apply one repair to the file using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"sdb -v\", \"expected\": {\"code\": 0, \"stdout\": \"sdb 2.5.4\\n\"}, \"actual\": {\"code\": 1, \"stdout\": \"sdb 2.5.4\\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\\n\", \"stderr\": \"\"}}",
+          "answer": "files_patch",
+          "usage": {
+            "callCount": 3,
+            "inputTokens": 41715,
+            "outputTokens": 6144
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.486,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 102.8648
+        }
+      ]
+    },
+    {
+      "task": "recursive_output",
+      "parent": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+      "fix": "105c54560e8a23b7699112fad5bc7416aa20fbe1",
+      "target": "src/tool.c",
+      "upstream_test": "test/recursive.sh",
+      "upfront_diagnostic_s": 0,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.wO5Uhbf1eT/in to=/tmp/tmp.wO5Uhbf1eT/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.3024
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.8RuTYWH8lr/in to=/tmp/tmp.8RuTYWH8lr/in\nSDBTOOL (mirror=1) from=/tmp/tmp.8RuTYWH8lr/in to=/tmp/tmp.8RuTYWH8lr/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4588
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 41.428,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read",
+            "files_grep",
+            "files_grep",
+            "files_grep",
+            "files_grep",
+            "files_read_range"
+          ],
+          "prompt": "Fix recursive C output filenames. Given a name.sdb.txt source, sdb -r -r must generate name.sdb and compilable name.c both alongside the input and when SDB_OUTPUT_DIR is set. Edit src/tool.c on disk. The external runner will build sdb and test it.",
+          "answer": "I'll fix the recursive path handling in `dothething` and `dothesdb`/`dothec`.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 60623,
+            "outputTokens": 2184
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.9tPm3rhuZ4/in to=/tmp/tmp.9tPm3rhuZ4/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4535,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 41.9696
+        },
+        {
+          "stage": "repair",
+          "cli_s": 50.3733,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read_range",
+            "files_read_range"
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the file using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "files_patch",
+          "usage": {
+            "callCount": 3,
+            "inputTokens": 39684,
+            "outputTokens": 3368
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.QX7ChfMveP/in to=/tmp/tmp.QX7ChfMveP/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4557,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 50.9181
+        }
+      ]
+    }
+  ]
+}

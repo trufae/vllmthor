@@ -8,12 +8,14 @@ Light serves text and function calls on the Jetson AGX Thor, one GPU request at 
 
 ## Experiment notes
 
+Evaluate each Light experiment through Pocket Mai on real repository tasks. The [experiment requirements](AGENTS.md) describe tuning and recording the comparison, and the [experiment log](doc/experiments.md) links the measurements.
+
 - [Pocket Mai setup and tool measurements](doc/pmai.md) covers launch defaults, output budgets and reducing the prompt cost of tool schemas.
 - [Adaptive drafting for code edits](doc/sampling.md) reports source verification, exact file comparisons and failure modes.
 - [Results and quality](doc/results.md) covers throughput, correct answers, tool calls and measurement conditions.
 - [How the small model is fitted and cached](doc/decoder.md) describes the teacher, the learned weights, CUDA kernels and memory footprint.
 - [Large-context coding and conversation](doc/long-context.md) describes native attention, evidence selection, stale information and measured outcomes.
-- [What is innovative](doc/novelty.md) compares this implementation with published work and identifies the open research questions.
+- [What is innovative](doc/novelty.md) compares Light with published work. The [coding-agent research roadmap](doc/experiments.md) ranks experiments for checked throughput, grounded answers and time to a passing patch.
 
 ## Run on Thor
 
