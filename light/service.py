@@ -183,14 +183,21 @@ def create_app(engine, defaults, parallel_tool_calls):
 
     @app.get("/health")
     async def health():
-        return {"model": "inkling-light", "revision": engine.target.snapshot.name, "context": engine.limit,
-                "teacher": engine.target.teacher, "draft_sampling": engine.target.draft_sampling,
-                "draft_vocab": engine.target.draft_vocab, "decode_alignment": engine.target.decode_alignment,
-                "draft_consensus": engine.target.consensus is not None,
-                "parallel_tool_calls": parallel_tool_calls,
-                "generation_defaults": {
-                    route: {key: schema.model_fields[key].default for key in GenerationOptions.model_fields}
-                    for route, schema in (("chat", chat_type), ("generate", raw_type))}}
+        target = engine.target
+        status = {"model": "inkling-light", "revision": target.snapshot.name, "context": engine.limit,
+                  "teacher": target.teacher, "draft_sampling": target.draft_sampling,
+                  "draft_vocab": target.draft_vocab, "draft_selection": target.draft_selection,
+                  "decode_alignment": target.decode_alignment, "draft_consensus": target.consensus is not None,
+                  "parallel_tool_calls": parallel_tool_calls,
+                  "generation_defaults": {
+                      route: {key: schema.model_fields[key].default for key in GenerationOptions.model_fields}
+                      for route, schema in (("chat", chat_type), ("generate", raw_type))}}
+        if target.draft_metrics:
+            status["draft_counters"] = target.draft_counters()
+        if target.draft_selection == "audit":
+            compared, mismatched = target.vocab.audit_counts.tolist()
+            status["draft_audit"] = {"compared": compared, "mismatched": mismatched}
+        return status
 
     @app.delete("/conversations/{key}")
     async def forget(key: str):

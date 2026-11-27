@@ -7,8 +7,9 @@ import torch
 
 
 class DraftVocabulary:
-    def __init__(self, size):
+    def __init__(self, size, selection="stock"):
         self.size = size
+        self.selection = selection
         # Inkling's BPE has separate frequency-ranked unspaced and spaced ranges.
         unspaced = size // 3
         self.common = [*range(unspaced), *range(149852, 149852 + size)]
@@ -32,7 +33,26 @@ class DraftVocabulary:
             head.fold_q8 = (fold, fold_scale)
             model.compute_base_logits = lambda hidden: gemv_q8(hidden, weight, scale)
             argmax = model.markov_argmax
-            model.markov_argmax = lambda base, bias: self.ids[argmax(base, bias).long()]
+
+            def stock(base, bias):
+                return self.ids[argmax(base, bias).long()]
+
+            model.markov_argmax = stock
+            if self.selection != "stock":
+                from kernels.selection import select_target
+                cap = model.config.final_logit_softcapping
+                self.audit_counts = self.ids.new_zeros(2) if self.selection == "audit" else None
+
+                def select(base, bias):
+                    candidate = select_target(base, bias, self.ids, cap)
+                    if self.audit_counts is None:
+                        return candidate
+                    reference = stock(base, bias)
+                    self.audit_counts[0].add_(reference.numel())
+                    self.audit_counts[1].add_((reference != candidate).sum())
+                    return reference
+
+                model.markov_argmax = select
             self.prepare([])
 
         Inkling2DSparkModel.attach_target = attach_local

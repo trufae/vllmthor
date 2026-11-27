@@ -13,7 +13,7 @@ from vllm.sampling_params import RequestOutputKind
 
 class Target:
     def __init__(self, revision, limit, kv_gib, teacher="eager", draft_sampling="probabilistic", draft_vocab=0,
-                 decode_alignment="stock", draft_consensus=False):
+                 decode_alignment="stock", draft_consensus=False, draft_selection="stock", draft_metrics=False):
         hub = Path("/root/.cache/huggingface/hub/models--thinkingmachines--Inkling-2-Mini")
         revision = revision or (hub / "refs/main").read_text().strip()
         self.snapshot = hub / "snapshots" / revision
@@ -22,6 +22,8 @@ class Target:
         self.teacher = teacher
         self.draft_sampling = draft_sampling if teacher == "dspark" else None
         self.draft_vocab = draft_vocab
+        self.draft_selection = draft_selection
+        self.draft_metrics = draft_metrics
         self.decode_alignment = decode_alignment
         if decode_alignment == "small":
             from kernels.routes import align
@@ -34,7 +36,7 @@ class Target:
             self.consensus = SourceConsensus()
         if draft_vocab:
             from verified_vocab import DraftVocabulary
-            self.vocab = DraftVocabulary(draft_vocab)
+            self.vocab = DraftVocabulary(draft_vocab, draft_selection)
         spec = teacher == "dspark"
         optimized = {}
         if spec:
@@ -50,11 +52,14 @@ class Target:
             self.llm = LLM(
                 model=str(self.snapshot), enforce_eager=not spec, language_model_only=True,
                 enable_prefix_caching=self.prefix_cache, max_model_len=limit, max_num_seqs=1,
+                disable_log_stats=not draft_metrics,
                 prefix_cache_retention_interval=32768 if self.prefix_cache else 0,
                 max_num_batched_tokens=min(limit, 2048 if spec else 512), gpu_memory_utilization=0.22,
                 kv_cache_memory_bytes=int(kv_gib * 1024**3), distributed_executor_backend="uni",
                 trust_remote_code=True, dtype="bfloat16", kv_cache_dtype="bfloat16", **optimized,
             )
+        if draft_selection == "audit":
+            self.vocab.audit_counts.zero_()  # exclude engine warmup and capture
         self.model = self.llm.apply_model(lambda model: model)[0]
         self.tokenizer = self.llm.get_tokenizer()
         self.layer_ids = tuple(config["mtp_config"]["target_layer_ids"])
@@ -70,6 +75,16 @@ class Target:
         self.landmark_features = None
         self.collect_positions = None
         self.model.model.register_forward_hook(self._features)
+
+    def draft_counters(self):
+        # One engine on this Thor. get_metrics returns one vector in position order.
+        counters = {}
+        for metric in self.llm.get_metrics():
+            if metric.name == "vllm:spec_decode_num_drafts":
+                counters["blocks"] = metric.value
+            elif metric.name == "vllm:spec_decode_num_accepted_tokens_per_pos":
+                counters["accepted_by_position"] = metric.values
+        return counters
 
     def _features(self, module, args, result):
         if self.keep:

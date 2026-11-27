@@ -155,13 +155,25 @@ def main():
     p.add_argument("--timeout", type=int, default=180)
     args = p.parse_args()
     config = agent_config(args.url, args.model, TOOLS, args.max_tokens, parallel_tool_calls=False)
-    with urllib.request.urlopen(args.url.removesuffix("/v1") + "/health", timeout=5) as r:
-        health = json.load(r)
+
+    def get_health():
+        with urllib.request.urlopen(args.url.removesuffix("/v1") + "/health", timeout=5) as response:
+            return json.load(response)
+
+    health = get_health()
     result = dict(repository="https://github.com/radareorg/sdb", diagnose_first=args.diagnose_first,
                   client=subprocess.check_output([args.pmai, "--version"], text=True).strip(),
                   health=health, max_tokens=args.max_tokens, timeout=args.timeout, turns=7, tool_calls=6, runs=[])
     for name in args.tasks:
-        result["runs"].append(run_case(args, name, config))
+        run = run_case(args, name, config)
+        counters = [key for key in ("draft_counters", "draft_audit") if key in health]
+        if counters:
+            after = get_health()
+            for key in counters:
+                run[key + "_before"] = health[key]
+                run[key + "_after"] = after[key]
+            health = after
+        result["runs"].append(run)
         args.output.write_text(json.dumps(result, indent=2) + "\n")
 
 

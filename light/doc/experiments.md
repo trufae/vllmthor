@@ -1,12 +1,80 @@
 # Coding-agent experiments for Inkling Light on Thor
 
-The [Light experiment requirements](../AGENTS.md) apply to every proposal below. Run baseline, candidate and tuned workflows on real tasks through Pocket Mai, grade the result independently, and publish the measurements and decision. The patch-and-test trial is documented below. Repository-aware retrieval and a rolling 32K draft vocabulary are proposals.
+The next priority is checked inference inside `light/`. Use Pocket Mai as the end-to-end benchmark and hold its prompts, tools and retry policy fixed across engine variants. The [Light experiment requirements](../AGENTS.md) apply to every proposal below.
+
+## Greedy DSpark selection and how far to draft
+
+**Decision.** Keep stock selection and seven proposals as the defaults. The fused Light kernel nearly halved selection time on Thor. It saved 17.6 µs per seven-pick block. The candidate's checked tok/s and time to a passing Pocket Mai patch are still unmeasured. [Kernel](../kernels/selection.py) · [Draft integration](../verified_vocab.py) · [Raw GPU measurements](../results/selection-thor.json)
+
+### Why seven
+
+The checkpoint defines a block of eight positions. One is the known anchor. The draft backbone processes the block together and the local INT8 head projects all seven base-logit rows in one call. In the Markov head each winner becomes the previous token for the next state update. This requires seven successive decisions to generate this checkpoint's full proposal. The target checks the prefix in one batched pass. On an ordinary decode step it can commit the accepted prefix and one target token, up to eight tokens total. The checked-out Inkling speculator rejects adaptive verification and its model constructor enforces seven configured draft tokens. [Checkpoint configuration](https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/c9d028302cd0f035fdf8e7e91f089a4ce94d2195/config.json) · [Inkling speculator](https://github.com/vllm-project/vllm/blob/main/vllm/models/inkling2/speculator.py) · [Inkling draft model](https://github.com/vllm-project/vllm/blob/main/vllm/models/inkling2/nvidia/dspark.py)
+
+### Fusing selection
+
+The candidate computes BF16-rounded addition and softcapping, finds the first maximum within each tile, then reduces the tile winners and returns the mapped target ID. This takes two launches per position. The stock 32K path uses four for softcap, partial and final argmax, and ID lookup. Both use the same shortlist and teacher. [Triton implementation](../kernels/selection.py) · [GPU benchmark](../check_selection.py)
+
+| GPU work for one seven-proposal block | Median µs, repeat run |
+| --- | ---: |
+| Stock selection, complete | 37.41 |
+| Stock softcap / argmax / ID lookup timed separately | 9.64 / 17.97 / 10.34 |
+| Fused selection, 128 / 256 / 512 / 1,024 / 2,048 rows per tile | 24.99 / 20.09 / **19.79** / 21.18 / 23.36 |
+| INT8 base projection, seven rows together | 293.18 |
+| INT8 folded Markov bias, seven separate calls | 164.42 |
+
+Thor ran in MAXN with CUDA 13.0, host Torch 2.13.0+cu130 and Triton 3.7.1. The stock reference used the upstream kernel sources recorded in the raw results. Each median uses 21 shuffled CUDA-event samples on replayed graphs with seeded synthetic inputs. Each graph contains 16 copies for selection and four for projections. The first sweep also favored tile 512, at 19.80 µs versus 37.27 µs stock. Each sweep checked 400 winning IDs, including BF16 saturation and near ties, NaNs, infinities, strided rows, partial tiles and changed inputs and ID maps during replay. A separate hook check changed the real shortlist packing between graph replays on a model stub and recovered the expected three target IDs in stock, fused and audit modes. The production-logit check needs an audit launch. [Both sweeps and individual samples](../results/selection-thor.json)
+
+**Stock end-to-end control.** At checkpoint `c9d0283`, the 32K greedy profile produced 4,608 checked output tokens at **52.73 tok/s** across code, prose and math. Each fixed-ID prompt ran three times after a warmup, 512 tokens each with identical output IDs across its repeats. This rate includes prefill and HTTP time. As a scale estimate, even at one draft block per output token, a saving of 17.6 µs per block would recover about 9 ms per 512 tokens if it translated directly to wall time. [Raw checked IDs and timings](../results/selection-checked-stock.json)
+
+| Stock Pocket Mai 1.16.4, real sdb task | Independent grading | Provider output tokens | Wall time including diagnostic and grading | Output / wall time |
+| --- | --- | ---: | ---: | ---: |
+| Recursive output filenames | Passed after one repair | 2,791 | 46.85 s | 59.6 tok/s |
+| Terminal flags | Failed, repair reached 180 s timeout | 12,851 recorded | 221.33 s | 58.1 tok/s |
+
+The runner reproduced the failures on each parent and checked the upstream fixes. The stock service was already warm. The running container could serve these controls, but this session lacked Docker access to reload its captured graphs with the candidate. The fused/audit Pocket Mai arms, full-target verifier timings and an inference-quality comparison remain open. [Prompts, attempts, tests and timeouts](../results/selection-sdb-stock.json) · [Task provenance](#historical-sdb-bugs-through-pocket-mai)
+
+### Would fewer steps improve throughput?
+
+In a separate archived Thor trace covering 3,578 native blocks, the fraction accepting each successive position was **68.95%, 46.45%, 33.29%, 22.16%, 16.71%, 12.16% and 8.27%**. This was a full-vocabulary probabilistic draft on code, prose and math. The table reuses those seven-step prefixes to price a cut. Its GPU timing column is a separate 32K greedy microbenchmark using fixed synthetic latents, the base and fold INT8 projections and fused selection. [Archived counts and timed prefix samples](../results/selection-thor.json)
+
+| Proposals kept | Expected tokens committed on the archived prefixes | Reduction in whole-block time needed to beat seven | Local projection + selection time on Thor |
+| ---: | ---: | ---: | ---: |
+| 3 | 2.487 | >19.26% | 387.52 µs |
+| 4 | 2.708 | >12.06% | 415.69 µs |
+| 5 | 2.876 | >6.63% | 439.55 µs |
+| 6 | 2.997 | >2.69% | 467.94 µs |
+| 7 | 3.080 | Reference | 493.18 µs |
+
+For a prefix of length `k`, estimated progress is `1 + sum(P(position i is accepted), i=1..k)` on ordinary, nonterminal blocks. Compare that progress divided by the **entire block time**, including draft backbone, recurrent head, target verification and dispatch. Keeping four saved 77.50 µs in the measured head and would require a 12.06% shorter whole block under the archived acceptance mix. The measurements do not establish that four wins. Shorter blocks can also change subsequent anchor positions and expert routing.
+
+**Next depth experiment.** Measure fixed depths four and seven first, including target verification GPU time on the same real coding tasks. Keep the checkpoint's eight-position backbone initially. Capture a four-step Markov path, pass its valid length to the scheduler, and execute a four-proposal target verification. Dropping three IDs after the seven-step graph has run leaves the draft cost in place. For a dynamic trial, choose the depth before graph dispatch using recent accepted-prefix lengths and measured whole-block times. Occasionally run seven to observe late-position acceptance when the controller usually chooses four. Compare to both fixed depths on held-out pmai tasks, including task passes, time to a passing patch and output-ID agreement. The published DISCO method motivates measuring adaptive lookahead on this hardware. [Dynamic Speculation Lookahead](https://arxiv.org/abs/2405.04304)
+
+### Reproducing the comparison
+
+Run the GPU checker in the patched Light image. On the server, `--draft-selection audit` compares both kernels on real logits, follows the stock token trajectory and reports compared/mismatched IDs in `/health`. Use the separate `stock` and `fused` modes for timings. `--draft-metrics` enables native block counts and per-position accepted-token totals. The sdb runner saves their before/after snapshot per task when the server exposes them. Keep the server exclusive during each run. Use identical metrics settings on both timing arms, rotate stock → fused → stock, and warm the same prompts after each restart. [Server options](../server.py) · [Real-repository harness](../pmai_repo_benchmark.py)
+
+```sh
+# Inside the patched Light image
+python3 /work/light/check_selection.py /tmp/selection-gpu.json
+
+# Start one profile at a time on Thor. Repeat with audit and fused.
+light/run-inkling-light.sh --draft-selection stock --draft-metrics
+
+# From the host, once each profile is serving
+arm=stock
+python3 light/benchmark.py "/tmp/checked-$arm.json" --engine light --checked-only --unchecked 0 \
+  --tokens 512 --repeats 3 --prompt-file light/results/checked-512.json
+python3 light/pmai_repo_benchmark.py "/tmp/sdb-$arm.json" --repo /home/pancake/prg/sdb \
+  --diagnose-first --tasks recursive_output terminal_flags
+```
+
+## Other experiments by objective
 
 | Desired result | First choice | Evidence and decision |
 | --- | --- | --- |
 | More working patches | Apply the smallest requested edit, run an independent test, and give Inkling one repair attempt with the actual failure output. | On two historical sdb bugs, the tuned workflow produced one passing patch and the baseline produced zero. The diagnostic and tool guidance changed together. Keep the workflow experimental pending replication on other repositories. [Real-repository trial](#historical-sdb-bugs-through-pocket-mai) · [Execution feedback](https://arxiv.org/abs/2304.05128) |
 | Fewer invented APIs or unsupported repo claims | Retrieve the checked-out definition, signature and a real call site before answering. Record the tool result that supports any claim about tests. | At 128K the focused input passed 4/5 tasks and native full context passed 3/5. This small result motivates a retrieval trial. Measure wrong symbol and signature references, unsupported claims and whether the agent answers questions for which evidence exists. [128K retest](long-context.md#checked-128k-retest-on-the-optimized-server) · [RepoCoder](https://aclanthology.org/2023.emnlp-main.151/) |
-| More verified tokens/s on newly written code | Keep the draft head at 32K rows and refresh some rows from recently committed tokens. | On a saved 512-token code trace, refreshing reduced positions outside the shortlist from 61 to 32. Widening the fixed shortlist to 49K still missed 61. Time the refresh on Thor and count how many extra proposals the teacher accepts. [Token replay](#two-experiments-that-can-be-sized-from-the-saved-traces) |
+| Higher draft acceptance on newly written code | After measuring the fixed-vocabulary kernel, test refreshing some of the 32K rows from recently committed tokens. | On a saved 512-token code trace, refreshing reduced positions outside the shortlist from 61 to 32. Widening the fixed shortlist to 49K still missed 61. Time the refresh on Thor and count how many extra proposals the teacher accepts. [Token replay](#two-experiments-that-can-be-sized-from-the-saved-traces) |
 | Lower agent latency today | Use checked source copying when returning a complete edited file. Let the main Pocket Mai agent choose tools with `--tool-agent -`. | Copying completed one exact edit in 6.84 s versus 16.66 s with native DSpark. In a separate 53-tool comparison, inheriting the main role took 18.45 s versus 35.05 s with a separate role. The README summary saw essentially no copy benefit. [Edit timings](pmai.md#output-beyond-512-tokens) · [Tool-role comparison](pmai.md#why-the-tool-role-matters-with-the-full-swift-configuration) |
 
 **Proposed comparison with repository retrieval.** Compare the current workflow, test feedback alone, symbol retrieval alone and both together on the same held-out repository tasks. Give every arm the same wall-time and tool-call budget. Keep the acceptance tests hidden from the agent and give it a separate diagnostic test it can run. Record first-attempt passes, eventual passes, time, and claims contradicted by the checkout or tool log. This tells us which intervention earns its cost and whether combining them helps.
