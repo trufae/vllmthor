@@ -19,10 +19,12 @@ parser.add_argument("--draft-sampling", choices=("probabilistic", "greedy"), def
                     help="Draft proposal sampler for the verified DSpark teacher")
 parser.add_argument("--draft-vocab", type=int,
                     help="Use N common and prompt-local tokens in the verified greedy draft head (0 for full)")
+parser.add_argument("--draft-depth", type=int, choices=(4, 6, 7), default=7,
+                    help="Number of greedy DSpark proposals to generate and verify per decode block")
 parser.add_argument("--draft-selection", choices=("stock", "fused", "audit"), default="stock",
                     help="Local greedy selection kernel; audit compares both on live draft tensors")
 parser.add_argument("--draft-metrics", action="store_true",
-                    help="Include native vLLM draft-block and per-position acceptance counters in /health")
+                    help="Report native verification counters and sample the first 64 target graph replays in /health")
 parser.add_argument("--decode-alignment", choices=("stock", "small"),
                     help="Use the original Thor router or single-launch alignment for up to 64 expert routes")
 parser.add_argument("--draft-consensus", action="store_true",
@@ -58,6 +60,8 @@ if args.draft_vocab and (not 1024 <= args.draft_vocab <= 49152 or args.teacher !
     parser.error("--draft-vocab requires 1024..49152 rows, --teacher dspark and --draft-sampling greedy")
 if args.draft_selection != "stock" and not args.draft_vocab:
     parser.error("--draft-selection fused/audit requires a local --draft-vocab")
+if args.draft_depth < 7 and (args.teacher != "dspark" or args.draft_sampling != "greedy" or args.draft_consensus):
+    parser.error("short --draft-depth requires greedy DSpark with draft consensus disabled")
 if args.draft_metrics and args.teacher != "dspark":
     parser.error("--draft-metrics requires --teacher dspark")
 if args.context < 32 or args.context > 1048576:
@@ -79,6 +83,6 @@ from target import Target
 from service import serve
 
 target = Target(args.revision, args.context, kv_gib, args.teacher, args.draft_sampling, args.draft_vocab,
-                args.decode_alignment, args.draft_consensus, args.draft_selection, args.draft_metrics)
+                args.decode_alignment, args.draft_consensus, args.draft_selection, args.draft_metrics, args.draft_depth)
 print("Target ready", flush=True)
 serve(target, args.context, defaults, args.parallel_tool_calls)

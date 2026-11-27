@@ -13,7 +13,11 @@ from vllm.sampling_params import RequestOutputKind
 
 class Target:
     def __init__(self, revision, limit, kv_gib, teacher="eager", draft_sampling="probabilistic", draft_vocab=0,
-                 decode_alignment="stock", draft_consensus=False, draft_selection="stock", draft_metrics=False):
+                 decode_alignment="stock", draft_consensus=False, draft_selection="stock", draft_metrics=False,
+                 draft_depth=7):
+        if draft_depth != 7 and (draft_depth not in (4, 6) or teacher != "dspark"
+                                or draft_sampling != "greedy" or draft_consensus):
+            raise ValueError("Short prefixes require depth 4 or 6, greedy DSpark and disabled draft consensus")
         hub = Path("/root/.cache/huggingface/hub/models--thinkingmachines--Inkling-2-Mini")
         revision = revision or (hub / "refs/main").read_text().strip()
         self.snapshot = hub / "snapshots" / revision
@@ -23,6 +27,7 @@ class Target:
         self.draft_sampling = draft_sampling if teacher == "dspark" else None
         self.draft_vocab = draft_vocab
         self.draft_selection = draft_selection
+        self.draft_depth = draft_depth if teacher == "dspark" else None
         self.draft_metrics = draft_metrics
         self.decode_alignment = decode_alignment
         if decode_alignment == "small":
@@ -45,6 +50,12 @@ class Target:
                                                  "draft_sample_method": draft_sampling},
                              compilation_config={"mode": 0, "cudagraph_mode": "FULL_DECODE_ONLY"})
         with ExitStack() as setup:
+            if spec and draft_depth < 7:
+                from draft_depth import prefix_head
+                # Preserve the checkpoint's width. The verifier schedules the
+                # valid prefix plus one target row and captures that graph size.
+                optimized["speculative_config"]["num_speculative_tokens_per_batch_size"] = [(1, 1, draft_depth)]
+                setup.enter_context(prefix_head(draft_depth))
             if self.vocab:
                 setup.enter_context(self.vocab.initialize())
             if self.consensus:
@@ -60,6 +71,9 @@ class Target:
             )
         if draft_selection == "audit":
             self.vocab.audit_counts.zero_()  # exclude engine warmup and capture
+        if draft_metrics:
+            from draft_depth import start_target_profile
+            self.llm.collective_rpc(start_target_profile)
         self.model = self.llm.apply_model(lambda model: model)[0]
         self.tokenizer = self.llm.get_tokenizer()
         self.layer_ids = tuple(config["mtp_config"]["target_layer_ids"])
@@ -82,6 +96,13 @@ class Target:
         for metric in self.llm.get_metrics():
             if metric.name == "vllm:spec_decode_num_drafts":
                 counters["blocks"] = metric.value
+            elif metric.name == "vllm:spec_decode_num_draft_tokens":
+                counters["drafted"] = metric.value
+            elif metric.name == "vllm:spec_decode_num_verified_tokens":
+                counters["verified"] = metric.value
+            elif metric.name == "vllm:spec_decode_num_verified_tokens_per_pos":
+                positions = counters.setdefault("verified_by_position", [0] * 7)
+                positions[int(metric.labels["position"])] = metric.value
             elif metric.name == "vllm:spec_decode_num_accepted_tokens_per_pos":
                 counters["accepted_by_position"] = metric.values
         return counters

@@ -69,9 +69,13 @@ def main():
         parser.error("Need at least four output tokens and one repeat")
     result = {"engine": a.engine, "tokens": a.tokens, "repeats": a.repeats, "unchecked": a.unchecked,
               "repair_gap": a.repair_gap, "native_chat": a.native_chat, "prompts": {}, "records": []}
-    if a.engine == "light":
+
+    def get_health():
         with urllib.request.urlopen(a.light + "/health") as response:
-            result["light"] = json.load(response)
+            return json.load(response)
+
+    if a.engine == "light":
+        result["light"] = get_health()
         source = a.prompt_file or (Path(__file__).parent / "results" /
                                    ("native-chat.json" if a.native_chat else "throughput.json"))
         saved = json.loads(source.read_text())
@@ -79,6 +83,7 @@ def main():
         if native != a.native_chat:
             parser.error("Saved prompt framing differs from --native-chat")
     arms = ["optimized"] if a.engine == "optimized" else ["checked"] if a.checked_only else ["light", "repair"]
+    measured_counters = a.checked_only and "draft_counters" in result.get("light", {})
     for name, prompt in PROMPTS:
         if a.engine == "optimized":
             ids = tokens(a.baseline, prompt, not a.native_chat)
@@ -90,6 +95,8 @@ def main():
         result["prompts"][name] = {"text": prompt, "ids": ids}
         for arm in arms:
             request(a.baseline, a.light, arm, ids, a.tokens, a.unchecked, a.repair_gap)
+        if measured_counters:
+            before = get_health()["draft_counters"]
         for rep in range(a.repeats):
             first = rep % len(arms)
             for arm in arms[first:] + arms[:first]:
@@ -100,6 +107,9 @@ def main():
                     r["token_ids"] = output
                 result["records"].append(dict(prompt=name, repeat=rep + 1, arm=arm, **r))
                 print(f"{name} {rep + 1} {arm} {r['tps']:.1f} tok/s", flush=True)
+        if measured_counters:
+            result["prompts"][name]["draft_counters_before"] = before
+            result["prompts"][name]["draft_counters_after"] = get_health()["draft_counters"]
     result["token_weighted_tps"] = {}
     for arm in arms:
         rows = [r for r in result["records"] if r["arm"] == arm]

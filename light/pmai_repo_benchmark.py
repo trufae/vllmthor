@@ -172,6 +172,8 @@ def main():
             for key in counters:
                 run[key + "_before"] = health[key]
                 run[key + "_after"] = after[key]
+            if "target_graph_ms" in after:
+                result["target_graph_ms"] = after["target_graph_ms"]
             health = after
         result["runs"].append(run)
         args.output.write_text(json.dumps(result, indent=2) + "\n")

@@ -1,0 +1,588 @@
+{
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "four_warm_replay": {
+    "tokens_per_prompt": 512,
+    "repeats": 1,
+    "prompt_counters": {
+      "code": {
+        "draft_counters_before": {
+          "blocks": 5496,
+          "drafted": 21984,
+          "verified": 21984,
+          "accepted_by_position": [
+            3903,
+            2773,
+            2070,
+            1562,
+            0,
+            0,
+            0
+          ],
+          "verified_by_position": [
+            5496,
+            5496,
+            5496,
+            5496,
+            0,
+            0,
+            0
+          ]
+        },
+        "draft_counters_after": {
+          "blocks": 5661,
+          "drafted": 22644,
+          "verified": 22644,
+          "accepted_by_position": [
+            4028,
+            2871,
+            2143,
+            1616,
+            0,
+            0,
+            0
+          ],
+          "verified_by_position": [
+            5661,
+            5661,
+            5661,
+            5661,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "prose": {
+        "draft_counters_before": {
+          "blocks": 5929,
+          "drafted": 23716,
+          "verified": 23716,
+          "accepted_by_position": [
+            4169,
+            2933,
+            2172,
+            1629,
+            0,
+            0,
+            0
+          ],
+          "verified_by_position": [
+            5929,
+            5929,
+            5929,
+            5929,
+            0,
+            0,
+            0
+          ]
+        },
+        "draft_counters_after": {
+          "blocks": 6197,
+          "drafted": 24788,
+          "verified": 24788,
+          "accepted_by_position": [
+            4310,
+            2995,
+            2201,
+            1642,
+            0,
+            0,
+            0
+          ],
+          "verified_by_position": [
+            6197,
+            6197,
+            6197,
+            6197,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "math": {
+        "draft_counters_before": {
+          "blocks": 6412,
+          "drafted": 25648,
+          "verified": 25648,
+          "accepted_by_position": [
+            4441,
+            3077,
+            2255,
+            1672,
+            0,
+            0,
+            0
+          ],
+          "verified_by_position": [
+            6412,
+            6412,
+            6412,
+            6412,
+            0,
+            0,
+            0
+          ]
+        },
+        "draft_counters_after": {
+          "blocks": 6627,
+          "drafted": 26508,
+          "verified": 26508,
+          "accepted_by_position": [
+            4572,
+            3159,
+            2309,
+            1702,
+            0,
+            0,
+            0
+          ],
+          "verified_by_position": [
+            6627,
+            6627,
+            6627,
+            6627,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "records": [
+      {
+        "prompt": "code",
+        "seconds": 7.165773421000267,
+        "tps": 71.45076601215366,
+        "digest": "f41ac1269e7bb9bfeeb921ecb8295709d1bfb17bc20ccc1ba010e62f5718c39c"
+      },
+      {
+        "prompt": "prose",
+        "seconds": 11.127485058001184,
+        "tps": 46.012193890285026,
+        "digest": "d94b3eefca7dde7a40f49d7c7c6353a98e45d9a904ee25faa92e603e78d5c2a4"
+      },
+      {
+        "prompt": "math",
+        "seconds": 8.862994877001256,
+        "tps": 57.76828341947912,
+        "digest": "5991e2f2b8665afe86dcc1ed448285b5af22f4a2aa6376fe32b83b3f085b5ae5"
+      }
+    ]
+  },
+  "target_only_probe": {
+    "method": "At the first 7/4 divergence, replay their common rendered prefix plus accepted tokens through /generate with max_tokens=1, unchecked=0, repair_passes=0 and ignore_eos=true. After divergence probe four positions at 64, 200, 350 and 480 on each trajectory when later than the split. IDs are zero-based positions in generated output.",
+    "four_server": {
+      "depth": 4,
+      "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+      "probes": [
+        {
+          "prompt": "code",
+          "position_zero_based": 20,
+          "prefix_from": "first_difference",
+          "seven_id": 149891,
+          "four_id": 149887,
+          "target_only_id": 149887
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 64,
+          "prefix_from": "seven",
+          "seven_id": 198,
+          "four_id": 8,
+          "target_only_id": 198
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 200,
+          "prefix_from": "seven",
+          "seven_id": 62,
+          "four_id": 152070,
+          "target_only_id": 62
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 350,
+          "prefix_from": "seven",
+          "seven_id": 149860,
+          "four_id": 198,
+          "target_only_id": 149860
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 480,
+          "prefix_from": "seven",
+          "seven_id": 1,
+          "four_id": 149862,
+          "target_only_id": 1
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 64,
+          "prefix_from": "four",
+          "seven_id": 198,
+          "four_id": 8,
+          "target_only_id": 8
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 200,
+          "prefix_from": "four",
+          "seven_id": 62,
+          "four_id": 152070,
+          "target_only_id": 152070
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 350,
+          "prefix_from": "four",
+          "seven_id": 149860,
+          "four_id": 198,
+          "target_only_id": 198
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 480,
+          "prefix_from": "four",
+          "seven_id": 1,
+          "four_id": 149862,
+          "target_only_id": 149862
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 93,
+          "prefix_from": "first_difference",
+          "seven_id": 186063,
+          "four_id": 150261,
+          "target_only_id": 186063
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 200,
+          "prefix_from": "seven",
+          "seven_id": 150432,
+          "four_id": 25,
+          "target_only_id": 150432
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 350,
+          "prefix_from": "seven",
+          "seven_id": 155058,
+          "four_id": 150334,
+          "target_only_id": 155058
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 480,
+          "prefix_from": "seven",
+          "seven_id": 149878,
+          "four_id": 152106,
+          "target_only_id": 149878
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 200,
+          "prefix_from": "four",
+          "seven_id": 150432,
+          "four_id": 25,
+          "target_only_id": 25
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 350,
+          "prefix_from": "four",
+          "seven_id": 155058,
+          "four_id": 150334,
+          "target_only_id": 150334
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 480,
+          "prefix_from": "four",
+          "seven_id": 149878,
+          "four_id": 152106,
+          "target_only_id": 152106
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 20,
+          "prefix_from": "first_difference",
+          "seven_id": 151178,
+          "four_id": 149881,
+          "target_only_id": 151178
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 64,
+          "prefix_from": "seven",
+          "seven_id": 220,
+          "four_id": 150332,
+          "target_only_id": 220
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 200,
+          "prefix_from": "seven",
+          "seven_id": 150154,
+          "four_id": 79,
+          "target_only_id": 150154
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 350,
+          "prefix_from": "seven",
+          "seven_id": 18,
+          "four_id": 25,
+          "target_only_id": 18
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 480,
+          "prefix_from": "seven",
+          "seven_id": 150008,
+          "four_id": 191377,
+          "target_only_id": 150008
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 64,
+          "prefix_from": "four",
+          "seven_id": 220,
+          "four_id": 150332,
+          "target_only_id": 150332
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 200,
+          "prefix_from": "four",
+          "seven_id": 150154,
+          "four_id": 79,
+          "target_only_id": 79
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 350,
+          "prefix_from": "four",
+          "seven_id": 18,
+          "four_id": 25,
+          "target_only_id": 25
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 480,
+          "prefix_from": "four",
+          "seven_id": 150008,
+          "four_id": 191377,
+          "target_only_id": 191377
+        }
+      ]
+    },
+    "seven_server": {
+      "depth": 7,
+      "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+      "probes": [
+        {
+          "prompt": "code",
+          "position_zero_based": 20,
+          "prefix_from": "first_difference",
+          "seven_id": 149891,
+          "four_id": 149887,
+          "target_only_id": 149887
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 64,
+          "prefix_from": "seven",
+          "seven_id": 198,
+          "four_id": 8,
+          "target_only_id": 198
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 200,
+          "prefix_from": "seven",
+          "seven_id": 62,
+          "four_id": 152070,
+          "target_only_id": 62
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 350,
+          "prefix_from": "seven",
+          "seven_id": 149860,
+          "four_id": 198,
+          "target_only_id": 149860
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 480,
+          "prefix_from": "seven",
+          "seven_id": 1,
+          "four_id": 149862,
+          "target_only_id": 1
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 64,
+          "prefix_from": "four",
+          "seven_id": 198,
+          "four_id": 8,
+          "target_only_id": 8
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 200,
+          "prefix_from": "four",
+          "seven_id": 62,
+          "four_id": 152070,
+          "target_only_id": 152070
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 350,
+          "prefix_from": "four",
+          "seven_id": 149860,
+          "four_id": 198,
+          "target_only_id": 198
+        },
+        {
+          "prompt": "code",
+          "position_zero_based": 480,
+          "prefix_from": "four",
+          "seven_id": 1,
+          "four_id": 149862,
+          "target_only_id": 149862
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 93,
+          "prefix_from": "first_difference",
+          "seven_id": 186063,
+          "four_id": 150261,
+          "target_only_id": 186063
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 200,
+          "prefix_from": "seven",
+          "seven_id": 150432,
+          "four_id": 25,
+          "target_only_id": 150432
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 350,
+          "prefix_from": "seven",
+          "seven_id": 155058,
+          "four_id": 150334,
+          "target_only_id": 155058
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 480,
+          "prefix_from": "seven",
+          "seven_id": 149878,
+          "four_id": 152106,
+          "target_only_id": 149878
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 200,
+          "prefix_from": "four",
+          "seven_id": 150432,
+          "four_id": 25,
+          "target_only_id": 25
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 350,
+          "prefix_from": "four",
+          "seven_id": 155058,
+          "four_id": 150334,
+          "target_only_id": 150334
+        },
+        {
+          "prompt": "prose",
+          "position_zero_based": 480,
+          "prefix_from": "four",
+          "seven_id": 149878,
+          "four_id": 152106,
+          "target_only_id": 152106
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 20,
+          "prefix_from": "first_difference",
+          "seven_id": 151178,
+          "four_id": 149881,
+          "target_only_id": 151178
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 64,
+          "prefix_from": "seven",
+          "seven_id": 220,
+          "four_id": 150332,
+          "target_only_id": 220
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 200,
+          "prefix_from": "seven",
+          "seven_id": 150154,
+          "four_id": 79,
+          "target_only_id": 150154
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 350,
+          "prefix_from": "seven",
+          "seven_id": 18,
+          "four_id": 25,
+          "target_only_id": 18
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 480,
+          "prefix_from": "seven",
+          "seven_id": 150008,
+          "four_id": 191377,
+          "target_only_id": 150008
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 64,
+          "prefix_from": "four",
+          "seven_id": 220,
+          "four_id": 150332,
+          "target_only_id": 150332
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 200,
+          "prefix_from": "four",
+          "seven_id": 150154,
+          "four_id": 79,
+          "target_only_id": 79
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 350,
+          "prefix_from": "four",
+          "seven_id": 18,
+          "four_id": 25,
+          "target_only_id": 149910
+        },
+        {
+          "prompt": "math",
+          "position_zero_based": 480,
+          "prefix_from": "four",
+          "seven_id": 150008,
+          "four_id": 191377,
+          "target_only_id": 191377
+        }
+      ]
+    }
+  }
+}

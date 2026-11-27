@@ -1,0 +1,582 @@
+{
+  "repository": "https://github.com/radareorg/sdb",
+  "diagnose_first": true,
+  "client": "1.16.4",
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "audit",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "auto",
+        "copy_max_tokens": 512
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512
+      }
+    },
+    "draft_counters": {
+      "blocks": 0,
+      "drafted": 0,
+      "verified": 0,
+      "accepted_by_position": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_by_position": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "target_graph_ms": [],
+    "draft_audit": {
+      "compared": 0,
+      "mismatched": 0
+    }
+  },
+  "max_tokens": 2048,
+  "timeout": 180,
+  "turns": 7,
+  "tool_calls": 6,
+  "runs": [
+    {
+      "task": "recursive_output",
+      "parent": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+      "fix": "105c54560e8a23b7699112fad5bc7416aa20fbe1",
+      "target": "src/tool.c",
+      "upstream_test": "test/recursive.sh",
+      "upfront_diagnostic_s": 1.3301,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.4oTpEmPQCW/in to=/tmp/tmp.4oTpEmPQCW/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.3301
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.hGG9BHhaN3/in to=/tmp/tmp.hGG9BHhaN3/in\nSDBTOOL (mirror=1) from=/tmp/tmp.hGG9BHhaN3/in to=/tmp/tmp.hGG9BHhaN3/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4639
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 12.8369,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_grep"
+          ],
+          "prompt": "Fix recursive C output filenames. Given a name.sdb.txt source, sdb -r -r must generate name.sdb and compilable name.c both alongside the input and when SDB_OUTPUT_DIR is set. Edit src/tool.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named file, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "I have enough context. The bug: `file_sdb` is derived by stripping only 4 chars from `.sdb.txt` (leaving `.sdb`? actually `.sdb.txt` is 8 chars; stripping 4 leaves `.sdb`? No \u2014 `name.sdb.txt` minus 4 = `name.sdb`? `.txt` is 4 chars, so stripping 4 leaves `name.sdb` \u2014 correct). But `file_c` replaces last char of `.sdb` with `c` \u2192 `.sdc`. Should strip `.txt` and replace `.sdb` with `.c`. Also output_dir handling for file_c is convoluted. Let me check dothec/dothesdb quickly.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 35563,
+            "outputTokens": 595
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.xF5SCcXQOC/in to=/tmp/tmp.xF5SCcXQOC/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4567,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 13.3838
+        },
+        {
+          "stage": "repair",
+          "cli_s": 30.3669,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read_range",
+            "files_patch",
+            "files_patch",
+            "files_grep"
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the file using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "The fix is applied. Summary of changes in `src/tool.c` (`dothething`):\n\n- Strip only `.txt` (4 chars) from the source name to get the base name (`name.sdb`), instead of stripping 4 chars from `.sdb.txt` leaving a mangled name.\n- Build `file_sdb` and `file_c` from that base name, prepending `output_dir` when set.\n- Derive the C output by replacing the trailing `.sdb` with `.c` (previously it replaced the last char of `.sdb`, producing `.sdc`).\n- Free `base_name` only when it was a separate allocation (output_dir case); in the non-output case `file_sdb` aliases it and is freed at the end.\n\nThe runner will now build and test.",
+          "usage": {
+            "callCount": 5,
+            "inputTokens": 50191,
+            "outputTokens": 2596
+          },
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.YJPc7XHbMa/in to=/tmp/tmp.YJPc7XHbMa/in\nSDBTOOL (mirror=1) from=/tmp/tmp.YJPc7XHbMa/in to=/tmp/tmp.YJPc7XHbMa/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.45,
+          "passed": true,
+          "scope_intact": true,
+          "diff": "--- a/src/tool.c\n+++ b/src/tool.c\n@@ -357,53 +357,53 @@\n \n static bool dothething(const char *basedir, const char *file_txt, bool mirror_mode, const char *output_dir) {\n \tbool compile_gperf = COMPILE_GPERF;\n-\tchar *file_sdb = sdb_strdup (file_txt);\n-\tif (!file_sdb) {\n-\t\treturn false;\n-\t}\n-\tfile_sdb [strlen (file_txt) - 4] = 0;\n+\t// Strip \".txt\" from the source name to get the base name (e.g. name.sdb)\n+\tsize_t txt_len = strlen (file_txt);\n+\tchar *base_name = sdb_strdup (file_txt);\n+\tif (!base_name) {\n+\t\treturn false;\n+\t}\n+\tif (txt_len > 4) {\n+\t\tbase_name[txt_len - 4] = 0;\n+\t}\n \t// If output directory is specified, prepend it to output filenames\n-\tchar *out_file_sdb = NULL;\n-\tif (output_dir) {\n-\t\tsize_t len = strlen(output_dir) + strlen(file_sdb) + 2; // +2 for '/' and null terminator\n-\t\tout_file_sdb = (char *)sdb_gh_malloc(len);\n-\t\tif (out_file_sdb) {\n-\t\t\tsnprintf(out_file_sdb, len, \"%s/%s\", output_dir, file_sdb);\n-\t\t\t// Use the path with output directory for output files\n-\t\t\tsdb_gh_free(file_sdb);\n-\t\t\tfile_sdb = out_file_sdb;\n-\t\t}\n-\t}\n-\n+\tchar *file_sdb = NULL;\n \tchar *file_c = NULL;\n \tif (output_dir) {\n-\t\t// Extract the base filename without path for C file name\n-\t\tconst char *base_name = file_sdb;\n-\t\tconst char *slash = strrchr(file_sdb, '/');\n-\t\tif (slash) {\n-\t\t\tbase_name = slash + 1;\n-\t\t}\n-\t\tsize_t len = strlen(output_dir) + strlen(base_name) + 2;\n+\t\tsize_t len = strlen(output_dir) + strlen(base_name) + 2; // +2 for '/' and null terminator\n+\t\tfile_sdb = (char *)sdb_gh_malloc(len);\n+\t\tif (!file_sdb) {\n+\t\t\tsdb_gh_free(base_name);\n+\t\t\treturn false;\n+\t\t}\n+\t\tsnprintf(file_sdb, len, \"%s/%s\", output_dir, base_name);\n \t\tfile_c = (char *)sdb_gh_malloc(len);\n \t\tif (!file_c) {\n+\t\t\tsdb_gh_free(base_name);\n \t\t\tsdb_gh_free(file_sdb);\n \t\t\treturn false;\n \t\t}\n \t\tsnprintf(file_c, len, \"%s/%s\", output_dir, base_name);\n-\t\tsize_t len_c = strlen(file_c);\n-\t\tif (len_c >= 3) {\n-\t\t\tfile_c[len_c - 1] = 'c';\n-\t\t}\n \t} else {\n-\t\tfile_c = sdb_strdup (file_sdb);\n+\t\tfile_sdb = base_name;\n+\t\tfile_c = sdb_strdup (base_name);\n \t\tif (!file_c) {\n \t\t\tsdb_gh_free (file_sdb);\n \t\t\treturn false;\n \t\t}\n-\t\tsize_t len_c = strlen(file_c);\n-\t\tif (len_c >= 3) {\n-\t\t\tfile_c[len_c - 1] = 'c';\n-\t\t}\n+\t}\n+\t// Replace the trailing \".sdb\" with \".c\" for the C output\n+\tsize_t len_c = strlen(file_c);\n+\tif (len_c >= 4 && strcmp (file_c + len_c - 4, \".sdb\") == 0) {\n+\t\tfile_c[len_c - 4] = 0;\n+\t\tsize_t len_c2 = strlen(file_c);\n+\t\tfile_c = (char *)sdb_gh_realloc(file_c, len_c2 + 2);\n+\t\tif (file_c) {\n+\t\t\tstrcat(file_c, \".c\");\n+\t\t}\n+\t}\n+\tif (output_dir) {\n+\t\tsdb_gh_free(base_name);\n \t}\n \n \tchar *file_gperf = sdb_strdup(file_c);\n",
+          "wall_s": 30.9062
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 0,
+        "drafted": 0,
+        "verified": 0,
+        "accepted_by_position": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "verified_by_position": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "draft_counters_after": {
+        "blocks": 665,
+        "drafted": 4655,
+        "verified": 4655,
+        "accepted_by_position": [
+          550,
+          469,
+          409,
+          345,
+          293,
+          256,
+          222
+        ],
+        "verified_by_position": [
+          665,
+          665,
+          665,
+          665,
+          665,
+          665,
+          665
+        ]
+      },
+      "draft_audit_before": {
+        "compared": 0,
+        "mismatched": 0
+      },
+      "draft_audit_after": {
+        "compared": 4823,
+        "mismatched": 0
+      }
+    }
+  ],
+  "target_graph_ms": [
+    [
+      8,
+      43.5169
+    ],
+    [
+      8,
+      44.6286
+    ],
+    [
+      8,
+      45.3416
+    ],
+    [
+      8,
+      46.4794
+    ],
+    [
+      8,
+      45.4624
+    ],
+    [
+      8,
+      44.107
+    ],
+    [
+      8,
+      45.6729
+    ],
+    [
+      8,
+      47.4101
+    ],
+    [
+      8,
+      46.9423
+    ],
+    [
+      8,
+      47.0999
+    ],
+    [
+      8,
+      46.2426
+    ],
+    [
+      8,
+      45.9653
+    ],
+    [
+      8,
+      44.432
+    ],
+    [
+      8,
+      45.5239
+    ],
+    [
+      8,
+      47.1265
+    ],
+    [
+      8,
+      47.1256
+    ],
+    [
+      8,
+      46.4876
+    ],
+    [
+      8,
+      49.574
+    ],
+    [
+      8,
+      50.4554
+    ],
+    [
+      8,
+      43.9726
+    ],
+    [
+      8,
+      50.4599
+    ],
+    [
+      8,
+      48.0143
+    ],
+    [
+      8,
+      47.5002
+    ],
+    [
+      8,
+      49.0955
+    ],
+    [
+      8,
+      47.0051
+    ],
+    [
+      8,
+      45.785
+    ],
+    [
+      8,
+      44.6135
+    ],
+    [
+      8,
+      43.7534
+    ],
+    [
+      8,
+      44.6917
+    ],
+    [
+      8,
+      45.2792
+    ],
+    [
+      8,
+      45.4707
+    ],
+    [
+      8,
+      47.2035
+    ],
+    [
+      8,
+      45.9441
+    ],
+    [
+      8,
+      44.1725
+    ],
+    [
+      8,
+      48.6983
+    ],
+    [
+      8,
+      48.4609
+    ],
+    [
+      8,
+      45.9047
+    ],
+    [
+      8,
+      51.1513
+    ],
+    [
+      8,
+      50.0961
+    ],
+    [
+      8,
+      48.682
+    ],
+    [
+      8,
+      49.0526
+    ],
+    [
+      8,
+      51.0531
+    ],
+    [
+      8,
+      45.4584
+    ],
+    [
+      8,
+      48.9342
+    ],
+    [
+      8,
+      43.5825
+    ],
+    [
+      8,
+      42.1263
+    ],
+    [
+      8,
+      44.1307
+    ],
+    [
+      8,
+      45.4915
+    ],
+    [
+      8,
+      40.71
+    ],
+    [
+      8,
+      42.2319
+    ],
+    [
+      8,
+      42.9895
+    ],
+    [
+      8,
+      43.0694
+    ],
+    [
+      8,
+      43.279
+    ],
+    [
+      8,
+      42.0721
+    ],
+    [
+      8,
+      41.5574
+    ],
+    [
+      8,
+      43.414
+    ],
+    [
+      8,
+      42.2472
+    ],
+    [
+      8,
+      45.9839
+    ],
+    [
+      8,
+      44.936
+    ],
+    [
+      8,
+      45.3428
+    ],
+    [
+      8,
+      44.0514
+    ],
+    [
+      8,
+      43.3427
+    ],
+    [
+      8,
+      42.7951
+    ],
+    [
+      8,
+      44.9404
+    ]
+  ]
+}

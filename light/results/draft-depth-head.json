@@ -1,0 +1,152 @@
+{
+  "device": "NVIDIA Thor",
+  "torch": "2.13.0+cu130",
+  "prefix_ids_checked": 384,
+  "markov_head": {
+    "7": {
+      "median_us": 648.888,
+      "samples_us": [
+        646.712,
+        654.6,
+        651.664,
+        644.616,
+        736.344,
+        648.888,
+        643.896,
+        644.096,
+        654.624,
+        655.304,
+        641.56,
+        643.696,
+        653.576,
+        650.192,
+        643.008,
+        643.032,
+        661.664,
+        641.2,
+        643.072,
+        664.088,
+        652.672
+      ]
+    },
+    "4": {
+      "median_us": 544.488,
+      "samples_us": [
+        530.944,
+        538.888,
+        558.08,
+        528.888,
+        532.928,
+        563.672,
+        549.504,
+        530.208,
+        548.24,
+        554.256,
+        879.568,
+        530.512,
+        547.936,
+        550.632,
+        528.584,
+        528.224,
+        540.848,
+        957.568,
+        529.4,
+        544.488,
+        555.304
+      ]
+    }
+  },
+  "source_commit": "4f67badf668793aa6a5a18f57e520cc551f0184d",
+  "quantization": "Inkling Thor INT8 base and folded Markov projections, stock selector, 32768 rows",
+  "method": "Host CUDA 13.0, MAXN. Native Inkling context, step and seven-position sampler methods from the source checkout with the repository draft INT8 patch. Synthetic BF16 hidden states and weights. One- and two-request prefix graph replays. Timings are batch one, 21 shuffled CUDA-event intervals per width, four head graphs per interval.",
+  "deployment_image_id": "sha256:f95362fc89f98d28a429d7047caa9090ccab881e1c4ffd0385f643627211c6de",
+  "source_verification": "The seven-position sampler, Markov step/context, and target graph-width lookup match the Python methods in the public arm64 deployment image before the Thor runtime patch.",
+  "deployment_runtime_repeat": {
+    "device": "NVIDIA Thor",
+    "torch": "2.14.0+cu130",
+    "prefix_ids_checked": {
+      "4": 384,
+      "6": 576
+    },
+    "markov_head": {
+      "7": {
+        "median_us": 624.008,
+        "samples_us": [
+          744.576,
+          741.648,
+          740.176,
+          748.128,
+          773.152,
+          625.008,
+          617.288,
+          614.64,
+          624.576,
+          734.584,
+          623.016,
+          613.608,
+          614.872,
+          623.328,
+          614.872,
+          624.008,
+          621.552,
+          684.36,
+          618.76,
+          698.912,
+          621.336
+        ]
+      },
+      "4": {
+        "median_us": 511.424,
+        "samples_us": [
+          628.112,
+          1004.736,
+          637.064,
+          666.984,
+          670.552,
+          504.6,
+          503.36,
+          511.424,
+          513.4,
+          502.16,
+          504.136,
+          501.576,
+          513.736,
+          511.704,
+          503.12,
+          512.496,
+          503.264,
+          503.344,
+          504.8,
+          517.24,
+          504.936
+        ]
+      },
+      "6": {
+        "median_us": 582.584,
+        "samples_us": [
+          707.256,
+          700.68,
+          717.632,
+          722.608,
+          749.528,
+          582.584,
+          577.944,
+          578.592,
+          580.648,
+          579.264,
+          589.504,
+          580.816,
+          585.008,
+          579.6,
+          590.808,
+          586.72,
+          578.256,
+          578.344,
+          586.584,
+          578.896,
+          580.912
+        ]
+      }
+    }
+  }
+}

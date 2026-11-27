@@ -187,13 +187,16 @@ def create_app(engine, defaults, parallel_tool_calls):
         status = {"model": "inkling-light", "revision": target.snapshot.name, "context": engine.limit,
                   "teacher": target.teacher, "draft_sampling": target.draft_sampling,
                   "draft_vocab": target.draft_vocab, "draft_selection": target.draft_selection,
+                  "draft_depth": target.draft_depth,
                   "decode_alignment": target.decode_alignment, "draft_consensus": target.consensus is not None,
                   "parallel_tool_calls": parallel_tool_calls,
                   "generation_defaults": {
                       route: {key: schema.model_fields[key].default for key in GenerationOptions.model_fields}
                       for route, schema in (("chat", chat_type), ("generate", raw_type))}}
         if target.draft_metrics:
+            from draft_depth import target_profile
             status["draft_counters"] = target.draft_counters()
+            status["target_graph_ms"] = target.llm.collective_rpc(target_profile)[0]
         if target.draft_selection == "audit":
             compared, mismatched = target.vocab.audit_counts.tolist()
             status["draft_audit"] = {"compared": compared, "mismatched": mismatched}
