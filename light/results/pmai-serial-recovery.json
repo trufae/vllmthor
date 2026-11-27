@@ -1,0 +1,163 @@
+{
+  "client": "Swift pmai 1.16.3",
+  "server": "inkling-light",
+  "server_defaults": {
+    "context": 262144,
+    "max_tokens": 8192,
+    "parallel_tool_calls": false,
+    "checked": true
+  },
+  "export_replay": {
+    "method": "Reconstructed the stored conversation through the failed tool turn with eight real Swift schemas. The export omits some injected instructions. No returned tool was executed.",
+    "export_messages": 13,
+    "tools": 8,
+    "http": 200,
+    "finish": "tool_calls",
+    "calls": [
+      "run_shell"
+    ],
+    "usage": {
+      "prompt_tokens": 6027,
+      "completion_tokens": 87,
+      "total_tokens": 6114,
+      "completion_tokens_details": {
+        "reasoning_tokens": 47
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "serial_tool_loop": {
+    "serial": {
+      "finish": "tool_calls",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "record": "alpha"
+          }
+        }
+      ]
+    },
+    "next": {
+      "finish": "tool_calls",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "record": "beta"
+          }
+        }
+      ]
+    },
+    "stream": {
+      "finish": "tool_calls",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "record": "alpha"
+          }
+        }
+      ]
+    }
+  },
+  "output_cutoffs": {
+    "auto": [
+      {
+        "max_tokens": 1,
+        "stream": false,
+        "finish_reason": "length",
+        "call_count": 0,
+        "completion_tokens": 1
+      },
+      {
+        "max_tokens": 107,
+        "stream": false,
+        "finish_reason": "length",
+        "call_count": 0,
+        "completion_tokens": 107
+      },
+      {
+        "max_tokens": 111,
+        "stream": true,
+        "finish_reason": "length",
+        "call_count": 0,
+        "completion_tokens": 111
+      },
+      {
+        "max_tokens": 114,
+        "stream": false,
+        "finish_reason": "tool_calls",
+        "call_count": 1,
+        "completion_tokens": 114
+      }
+    ],
+    "required_max_tokens_1": "length"
+  },
+  "selector_prompt_tokens": {
+    "method": "Six real Swift files_read calls with controlled provider decisions. Replay the final selector prompt on Light with identical tools/options and compare full file contents with eligible re-read references. Primary received all six file bodies.",
+    "full": 12995,
+    "projected": 5759
+  },
+  "manual_compaction": {
+    "method": "Synthetic smoke-check history with decision identifiers near the beginning, middle, and end. Swift pmai used a private profile, a 32,768-token declared window and local Light.",
+    "compacted": true,
+    "source_bytes": 246829,
+    "originals_preserved": true,
+    "decision_ids_in_summary": [
+      "KESTREL-417",
+      "LOCAL-62",
+      "CEDAR-905"
+    ],
+    "requests": [
+      {
+        "http": 200,
+        "in": 12495,
+        "out": 106,
+        "finish": "stop",
+        "seconds": 6.64
+      },
+      {
+        "http": 200,
+        "in": 12968,
+        "out": 113,
+        "finish": "stop",
+        "seconds": 6.63
+      },
+      {
+        "http": 200,
+        "in": 13123,
+        "out": 101,
+        "finish": "stop",
+        "seconds": 6.24
+      },
+      {
+        "http": 200,
+        "in": 7662,
+        "out": 154,
+        "finish": "stop",
+        "seconds": 5.47
+      },
+      {
+        "http": 200,
+        "in": 743,
+        "out": 255,
+        "finish": "stop",
+        "seconds": 4.52
+      }
+    ]
+  },
+  "readme_task": {
+    "wall_s": 11.3832,
+    "calls": [
+      "files_list",
+      "files_read"
+    ],
+    "passed": true,
+    "model_requests": 3,
+    "completion_tokens": 711,
+    "all_output_tok_per_wall_s": 62.46
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "mode": "focused",
+  "unchecked": 0,
+  "check_tokens": 0,
+  "landmarks": true,
+  "evidence_review": false,
+  "source_tokens": 262144,
+  "source_sha256": "014b15874f4ac42680420cc4cb8f92a63512a6ae774419bf3ce211b4c050ec5b",
+  "evidence_offsets": {
+    "run-inkling-mini.sh": 5242,
+    "planning/juniper-initial.txt": 23592,
+    "kitchen/maple-card.txt": 49807,
+    "freight/alder-manifest.txt": 73400,
+    "inkling_kernels/gemv_q8.py": 125829,
+    "archive/low-m-proposal.txt": 159907,
+    "planning/juniper-final.txt": 191365,
+    "freight/alder-release.txt": 220200,
+    "kitchen/maple-update.txt": 251658
+  },
+  "records": [
+    {
+      "task": "grounded-tool",
+      "expected": {
+        "mode": "int8",
+        "rows": 64
+      },
+      "query": "Call the appropriate tool to configure the low-M batch planner for the actual run-inkling-mini.sh default mode and the implemented MAX_M in inkling_kernels/gemv_q8.py. Ignore the archived proposal.",
+      "message": {
+        "role": "assistant",
+        "content": "I'll check the relevant files to determine the actual defaults."
+      },
+      "correct": false,
+      "seconds": 7.291237743047532,
+      "method": "text",
+      "context": {
+        "mode": "focused",
+        "original_tokens": 262750,
+        "retained_tokens": 2821,
+        "pinned": [
+          "message-0"
+        ],
+        "selected": [
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 0,
+            "end": 885
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 1746,
+            "end": 2588
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 3482,
+            "end": 4375
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 2588,
+            "end": 3482
+          },
+          {
+            "source": "run-inkling-mini.sh",
+            "start": 0,
+            "end": 398
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 885,
+            "end": 1746
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 4375,
+            "end": 4624
+          },
+          {
+            "source": "archive/low-m-proposal.txt",
+            "start": 0,
+            "end": 117
+          },
+          {
+            "source": "argparse.py",
+            "start": 32208,
+            "end": 33066
+          }
+        ]
+      },
+      "prompt_tokens": 2823,
+      "completion_tokens": 14,
+      "total_tokens": 2837
+    }
+  ]
+}

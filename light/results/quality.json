@@ -1,0 +1,488 @@
+{
+  "text": [
+    {
+      "name": "arithmetic",
+      "expected": "153",
+      "prompt": "What is 17 times 9? Reply with only the number.",
+      "optimized": {
+        "text": "153",
+        "correct": true,
+        "seconds": 0.14686335599981248
+      },
+      "light": {
+        "message": {
+          "role": "assistant",
+          "content": "153"
+        },
+        "finish": "stop",
+        "seconds": 0.32761551800649613,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      },
+      "repair": {
+        "message": {
+          "role": "assistant",
+          "content": "153"
+        },
+        "finish": "stop",
+        "seconds": 0.1908331829472445,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      },
+      "checked": {
+        "message": {
+          "role": "assistant",
+          "content": "153"
+        },
+        "finish": "stop",
+        "seconds": 0.18975472904276103,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      }
+    },
+    {
+      "name": "fact",
+      "expected": "nairobi",
+      "prompt": "Which city is the capital of Kenya? Reply with the city name only.",
+      "optimized": {
+        "text": "Nairobi",
+        "correct": true,
+        "seconds": 0.1429656859836541
+      },
+      "light": {
+        "message": {
+          "role": "assistant",
+          "content": "Nairobi"
+        },
+        "finish": "stop",
+        "seconds": 0.15679207700304687,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      },
+      "repair": {
+        "message": {
+          "role": "assistant",
+          "content": "Nairobi"
+        },
+        "finish": "stop",
+        "seconds": 0.1889474240015261,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      },
+      "checked": {
+        "message": {
+          "role": "assistant",
+          "content": "Nairobi"
+        },
+        "finish": "stop",
+        "seconds": 0.18844963604351506,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      }
+    },
+    {
+      "name": "copy",
+      "expected": "zm-9147-q",
+      "prompt": "The shipment ID is ZM-9147-Q. Reply with just the shipment ID.",
+      "optimized": {
+        "text": "ZM-9147-Q",
+        "correct": true,
+        "seconds": 0.2006879800464958
+      },
+      "light": {
+        "message": {
+          "role": "assistant",
+          "content": "ZM-9147-"
+        },
+        "finish": "stop",
+        "seconds": 0.2951196680078283,
+        "tokens": 6,
+        "method": "text",
+        "correct": false
+      },
+      "repair": {
+        "message": {
+          "role": "assistant",
+          "content": "ZM-9147-"
+        },
+        "finish": "stop",
+        "seconds": 0.24599579500500113,
+        "tokens": 6,
+        "method": "text",
+        "correct": false
+      },
+      "checked": {
+        "message": {
+          "role": "assistant",
+          "content": "ZM-9147-Q"
+        },
+        "finish": "stop",
+        "seconds": 0.4911645440151915,
+        "tokens": 7,
+        "method": "text",
+        "correct": true
+      },
+      "retry": {
+        "message": {
+          "role": "assistant",
+          "content": "ZM-9147-Q"
+        },
+        "finish": "stop",
+        "seconds": 0.48756635800236836,
+        "tokens": 7,
+        "method": "text",
+        "correct": true
+      }
+    },
+    {
+      "name": "sorting",
+      "expected": [
+        4,
+        7,
+        11,
+        18
+      ],
+      "prompt": "Sort 18, 4, 11, 7 in increasing order. Reply with just a JSON array of numbers.",
+      "optimized": {
+        "text": "[4, 7, 11, 18]",
+        "correct": true,
+        "seconds": 0.19678369897883385
+      },
+      "light": {
+        "message": {
+          "role": "assistant",
+          "content": "[4, 4, 7, 4, 4, 1, 5]."
+        },
+        "finish": "stop",
+        "seconds": 0.2932753190398216,
+        "tokens": 23,
+        "method": "text",
+        "correct": false
+      },
+      "repair": {
+        "message": {
+          "role": "assistant",
+          "content": "[4, 7, 11, 11]  #"
+        },
+        "finish": "stop",
+        "seconds": 0.43279433104908094,
+        "tokens": 15,
+        "method": "text",
+        "correct": false
+      },
+      "checked": {
+        "message": {
+          "role": "assistant",
+          "content": "[4, 7, 11, 18]"
+        },
+        "finish": "stop",
+        "seconds": 0.954243962012697,
+        "tokens": 13,
+        "method": "text",
+        "correct": true
+      },
+      "retry": {
+        "message": {
+          "role": "assistant",
+          "content": "[4, 7, 11, 18]"
+        },
+        "finish": "stop",
+        "seconds": 0.9183537180069834,
+        "tokens": 13,
+        "method": "text",
+        "correct": true
+      }
+    },
+    {
+      "name": "lookup",
+      "expected": "pear",
+      "prompt": "Mira picked plum. Sora picked pear. What did Sora pick? Reply with the fruit only.",
+      "optimized": {
+        "text": "pear",
+        "correct": true,
+        "seconds": 0.1480194780160673
+      },
+      "light": {
+        "message": {
+          "role": "assistant",
+          "content": "pear"
+        },
+        "finish": "stop",
+        "seconds": 0.1779011990292929,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      },
+      "repair": {
+        "message": {
+          "role": "assistant",
+          "content": "pear"
+        },
+        "finish": "stop",
+        "seconds": 0.20982398703927174,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      },
+      "checked": {
+        "message": {
+          "role": "assistant",
+          "content": "pear"
+        },
+        "finish": "stop",
+        "seconds": 0.20802561595337465,
+        "tokens": 2,
+        "method": "text",
+        "correct": true
+      }
+    },
+    {
+      "name": "object",
+      "expected": {
+        "count": 6
+      },
+      "prompt": "Return only a JSON object with key \"count\" and integer value six.",
+      "optimized": {
+        "text": "{\"count\":6}",
+        "correct": true,
+        "seconds": 0.19290125201223418
+      },
+      "light": {
+        "message": {
+          "role": "assistant",
+          "content": "{\"count\":\"count\", 0."
+        },
+        "finish": "stop",
+        "seconds": 0.16866076603764668,
+        "tokens": 13,
+        "method": "text",
+        "correct": false
+      },
+      "repair": {
+        "message": {
+          "role": "assistant",
+          "content": "{\"count\":6}"
+        },
+        "finish": "stop",
+        "seconds": 0.23323698801686987,
+        "tokens": 8,
+        "method": "text",
+        "correct": true
+      },
+      "checked": {
+        "message": {
+          "role": "assistant",
+          "content": "{\"count\":6}"
+        },
+        "finish": "stop",
+        "seconds": 0.3987098059733398,
+        "tokens": 8,
+        "method": "text",
+        "correct": true
+      },
+      "retry": {
+        "message": {
+          "role": "assistant",
+          "content": "{\"count\":6}"
+        },
+        "finish": "stop",
+        "seconds": 0.5823880340321921,
+        "tokens": 8,
+        "method": "text",
+        "correct": true
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "auto-weather",
+      "prompt": "Find the current weather in Lisbon.",
+      "expected": {
+        "city": "Lisbon"
+      },
+      "choice": "auto",
+      "expected_function": "get_weather",
+      "selected": true,
+      "correct": true,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_5fb3b813ba654cc781a4c13176c7061f",
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Lisbon\"}"
+            }
+          }
+        ]
+      },
+      "finish": "tool_calls",
+      "seconds": 10.752374248986598,
+      "tokens": 10,
+      "method": "grammar"
+    },
+    {
+      "name": "choose-clock",
+      "prompt": "Set my clock to 24h format and show seconds.",
+      "expected": {
+        "mode": "24h",
+        "seconds": true
+      },
+      "choice": "required",
+      "expected_function": "set_clock",
+      "selected": true,
+      "correct": true,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_d754bfcb6f614794a19f3aad1f40f5c7",
+            "type": "function",
+            "function": {
+              "name": "set_clock",
+              "arguments": "{\"mode\": \"24h\", \"seconds\": true}"
+            }
+          }
+        ]
+      },
+      "finish": "tool_calls",
+      "seconds": 1.1484256880357862,
+      "tokens": 16,
+      "method": "finite"
+    },
+    {
+      "name": "named-weather",
+      "prompt": "Use the weather function for Kyoto.",
+      "expected": {
+        "city": "Kyoto"
+      },
+      "choice": {
+        "type": "function",
+        "function": {
+          "name": "get_weather"
+        }
+      },
+      "expected_function": "get_weather",
+      "selected": true,
+      "correct": true,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_e55b1d93a1c84ee0a67947e9e3faceb7",
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Kyoto\"}"
+            }
+          }
+        ]
+      },
+      "finish": "tool_calls",
+      "seconds": 4.254430704982951,
+      "tokens": 10,
+      "method": "grammar"
+    },
+    {
+      "name": "closed-values",
+      "prompt": "Use 12h mode and hide seconds.",
+      "expected": {
+        "mode": "12h",
+        "seconds": false
+      },
+      "choice": {
+        "type": "function",
+        "function": {
+          "name": "set_clock"
+        }
+      },
+      "expected_function": "set_clock",
+      "selected": true,
+      "correct": true,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_3fbdf37ec831467584d75f1730eb9637",
+            "type": "function",
+            "function": {
+              "name": "set_clock",
+              "arguments": "{\"mode\": \"12h\", \"seconds\": false}"
+            }
+          }
+        ]
+      },
+      "finish": "tool_calls",
+      "seconds": 0.7699236259795725,
+      "tokens": 16,
+      "method": "finite"
+    },
+    {
+      "name": "auto-text",
+      "prompt": "Which city is the capital of France? Reply with just the city name.",
+      "expected": "paris",
+      "choice": "auto",
+      "expected_function": null,
+      "selected": true,
+      "correct": true,
+      "message": {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      "finish": "stop",
+      "seconds": 1.1097973880241625,
+      "tokens": 2,
+      "method": "text"
+    },
+    {
+      "name": "tool-result-to-text",
+      "history": [
+        {
+          "role": "user",
+          "content": "Tell me the temperature in Lisbon. Reply with the number only."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_test",
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Lisbon\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_test",
+          "content": "{\"temperature_c\":23}"
+        }
+      ],
+      "expected": "23",
+      "selected": true,
+      "correct": false,
+      "message": {
+        "role": "assistant",
+        "content": "23\u00b0C"
+      },
+      "finish": "stop",
+      "seconds": 1.569530531996861,
+      "tokens": 4,
+      "method": "text"
+    }
+  ]
+}

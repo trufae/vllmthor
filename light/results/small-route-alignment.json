@@ -1,0 +1,61 @@
+{
+  "measurement": "CUDA graph replay microseconds on Jetson AGX Thor. Three exact output comparisons per shape: mixed valid and invalid routes, all invalid, all zero. Shapes above 64 routes tested the candidate before selecting the fallback cutoff.",
+  "results": [
+    {
+      "routes": 1,
+      "block": 64,
+      "experts": 128,
+      "original_us": 5.46,
+      "specialized_us": 0.87
+    },
+    {
+      "routes": 8,
+      "block": 64,
+      "experts": 128,
+      "original_us": 2.95,
+      "specialized_us": 1.5
+    },
+    {
+      "routes": 64,
+      "block": 64,
+      "experts": 128,
+      "original_us": 3.0,
+      "specialized_us": 2.67
+    },
+    {
+      "routes": 64,
+      "block": 16,
+      "experts": 128,
+      "original_us": 3.68,
+      "specialized_us": 2.76
+    },
+    {
+      "routes": 73,
+      "block": 7,
+      "experts": 13,
+      "original_us": 2.6,
+      "specialized_us": 3.01
+    },
+    {
+      "routes": 128,
+      "block": 32,
+      "experts": 256,
+      "original_us": 5.08,
+      "specialized_us": 6.28
+    },
+    {
+      "routes": 128,
+      "block": 5,
+      "experts": 9,
+      "original_us": 2.6,
+      "specialized_us": 2.52
+    },
+    {
+      "routes": 8,
+      "block": 2,
+      "experts": 1,
+      "original_us": 2.24,
+      "specialized_us": 1.53
+    }
+  ]
+}

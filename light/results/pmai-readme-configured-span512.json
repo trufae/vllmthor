@@ -1,0 +1,48 @@
+{
+  "settings": "Private copy of installed Swift tool config; all model roles pinned to local Light, interactive approval of workspace file listing and reading",
+  "tool_role": "inherit",
+  "approvals": [
+    [
+      "files_list",
+      true
+    ],
+    [
+      "files_read",
+      true
+    ]
+  ],
+  "tool_proxy": true,
+  "tool_count": 53,
+  "wall_s": 17.9816,
+  "calls": [
+    "files_list",
+    "files_read"
+  ],
+  "read": true,
+  "returncode": 0,
+  "answer": "# README Summary: Local LLMs on Jetson AGX Thor\n\n**Purpose:** Run optimized language models locally on the 128 GB Jetson AGX Thor Developer Kit. Scripts launch an OpenAI-compatible API via vLLM (or NVIDIA's Thor-optimized llama.cpp container), download models, and reuse the Hugging Face cache between launches. Default is Qwen3.8-27B with DFlash2 speculative decoding.\n\n**Requirements:** Jetson AGX Thor with JetPack 7.2, Docker with NVIDIA runtime, internet access for first download, \u226550 GB free storage, and a Hugging Face token for gated repos.\n\n**Available models (launcher \u2192 model / download size / published Thor speed):**\n- `./run.sh` / `./run-qwen38.sh` \u2014 Qwen3.8-27B NVFP4 + DFlash2 (30.3 GB, 27.69\u201334.44 tok/s)\n- `./run-qwen36.sh` \u2014 Qwen3.6-35B-A3B NVFP4 + DFlash (24.3 GB, 116.5 avg / 139.1 peak tok/s)\n- `./run-ornith.sh` \u2014 Ornith 1.5 35B-A3B NVFP4 + DFlash (24.2 GB, unpublished)\n- `./run-nemotron.sh` \u2014 Nemotron Nano 9B v2 NVFP4 (7.85 GB, 30 tok/s)\n- `./run-nemotron-lightning.sh` \u2014 Nemotron 3.5 Lightning NVFP4 + DSpark (23.0 GB, 123.01\u2013138.02 tok/s)\n- `./run-gemma4.sh` \u2014 Gemma 4 26B-A4B NVFP4 + MTP (17.3 GB, 50 tok/s c1; 180 tok/s aggregate c8)\n- `./run-lfm25.sh` \u2014 LFM2.5 24B-A2B FP8 (24.8 GB, unpublished)\n- `./run-inkling-mini.sh` \u2014 Inkling 2 Mini NVFP4/MXFP8 + DSpark (20.2 GB, unpublished; needs dedicated `inkling-2-mini` image)\n- `./run-muse-glimmer.sh` \u2014 Muse Glimmer 30B K-Quant + DFlash (19.8 GB, up to 36 tok/s)\n- `./run-glm47flash.sh` \u2014 GLM-4.7-Flash 30B-A3B NVFP4 (20.5 GB, unpublished)\n- `./run-glm45air.sh` \u2014 GLM-4.5-Air NVFP4 (62 GB, unpublished)\n\nOrnith, LFM2.5, Inkling, and GLM profiles are experimental (unvalidated/unbenchmarked). Bonsai 2 is not yet supported (custom CUDA runtimes unvalidated on Linux ARM64/Jetson Thor).\n\n**Key workflows:**\n- **Upgrade JetPack:** `upgrade-jetpack.sh` automates NVIDIA's in-place upgrade to JetPack 7.1 / L4T r38.4 (not 7.2). Preview with `--dry-run`, then run as root; backs up APT settings and package lists, stops the server, and reboots (`--no-reboot` to skip).\n- **Start:** `chmod +x run*.sh stop.sh clean.sh bench.sh list-models.sh`, then `./run.sh` (or another launcher). Gated models need `export HF_TOKEN=...`. Launchers pull the image each start; keep the terminal open and `Ctrl-C` to stop. After an image upgrade, stop the server and rerun the launcher (containers don't upgrade in place); don't use `clean.sh` for upgrades.\n- **Test API:** endpoint `http://localhost:8000/v1`; query `/v1/models` for the active model name, then `/v1/chat/completions`.\n- **Benchmark:** `./bench.sh` (warm-up + 4 chat queries; reports prompt/completion tokens, elapsed time, output tok/s). Options: `RUNS=2 MAX_TOKENS=512 ./bench.sh`.\n- **Common options:** `MAX_CONCURRENT_REQUESTS` (default 4; 2 for GLM-4.5-Air), `MAX_MODEL_LEN`, `PORT`, `HF_CACHE` (e.g., NVMe path).\n- **Stop:** `./stop.sh` (auto-detects containers; keeps images/caches).\n- **Clean:** `./list-models.sh` to list downloaded models; `./clean.sh` (optionally with `MODEL_PROFILE=<name>` and `HF_CACHE=...`) removes the container, image, model files, remote-code cache, and Xet cache.\n\n**Notes:** Published speeds come from different workloads (not a controlled comparison). See `ADVANCED.md` for model details, context tuning, benchmark options, power settings, troubleshooting, and advanced cleanup.",
+  "records": [
+    {
+      "callCount": 3,
+      "inputTokens": 16412,
+      "lastRequest": {
+        "cachedTokens": 4608,
+        "callCount": 1,
+        "completionID": "chatcmpl-f8cba235f04646b3bd6381f9e29f8d69",
+        "firstTokenSeconds": 1.4733667373657227,
+        "generationSeconds": 13.426203846931458,
+        "inputTokens": 7214,
+        "modelID": "inkling-light",
+        "outputTokens": 1265,
+        "promptSeconds": 1.4733667373657227,
+        "providerLabel": "vllm",
+        "reasoningTokens": 24,
+        "receivedTextTokens": 834,
+        "requestWallSeconds": 14.905601978302002,
+        "tokensEstimated": false
+      },
+      "modelID": "inkling-light",
+      "outputTokens": 1375
+    }
+  ]
+}

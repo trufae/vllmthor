@@ -1,0 +1,178 @@
+{
+  "prompt": "Read workers.toml. Change the default retry_limit from 4 to 7. Return the entire updated TOML file in one code block. Preserve every other line and value. Leave the file on disk unchanged.",
+  "model": "inkling-light",
+  "url": "http://127.0.0.1:8001/v1",
+  "single_agent": false,
+  "serial_tools": false,
+  "parallel_tools": false,
+  "sampler": null,
+  "copy_max_tokens": null,
+  "fixture_sha256": "4d75a351d2d96869953fa9b73a08e9fac30d391932cf9cafc2999c2a86380b31",
+  "max_tokens": 1024,
+  "client": "1.16.2",
+  "runs": [
+    {
+      "run": 1,
+      "wall_s": 3.9584,
+      "calls": [
+        "files_read"
+      ],
+      "saw_source": true,
+      "facts": {
+        "exact_edit": true,
+        "source_unchanged": true
+      },
+      "passed": true,
+      "answer": "```toml\nretry_limit = 7\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]\nport = 8110\nworkers = 2\n\n[relay.node_02]\nport = 8117\nworkers = 3\n\n[relay.node_03]\nport = 8124\nworkers = 4\n\n[relay.node_04]\nport = 8131\nworkers = 5\n\n[relay.node_05]\nport = 8138\nworkers = 1\n\n[relay.node_06]\nport = 8145\nworkers = 2\n\n[relay.node_07]\nport = 8152\nworkers = 3\n\n[relay.node_08]\nport = 8159\nworkers = 4\n\n[relay.node_09]\nport = 8166\nworkers = 5\n\n[relay.node_10]\nport = 8173\nworkers = 1\n\n[relay.node_11]\nport = 8180\nworkers = 2\n\n[relay.node_12]\nport = 8187\nworkers = 3\n\n[relay.node_13]\nport = 8194\nworkers = 4\n\n[relay.node_14]\nport = 8201\nworkers = 5\n\n[relay.node_15]\nport = 8208\nworkers = 1\n\n[relay.node_16]\nport = 8215\nworkers = 2\n\n[relay.node_17]\nport = 8222\nworkers = 3\n\n[relay.node_18]\nport = 8229\nworkers = 4\n\n[relay.node_19]\nport = 8236\nworkers = 5\n\n[relay.node_20]\nport = 8243\nworkers = 1\n\n[relay.node_21]\nport = 8250\nworkers = 2\n\n[relay.node_22]\nport = 8257\nworkers = 3\n```",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 2,
+      "input_tokens": 5429,
+      "completion_tokens": 551,
+      "all_output_tok_per_wall_s": 139.2,
+      "last_request": {
+        "cachedTokens": 2432,
+        "callCount": 1,
+        "completionID": "chatcmpl-74eb0b39dc5f4d57923de4d7becf6c62",
+        "firstTokenSeconds": 1.2112300395965576,
+        "generationSeconds": 1.2850542068481445,
+        "inputTokens": 2964,
+        "modelID": "inkling-light",
+        "outputTokens": 508,
+        "promptSeconds": 1.2112300395965576,
+        "providerLabel": "local",
+        "reasoningTokens": 53,
+        "receivedTextTokens": 242,
+        "requestWallSeconds": 2.497143030166626,
+        "tokensEstimated": false
+      },
+      "matched_server_log": {
+        "completion_id": "chatcmpl-74eb0b39dc5f4d57923de4d7becf6c62",
+        "handler_s": 2.4798,
+        "handler_tok_per_s": 204.85,
+        "prompt_tokens": 2964,
+        "completion_tokens": 508,
+        "cached_tokens": 2432,
+        "sampler": {
+          "copy_attempts": 4,
+          "copy_proposed": 403,
+          "copy_matched": 398,
+          "native_tokens": 109,
+          "target_passes": 6,
+          "target_s": 1.6358609941671602,
+          "check_s": 0.8195914960233495,
+          "cached": 2432
+        }
+      }
+    },
+    {
+      "run": 2,
+      "wall_s": 2.742,
+      "calls": [
+        "files_read"
+      ],
+      "saw_source": true,
+      "facts": {
+        "exact_edit": true,
+        "source_unchanged": true
+      },
+      "passed": true,
+      "answer": "```toml\nretry_limit = 7\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]\nport = 8110\nworkers = 2\n\n[relay.node_02]\nport = 8117\nworkers = 3\n\n[relay.node_03]\nport = 8124\nworkers = 4\n\n[relay.node_04]\nport = 8131\nworkers = 5\n\n[relay.node_05]\nport = 8138\nworkers = 1\n\n[relay.node_06]\nport = 8145\nworkers = 2\n\n[relay.node_07]\nport = 8152\nworkers = 3\n\n[relay.node_08]\nport = 8159\nworkers = 4\n\n[relay.node_09]\nport = 8166\nworkers = 5\n\n[relay.node_10]\nport = 8173\nworkers = 1\n\n[relay.node_11]\nport = 8180\nworkers = 2\n\n[relay.node_12]\nport = 8187\nworkers = 3\n\n[relay.node_13]\nport = 8194\nworkers = 4\n\n[relay.node_14]\nport = 8201\nworkers = 5\n\n[relay.node_15]\nport = 8208\nworkers = 1\n\n[relay.node_16]\nport = 8215\nworkers = 2\n\n[relay.node_17]\nport = 8222\nworkers = 3\n\n[relay.node_18]\nport = 8229\nworkers = 4\n\n[relay.node_19]\nport = 8236\nworkers = 5\n\n[relay.node_20]\nport = 8243\nworkers = 1\n\n[relay.node_21]\nport = 8250\nworkers = 2\n\n[relay.node_22]\nport = 8257\nworkers = 3\n```",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 2,
+      "input_tokens": 5429,
+      "completion_tokens": 545,
+      "all_output_tok_per_wall_s": 198.76,
+      "last_request": {
+        "cachedTokens": 2944,
+        "callCount": 1,
+        "completionID": "chatcmpl-81a2fde76ab34279918bb0edacb6a0c7",
+        "firstTokenSeconds": 0.8129795789718628,
+        "generationSeconds": 1.2551411390304565,
+        "inputTokens": 2964,
+        "modelID": "inkling-light",
+        "outputTokens": 502,
+        "promptSeconds": 0.8129795789718628,
+        "providerLabel": "local",
+        "reasoningTokens": 47,
+        "receivedTextTokens": 242,
+        "requestWallSeconds": 2.0690499544143677,
+        "tokensEstimated": false
+      },
+      "matched_server_log": {
+        "completion_id": "chatcmpl-81a2fde76ab34279918bb0edacb6a0c7",
+        "handler_s": 2.0507,
+        "handler_tok_per_s": 244.79,
+        "prompt_tokens": 2964,
+        "completion_tokens": 502,
+        "cached_tokens": 2944,
+        "sampler": {
+          "copy_attempts": 4,
+          "copy_proposed": 404,
+          "copy_matched": 399,
+          "native_tokens": 102,
+          "target_passes": 6,
+          "target_s": 1.231476565997582,
+          "check_s": 0.7945121850352734,
+          "cached": 2944
+        }
+      }
+    },
+    {
+      "run": 3,
+      "wall_s": 2.5443,
+      "calls": [
+        "files_read"
+      ],
+      "saw_source": true,
+      "facts": {
+        "exact_edit": true,
+        "source_unchanged": true
+      },
+      "passed": true,
+      "answer": "```toml\nretry_limit = 7\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]\nport = 8110\nworkers = 2\n\n[relay.node_02]\nport = 8117\nworkers = 3\n\n[relay.node_03]\nport = 8124\nworkers = 4\n\n[relay.node_04]\nport = 8131\nworkers = 5\n\n[relay.node_05]\nport = 8138\nworkers = 1\n\n[relay.node_06]\nport = 8145\nworkers = 2\n\n[relay.node_07]\nport = 8152\nworkers = 3\n\n[relay.node_08]\nport = 8159\nworkers = 4\n\n[relay.node_09]\nport = 8166\nworkers = 5\n\n[relay.node_10]\nport = 8173\nworkers = 1\n\n[relay.node_11]\nport = 8180\nworkers = 2\n\n[relay.node_12]\nport = 8187\nworkers = 3\n\n[relay.node_13]\nport = 8194\nworkers = 4\n\n[relay.node_14]\nport = 8201\nworkers = 5\n\n[relay.node_15]\nport = 8208\nworkers = 1\n\n[relay.node_16]\nport = 8215\nworkers = 2\n\n[relay.node_17]\nport = 8222\nworkers = 3\n\n[relay.node_18]\nport = 8229\nworkers = 4\n\n[relay.node_19]\nport = 8236\nworkers = 5\n\n[relay.node_20]\nport = 8243\nworkers = 1\n\n[relay.node_21]\nport = 8250\nworkers = 2\n\n[relay.node_22]\nport = 8257\nworkers = 3\n```",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 2,
+      "input_tokens": 5429,
+      "completion_tokens": 545,
+      "all_output_tok_per_wall_s": 214.21,
+      "last_request": {
+        "cachedTokens": 2944,
+        "callCount": 1,
+        "completionID": "chatcmpl-66d6722702df47f39882ec30e15e0fec",
+        "firstTokenSeconds": 0.8011016845703125,
+        "generationSeconds": 1.1076924800872803,
+        "inputTokens": 2964,
+        "modelID": "inkling-light",
+        "outputTokens": 502,
+        "promptSeconds": 0.8011016845703125,
+        "providerLabel": "local",
+        "reasoningTokens": 47,
+        "receivedTextTokens": 242,
+        "requestWallSeconds": 1.9097778797149658,
+        "tokensEstimated": false
+      },
+      "matched_server_log": {
+        "completion_id": "chatcmpl-66d6722702df47f39882ec30e15e0fec",
+        "handler_s": 1.8917,
+        "handler_tok_per_s": 265.37,
+        "prompt_tokens": 2964,
+        "completion_tokens": 502,
+        "cached_tokens": 2944,
+        "sampler": {
+          "copy_attempts": 4,
+          "copy_proposed": 404,
+          "copy_matched": 399,
+          "native_tokens": 102,
+          "target_passes": 6,
+          "target_s": 1.226622389163822,
+          "check_s": 0.6375146969803609,
+          "cached": 2944
+        }
+      }
+    }
+  ],
+  "edit_sections": 23
+}

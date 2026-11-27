@@ -1,0 +1,49 @@
+{
+  "mode": "native",
+  "source_tokens": 262144,
+  "source_sha256": "014b15874f4ac42680420cc4cb8f92a63512a6ae774419bf3ce211b4c050ec5b",
+  "evidence_offsets": {
+    "run-inkling-mini.sh": 5242,
+    "planning/juniper-initial.txt": 23592,
+    "kitchen/maple-card.txt": 49807,
+    "freight/alder-manifest.txt": 73400,
+    "inkling_kernels/gemv_q8.py": 125829,
+    "archive/low-m-proposal.txt": 159907,
+    "planning/juniper-final.txt": 191365,
+    "freight/alder-release.txt": 220200,
+    "kitchen/maple-update.txt": 251658
+  },
+  "records": [
+    {
+      "task": "coding",
+      "expected": {
+        "mode": "int8",
+        "rows": 64,
+        "calls": 4
+      },
+      "query": "Inspect the actual run-inkling-mini.sh and inkling_kernels/gemv_q8.py in the sources. A caller wants to split 193 rows into the largest supported low-M chunks. Give a JSON object with keys \"mode\" (wrapper default quantization), \"rows\" (MAX_M), and \"calls\" (minimum count).",
+      "text": "{\"mode\": \"int8\", \"rows\": 64, \"calls\": 4}",
+      "correct": true,
+      "seconds": 316.66057907801587,
+      "prompt_tokens": 262249,
+      "completion_tokens": 26,
+      "cached_prompt_tokens": 0,
+      "target_s": 316.5510452109738
+    },
+    {
+      "task": "conversation",
+      "expected": {
+        "place": "Lantern Hall",
+        "day": "Thursday"
+      },
+      "query": "In the Juniper conversation, where and on what day is the current meeting? Return JSON with \"place\" and \"day\". Use the latest decision.",
+      "text": "{\"place\": \"Lantern Hall\", \"day\": \"Thursday\"}",
+      "correct": true,
+      "seconds": 312.0223754059989,
+      "prompt_tokens": 262199,
+      "completion_tokens": 20,
+      "cached_prompt_tokens": 0,
+      "target_s": 311.9504689149908
+    }
+  ]
+}

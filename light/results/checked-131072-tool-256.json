@@ -1,0 +1,113 @@
+{
+  "mode": "focused",
+  "unchecked": null,
+  "check_tokens": null,
+  "landmarks": true,
+  "evidence_review": false,
+  "source_tokens": 131072,
+  "source_sha256": "47ec357aaff984567b7d0464a32c4598297362b0c89059e0f043254f6eed2807",
+  "evidence_offsets": {
+    "run-inkling-mini.sh": 2621,
+    "planning/juniper-initial.txt": 11796,
+    "kitchen/maple-card.txt": 24903,
+    "freight/alder-manifest.txt": 36700,
+    "inkling_kernels/gemv_q8.py": 62914,
+    "archive/low-m-proposal.txt": 79953,
+    "planning/juniper-final.txt": 95682,
+    "freight/alder-release.txt": 110100,
+    "kitchen/maple-update.txt": 125829
+  },
+  "records": [
+    {
+      "task": "grounded-tool",
+      "expected": {
+        "mode": "int8",
+        "rows": 64
+      },
+      "query": "Call the appropriate tool to configure the low-M batch planner for the actual run-inkling-mini.sh default mode and the implemented MAX_M in inkling_kernels/gemv_q8.py. Ignore the archived proposal.",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-ae8b3d19bf67b4cb",
+            "type": "function",
+            "function": {
+              "name": "configure_batches",
+              "arguments": "{\"mode\":\"int8\",\"rows\":64}"
+            }
+          }
+        ]
+      },
+      "correct": true,
+      "seconds": 2.4913411919842474,
+      "finish_reason": "tool_calls",
+      "method": "native_tool",
+      "context": {
+        "mode": "focused",
+        "original_tokens": 131562,
+        "retained_tokens": 2850,
+        "pinned": [
+          "message-0"
+        ],
+        "selected": [
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 0,
+            "end": 885
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 1746,
+            "end": 2588
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 3482,
+            "end": 4375
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 2588,
+            "end": 3482
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 885,
+            "end": 1746
+          },
+          {
+            "source": "run-inkling-mini.sh",
+            "start": 0,
+            "end": 398
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 4375,
+            "end": 4624
+          },
+          {
+            "source": "archive/low-m-proposal.txt",
+            "start": 0,
+            "end": 117
+          },
+          {
+            "source": "_osx_support.py",
+            "start": 1763,
+            "end": 2636
+          }
+        ]
+      },
+      "prompt_tokens": 2850,
+      "completion_tokens": 188,
+      "total_tokens": 3038,
+      "completion_tokens_details": {
+        "reasoning_tokens": 144
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 2816
+      }
+    }
+  ],
+  "tool_max_tokens": 256
+}

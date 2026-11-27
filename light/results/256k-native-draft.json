@@ -1,0 +1,73 @@
+{
+  "mode": "native",
+  "unchecked": 511,
+  "check_tokens": 0,
+  "landmarks": true,
+  "source_tokens": 262144,
+  "source_sha256": "014b15874f4ac42680420cc4cb8f92a63512a6ae774419bf3ce211b4c050ec5b",
+  "evidence_offsets": {
+    "run-inkling-mini.sh": 5242,
+    "planning/juniper-initial.txt": 23592,
+    "kitchen/maple-card.txt": 49807,
+    "freight/alder-manifest.txt": 73400,
+    "inkling_kernels/gemv_q8.py": 125829,
+    "archive/low-m-proposal.txt": 159907,
+    "planning/juniper-final.txt": 191365,
+    "freight/alder-release.txt": 220200,
+    "kitchen/maple-update.txt": 251658
+  },
+  "records": [
+    {
+      "task": "coding",
+      "expected": {
+        "mode": "int8",
+        "rows": 64,
+        "calls": 4
+      },
+      "query": "Inspect the actual run-inkling-mini.sh and inkling_kernels/gemv_q8.py in the sources. A caller wants to split 193 rows into the largest supported low-M chunks. Give a JSON object with keys \"mode\" (wrapper default quantization), \"rows\" (MAX_M), and \"calls\" (minimum count).",
+      "text": "{\"mode\": \"grid\"{\"name\": \"answer\": \"The user wants the user wants `{\"name\"user\": user wants 0.\n- The user wants a `{\"name\": \"user\": user wants `{'name': \"a\"",
+      "correct": false,
+      "seconds": 282.66934907698305,
+      "prompt_tokens": 262249,
+      "completion_tokens": 64,
+      "cached_prompt_tokens": 0,
+      "target_s": 282.4681056959671,
+      "draft_s": 0.02057227597106248,
+      "check_s": 0.0,
+      "landmark_positions": [
+        18,
+        19,
+        19892,
+        19893,
+        33319,
+        33320,
+        60816,
+        60817,
+        67017,
+        67018,
+        87274,
+        87275,
+        109797,
+        109798,
+        125961,
+        125962,
+        138427,
+        138428,
+        156819,
+        156820,
+        165983,
+        165984,
+        184619,
+        184620,
+        206865,
+        206866,
+        226466,
+        226467,
+        230614,
+        230615,
+        252522,
+        252523
+      ]
+    }
+  ]
+}

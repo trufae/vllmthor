@@ -1,0 +1,636 @@
+{
+  "model": "inkling-light",
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "context": 262144,
+  "output_default": 8192,
+  "checked_default": true,
+  "client": "Swift Pocket Mai 1.16.2; local patch built from 198b379e",
+  "measurement": "One Thor inference engine. Request seconds cover forwarding the request to Light through receiving its final response. Wall seconds cover launching the Swift CLI through exit. Completion tokens are the server-reported values including stop tokens. File runs used a private file containing apricot, a one-tool budget, and checked output. Named runs specify the tool before inference.",
+  "context_prompt": "What is 2+2? Reply with the digit only.",
+  "installed_prompt_cost": {
+    "proxy_off": {
+      "schemas": 34,
+      "input_tokens": 9845,
+      "schema_tokens": 9222
+    },
+    "default": {
+      "schemas": 8,
+      "input_tokens": 5282,
+      "schema_tokens": 4659
+    },
+    "read_grep": {
+      "schemas": 4,
+      "input_tokens": 3037,
+      "schema_tokens": 2414
+    },
+    "read": {
+      "schemas": 3,
+      "input_tokens": 2544,
+      "schema_tokens": 1921
+    },
+    "pure": {
+      "schemas": 2,
+      "input_tokens": 1513,
+      "schema_tokens": 890
+    }
+  },
+  "installed_no_tools_input": 172,
+  "patched_prompt_cost": {
+    "default": {
+      "input_tokens": 4742,
+      "schema_tokens": 4119
+    },
+    "read_grep": {
+      "input_tokens": 2429,
+      "schema_tokens": 1806
+    },
+    "pure": {
+      "input_tokens": 879,
+      "schema_tokens": 256
+    }
+  },
+  "checked_pmai": {
+    "compact-math": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 883,
+          "completion": 2,
+          "seconds": 1.8646,
+          "finish": "stop",
+          "calls": [],
+          "sample": "4"
+        },
+        {
+          "saw_read_result": false,
+          "prompt": 876,
+          "completion": 2,
+          "seconds": 1.2124,
+          "finish": "stop",
+          "calls": [],
+          "sample": "4"
+        }
+      ],
+      "wall": 3.2066,
+      "returncode": 0,
+      "visible": "4\n"
+    },
+    "read-named": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1595,
+          "completion": 12,
+          "seconds": 3.4218,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 492,
+          "completion": 2,
+          "seconds": 1.5954,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 5.1652,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "read-auto": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1827,
+          "completion": 12,
+          "seconds": 8.5031,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 492,
+          "completion": 2,
+          "seconds": 5.2231,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 13.8496,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "read-named-warm": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1595,
+          "completion": 12,
+          "seconds": 6.9066,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 492,
+          "completion": 2,
+          "seconds": 0.3262,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 7.3904,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "read-auto-warm": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1827,
+          "completion": 12,
+          "seconds": 3.4313,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 492,
+          "completion": 2,
+          "seconds": 0.2094,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 3.7857,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "clock-named": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 614,
+          "completion": 1,
+          "seconds": 0.0061,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "current_time",
+              "arguments": "{}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": false,
+          "prompt": 469,
+          "completion": 24,
+          "seconds": 1.8314,
+          "finish": "stop",
+          "calls": [],
+          "sample": "The current time is **2026-11-27T13:06:07Z** (UTC)."
+        }
+      ],
+      "wall": 1.9753,
+      "returncode": 0,
+      "visible": "The current time is **2026-11-27T13:06:07Z** (UTC).\n"
+    },
+    "clock-named-warm": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 614,
+          "completion": 1,
+          "seconds": 0.0054,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "current_time",
+              "arguments": "{}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": false,
+          "prompt": 469,
+          "completion": 24,
+          "seconds": 1.6193,
+          "finish": "stop",
+          "calls": [],
+          "sample": "The current time is **2026-11-27T13:06:09Z** (UTC)."
+        }
+      ],
+      "wall": 1.7639,
+      "returncode": 0,
+      "visible": "The current time is **2026-11-27T13:06:09Z** (UTC).\n"
+    }
+  },
+  "repeated_file_reads": {
+    "read-auto-1": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1826,
+          "completion": 12,
+          "seconds": 6.9408,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 491,
+          "completion": 2,
+          "seconds": 4.5516,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 11.6348,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "read-auto-2": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1826,
+          "completion": 12,
+          "seconds": 9.1876,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 491,
+          "completion": 2,
+          "seconds": 1.7352,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 11.0522,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "read-auto-3": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1826,
+          "completion": 12,
+          "seconds": 1.2024,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 491,
+          "completion": 2,
+          "seconds": 0.1962,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 1.5412,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "read-named-1": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1594,
+          "completion": 12,
+          "seconds": 1.0512,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 491,
+          "completion": 2,
+          "seconds": 0.1963,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 1.3917,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "read-named-2": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1594,
+          "completion": 12,
+          "seconds": 0.8384,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 491,
+          "completion": 2,
+          "seconds": 0.1979,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 1.1802,
+      "returncode": 0,
+      "visible": "apricot\n"
+    },
+    "read-named-3": {
+      "turns": [
+        {
+          "saw_read_result": false,
+          "prompt": 1594,
+          "completion": 12,
+          "seconds": 0.8229,
+          "finish": "tool_calls",
+          "calls": [
+            {
+              "name": "files_read",
+              "arguments": "{\"path\": \"beacon.txt\"}"
+            }
+          ],
+          "sample": ""
+        },
+        {
+          "saw_read_result": true,
+          "prompt": 491,
+          "completion": 2,
+          "seconds": 0.1959,
+          "finish": "stop",
+          "calls": [],
+          "sample": "apricot"
+        }
+      ],
+      "wall": 1.1467,
+      "returncode": 0,
+      "visible": "apricot\n"
+    }
+  },
+  "coding": {
+    "checked-code": {
+      "turns": [
+        {
+          "prompt": 2472,
+          "completion": 20,
+          "seconds": 2.9945,
+          "finish": "stop",
+          "calls": [],
+          "sample": "I'll check the environment first to see what's available, then provide"
+        },
+        {
+          "prompt": 2465,
+          "completion": 18,
+          "seconds": 2.1746,
+          "finish": "stop",
+          "calls": [],
+          "sample": "I'll verify the implementation logic by running it in the shell before"
+        }
+      ],
+      "wall": 5.3109,
+      "returncode": 0,
+      "visible": "I'll verify the implementation logic by running it in the shell before replying.\n"
+    }
+  },
+  "raw_control": [
+    {
+      "attempt": 0,
+      "mode": "checked-default",
+      "output": 2,
+      "prompt": 3013,
+      "wall_s": 3.28,
+      "server_s": 1.4783,
+      "tps": 0.6,
+      "cached": 0,
+      "check_s": 0.0,
+      "teacher_s": 1.4698,
+      "checked_prefix": null,
+      "digest": "68b1ca73dd71"
+    },
+    {
+      "attempt": 0,
+      "mode": "draft-check",
+      "output": 2,
+      "prompt": 3013,
+      "wall_s": 1.6759,
+      "server_s": 1.6739,
+      "tps": 1.2,
+      "cached": 0,
+      "check_s": 0.2374,
+      "teacher_s": 1.3348,
+      "checked_prefix": 2,
+      "digest": "68b1ca73dd71"
+    },
+    {
+      "attempt": 0,
+      "mode": "draft",
+      "output": 2,
+      "prompt": 3013,
+      "wall_s": 1.6445,
+      "server_s": 1.6424,
+      "tps": 1.2,
+      "cached": 0,
+      "check_s": 0.0,
+      "teacher_s": 1.6157,
+      "checked_prefix": null,
+      "digest": "68b1ca73dd71"
+    },
+    {
+      "attempt": 1,
+      "mode": "checked-default",
+      "output": 2,
+      "prompt": 3013,
+      "wall_s": 0.1458,
+      "server_s": 0.1436,
+      "tps": 13.7,
+      "cached": 3008,
+      "check_s": 0.0,
+      "teacher_s": 0.1356,
+      "checked_prefix": null,
+      "digest": "68b1ca73dd71"
+    },
+    {
+      "attempt": 1,
+      "mode": "draft-check",
+      "output": 2,
+      "prompt": 3013,
+      "wall_s": 0.173,
+      "server_s": 0.1707,
+      "tps": 11.6,
+      "cached": 3008,
+      "check_s": 0.0747,
+      "teacher_s": 0.07,
+      "checked_prefix": 2,
+      "digest": "68b1ca73dd71"
+    },
+    {
+      "attempt": 1,
+      "mode": "draft",
+      "output": 2,
+      "prompt": 3013,
+      "wall_s": 1.438,
+      "server_s": 1.4358,
+      "tps": 1.4,
+      "cached": 0,
+      "check_s": 0.0,
+      "teacher_s": 1.4114,
+      "checked_prefix": null,
+      "digest": "68b1ca73dd71"
+    },
+    {
+      "attempt": 0,
+      "mode": "checked-default",
+      "output": 128,
+      "prompt": 3013,
+      "wall_s": 8.2591,
+      "server_s": 8.2568,
+      "tps": 15.5,
+      "cached": 3008,
+      "check_s": 0.0,
+      "teacher_s": 8.2501,
+      "checked_prefix": null,
+      "digest": "8f6874496015"
+    },
+    {
+      "attempt": 0,
+      "mode": "draft-check",
+      "output": 128,
+      "prompt": 3013,
+      "wall_s": 13.9922,
+      "server_s": 8.7497,
+      "tps": 9.1,
+      "cached": 3008,
+      "check_s": 8.6158,
+      "teacher_s": 0.0719,
+      "checked_prefix": 2,
+      "digest": "61df0cbc88ae"
+    },
+    {
+      "attempt": 0,
+      "mode": "draft",
+      "output": 128,
+      "prompt": 3013,
+      "wall_s": 6.2346,
+      "server_s": 1.4628,
+      "tps": 20.5,
+      "cached": 0,
+      "check_s": 0.0,
+      "teacher_s": 1.4054,
+      "checked_prefix": null,
+      "digest": "69b4aee17cf9"
+    },
+    {
+      "attempt": 1,
+      "mode": "checked-default",
+      "output": 128,
+      "prompt": 3013,
+      "wall_s": 8.2088,
+      "server_s": 8.2064,
+      "tps": 15.6,
+      "cached": 3008,
+      "check_s": 0.0,
+      "teacher_s": 8.1985,
+      "checked_prefix": null,
+      "digest": "8f6874496015"
+    },
+    {
+      "attempt": 1,
+      "mode": "draft-check",
+      "output": 128,
+      "prompt": 3013,
+      "wall_s": 10.0986,
+      "server_s": 10.0966,
+      "tps": 12.7,
+      "cached": 3008,
+      "check_s": 9.9657,
+      "teacher_s": 0.0733,
+      "checked_prefix": 2,
+      "digest": "61df0cbc88ae"
+    },
+    {
+      "attempt": 1,
+      "mode": "draft",
+      "output": 128,
+      "prompt": 3013,
+      "wall_s": 3.1965,
+      "server_s": 1.5169,
+      "tps": 40.0,
+      "cached": 0,
+      "check_s": 0.0,
+      "teacher_s": 1.4547,
+      "checked_prefix": null,
+      "digest": "69b4aee17cf9"
+    }
+  ]
+}

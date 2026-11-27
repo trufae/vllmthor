@@ -1,0 +1,121 @@
+{
+  "prompt": "Read workers.toml. Change the default retry_limit from 4 to 7. Return the entire updated TOML file in one code block. Preserve every other line and value. Leave the file on disk unchanged.",
+  "model": "inkling-mini",
+  "url": "http://127.0.0.1:8002/v1",
+  "single_agent": false,
+  "serial_tools": true,
+  "parallel_tools": false,
+  "sampler": null,
+  "fixture_sha256": "4d75a351d2d96869953fa9b73a08e9fac30d391932cf9cafc2999c2a86380b31",
+  "client": "1.16.2",
+  "runs": [
+    {
+      "run": 1,
+      "wall_s": 6.2923,
+      "calls": [
+        "files_read"
+      ],
+      "saw_source": true,
+      "facts": {
+        "exact_edit": true,
+        "source_unchanged": true
+      },
+      "passed": true,
+      "answer": "```toml\nretry_limit = 7\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]\nport = 8110\nworkers = 2\n\n[relay.node_02]\nport = 8117\nworkers = 3\n\n[relay.node_03]\nport = 8124\nworkers = 4\n\n[relay.node_04]\nport = 8131\nworkers = 5\n\n[relay.node_05]\nport = 8138\nworkers = 1\n\n[relay.node_06]\nport = 8145\nworkers = 2\n\n[relay.node_07]\nport = 8152\nworkers = 3\n\n[relay.node_08]\nport = 8159\nworkers = 4\n\n[relay.node_09]\nport = 8166\nworkers = 5\n\n[relay.node_10]\nport = 8173\nworkers = 1\n\n[relay.node_11]\nport = 8180\nworkers = 2\n\n[relay.node_12]\nport = 8187\nworkers = 3\n\n[relay.node_13]\nport = 8194\nworkers = 4\n\n[relay.node_14]\nport = 8201\nworkers = 5\n\n[relay.node_15]\nport = 8208\nworkers = 1\n\n[relay.node_16]\nport = 8215\nworkers = 2\n\n[relay.node_17]\nport = 8222\nworkers = 3\n\n[relay.node_18]\nport = 8229\nworkers = 4\n\n[relay.node_19]\nport = 8236\nworkers = 5\n\n[relay.node_20]\nport = 8243\nworkers = 1\n\n[relay.node_21]\nport = 8250\nworkers = 2\n\n[relay.node_22]\nport = 8257\nworkers = 3\n```",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 2,
+      "input_tokens": 5438,
+      "completion_tokens": 512,
+      "all_output_tok_per_wall_s": 81.37,
+      "last_request": {
+        "cachedTokens": 0,
+        "callCount": 1,
+        "completionID": "chatcmpl-acf461d1146b43b4",
+        "firstTokenSeconds": 0.7348860502243042,
+        "generationSeconds": 3.75922954082489,
+        "inputTokens": 2973,
+        "modelID": "inkling-mini",
+        "outputTokens": 469,
+        "promptSeconds": 0.7348860502243042,
+        "providerLabel": "local",
+        "reasoningTokens": 14,
+        "receivedTextTokens": 242,
+        "requestWallSeconds": 4.494982838630676,
+        "tokensEstimated": false
+      }
+    },
+    {
+      "run": 2,
+      "wall_s": 7.3599,
+      "calls": [
+        "files_read"
+      ],
+      "saw_source": true,
+      "facts": {
+        "exact_edit": true,
+        "source_unchanged": true
+      },
+      "passed": true,
+      "answer": "```toml\nretry_limit = 7\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]\nport = 8110\nworkers = 2\n\n[relay.node_02]\nport = 8117\nworkers = 3\n\n[relay.node_03]\nport = 8124\nworkers = 4\n\n[relay.node_04]\nport = 8131\nworkers = 5\n\n[relay.node_05]\nport = 8138\nworkers = 1\n\n[relay.node_06]\nport = 8145\nworkers = 2\n\n[relay.node_07]\nport = 8152\nworkers = 3\n\n[relay.node_08]\nport = 8159\nworkers = 4\n\n[relay.node_09]\nport = 8166\nworkers = 5\n\n[relay.node_10]\nport = 8173\nworkers = 1\n\n[relay.node_11]\nport = 8180\nworkers = 2\n\n[relay.node_12]\nport = 8187\nworkers = 3\n\n[relay.node_13]\nport = 8194\nworkers = 4\n\n[relay.node_14]\nport = 8201\nworkers = 5\n\n[relay.node_15]\nport = 8208\nworkers = 1\n\n[relay.node_16]\nport = 8215\nworkers = 2\n\n[relay.node_17]\nport = 8222\nworkers = 3\n\n[relay.node_18]\nport = 8229\nworkers = 4\n\n[relay.node_19]\nport = 8236\nworkers = 5\n\n[relay.node_20]\nport = 8243\nworkers = 1\n\n[relay.node_21]\nport = 8250\nworkers = 2\n\n[relay.node_22]\nport = 8257\nworkers = 3\n```",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 2,
+      "input_tokens": 5438,
+      "completion_tokens": 512,
+      "all_output_tok_per_wall_s": 69.57,
+      "last_request": {
+        "cachedTokens": 0,
+        "callCount": 1,
+        "completionID": "chatcmpl-80e0868afab86843",
+        "firstTokenSeconds": 2.9564796686172485,
+        "generationSeconds": 3.803890824317932,
+        "inputTokens": 2973,
+        "modelID": "inkling-mini",
+        "outputTokens": 469,
+        "promptSeconds": 2.9564796686172485,
+        "providerLabel": "local",
+        "reasoningTokens": 14,
+        "receivedTextTokens": 242,
+        "requestWallSeconds": 6.761155009269714,
+        "tokensEstimated": false
+      }
+    },
+    {
+      "run": 3,
+      "wall_s": 4.5389,
+      "calls": [
+        "files_read"
+      ],
+      "saw_source": true,
+      "facts": {
+        "exact_edit": true,
+        "source_unchanged": true
+      },
+      "passed": true,
+      "answer": "```toml\nretry_limit = 7\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]\nport = 8110\nworkers = 2\n\n[relay.node_02]\nport = 8117\nworkers = 3\n\n[relay.node_03]\nport = 8124\nworkers = 4\n\n[relay.node_04]\nport = 8131\nworkers = 5\n\n[relay.node_05]\nport = 8138\nworkers = 1\n\n[relay.node_06]\nport = 8145\nworkers = 2\n\n[relay.node_07]\nport = 8152\nworkers = 3\n\n[relay.node_08]\nport = 8159\nworkers = 4\n\n[relay.node_09]\nport = 8166\nworkers = 5\n\n[relay.node_10]\nport = 8173\nworkers = 1\n\n[relay.node_11]\nport = 8180\nworkers = 2\n\n[relay.node_12]\nport = 8187\nworkers = 3\n\n[relay.node_13]\nport = 8194\nworkers = 4\n\n[relay.node_14]\nport = 8201\nworkers = 5\n\n[relay.node_15]\nport = 8208\nworkers = 1\n\n[relay.node_16]\nport = 8215\nworkers = 2\n\n[relay.node_17]\nport = 8222\nworkers = 3\n\n[relay.node_18]\nport = 8229\nworkers = 4\n\n[relay.node_19]\nport = 8236\nworkers = 5\n\n[relay.node_20]\nport = 8243\nworkers = 1\n\n[relay.node_21]\nport = 8250\nworkers = 2\n\n[relay.node_22]\nport = 8257\nworkers = 3\n```",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 2,
+      "input_tokens": 5438,
+      "completion_tokens": 512,
+      "all_output_tok_per_wall_s": 112.8,
+      "last_request": {
+        "cachedTokens": 0,
+        "callCount": 1,
+        "completionID": "chatcmpl-a7873fa082277149",
+        "firstTokenSeconds": 0.18740546703338623,
+        "generationSeconds": 3.740644335746765,
+        "inputTokens": 2973,
+        "modelID": "inkling-mini",
+        "outputTokens": 469,
+        "promptSeconds": 0.18740546703338623,
+        "providerLabel": "local",
+        "reasoningTokens": 14,
+        "receivedTextTokens": 242,
+        "requestWallSeconds": 3.9289242029190063,
+        "tokensEstimated": false
+      }
+    }
+  ]
+}

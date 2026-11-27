@@ -1,0 +1,62 @@
+{
+  "time": "2026-11-27T11:57:00.887543+00:00",
+  "device": "NVIDIA Thor, 580.00",
+  "light_gpu_processes": [
+    "1721220, python3, 36101 MiB"
+  ],
+  "light_container_image": "sha256:f95362fc89f98d28a429d7047caa9090ccab881e1c4ffd0385f643627211c6de",
+  "light_context": 266240,
+  "teacher_kv_gib": 16,
+  "prefix_checkpoint_tokens": 32768,
+  "cache_planner_token_capacity": 461986,
+  "source_revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "historical_service_exit": {
+    "container": "inkling-vllm",
+    "exit_code": 137,
+    "time_utc": "2026-11-27T11:46:42Z",
+    "kernel_oom_evidence": "No kernel OOM entry found for this interval. Exit cause undetermined."
+  },
+  "optimized_measured_at_utc": "2026-11-27T12:02:46.779425+00:00",
+  "optimized_gpu_processes": [
+    "1726842, VLLM::EngineCore, 79511 MiB"
+  ],
+  "optimized_image": "sha256:f95362fc89f98d28a429d7047caa9090ccab881e1c4ffd0385f643627211c6de",
+  "optimized_command": [
+    "/opt/vllmqwen/inkling-thor.py",
+    "thinkingmachines/Inkling-2-Mini",
+    "--served-model-name",
+    "inkling-mini",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8002",
+    "--tensor-parallel-size",
+    "1",
+    "--max-model-len",
+    "127536",
+    "--max-num-seqs",
+    "4",
+    "--gpu-memory-utilization",
+    "0.50",
+    "--enable-prefix-caching",
+    "--trust-remote-code",
+    "--max-num-batched-tokens",
+    "2048",
+    "--kv-cache-dtype",
+    "bfloat16",
+    "--reasoning-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "inkling",
+    "--speculative-config",
+    "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\"}"
+  ],
+  "switch_memory": "               total        used        free      shared  buff/cache   available\nMem:           122Gi        40Gi        79Gi        39Mi       4.6Gi        82Gi\nSwap:          7.8Gi       3.2Mi       7.8Gi\n",
+  "fixture_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "fixture_stdlib": "/usr/lib/python3.12",
+  "fixture_repo_sha256": {
+    "run-inkling-mini.sh": "8eaaa5d5dfe8c28f6a539b12b47e4a55bf8ebe757c50a78c4d637f1aeb451362",
+    "inkling_kernels/gemv_q8.py": "48c60000415fc7642d99b066ee4e0454b54004c9430d5924498c8229e94bb772"
+  }
+}

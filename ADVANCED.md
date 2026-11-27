@@ -405,6 +405,11 @@ Jetson AGX Thor.
 
 ### Inkling 2 Mini
 
+For text generation and Swift Pocket Mai tool calls, the experimental Light
+server uses this checkpoint with a 256K context window on port 8001. Its guide
+covers startup, checked decoding, and benchmarks against this stock profile.
+[Inkling Light guide](light/doc/intro.md)
+
 This profile serves Thinking Machines Lab's official mixed NVFP4/MXFP8
 checkpoint with text and image inputs. The roughly 20.2 GB download includes
 the DSpark draft in `mtp.safetensors`; no separate `DRAFT_MODEL` is needed.

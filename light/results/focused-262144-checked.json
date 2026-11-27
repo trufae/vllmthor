@@ -1,0 +1,415 @@
+{
+  "mode": "focused",
+  "unchecked": 511,
+  "check_tokens": 96,
+  "landmarks": true,
+  "evidence_review": false,
+  "source_tokens": 262144,
+  "source_sha256": "014b15874f4ac42680420cc4cb8f92a63512a6ae774419bf3ce211b4c050ec5b",
+  "evidence_offsets": {
+    "run-inkling-mini.sh": 5242,
+    "planning/juniper-initial.txt": 23592,
+    "kitchen/maple-card.txt": 49807,
+    "freight/alder-manifest.txt": 73400,
+    "inkling_kernels/gemv_q8.py": 125829,
+    "archive/low-m-proposal.txt": 159907,
+    "planning/juniper-final.txt": 191365,
+    "freight/alder-release.txt": 220200,
+    "kitchen/maple-update.txt": 251658
+  },
+  "records": [
+    {
+      "task": "coding",
+      "expected": {
+        "mode": "int8",
+        "rows": 64,
+        "calls": 4
+      },
+      "query": "Inspect the actual run-inkling-mini.sh and inkling_kernels/gemv_q8.py in the sources. A caller wants to split 193 rows into the largest supported low-M chunks. Give a JSON object with keys \"mode\" (wrapper default quantization), \"rows\" (MAX_M), and \"calls\" (minimum count).",
+      "text": "{\"mode\":\"int8\",\"rows\":64,\"calls\":4}",
+      "correct": true,
+      "seconds": 3.594728333002422,
+      "prompt_tokens": 2848,
+      "completion_tokens": 23,
+      "total_tokens": 2871,
+      "context": {
+        "mode": "focused",
+        "original_tokens": 262557,
+        "retained_tokens": 2846,
+        "pinned": [
+          "message-0"
+        ],
+        "selected": [
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 0,
+            "end": 885
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 1746,
+            "end": 2588
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 2588,
+            "end": 3482
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 885,
+            "end": 1746
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 3482,
+            "end": 4375
+          },
+          {
+            "source": "run-inkling-mini.sh",
+            "start": 0,
+            "end": 398
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 4375,
+            "end": 4624
+          },
+          {
+            "source": "archive/low-m-proposal.txt",
+            "start": 0,
+            "end": 117
+          },
+          {
+            "source": "_pyio.py",
+            "start": 5226,
+            "end": 6117
+          },
+          {
+            "source": "_pyio.py",
+            "start": 6117,
+            "end": 6956
+          }
+        ]
+      }
+    },
+    {
+      "task": "conversation",
+      "expected": {
+        "place": "Lantern Hall",
+        "day": "Thursday"
+      },
+      "query": "In the Juniper conversation, where and on what day is the current meeting? Return JSON with \"place\" and \"day\". Use the latest decision.",
+      "text": "{\"place\":\"Lantern Hall\",\"day\":\"Thursday\"}",
+      "correct": true,
+      "seconds": 3.4512140640290454,
+      "prompt_tokens": 2956,
+      "completion_tokens": 19,
+      "total_tokens": 2975,
+      "context": {
+        "mode": "focused",
+        "original_tokens": 262507,
+        "retained_tokens": 2954,
+        "pinned": [
+          "message-0"
+        ],
+        "selected": [
+          {
+            "source": "planning/juniper-final.txt",
+            "start": 0,
+            "end": 113
+          },
+          {
+            "source": "planning/juniper-initial.txt",
+            "start": 0,
+            "end": 86
+          },
+          {
+            "source": "_pydatetime.py",
+            "start": 16584,
+            "end": 17433
+          },
+          {
+            "source": "_pydatetime.py",
+            "start": 39319,
+            "end": 40179
+          },
+          {
+            "source": "_pydatetime.py",
+            "start": 1717,
+            "end": 2582
+          },
+          {
+            "source": "_pydatetime.py",
+            "start": 38464,
+            "end": 39319
+          },
+          {
+            "source": "_pydatetime.py",
+            "start": 831,
+            "end": 1717
+          },
+          {
+            "source": "_strptime.py",
+            "start": 12125,
+            "end": 12957
+          },
+          {
+            "source": "_pydatetime.py",
+            "start": 34927,
+            "end": 35796
+          },
+          {
+            "source": "_pydatetime.py",
+            "start": 18304,
+            "end": 19190
+          },
+          {
+            "source": "_pydatetime.py",
+            "start": 36691,
+            "end": 37578
+          }
+        ]
+      }
+    },
+    {
+      "task": "reasoning",
+      "expected": {
+        "available": 96
+      },
+      "query": "For the Alder delivery, apply its final reserve rule to the recorded crate count. How many individual items are available for dispatch? Return JSON with one key \"available\".",
+      "text": "{\"available\": 88}",
+      "correct": false,
+      "seconds": 2.8960708460072055,
+      "prompt_tokens": 2962,
+      "completion_tokens": 9,
+      "total_tokens": 2971,
+      "context": {
+        "mode": "focused",
+        "original_tokens": 262510,
+        "retained_tokens": 2960,
+        "pinned": [
+          "message-0"
+        ],
+        "selected": [
+          {
+            "source": "freight/alder-release.txt",
+            "start": 0,
+            "end": 88
+          },
+          {
+            "source": "freight/alder-manifest.txt",
+            "start": 0,
+            "end": 55
+          },
+          {
+            "source": "_pyio.py",
+            "start": 64605,
+            "end": 65469
+          },
+          {
+            "source": "_pyio.py",
+            "start": 63738,
+            "end": 64605
+          },
+          {
+            "source": "aifc.py",
+            "start": 8770,
+            "end": 9665
+          },
+          {
+            "source": "planning/juniper-final.txt",
+            "start": 0,
+            "end": 113
+          },
+          {
+            "source": "aifc.py",
+            "start": 9665,
+            "end": 10533
+          },
+          {
+            "source": "_pyio.py",
+            "start": 56680,
+            "end": 57560
+          },
+          {
+            "source": "_pyio.py",
+            "start": 65469,
+            "end": 66351
+          },
+          {
+            "source": "_collections_abc.py",
+            "start": 15778,
+            "end": 16674
+          },
+          {
+            "source": "argparse.py",
+            "start": 1754,
+            "end": 2621
+          },
+          {
+            "source": "_collections_abc.py",
+            "start": 17565,
+            "end": 18432
+          },
+          {
+            "source": "_collections_abc.py",
+            "start": 20193,
+            "end": 21085
+          }
+        ]
+      }
+    },
+    {
+      "task": "cooking",
+      "expected": {
+        "beans_g": 450,
+        "finish": "chives",
+        "liquid": "vegetable stock"
+      },
+      "query": "Scale the current Maple soup to six servings. Respect the updated cooking constraints. Return JSON with keys \"beans_g\", \"finish\" and \"liquid\".",
+      "text": "{\"beans_g\": 450, \"finish\": \"chives\", \"liquid\": \"vegetable stock\"}",
+      "correct": true,
+      "seconds": 4.285358261957299,
+      "prompt_tokens": 2927,
+      "completion_tokens": 30,
+      "total_tokens": 2957,
+      "context": {
+        "mode": "focused",
+        "original_tokens": 262512,
+        "retained_tokens": 2925,
+        "pinned": [
+          "message-0"
+        ],
+        "selected": [
+          {
+            "source": "kitchen/maple-card.txt",
+            "start": 0,
+            "end": 106
+          },
+          {
+            "source": "kitchen/maple-update.txt",
+            "start": 0,
+            "end": 112
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 3482,
+            "end": 4375
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 885,
+            "end": 1746
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 0,
+            "end": 885
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 1746,
+            "end": 2588
+          },
+          {
+            "source": "argparse.py",
+            "start": 20931,
+            "end": 21821
+          },
+          {
+            "source": "_pydecimal.py",
+            "start": 26040,
+            "end": 26919
+          },
+          {
+            "source": "_pydecimal.py",
+            "start": 6052,
+            "end": 6946
+          },
+          {
+            "source": "_osx_support.py",
+            "start": 16464,
+            "end": 17324
+          },
+          {
+            "source": "_pyio.py",
+            "start": 59300,
+            "end": 60194
+          }
+        ]
+      }
+    },
+    {
+      "task": "implement",
+      "expected": "passes 10 executable cases",
+      "query": "Write Python function batch_sizes(n) for a caller of inkling_kernels/gemv_q8.py. Use the actual MAX_M from that file as an integer literal. Return the sizes of successive low-M chunks covering n rows, including a smaller final chunk if necessary. For zero rows return an empty list. Use a single return statement with a list comprehension, range and min. Reply with only the function definition.",
+      "text": "def batch_sizes(n):\n    return [min(64, n - i) for i in range(0, n, 64)]",
+      "correct": true,
+      "seconds": 4.154175848001614,
+      "prompt_tokens": 2963,
+      "completion_tokens": 34,
+      "total_tokens": 2997,
+      "context": {
+        "mode": "focused",
+        "original_tokens": 262569,
+        "retained_tokens": 2961,
+        "pinned": [
+          "message-0"
+        ],
+        "selected": [
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 1746,
+            "end": 2588
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 2588,
+            "end": 3482
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 0,
+            "end": 885
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 885,
+            "end": 1746
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 3482,
+            "end": 4375
+          },
+          {
+            "source": "inkling_kernels/gemv_q8.py",
+            "start": 4375,
+            "end": 4624
+          },
+          {
+            "source": "_pyio.py",
+            "start": 37480,
+            "end": 38376
+          },
+          {
+            "source": "_pydecimal.py",
+            "start": 29740,
+            "end": 30626
+          },
+          {
+            "source": "archive/low-m-proposal.txt",
+            "start": 0,
+            "end": 117
+          },
+          {
+            "source": "run-inkling-mini.sh",
+            "start": 0,
+            "end": 398
+          }
+        ]
+      }
+    }
+  ]
+}

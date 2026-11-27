@@ -1,0 +1,182 @@
+{
+  "prompt": "sumarize the readme",
+  "model": "inkling-light",
+  "url": "http://127.0.0.1:8001/v1",
+  "single_agent": false,
+  "serial_tools": false,
+  "parallel_tools": false,
+  "sampler": "auto",
+  "fixture_sha256": "afd40592822d5817ffd71a1ac31d17dd593c99a4db6f0101c88412daf9008db0",
+  "client": "1.16.2",
+  "runs": [
+    {
+      "run": 1,
+      "wall_s": 8.1427,
+      "calls": [
+        "files_list",
+        "files_read"
+      ],
+      "saw_source": true,
+      "saw_readme": true,
+      "facts": {
+        "hardware": true,
+        "serving": true,
+        "model_or_launcher": true
+      },
+      "passed": true,
+      "answer": "**Local LLMs on Jetson AGX Thor** \u2014 a project for running optimized language models locally on the 128 GB Jetson AGX Thor Developer Kit.\n\n**What it does:** Launches an OpenAI-compatible API via vLLM (or NVIDIA's Thor-optimized llama.cpp container), downloads models, and reuses the Hugging Face cache between runs. Default is Qwen3.8-27B with DFlash2 speculative decoding (~30.3 GB, 27.69\u201334.44 tok/s).\n\n**Key points:**\n- **Models:** ~12 launcher scripts (`run.sh`, `run-qwen36.sh`, `run-gemma4.sh`, `run-nemotron.sh`, `run-inkling-mini.sh`, etc.), each with published Thor speeds; Ornith, LFM2.5, Inkling, and GLM profiles are experimental. Bonsai 2 is not yet supported.\n- **Requirements:** JetPack 7.2, Docker with NVIDIA runtime, ~50 GB storage, HF token for gated repos.\n- **Usage:** `chmod +x run*.sh ...`, then `./run.sh` (or another launcher); test via `curl http://localhost:8000/v1/models`; benchmark with `./bench.sh`.\n- **Options:** `MAX_CONCURRENT_REQUESTS`, `MAX_MODEL_LEN`, `PORT`, `HF_CACHE` (e.g., NVMe).\n- **Lifecycle:** `Ctrl-C` or `./stop.sh` to stop (keeps images/cache); `./list-models.sh` to list downloads; `./clean.sh` (with `MODEL_PROFILE=`) to remove containers, images, and model files.\n- **JetPack upgrade:** `upgrade-jetpack.sh` automates an in-place upgrade to JetPack 7.1/L4T r38.4 (not 7.2), with dry-run support and backups.\n- **Docs:** `ADVANCED.md` covers tuning, benchmarking, power settings, and troubleshooting.",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 3,
+      "input_tokens": 9923,
+      "completion_tokens": 599,
+      "all_output_tok_per_wall_s": 73.56,
+      "last_request": {
+        "cachedTokens": 4992,
+        "callCount": 1,
+        "completionID": "chatcmpl-cc7e6fa4890047d68db28acb711255f6",
+        "firstTokenSeconds": 0.2537192106246948,
+        "generationSeconds": 6.5475287437438965,
+        "inputTokens": 5051,
+        "modelID": "inkling-light",
+        "outputTokens": 514,
+        "promptSeconds": 0.2537192106246948,
+        "providerLabel": "local",
+        "reasoningTokens": 3,
+        "receivedTextTokens": 362,
+        "requestWallSeconds": 6.899155616760254,
+        "tokensEstimated": false
+      },
+      "matched_server_log": {
+        "completion_id": "chatcmpl-cc7e6fa4890047d68db28acb711255f6",
+        "handler_s": 6.8339,
+        "handler_tok_per_s": 75.21,
+        "prompt_tokens": 5051,
+        "completion_tokens": 514,
+        "cached_tokens": 4992,
+        "sampler": {
+          "copy_attempts": 0,
+          "copy_proposed": 0,
+          "copy_matched": 0,
+          "native_tokens": 514,
+          "cached": 4992,
+          "consensus_matches": 13,
+          "consensus_changed": 32
+        }
+      }
+    },
+    {
+      "run": 2,
+      "wall_s": 8.1391,
+      "calls": [
+        "files_list",
+        "files_read"
+      ],
+      "saw_source": true,
+      "saw_readme": true,
+      "facts": {
+        "hardware": true,
+        "serving": true,
+        "model_or_launcher": true
+      },
+      "passed": true,
+      "answer": "**Local LLMs on Jetson AGX Thor** \u2014 a project for running optimized language models locally on the 128 GB Jetson AGX Thor Developer Kit.\n\n**What it does:** Launches an OpenAI-compatible API via vLLM (or NVIDIA's Thor-optimized llama.cpp container), downloads models, and reuses the Hugging Face cache between runs. Default is Qwen3.8-27B with DFlash2 speculative decoding (~30.3 GB, 27.69\u201334.44 tok/s).\n\n**Key points:**\n- **Models:** ~12 launcher scripts (`run.sh`, `run-qwen36.sh`, `run-gemma4.sh`, `run-nemotron.sh`, `run-inkling-mini.sh`, etc.), each with published Thor speeds; Ornith, LFM2.5, Inkling, and GLM profiles are experimental. Bonsai 2 is not yet supported.\n- **Requirements:** JetPack 7.2, Docker with NVIDIA runtime, ~50 GB storage, HF token for gated repos.\n- **Usage:** `chmod +x run*.sh ...`, then `./run.sh` (or another launcher); test via `curl http://localhost:8000/v1/models`; benchmark with `./bench.sh`.\n- **Options:** `MAX_CONCURRENT_REQUESTS`, `MAX_MODEL_LEN`, `PORT`, `HF_CACHE` (e.g., NVMe).\n- **Lifecycle:** `Ctrl-C` or `./stop.sh` to stop (keeps images/cache); `./list-models.sh` to list downloads; `./clean.sh` (with `MODEL_PROFILE=`) to remove containers, images, and model files.\n- **JetPack upgrade:** `upgrade-jetpack.sh` automates an in-place upgrade to JetPack 7.1/L4T r38.4 (not 7.2), with dry-run support and backups.\n- **Docs:** `ADVANCED.md` covers tuning, benchmarking, power settings, and troubleshooting.",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 3,
+      "input_tokens": 9923,
+      "completion_tokens": 599,
+      "all_output_tok_per_wall_s": 73.59,
+      "last_request": {
+        "cachedTokens": 4992,
+        "callCount": 1,
+        "completionID": "chatcmpl-34c5708c123e44a793e2ce9d918cec2b",
+        "firstTokenSeconds": 0.2539888620376587,
+        "generationSeconds": 6.532496452331543,
+        "inputTokens": 5051,
+        "modelID": "inkling-light",
+        "outputTokens": 514,
+        "promptSeconds": 0.2539888620376587,
+        "providerLabel": "local",
+        "reasoningTokens": 3,
+        "receivedTextTokens": 362,
+        "requestWallSeconds": 6.883758902549744,
+        "tokensEstimated": false
+      },
+      "matched_server_log": {
+        "completion_id": "chatcmpl-34c5708c123e44a793e2ce9d918cec2b",
+        "handler_s": 6.8208,
+        "handler_tok_per_s": 75.36,
+        "prompt_tokens": 5051,
+        "completion_tokens": 514,
+        "cached_tokens": 4992,
+        "sampler": {
+          "copy_attempts": 0,
+          "copy_proposed": 0,
+          "copy_matched": 0,
+          "native_tokens": 514,
+          "cached": 4992,
+          "consensus_matches": 13,
+          "consensus_changed": 32
+        }
+      }
+    },
+    {
+      "run": 3,
+      "wall_s": 8.1408,
+      "calls": [
+        "files_list",
+        "files_read"
+      ],
+      "saw_source": true,
+      "saw_readme": true,
+      "facts": {
+        "hardware": true,
+        "serving": true,
+        "model_or_launcher": true
+      },
+      "passed": true,
+      "answer": "**Local LLMs on Jetson AGX Thor** \u2014 a project for running optimized language models locally on the 128 GB Jetson AGX Thor Developer Kit.\n\n**What it does:** Launches an OpenAI-compatible API via vLLM (or NVIDIA's Thor-optimized llama.cpp container), downloads models, and reuses the Hugging Face cache between runs. Default is Qwen3.8-27B with DFlash2 speculative decoding (~30.3 GB, 27.69\u201334.44 tok/s).\n\n**Key points:**\n- **Models:** ~12 launcher scripts (`run.sh`, `run-qwen36.sh`, `run-gemma4.sh`, `run-nemotron.sh`, `run-inkling-mini.sh`, etc.), each with published Thor speeds; Ornith, LFM2.5, Inkling, and GLM profiles are experimental. Bonsai 2 is not yet supported.\n- **Requirements:** JetPack 7.2, Docker with NVIDIA runtime, ~50 GB storage, HF token for gated repos.\n- **Usage:** `chmod +x run*.sh ...`, then `./run.sh` (or another launcher); test via `curl http://localhost:8000/v1/models`; benchmark with `./bench.sh`.\n- **Options:** `MAX_CONCURRENT_REQUESTS`, `MAX_MODEL_LEN`, `PORT`, `HF_CACHE` (e.g., NVMe).\n- **Lifecycle:** `Ctrl-C` or `./stop.sh` to stop (keeps images/cache); `./list-models.sh` to list downloads; `./clean.sh` (with `MODEL_PROFILE=`) to remove containers, images, and model files.\n- **JetPack upgrade:** `upgrade-jetpack.sh` automates an in-place upgrade to JetPack 7.1/L4T r38.4 (not 7.2), with dry-run support and backups.\n- **Docs:** `ADVANCED.md` covers tuning, benchmarking, power settings, and troubleshooting.",
+      "returncode": 0,
+      "error": "",
+      "model_requests": 3,
+      "input_tokens": 9923,
+      "completion_tokens": 599,
+      "all_output_tok_per_wall_s": 73.58,
+      "last_request": {
+        "cachedTokens": 4992,
+        "callCount": 1,
+        "completionID": "chatcmpl-09bebb3740334d2381a9bd7ca6a3fc31",
+        "firstTokenSeconds": 0.2546623945236206,
+        "generationSeconds": 6.5321561098098755,
+        "inputTokens": 5051,
+        "modelID": "inkling-light",
+        "outputTokens": 514,
+        "promptSeconds": 0.2546623945236206,
+        "providerLabel": "local",
+        "reasoningTokens": 3,
+        "receivedTextTokens": 362,
+        "requestWallSeconds": 6.884117007255554,
+        "tokensEstimated": false
+      },
+      "matched_server_log": {
+        "completion_id": "chatcmpl-09bebb3740334d2381a9bd7ca6a3fc31",
+        "handler_s": 6.8181,
+        "handler_tok_per_s": 75.39,
+        "prompt_tokens": 5051,
+        "completion_tokens": 514,
+        "cached_tokens": 4992,
+        "sampler": {
+          "copy_attempts": 0,
+          "copy_proposed": 0,
+          "copy_matched": 0,
+          "native_tokens": 514,
+          "cached": 4992,
+          "consensus_matches": 13,
+          "consensus_changed": 32
+        }
+      }
+    }
+  ],
+  "readme_sha256": "afd40592822d5817ffd71a1ac31d17dd593c99a4db6f0101c88412daf9008db0"
+}

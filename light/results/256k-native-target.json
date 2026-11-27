@@ -1,0 +1,109 @@
+{
+  "mode": "native",
+  "unchecked": 0,
+  "check_tokens": 0,
+  "landmarks": true,
+  "source_tokens": 262144,
+  "source_sha256": "014b15874f4ac42680420cc4cb8f92a63512a6ae774419bf3ce211b4c050ec5b",
+  "evidence_offsets": {
+    "run-inkling-mini.sh": 5242,
+    "planning/juniper-initial.txt": 23592,
+    "kitchen/maple-card.txt": 49807,
+    "freight/alder-manifest.txt": 73400,
+    "inkling_kernels/gemv_q8.py": 125829,
+    "archive/low-m-proposal.txt": 159907,
+    "planning/juniper-final.txt": 191365,
+    "freight/alder-release.txt": 220200,
+    "kitchen/maple-update.txt": 251658
+  },
+  "records": [
+    {
+      "task": "coding",
+      "expected": {
+        "mode": "int8",
+        "rows": 64,
+        "calls": 4
+      },
+      "query": "Inspect the actual run-inkling-mini.sh and inkling_kernels/gemv_q8.py in the sources. A caller wants to split 193 rows into the largest supported low-M chunks. Give a JSON object with keys \"mode\" (wrapper default quantization), \"rows\" (MAX_M), and \"calls\" (minimum count).",
+      "text": "{\"mode\": \"int8\", \"rows\": 64, \"calls\": 4}",
+      "correct": true,
+      "seconds": 1.994396655994933,
+      "prompt_tokens": 262249,
+      "completion_tokens": 26,
+      "cached_prompt_tokens": 262208,
+      "target_s": 1.8945318429614417,
+      "draft_s": 0.0,
+      "check_s": 0.0,
+      "landmark_positions": []
+    },
+    {
+      "task": "conversation",
+      "expected": {
+        "place": "Lantern Hall",
+        "day": "Thursday"
+      },
+      "query": "In the Juniper conversation, where and on what day is the current meeting? Return JSON with \"place\" and \"day\". Use the latest decision.",
+      "text": "{\"place\": \"Lantern Hall\", \"day\": \"Thursday\"}",
+      "correct": true,
+      "seconds": 1.7232918749796227,
+      "prompt_tokens": 262199,
+      "completion_tokens": 20,
+      "cached_prompt_tokens": 262144,
+      "target_s": 1.6688141589984298,
+      "draft_s": 0.0,
+      "check_s": 0.0,
+      "landmark_positions": []
+    },
+    {
+      "task": "reasoning",
+      "expected": {
+        "available": 96
+      },
+      "query": "For the Alder delivery, apply its final reserve rule to the recorded crate count. How many individual items are available for dispatch? Return JSON with one key \"available\".",
+      "text": "{\"available\": 60}",
+      "correct": false,
+      "seconds": 1.0946766040287912,
+      "prompt_tokens": 262202,
+      "completion_tokens": 10,
+      "cached_prompt_tokens": 262144,
+      "target_s": 1.023922431981191,
+      "draft_s": 0.0,
+      "check_s": 0.0,
+      "landmark_positions": []
+    },
+    {
+      "task": "cooking",
+      "expected": {
+        "beans_g": 450,
+        "finish": "chives",
+        "liquid": "vegetable stock"
+      },
+      "query": "Scale the current Maple soup to six servings. Respect the updated cooking constraints. Return JSON with keys \"beans_g\", \"finish\" and \"liquid\".",
+      "text": "{\"beans_g\": 300, \"finish\": \"chives\", \"liquid\": \"vegetable stock\"}",
+      "correct": false,
+      "seconds": 2.4009188180207275,
+      "prompt_tokens": 262204,
+      "completion_tokens": 31,
+      "cached_prompt_tokens": 262144,
+      "target_s": 2.3396390299894847,
+      "draft_s": 0.0,
+      "check_s": 0.0,
+      "landmark_positions": []
+    },
+    {
+      "task": "implement",
+      "expected": "passes 10 executable cases",
+      "query": "Write Python function batch_sizes(n) for a caller of inkling_kernels/gemv_q8.py. Use the actual MAX_M from that file as an integer literal. Return the sizes of successive low-M chunks covering n rows, including a smaller final chunk if necessary. For zero rows return an empty list. Use a single return statement with a list comprehension, range and min. Reply with only the function definition.",
+      "text": "def batch_sizes(n):\n    return [min(64, n - i) for i in range(0, n, 64)]",
+      "correct": true,
+      "seconds": 2.9196227230131626,
+      "prompt_tokens": 262261,
+      "completion_tokens": 35,
+      "cached_prompt_tokens": 262144,
+      "target_s": 2.8575792080373503,
+      "draft_s": 0.0,
+      "check_s": 0.0,
+      "landmark_positions": []
+    }
+  ]
+}
