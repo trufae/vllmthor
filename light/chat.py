@@ -11,14 +11,14 @@ import uuid
 from typing import Literal
 
 from fastapi import HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from jsonschema import Draft202012Validator, SchemaError
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 from tokenizers.decoders import DecodeStream
 from vllm import SamplingParams
 from vllm.entrypoints.openai.chat_completion.protocol import ChatCompletionRequest
 from vllm.parser.inkling import InklingParser
-from context import Source, prepare
+from context import FocusBudgetError, Source, prepare
 from generation import GenerationOptions
 from vllm.sampling_params import StructuredOutputsParams
 
@@ -468,5 +468,11 @@ def install(app, engine, request_type, chat_type):
                                          headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
             async with engine.lock:
                 return dict(header, object="chat.completion", **next(events))
+        except FocusBudgetError as error:
+            return JSONResponse(status_code=400, content={"error": {
+                "code": "focus_budget_exceeded", "type": "invalid_request_error",
+                "param": "focus_tokens", "message": str(error),
+                "focus_tokens": error.budget, "required_tokens": error.required,
+            }})
         except (SchemaError, ValueError, TypeError, KeyError) as error:
             raise HTTPException(400, str(error)) from error

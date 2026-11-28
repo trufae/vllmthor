@@ -16,6 +16,13 @@ class Source(BaseModel):
     pin: bool = False
 
 
+class FocusBudgetError(ValueError):
+    def __init__(self, message, *, budget, required):
+        super().__init__(message)
+        self.budget = budget
+        self.required = required
+
+
 STOP = set("a an the in for by is at how be it of to on and are do me its with or as use what which this that "
            "only give return json keys source sources following please".split())
 WORDS = re.compile(r"[^\W_]+(?:[._/-][^\W_]+)*", re.UNICODE)
@@ -121,9 +128,11 @@ def prepare(req, engine, *, header_tokens=2, routing_tokens=0, parallel_tool_cal
                               f"max_tokens={req.max_tokens}, up to {header_tokens} reply framing tokens, "
                               f"and {routing_tokens} tokens for the separate routing step. "
                               "Reduce the input or requested output, or launch Light with a larger --context.")
-        return ValueError(f"{kind} needs {needed} input tokens including {len(req.tools)} declared tools. "
-                          f"The focus budget is {budget} tokens. The model allows {capacity} input tokens "
-                          "for this request. Increase focus_tokens or use auto mode without a focus cap.")
+        return FocusBudgetError(
+            f"{kind} needs {needed} input tokens including {len(req.tools)} declared tools. "
+            f"The focus budget is {budget} tokens. The model allows {capacity} input tokens "
+            "for this request. Increase focus_tokens or use auto mode without a focus cap.",
+            budget=budget, required=needed)
 
     if original <= budget:
         mode = "focused" if req.context_mode == "focused" else "native"
