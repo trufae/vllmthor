@@ -1,0 +1,24 @@
+default = "inkling-light"
+
+# Optional independent model opinion for specialist answers only.
+# verifier = "reviewer"
+
+[backends.inkling-light]
+url = "http://127.0.0.1:8001/v1"
+model = "inkling-light"
+
+# A separately deployed candidate, for example `vllm serve /path/candidate/model`.
+# Keep the served weights pinned to the artifact identified by train.py.
+# [backends.status-candidate]
+# url = "http://127.0.0.1:8003/v1"
+# model = "<served model ID>"
+# version = "<artifact SHA-256 from candidate/manifest.json>"
+# drop_fields = ["reasoning_effort"]
+
+# Adding an alias allows explicitly selecting it from Pocket Mai.
+# [backends.reviewer]
+# url = "https://models.example.com/v1"
+# model = "review-model-id"
+# key_env = "REVIEW_MODEL_API_KEY"
+# version = "provider-model-release-id"
+# timeout = 15

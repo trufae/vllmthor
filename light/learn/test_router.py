@@ -1,0 +1,197 @@
+"""Protocol and lifecycle tests for the local router, with isolated HTTP backends."""
+
+import io
+import json
+import os
+import tempfile
+import time
+import unittest
+from argparse import Namespace
+from contextlib import contextmanager, redirect_stdout
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from unittest.mock import patch
+from urllib.request import Request, urlopen
+
+from router import Handler, Router
+from store import Store, encode
+from workflow import evaluate, write
+
+
+@contextmanager
+def listen(handler, **options):
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        for name, value in options.items():
+            setattr(server, name, value)
+        thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/v1"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+class Stub(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_POST(self):
+        req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        self.server.seen.append((req, self.headers.get("Authorization")))
+        if self.server.pause:
+            time.sleep(self.server.pause)
+        reply = self.server.answer(req)
+        self.send_response(200)
+        messages = dict(id="test-response", model=req["model"], created=1)
+        usage = dict(prompt_tokens=3, completion_tokens=1, total_tokens=4)
+        if req.get("stream"):
+            self.send_header("Content-Type", "text/event-stream")
+            self.end_headers()
+            tools = reply.get("tool_calls")
+            if tools:
+                call, = tools
+                deltas = [
+                    (dict(role="assistant"), None),
+                    (dict(tool_calls=[dict(index=0, id=call["id"], function=dict(name="read", arguments="{"))]), None),
+                    (dict(tool_calls=[dict(index=0, function=dict(arguments="}"))]), None),
+                    ({}, "tool_calls"),
+                ]
+            else:
+                deltas = [(dict(role="assistant"), None), (reply, None), ({}, "stop")]
+            for delta, finish in deltas:
+                body = dict(messages, choices=[dict(index=0, delta=delta, finish_reason=finish)])
+                self.wfile.write(("data: " + encode(body) + "\n\n").encode())
+            self.wfile.write(b"data: [DONE]\n\n")
+        else:
+            body = dict(messages, choices=[dict(index=0, message=dict(role="assistant", **reply), finish_reason="stop")],
+                        usage=usage)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(encode(body).encode())
+
+
+class QuietHandler(Handler):
+    def log_message(self, *args):
+        pass
+
+
+def body(model="learn", prompt="Check the test status", **fields):
+    return dict(model=model, messages=[dict(role="user", content=prompt)], **fields)
+
+
+def request(url, payload):
+    return urlopen(Request(url + "/chat/completions", data=encode(payload).encode(),
+                           headers={"Content-Type": "application/json", "Authorization": "Bearer client-key"}), timeout=5)
+
+
+class RouterTests(unittest.TestCase):
+    def test_capture_is_opt_in_and_requires_approval(self):
+        calls = []
+
+        def answer(req):
+            if req.get("tools"):
+                return dict(tool_calls=[dict(id="call-1", function=dict(name="read", arguments="{}"))])
+            return dict(content="evidence")
+
+        with tempfile.TemporaryDirectory() as tmp, listen(Stub, answer=answer, pause=0, seen=calls) as upstream:
+            root = Path(tmp)
+            config = root / "config.toml"
+            config.write_text(f'default="inkling-light"\n[backends.inkling-light]\nurl="{upstream}"\nmodel="upstream-id"\n')
+            store = Store(root / "state")
+            router = Router(config, store)
+            with listen(QuietHandler, router=router) as endpoint:
+                with request(endpoint, body()) as response:
+                    self.assertEqual(json.load(response)["choices"][0]["message"]["content"], "evidence")
+                    self.assertIsNone(response.headers.get("X-Learn-Turn"))
+                self.assertEqual(store.pending(), [])
+                with request(endpoint, body("learn-capture", stream=True, tools=[{"type": "function"}])) as response:
+                    tool_turn = response.headers["X-Learn-Turn"]
+                    self.assertIn(b"[DONE]", response.read())
+                self.assertEqual(store.pending(tool_turn)["answer"]["tool_calls"][0]["function"],
+                                 {"name": "read", "arguments": "{}"})
+                with request(endpoint, body("learn-capture")) as response:
+                    text_turn = response.headers["X-Learn-Turn"]
+                    self.assertEqual(json.load(response)["model"], "upstream-id")
+                self.assertEqual(store.examples("check"), [])
+                store.approve(text_turn, "check", "repo", "Independent receipt", dict(role="assistant", content="correction"))
+                self.assertEqual(store.examples("check")[0]["answer"]["content"], "correction")
+                self.assertTrue(store.discard(tool_turn))
+                self.assertEqual(store.pending(), [])
+                self.assertTrue(all(token is None for _, token in calls))
+
+    def test_grade_activate_route_and_fallback(self):
+        primary_calls, candidate_calls, reviewer_calls = [], [], []
+        verdict = {"ok": True}
+        primary_answer = lambda req: dict(content="primary answer")
+        candidate_answer = lambda req: dict(content="candidate answer")
+        reviewer_answer = lambda req: dict(content=encode(verdict))
+        with (tempfile.TemporaryDirectory() as tmp,
+              listen(Stub, answer=primary_answer, pause=0.06, seen=primary_calls) as primary,
+              listen(Stub, answer=candidate_answer, pause=0, seen=candidate_calls) as candidate,
+              listen(Stub, answer=reviewer_answer, pause=0, seen=reviewer_calls) as reviewer):
+            root = Path(tmp)
+            config = root / "config.toml"
+            config.write_text(
+                f'default="inkling-light"\nverifier="reviewer"\n'
+                f'[backends.inkling-light]\nurl="{primary}"\nmodel="inkling-light"\n'
+                f'[backends.special]\nurl="{candidate}"\nmodel="trained"\nversion="artifact"\n'
+                f'[backends.reviewer]\nurl="{reviewer}"\nmodel="reviewer"\nkey_env="TEST_LIGHT_REVIEW_KEY"\n'
+            )
+            training = root / "training.json"
+            write(training, dict(format="light-learn-training-v1", domain="check", artifact="artifact",
+                                 groups=["train"], prompts=[]))
+            cases = root / "cases.json"
+            rows = [dict(id=str(i), group=f"group-{i % 2}", request=body(prompt=f"Check task {i}"),
+                         expected_text="candidate answer") for i in range(5)]
+            write(cases, rows)
+            args = Namespace(domain="check", backend="special", pattern="^Check", cases=cases, training=training,
+                             report=root / "report.json")
+            store = Store(root / "state")
+            router = Router(config, store)
+            with patch.dict(os.environ, {"TEST_LIGHT_REVIEW_KEY": "server-key"}):
+                with redirect_stdout(io.StringIO()):
+                    evaluate(args, router, store)
+                report = json.loads(args.report.read_text())
+                self.assertTrue(report["passed"])
+                store.activate(report["evaluation"])
+
+                with listen(QuietHandler, router=router) as endpoint:
+                    with request(endpoint, body(stream=True, stream_options={"include_usage": True})) as response:
+                        data = response.read()
+                    self.assertIn(b"candidate answer", data)
+                    self.assertIn(b"total_tokens", data)
+                    with request(endpoint, body(tools=[{"type": "function"}])) as response:
+                        self.assertEqual(json.load(response)["model"], "inkling-light")
+                    verdict["ok"] = 1  # A numeric vote must not pass.
+                    with request(endpoint, body()) as response:
+                        self.assertEqual(json.load(response)["model"], "inkling-light")
+                    with request(endpoint, body("special")) as response:
+                        self.assertEqual(json.load(response)["model"], "trained")
+                    self.assertTrue(store.deactivate("check"))
+                    with request(endpoint, body()) as response:
+                        self.assertEqual(json.load(response)["model"], "inkling-light")
+
+                self.assertTrue(all(token == "Bearer server-key" for _, token in reviewer_calls))
+                self.assertTrue(all(token is None for _, token in primary_calls + candidate_calls))
+                self.assertTrue(all("tools" not in payload for payload, _ in reviewer_calls))
+
+                args.report = root / "rejected.json"
+                with redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+                    evaluate(args, router, store)
+                failed = json.loads(args.report.read_text())
+                self.assertFalse(failed["passed"])
+                with self.assertRaises(ValueError):
+                    store.activate(failed["evaluation"])
+
+                rows[0]["group"] = "train"
+                args.cases = root / "overlap.json"
+                args.report = root / "overlap-report.json"
+                write(args.cases, rows)
+                with self.assertRaisesRegex(ValueError, "overlaps"):
+                    evaluate(args, router, store)
+
+
+if __name__ == "__main__":
+    unittest.main()
