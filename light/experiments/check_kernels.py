@@ -56,6 +56,34 @@ def main():
             before[row] = (before[row] + 1).clamp(max=8)
             torch.testing.assert_close(counts, before, atol=0, rtol=0)
             cases += 1
+    # Invalid logits must still choose an allocated row and update only that row.
+    for size in (1, 16, 17):
+        for fill in (float("nan"), -float("inf")):
+            fold = torch.zeros((size, 512), device="cuda", dtype=torch.bfloat16)[:, ::2]
+            x = torch.ones(256, dtype=fold.dtype, device="cuda")
+            bias = torch.zeros_like(x[:size])
+            base = torch.full_like(bias, fill)
+            slots = torch.zeros(2 * size, device="cuda")
+            counts = slots[::2]
+            vocab = torch.arange(2 * size, device="cuda")[::2]
+            for row in (0, size - 1):
+                if row:
+                    base[row] = 0
+                    fold[row, 0] = 1
+                before = slots.clone()
+                result = choose(fold, x, base, bias, counts, vocab, 0.7)
+                assert result.item() == vocab[row].item()
+                before[2 * row] += 1
+                torch.testing.assert_close(slots, before, atol=0, rtol=0)
+                cases += 1
+    # A strided fold alone decides this winner, independent of bias and base.
+    fold.zero_()
+    fold[6, 0] = 1
+    base.zero_()
+    slots.zero_()
+    assert choose(fold, x, base, bias, counts, vocab, 0.7).item() == vocab[6].item()
+    assert slots.nonzero().flatten().tolist() == [12]
+    cases += 1
     timing = {}
     for label, n, k, m in [("full_bf16_head", 201024, 2304, 7), ("local_bf16_head", 12288, 2304, 7),
                             ("full_gate_up", 18432, 2304, 8), ("local_gate_up", 4096, 2304, 8)]:

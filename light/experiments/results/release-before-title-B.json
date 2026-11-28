@@ -1,0 +1,136 @@
+{
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "auto",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    }
+  },
+  "pmai": "1.16.4",
+  "max_tokens": 768,
+  "timeout": 90,
+  "evidence": "none",
+  "effort": "low",
+  "focus_tokens": 4096,
+  "grammar": "answers",
+  "runs": [
+    {
+      "case": "r2-append-present",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "return_type": "RListIter *",
+        "second_arg": "data",
+        "push_calls": "r_list_append",
+        "prepend_declared": true
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/release-case-paths/light-claims-r2-append-present/workspace",
+      "cli_s": 7.2996,
+      "returncode": 0,
+      "error": "",
+      "pmai_sha256": "f7a27cbe2970a84538f3c44b9e03d6c51cd7c8d9669b8508a637e141dfb333fd",
+      "calls": [
+        "files_read_range",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-b6671de8211c2979",
+          "error": false,
+          "files": {
+            "path": "libr/include/r_list.h"
+          },
+          "read_arguments": {
+            "path": "libr/include/r_list.h",
+            "start_line": 1
+          },
+          "result_sha256": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-b61f2b411a9ac6f9",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "query": "r_list_append"
+          },
+          "result_sha256": "0e9bb487ed9a3efd7a58f71bf23a511064d1e0464bc3c41e17f1553653740fbb"
+        }
+      ],
+      "prompt": "For r_list_append, give its public return type and second argument name. Name the function invoked by the public r_list_push macro. Is r_list_prepend declared in that header? Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys return_type, second_arg, push_calls, prepend_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"return_type\":\"RListIter *\",\"second_arg\":\"data\",\"push_calls\":\"r_list_append\",\"prepend_declared\":true}",
+      "usage": {
+        "callCount": 3,
+        "inputTokens": 9991,
+        "outputTokens": 295,
+        "estimatedCallCount": 0,
+        "cachedTokens": 9920,
+        "receivedTextTokens": 25,
+        "reasoningTokens": 136,
+        "firstTokenSecondsTotal": 6.770814538002014,
+        "firstTokenSampleCount": 3,
+        "promptSeconds": 0.8101754188537598,
+        "generationSeconds": 6.3499596118927
+      },
+      "last_completion_id": "chatcmpl-485b10f149c04841a702914645f0149d",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "prepend_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0002
+    }
+  ],
+  "answer_required_order": true,
+  "trace_grammar_timing": true,
+  "grammar_title": "Release B",
+  "function_tool": "none",
+  "function_name_first": false
+}

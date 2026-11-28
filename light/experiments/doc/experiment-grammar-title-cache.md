@@ -16,7 +16,9 @@ For each new title the vLLM submission call returned within 2.7 ms. Almost all t
 
 ## Reusing equivalent constraints
 
-The opt-in `ignore_grammar_title` drops the root schema annotation before building the backend constraint. The ordinary request still validates the supplied schema. Nested annotations and a data property named `title` keep their meaning. In an Inkling-tokenizer CPU replay, 12 real Pocket Mai replies gave matching acceptance under raw titles A and B and their common untitled grammar. A separate object with a property named `title` accepted value A and rejected value B as specified. [Matcher results](../results/grammar-title-matcher.json) · [Constraint builder](../../reply_grammar.py)
+The trial setting `ignore_grammar_title` drops the root schema annotation before building the backend constraint. The ordinary request still validates the supplied schema. Nested annotations and a data property named `title` keep their meaning. In an Inkling-tokenizer CPU replay, 12 real Pocket Mai replies gave matching acceptance under raw titles A and B and their common untitled grammar. A separate object with a property named `title` accepted value A and rejected value B as specified. [Matcher results](../results/grammar-title-matcher.json) · [Constraint builder](../../reply_grammar.py)
+
+The [production release](experiment-production-selection.md) enables this for new requests. To reproduce a raw-title control on that server, pass `--no-ignore-grammar-title` to the Pocket Mai claims benchmark.
 
 ## Live transfer with changing titles
 

@@ -22,8 +22,12 @@ def _small_routes(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
     groups = keys // WIDTH
     previous = tl.gather(groups, tl.maximum(slot - 1, 0), axis=0)
     first = (slot == 0) | (groups != previous)
-    offset = slot - tl.associative_scan(tl.where(first, slot, 0), 0, _maximum)
-    boundary = (groups < E) & (offset % B == 0)
+    if N <= B:
+        # Even if every route selects the same expert, it fits in one block.
+        boundary = (groups < E) & first
+    else:
+        offset = slot - tl.associative_scan(tl.where(first, slot, 0), 0, _maximum)
+        boundary = (groups < E) & (offset % B == 0)
     group_block = tl.cumsum(boundary.to(tl.int32)) - 1
     start = tl.min(tl.where(boundary & (group_block == block), slot, WIDTH))
     if block == 0:

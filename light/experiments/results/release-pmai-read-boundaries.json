@@ -1,0 +1,70 @@
+{
+  "fixture_sha256": "4e6ea88af331f54c53cb43ab4663bfbe607f5b7ace253e1adc3d1d375ba7d053",
+  "prompt": "Read workers.toml. Set workers to 9 in [relay.node_42]. Return the entire updated TOML file in one code block. Preserve every other line and value. Leave the file on disk unchanged. Use a single files_read call with max_bytes set to 32768 to read the file.",
+  "replays": {
+    "installed-32768": {
+      "max_bytes": 32768,
+      "fixture_bytes": 3460,
+      "full_exact_content": true,
+      "bytes_received": 3495,
+      "start": "<file name=\"workers.toml\">\nretry_limit = 4\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]",
+      "end": "elay.node_79]\nport = 8656\nworkers = 5\n\n[relay.node_80]\nport = 8663\nworkers = 1\n\n[relay.node_81]\nport = 8670\nworkers = 2\n\n[relay.node_82]\nport = 8677\nworkers = 3\n\n[relay.node_83]\nport = 8684\nworkers = 4\n\n</file>",
+      "tool_body_sha256": "eb4772878c3ae760cb1c1122abf599f95d20e273cb9af350f52e8d7cd3579cad",
+      "mentions_truncation": false,
+      "relay_added_marker": {
+        "stock": false,
+        "eof": true,
+        "bytes": true
+      },
+      "binary_sha256": "f7a27cbe2970a84538f3c44b9e03d6c51cd7c8d9669b8508a637e141dfb333fd"
+    },
+    "installed-1024": {
+      "max_bytes": 1024,
+      "fixture_bytes": 3460,
+      "full_exact_content": false,
+      "bytes_received": 1196,
+      "start": "<file name=\"workers.toml\">\nretry_limit = 4\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]",
+      "end": "\n[relay.node_23]\nport = 8264\nworkers = 4\n\n[relay.node_24]\nport = \n</file>[Partial file: more content is available. Continue with files_read path \"workers.toml\", offset 1024. Offsets refer to the returned text.]",
+      "tool_body_sha256": "2b713f90a680a2efe8dcbb0248ef59c4116dfed6ed0dae41235d12d564dccb95",
+      "mentions_truncation": false,
+      "relay_added_marker": {
+        "stock": false,
+        "eof": false,
+        "bytes": false
+      },
+      "binary_sha256": "f7a27cbe2970a84538f3c44b9e03d6c51cd7c8d9669b8508a637e141dfb333fd"
+    },
+    "local-32768": {
+      "max_bytes": 32768,
+      "fixture_bytes": 3460,
+      "full_exact_content": true,
+      "bytes_received": 3532,
+      "start": "<file name=\"workers.toml\">\nretry_limit = 4\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]",
+      "end": "\n\n[relay.node_80]\nport = 8663\nworkers = 1\n\n[relay.node_81]\nport = 8670\nworkers = 2\n\n[relay.node_82]\nport = 8677\nworkers = 3\n\n[relay.node_83]\nport = 8684\nworkers = 4\n\n</file>[Complete file. End of file reached.]",
+      "tool_body_sha256": "7686e8c78df740c1e9b9077ef218c21cfb7608f32537b462de148ff819fc5dd5",
+      "mentions_truncation": false,
+      "relay_added_marker": {
+        "stock": false,
+        "eof": true,
+        "bytes": true
+      },
+      "binary_sha256": "af03c61fb41554ff38e80d2d8e1de1b7c7829f2cb07454a44504d9c418051125"
+    },
+    "local-1024": {
+      "max_bytes": 1024,
+      "fixture_bytes": 3460,
+      "full_exact_content": false,
+      "bytes_received": 1196,
+      "start": "<file name=\"workers.toml\">\nretry_limit = 4\n\n[relay.node_00]\nport = 8103\nworkers = 1\n\n[relay.node_01]",
+      "end": "\n[relay.node_23]\nport = 8264\nworkers = 4\n\n[relay.node_24]\nport = \n</file>[Partial file: more content is available. Continue with files_read path \"workers.toml\", offset 1024. Offsets refer to the returned text.]",
+      "tool_body_sha256": "2b713f90a680a2efe8dcbb0248ef59c4116dfed6ed0dae41235d12d564dccb95",
+      "mentions_truncation": false,
+      "relay_added_marker": {
+        "stock": false,
+        "eof": false,
+        "bytes": false
+      },
+      "binary_sha256": "af03c61fb41554ff38e80d2d8e1de1b7c7829f2cb07454a44504d9c418051125"
+    }
+  }
+}

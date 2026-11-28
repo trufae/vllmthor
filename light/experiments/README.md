@@ -2,6 +2,8 @@
 
 The next priority is checked inference inside `light/`. Use Pocket Mai as the end-to-end benchmark and hold its prompts, tools and retry policy fixed across engine variants. The [Light experiment requirements](../AGENTS.md) apply to every proposal below.
 
+The [production selection](doc/experiment-production-selection.md) records which kernels and request settings shipped, with a paired release check on Thor.
+
 <a id="live-experiment-queue"></a>
 
 ## Benchmark queue

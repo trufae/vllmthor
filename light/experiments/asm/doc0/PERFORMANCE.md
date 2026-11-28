@@ -1,5 +1,7 @@
 # Hand-tuning the Light kernels on NVIDIA Thor
 
+The findings below describe the original disassembly. The [production follow-up](../../doc/experiment-production-selection.md) implements the winner and stride corrections and measures the small-route specialization on Thor.
+
 **Fix shortlist winner validity first.** On Thor, a full all-NaN tile returned row `2147483647`, and a partial all-NaN tile returned a padding row. The consumer uses either result to address the vocabulary and repetition counts. Two additional layout checks found silent wrong winners on strided views. A separate numerical check also found that substituting `tanh.approx.f32` changes a token even at the checker's fixed cap of 30.
 
 **Routing is the first local performance target, with limited headroom in the measured decode.** The saved Pocket Mai trace recorded 480 `_small_routes` launches totaling 1.4146 ms over ten decode blocks, or 0.22% of 643.02 ms of summed kernel time. The Humming expert projections sit outside these eight listings and ran alone for 206.40 ms during 531.72 ms of GPU activity. Kernel durations overlap. The profiled task failed its hidden grade on both attempts, and the trace identifies routing by kernel name without reporting its `N` and `B` constants. Use these figures to allocate profiling effort. The proposed assembly changes have no new end-to-end speed measurements. [Raw trace](../../results/sm110-decode-kernel-profile.json) · [Capture conditions and task outcome](../../doc/experiment-sm110-profile.md)

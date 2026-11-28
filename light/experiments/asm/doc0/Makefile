@@ -21,16 +21,16 @@ ptx: $(PTX)
 # Signatures follow the Python parameters. Integers and None are constexprs.
 # The captured specializations have aligned pointers and the indicated i32 multiples.
 _score.ptx: ../../../kernels/shortlist.py
-	$(compile) _score 4 '*bf16 *bf16 *bf16 *bf16 *fp32 *i32 *fp32 i32:16 fp32 16 256'
+	$(compile) _score 4 '*bf16 *bf16 *bf16 *bf16 *fp32 *i32 *fp32 i32:16 fp32 16 256 256 1 1'
 
 _choose.ptx: ../../../kernels/shortlist.py
-	$(compile) _choose 4 '*i32 *fp32 *i64 *fp32 *i64 i32:16 1024'
+	$(compile) _choose 4 '*i32 *fp32 *i64 *fp32 *i64 i32:16 1024 1'
 
 _local_winners.ptx: ../../runtime/kernels/selection.py
-	$(compile) _local_winners 4 '*bf16 *bf16 *fp32 *i32 i32:16 i32:16 fp32 32768 64 512'
+	$(compile) _local_winners 4 '*bf16 *bf16 *fp32 *i32 i32:16 i32:16 fp32 32768 64 512 1 1'
 
 _target_winner.ptx: ../../runtime/kernels/selection.py
-	$(compile) _target_winner 1 '*fp32 *i32 *i64 *i64 64 64'
+	$(compile) _target_winner 1 '*fp32 *i32 *i64 *i64 64 64 1'
 
 _complete.ptx: ../../runtime/kernels/consensus.py
 	$(compile) _complete 1 '*i64 *i32 *i64 *i32 *i32 65535 7'

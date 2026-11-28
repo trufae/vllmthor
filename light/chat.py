@@ -58,7 +58,7 @@ class ChatRequest(GenerationOptions):
     proposal_trace_group: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
     answer_schema: dict | None = None
     answer_required_order: bool = False
-    ignore_grammar_title: bool = False
+    ignore_grammar_title: bool = True
     trace_grammar_timing: bool = False
     retain_landmarks: bool = True
     conversation: str | None = Field(default=None, min_length=1, max_length=128)
@@ -73,7 +73,15 @@ class ChatRequest(GenerationOptions):
                 if not all(isinstance(part, dict) and part.get("type") == "text"
                            and isinstance(part.get("text"), str) for part in content):
                     raise ValueError("Light supports text content parts")
-                message = dict(message, content="".join(part["text"] for part in content))
+                texts = [part["text"] for part in content]
+                # Pocket Mai supplies EOF as a separate tool-result part after the file.
+                # Preserve that boundary when flattening its two text parts for Inkling.
+                separator = ""
+                if (message.get("role") == "tool" and len(texts) == 2
+                        and texts[0].startswith('<file name="') and texts[0].endswith("\n</file>")
+                        and texts[1] == "[Complete file. End of file reached.]"):
+                    separator = "\n"
+                message = dict(message, content=separator.join(texts))
             normalized.append(message)
         return normalized
 

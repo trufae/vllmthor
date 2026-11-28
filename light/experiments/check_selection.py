@@ -51,7 +51,16 @@ def check_ids():
                 ids.add_(1)
                 base[0].normal_()
                 bias[7].normal_()
-    return checked
+    # Each input can be a view. Compare the selected global IDs to the packed oracle.
+    n = 513
+    base = torch.zeros(2, 2 * n, device="cuda", dtype=torch.bfloat16)[:, ::2]
+    bias = torch.zeros(2, 3 * n, device="cuda", dtype=base.dtype)[:, ::3]
+    base[0, 13] = 3
+    bias[1, n - 1] = 3
+    ids = torch.arange(2 * n, device="cuda")[::2]
+    expected = stock(base.contiguous(), bias.contiguous(), ids.contiguous())
+    torch.testing.assert_close(select_target(base, bias, ids, CAP), expected, atol=0, rtol=0)
+    return checked + len(base)
 
 
 def time_graphs(operations, copies, samples):

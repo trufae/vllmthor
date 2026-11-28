@@ -211,7 +211,8 @@ def main():
     p.add_argument("--answer-required-order", action="store_true", help="Generate required JSON keys in the order listed in the prompt")
     p.add_argument("--trace-grammar-timing", action="store_true", help="Measure native request submission and time to its first token block")
     p.add_argument("--stream-heartbeat-ms", type=int, help="Request SSE comments during hidden generation")
-    p.add_argument("--ignore-grammar-title", action="store_true", help="Reuse the same Light answer grammar for different root titles")
+    p.add_argument("--ignore-grammar-title", action=argparse.BooleanOptionalAction, default=None,
+                   help="Override the server default for reusing answer grammars across root titles")
     p.add_argument("--grammar-title", help="Use a fixed, descriptive schema title when measuring repeat compilation")
     p.add_argument("--tool-proxy", choices=("off", "catalog", "exposed"), default="off")
     p.add_argument("--discover-tools", action="store_true", help="Ask the agent to use the tool catalog before reading")
@@ -223,7 +224,7 @@ def main():
     args = p.parse_args()
     if args.answer_required_order and args.grammar not in ("answers", "both"):
         p.error("--answer-required-order requires an answer grammar")
-    if (args.grammar_title or args.ignore_grammar_title) and args.grammar not in ("answers", "both"):
+    if (args.grammar_title or args.ignore_grammar_title is not None) and args.grammar not in ("answers", "both"):
         p.error("Grammar title options require an answer grammar")
     if bool(args.examples) != bool(args.example_delivery):
         p.error("Pass --examples and --example-delivery together")
@@ -244,8 +245,8 @@ def main():
         result["answer_required_order"] = True
     if args.trace_grammar_timing:
         result["trace_grammar_timing"] = True
-    if args.ignore_grammar_title:
-        result["ignore_grammar_title"] = True
+    if args.ignore_grammar_title is not None:
+        result["ignore_grammar_title"] = args.ignore_grammar_title
     if args.grammar_title:
         result["grammar_title"] = args.grammar_title
     if args.discover_tools or args.tool_proxy != "off":
@@ -318,8 +319,8 @@ def main():
                 fields["answer_schema"] = answer_contract(expected)
                 if args.grammar_title:
                     fields["answer_schema"]["title"] = args.grammar_title
-                if args.ignore_grammar_title:
-                    fields["ignore_grammar_title"] = True
+                if args.ignore_grammar_title is not None:
+                    fields["ignore_grammar_title"] = args.ignore_grammar_title
                 if args.answer_required_order:
                     fields["answer_required_order"] = True
             config = agent_config(args.url, args.model, tools, args.max_tokens,
