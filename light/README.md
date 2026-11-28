@@ -1,6 +1,6 @@
 # Inkling Light
 
-Light serves text and function calls on the Jetson AGX Thor, one GPU request at a time. By default, full Inkling 2 Mini verifies DSpark proposals and can verify longer spans copied from the prompt during edits. For text-only experiments, Light can also fit a compact decoder to the current conversation using Inkling’s own weights and hidden states. That decoder can write hundreds of tokens between full-model evaluations. [Startup and tuning](doc/intro.md)
+Light serves text and function calls on the Jetson AGX Thor, one GPU request at a time. For coding agents, keep the default of seven greedy DSpark proposals per block (`--draft-depth 7`). Full Inkling 2 Mini verifies them and can verify longer spans copied from the prompt during edits. For text-only experiments, Light can also fit a compact decoder to the current conversation using Inkling’s own weights and hidden states. That decoder can write hundreds of tokens between full-model evaluations. [Depth benchmark results](doc/experiments.md#experiment-results) · [Startup and tuning](doc/intro.md)
 
 **Checked Swift Pocket Mai** completed the standard `sumarize the readme` task in 9.08 s on the running defaults, including a directory listing and file read. Stock Inkling’s best repeat was 9.04 s. On a TOML edit, Light finished in 2.54 s versus 4.56 s for stock and reproduced every requested line. Full Inkling verifies proposed output and makes the tool decisions. [Swift timings and setup](doc/pmai.md) · [Source-copy and draft experiments](doc/sampling.md)
 

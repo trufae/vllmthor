@@ -1,0 +1,1044 @@
+{
+  "repository": "https://github.com/radareorg/sdb",
+  "diagnose_first": true,
+  "client": "1.16.4",
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "auto",
+        "copy_max_tokens": 512
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512
+      }
+    },
+    "draft_counters": {
+      "blocks": 2392,
+      "drafted": 16744,
+      "verified": 16744,
+      "accepted_by_position": [
+        1472,
+        900,
+        548,
+        320,
+        220,
+        152,
+        128
+      ],
+      "verified_by_position": [
+        2392,
+        2392,
+        2392,
+        2392,
+        2392,
+        2392,
+        2392
+      ]
+    },
+    "target_graph_ms": [
+      [
+        8,
+        58.2746
+      ],
+      [
+        8,
+        58.4366
+      ],
+      [
+        8,
+        57.5047
+      ],
+      [
+        8,
+        56.9236
+      ],
+      [
+        8,
+        58.895
+      ],
+      [
+        8,
+        52.3772
+      ],
+      [
+        8,
+        45.3212
+      ],
+      [
+        8,
+        42.5185
+      ],
+      [
+        8,
+        41.7709
+      ],
+      [
+        8,
+        41.6758
+      ],
+      [
+        8,
+        47.0027
+      ],
+      [
+        8,
+        46.7128
+      ],
+      [
+        8,
+        45.912
+      ],
+      [
+        8,
+        43.1114
+      ],
+      [
+        8,
+        45.887
+      ],
+      [
+        8,
+        42.163
+      ],
+      [
+        8,
+        41.517
+      ],
+      [
+        8,
+        40.6108
+      ],
+      [
+        8,
+        39.2541
+      ],
+      [
+        8,
+        36.4922
+      ],
+      [
+        8,
+        40.1122
+      ],
+      [
+        8,
+        37.9272
+      ],
+      [
+        8,
+        40.5525
+      ],
+      [
+        8,
+        41.6431
+      ],
+      [
+        8,
+        40.6015
+      ],
+      [
+        8,
+        42.707
+      ],
+      [
+        8,
+        44.2023
+      ],
+      [
+        8,
+        42.3863
+      ],
+      [
+        8,
+        44.1396
+      ],
+      [
+        8,
+        43.8539
+      ],
+      [
+        8,
+        42.995
+      ],
+      [
+        8,
+        46.5705
+      ],
+      [
+        8,
+        44.6699
+      ],
+      [
+        8,
+        43.1661
+      ],
+      [
+        8,
+        43.1965
+      ],
+      [
+        8,
+        45.4748
+      ],
+      [
+        8,
+        42.9615
+      ],
+      [
+        8,
+        45.39
+      ],
+      [
+        8,
+        44.3178
+      ],
+      [
+        8,
+        43.9624
+      ],
+      [
+        8,
+        43.4923
+      ],
+      [
+        8,
+        45.5505
+      ],
+      [
+        8,
+        45.5282
+      ],
+      [
+        8,
+        42.7847
+      ],
+      [
+        8,
+        43.5059
+      ],
+      [
+        8,
+        47.4663
+      ],
+      [
+        8,
+        42.8471
+      ],
+      [
+        8,
+        45.1233
+      ],
+      [
+        8,
+        45.7774
+      ],
+      [
+        8,
+        42.6207
+      ],
+      [
+        8,
+        41.8047
+      ],
+      [
+        8,
+        44.4053
+      ],
+      [
+        8,
+        42.1641
+      ],
+      [
+        8,
+        46.7701
+      ],
+      [
+        8,
+        42.769
+      ],
+      [
+        8,
+        42.2348
+      ],
+      [
+        8,
+        44.7997
+      ],
+      [
+        8,
+        45.0099
+      ],
+      [
+        8,
+        45.659
+      ],
+      [
+        8,
+        42.5004
+      ],
+      [
+        8,
+        41.646
+      ],
+      [
+        8,
+        43.0625
+      ],
+      [
+        8,
+        41.9696
+      ],
+      [
+        8,
+        43.5772
+      ]
+    ]
+  },
+  "max_tokens": 2048,
+  "timeout": 180,
+  "turns": 7,
+  "tool_calls": 6,
+  "runs": [
+    {
+      "task": "recursive_output",
+      "parent": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+      "fix": "105c54560e8a23b7699112fad5bc7416aa20fbe1",
+      "target": "src/tool.c",
+      "upstream_test": "test/recursive.sh",
+      "upfront_diagnostic_s": 1.3114,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.v6bKVqPKOb/in to=/tmp/tmp.v6bKVqPKOb/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.3114
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.3v9MqGd0Wk/in to=/tmp/tmp.3v9MqGd0Wk/in\nSDBTOOL (mirror=1) from=/tmp/tmp.3v9MqGd0Wk/in to=/tmp/tmp.3v9MqGd0Wk/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4624
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 14.8494,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_grep"
+          ],
+          "prompt": "Fix recursive C output filenames. Given a name.sdb.txt source, sdb -r -r must generate name.sdb and compilable name.c both alongside the input and when SDB_OUTPUT_DIR is set. Edit src/tool.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named file, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "I have enough context. The bug: `file_sdb` is derived by stripping only 4 chars from `.sdb.txt` (leaving `.sdb`? actually `.sdb.txt` is 8 chars; stripping 4 leaves `.sdb`? No \u2014 `name.sdb.txt` minus 4 = `name.sdb`? `.txt` is 4 chars, so stripping 4 leaves `name.sdb`. Wait, that's correct. But the C file: `file_c` replaces last char of `.sdb` with `c` \u2192 `.sdc`. That's the bug \u2014 should strip `.sdb` and add `.c`. Also output_dir handling for file_c uses base_name from file_sdb which includes output_dir prefix... Actually base_name extraction uses strrchr on file_sdb which is `output_dir/name.sdb`, so base_name = `name.sdb`, then file_c = `output_dir/name.sdc`. Fix: derive base name from file_txt, strip `.txt`, replace `.sdb` with `.c`.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 35557,
+            "outputTokens": 742
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.9OHSwmI5ym/in to=/tmp/tmp.9OHSwmI5ym/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4538,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 15.3878
+        },
+        {
+          "stage": "repair",
+          "cli_s": 35.2914,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read_range",
+            "files_patch",
+            "files_grep",
+            "files_read_range"
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the file using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "The patch is applied. The runner will build and test.",
+          "usage": {
+            "callCount": 5,
+            "inputTokens": 49749,
+            "outputTokens": 2786
+          },
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.OS723miN1X/in to=/tmp/tmp.OS723miN1X/in\nSDBTOOL (mirror=1) from=/tmp/tmp.OS723miN1X/in to=/tmp/tmp.OS723miN1X/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4641,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "--- a/src/tool.c\n+++ b/src/tool.c\n@@ -362,6 +362,11 @@\n \t\treturn false;\n \t}\n \tfile_sdb [strlen (file_txt) - 4] = 0;\n+\t// Strip the trailing \".sdb\" to get the base name for the C file\n+\tsize_t sdb_len = strlen (file_sdb);\n+\tif (sdb_len > 4 && strcmp (file_sdb + sdb_len - 4, \".sdb\") == 0) {\n+\t\tfile_sdb [sdb_len - 4] = 0;\n+\t}\n \t// If output directory is specified, prepend it to output filenames\n \tchar *out_file_sdb = NULL;\n \tif (output_dir) {\n@@ -376,34 +381,36 @@\n \t}\n \n \tchar *file_c = NULL;\n-\tif (output_dir) {\n-\t\t// Extract the base filename without path for C file name\n+\t{\n \t\tconst char *base_name = file_sdb;\n \t\tconst char *slash = strrchr(file_sdb, '/');\n \t\tif (slash) {\n \t\t\tbase_name = slash + 1;\n \t\t}\n-\t\tsize_t len = strlen(output_dir) + strlen(base_name) + 2;\n+\t\tsize_t len = strlen(output_dir ? output_dir : \"\") + strlen(base_name) + 3;\n \t\tfile_c = (char *)sdb_gh_malloc(len);\n \t\tif (!file_c) {\n \t\t\tsdb_gh_free(file_sdb);\n \t\t\treturn false;\n \t\t}\n-\t\tsnprintf(file_c, len, \"%s/%s\", output_dir, base_name);\n-\t\tsize_t len_c = strlen(file_c);\n-\t\tif (len_c >= 3) {\n-\t\t\tfile_c[len_c - 1] = 'c';\n-\t\t}\n-\t} else {\n-\t\tfile_c = sdb_strdup (file_sdb);\n-\t\tif (!file_c) {\n-\t\t\tsdb_gh_free (file_sdb);\n+\t\tif (output_dir) {\n+\t\t\tsnprintf(file_c, len, \"%s/%s.c\", output_dir, base_name);\n+\t\t} else {\n+\t\t\tsnprintf(file_c, len, \"%s.c\", base_name);\n+\t\t}\n+\t}\n+\t// Re-append \".sdb\" to file_sdb for the sdb output\n+\t{\n+\t\tsize_t len = strlen(file_sdb) + 5;\n+\t\tchar *tmp = (char *)sdb_gh_malloc(len);\n+\t\tif (!tmp) {\n+\t\t\tsdb_gh_free(file_c);\n+\t\t\tsdb_gh_free(file_sdb);\n \t\t\treturn false;\n \t\t}\n-\t\tsize_t len_c = strlen(file_c);\n-\t\tif (len_c >= 3) {\n-\t\t\tfile_c[len_c - 1] = 'c';\n-\t\t}\n+\t\tsnprintf(tmp, len, \"%s.sdb\", file_sdb);\n+\t\tsdb_gh_free(file_sdb);\n+\t\tfile_sdb = tmp;\n \t}\n \n \tchar *file_gperf = sdb_strdup(file_c);\n",
+          "wall_s": 35.8445
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 2392,
+        "drafted": 16744,
+        "verified": 16744,
+        "accepted_by_position": [
+          1472,
+          900,
+          548,
+          320,
+          220,
+          152,
+          128
+        ],
+        "verified_by_position": [
+          2392,
+          2392,
+          2392,
+          2392,
+          2392,
+          2392,
+          2392
+        ]
+      },
+      "draft_counters_after": {
+        "blocks": 3194,
+        "drafted": 22358,
+        "verified": 22358,
+        "accepted_by_position": [
+          2130,
+          1436,
+          993,
+          677,
+          513,
+          402,
+          327
+        ],
+        "verified_by_position": [
+          3194,
+          3194,
+          3194,
+          3194,
+          3194,
+          3194,
+          3194
+        ]
+      }
+    },
+    {
+      "task": "terminal_flags",
+      "parent": "24edf75066dbf8cba4e5c2e720586e7a9424e943",
+      "fix": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+      "target": "src/main.c",
+      "upstream_test": "test/cli.sh",
+      "upfront_diagnostic_s": 1.3258,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.3258
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4996
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 27.5698,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_grep"
+          ],
+          "prompt": "Fix the command-line handling of terminal options. Version, help, base64 encode/decode and stdin JSON formatting should finish with the correct output and success status. An invalid option or missing required argument should fail. Preserve ordinary database queries. Edit src/main.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named file, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"sdb -v\", \"expected\": {\"code\": 0, \"stdout\": \"sdb 2.5.4\\n\"}, \"actual\": {\"code\": 1, \"stdout\": \"sdb 2.5.4\\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\\n\", \"stderr\": \"\"}}",
+          "answer": "The bug: `main_argparse_flag` returns the terminal action's result (e.g. 0 for success), but the caller treats any falsy return as \"invalid flag\" and continues parsing, then falls through to normal DB handling. Terminal actions should abort parsing and return their result directly.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 49389,
+            "outputTokens": 1285
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4847,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 28.1356
+        },
+        {
+          "stage": "repair",
+          "cli_s": 133.5531,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read_range",
+            "files_grep",
+            "files_read_range"
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the file using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"sdb -v\", \"expected\": {\"code\": 0, \"stdout\": \"sdb 2.5.4\\n\"}, \"actual\": {\"code\": 1, \"stdout\": \"sdb 2.5.4\\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\\n\", \"stderr\": \"\"}}",
+          "answer": "I have enough evidence. The bug: `main_argparse_flag` returns the terminal action's result (0 on success), but the caller treats any falsy return as \"invalid flag\" and continues parsing, then falls through to normal DB handling. Terminal actions should abort parsing and return their result directly.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 78024,
+            "outputTokens": 8686
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4878,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 134.1292
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 3194,
+        "drafted": 22358,
+        "verified": 22358,
+        "accepted_by_position": [
+          2130,
+          1436,
+          993,
+          677,
+          513,
+          402,
+          327
+        ],
+        "verified_by_position": [
+          3194,
+          3194,
+          3194,
+          3194,
+          3194,
+          3194,
+          3194
+        ]
+      },
+      "draft_counters_after": {
+        "blocks": 6047,
+        "drafted": 42329,
+        "verified": 42329,
+        "accepted_by_position": [
+          4246,
+          2945,
+          2093,
+          1517,
+          1167,
+          917,
+          735
+        ],
+        "verified_by_position": [
+          6047,
+          6047,
+          6047,
+          6047,
+          6047,
+          6047,
+          6047
+        ]
+      }
+    }
+  ],
+  "target_graph_ms": [
+    [
+      8,
+      58.2746
+    ],
+    [
+      8,
+      58.4366
+    ],
+    [
+      8,
+      57.5047
+    ],
+    [
+      8,
+      56.9236
+    ],
+    [
+      8,
+      58.895
+    ],
+    [
+      8,
+      52.3772
+    ],
+    [
+      8,
+      45.3212
+    ],
+    [
+      8,
+      42.5185
+    ],
+    [
+      8,
+      41.7709
+    ],
+    [
+      8,
+      41.6758
+    ],
+    [
+      8,
+      47.0027
+    ],
+    [
+      8,
+      46.7128
+    ],
+    [
+      8,
+      45.912
+    ],
+    [
+      8,
+      43.1114
+    ],
+    [
+      8,
+      45.887
+    ],
+    [
+      8,
+      42.163
+    ],
+    [
+      8,
+      41.517
+    ],
+    [
+      8,
+      40.6108
+    ],
+    [
+      8,
+      39.2541
+    ],
+    [
+      8,
+      36.4922
+    ],
+    [
+      8,
+      40.1122
+    ],
+    [
+      8,
+      37.9272
+    ],
+    [
+      8,
+      40.5525
+    ],
+    [
+      8,
+      41.6431
+    ],
+    [
+      8,
+      40.6015
+    ],
+    [
+      8,
+      42.707
+    ],
+    [
+      8,
+      44.2023
+    ],
+    [
+      8,
+      42.3863
+    ],
+    [
+      8,
+      44.1396
+    ],
+    [
+      8,
+      43.8539
+    ],
+    [
+      8,
+      42.995
+    ],
+    [
+      8,
+      46.5705
+    ],
+    [
+      8,
+      44.6699
+    ],
+    [
+      8,
+      43.1661
+    ],
+    [
+      8,
+      43.1965
+    ],
+    [
+      8,
+      45.4748
+    ],
+    [
+      8,
+      42.9615
+    ],
+    [
+      8,
+      45.39
+    ],
+    [
+      8,
+      44.3178
+    ],
+    [
+      8,
+      43.9624
+    ],
+    [
+      8,
+      43.4923
+    ],
+    [
+      8,
+      45.5505
+    ],
+    [
+      8,
+      45.5282
+    ],
+    [
+      8,
+      42.7847
+    ],
+    [
+      8,
+      43.5059
+    ],
+    [
+      8,
+      47.4663
+    ],
+    [
+      8,
+      42.8471
+    ],
+    [
+      8,
+      45.1233
+    ],
+    [
+      8,
+      45.7774
+    ],
+    [
+      8,
+      42.6207
+    ],
+    [
+      8,
+      41.8047
+    ],
+    [
+      8,
+      44.4053
+    ],
+    [
+      8,
+      42.1641
+    ],
+    [
+      8,
+      46.7701
+    ],
+    [
+      8,
+      42.769
+    ],
+    [
+      8,
+      42.2348
+    ],
+    [
+      8,
+      44.7997
+    ],
+    [
+      8,
+      45.0099
+    ],
+    [
+      8,
+      45.659
+    ],
+    [
+      8,
+      42.5004
+    ],
+    [
+      8,
+      41.646
+    ],
+    [
+      8,
+      43.0625
+    ],
+    [
+      8,
+      41.9696
+    ],
+    [
+      8,
+      43.5772
+    ]
+  ]
+}

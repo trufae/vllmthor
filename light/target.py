@@ -15,9 +15,9 @@ class Target:
     def __init__(self, revision, limit, kv_gib, teacher="eager", draft_sampling="probabilistic", draft_vocab=0,
                  decode_alignment="stock", draft_consensus=False, draft_selection="stock", draft_metrics=False,
                  draft_depth=7):
-        if draft_depth != 7 and (draft_depth not in (4, 6) or teacher != "dspark"
+        if draft_depth != 7 and (draft_depth not in (4, 6, 8, 9) or teacher != "dspark"
                                 or draft_sampling != "greedy" or draft_consensus):
-            raise ValueError("Short prefixes require depth 4 or 6, greedy DSpark and disabled draft consensus")
+            raise ValueError("Experimental depths require greedy DSpark and disabled draft consensus")
         hub = Path("/root/.cache/huggingface/hub/models--thinkingmachines--Inkling-2-Mini")
         revision = revision or (hub / "refs/main").read_text().strip()
         self.snapshot = hub / "snapshots" / revision
@@ -30,10 +30,11 @@ class Target:
         self.draft_depth = draft_depth if teacher == "dspark" else None
         self.draft_metrics = draft_metrics
         self.decode_alignment = decode_alignment
-        if decode_alignment == "small":
+        if decode_alignment in ("small", "wide"):
+            from functools import partial
             from kernels.routes import align
             from vllm.models.inkling2.nvidia.ops import moe_sm90
-            moe_sm90.moe_align_block_size = align
+            moe_sm90.moe_align_block_size = partial(align, max_routes=80) if decode_alignment == "wide" else align
         self.vocab = None
         self.consensus = None
         if draft_consensus:
@@ -46,7 +47,7 @@ class Target:
         optimized = {}
         if spec:
             # Eager prefill keeps the feature hook available to Light's localized draft.
-            optimized = dict(speculative_config={"method": "dspark", "num_speculative_tokens": 7,
+            optimized = dict(speculative_config={"method": "dspark", "num_speculative_tokens": max(7, draft_depth),
                                                  "draft_sample_method": draft_sampling},
                              compilation_config={"mode": 0, "cudagraph_mode": "FULL_DECODE_ONLY"})
         with ExitStack() as setup:
@@ -56,6 +57,9 @@ class Target:
                 # valid prefix plus one target row and captures that graph size.
                 optimized["speculative_config"]["num_speculative_tokens_per_batch_size"] = [(1, 1, draft_depth)]
                 setup.enter_context(prefix_head(draft_depth))
+            if draft_depth > 7:
+                from kernels.draft_extension import extended_head
+                setup.enter_context(extended_head(draft_metrics))
             if self.vocab:
                 setup.enter_context(self.vocab.initialize())
             if self.consensus:
@@ -101,10 +105,13 @@ class Target:
             elif metric.name == "vllm:spec_decode_num_verified_tokens":
                 counters["verified"] = metric.value
             elif metric.name == "vllm:spec_decode_num_verified_tokens_per_pos":
-                positions = counters.setdefault("verified_by_position", [0] * 7)
+                positions = counters.setdefault("verified_by_position", [0] * max(7, self.draft_depth))
                 positions[int(metric.labels["position"])] = metric.value
             elif metric.name == "vllm:spec_decode_num_accepted_tokens_per_pos":
                 counters["accepted_by_position"] = metric.values
+        if self.draft_depth > 7:
+            from kernels.draft_extension import suffix_counts
+            counters["suffix_match_lengths"] = self.llm.collective_rpc(suffix_counts)[0]
         return counters
 
     def _features(self, module, args, result):

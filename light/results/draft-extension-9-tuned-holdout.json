@@ -1,0 +1,823 @@
+{
+  "repository": "https://github.com/radareorg/sdb",
+  "diagnose_first": true,
+  "client": "1.16.4",
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 9,
+    "decode_alignment": "wide",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "auto",
+        "copy_max_tokens": 512
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512
+      }
+    },
+    "draft_counters": {
+      "blocks": 7428,
+      "drafted": 66852,
+      "verified": 66852,
+      "accepted_by_position": [
+        5189,
+        3543,
+        2449,
+        1722,
+        1282,
+        993,
+        794,
+        413,
+        281
+      ],
+      "verified_by_position": [
+        7428,
+        7428,
+        7428,
+        7428,
+        7428,
+        7428,
+        7428,
+        7428,
+        7428
+      ],
+      "suffix_match_lengths": [
+        1172,
+        3139,
+        1666,
+        633,
+        900
+      ]
+    },
+    "target_graph_ms": [
+      [
+        10,
+        59.3438
+      ],
+      [
+        10,
+        63.8802
+      ],
+      [
+        10,
+        63.3939
+      ],
+      [
+        10,
+        63.2798
+      ],
+      [
+        10,
+        63.7165
+      ],
+      [
+        10,
+        66.4204
+      ],
+      [
+        10,
+        54.3139
+      ],
+      [
+        10,
+        46.3534
+      ],
+      [
+        10,
+        48.0992
+      ],
+      [
+        10,
+        47.4029
+      ],
+      [
+        10,
+        52.9385
+      ],
+      [
+        10,
+        49.6886
+      ],
+      [
+        10,
+        48.7169
+      ],
+      [
+        10,
+        47.7014
+      ],
+      [
+        10,
+        47.9755
+      ],
+      [
+        10,
+        48.9505
+      ],
+      [
+        10,
+        45.3931
+      ],
+      [
+        10,
+        44.1261
+      ],
+      [
+        10,
+        42.4336
+      ],
+      [
+        10,
+        42.7668
+      ],
+      [
+        10,
+        42.7413
+      ],
+      [
+        10,
+        42.4633
+      ],
+      [
+        10,
+        43.2608
+      ],
+      [
+        10,
+        46.7272
+      ],
+      [
+        10,
+        43.4022
+      ],
+      [
+        10,
+        47.0273
+      ],
+      [
+        10,
+        46.4015
+      ],
+      [
+        10,
+        43.8147
+      ],
+      [
+        10,
+        47.8539
+      ],
+      [
+        10,
+        48.511
+      ],
+      [
+        10,
+        47.0067
+      ],
+      [
+        10,
+        50.2456
+      ],
+      [
+        10,
+        48.978
+      ],
+      [
+        10,
+        47.4476
+      ],
+      [
+        10,
+        49.1438
+      ],
+      [
+        10,
+        50.3409
+      ],
+      [
+        10,
+        48.0963
+      ],
+      [
+        10,
+        51.9559
+      ],
+      [
+        10,
+        49.3015
+      ],
+      [
+        10,
+        50.1892
+      ],
+      [
+        10,
+        51.5716
+      ],
+      [
+        10,
+        52.5516
+      ],
+      [
+        10,
+        53.6154
+      ],
+      [
+        10,
+        49.5431
+      ],
+      [
+        10,
+        49.5833
+      ],
+      [
+        10,
+        54.5239
+      ],
+      [
+        10,
+        47.9825
+      ],
+      [
+        10,
+        48.3972
+      ],
+      [
+        10,
+        51.9566
+      ],
+      [
+        10,
+        44.8605
+      ],
+      [
+        10,
+        48.9444
+      ],
+      [
+        10,
+        52.1744
+      ],
+      [
+        10,
+        47.6636
+      ],
+      [
+        10,
+        50.4308
+      ],
+      [
+        10,
+        48.3328
+      ],
+      [
+        10,
+        45.3817
+      ],
+      [
+        10,
+        47.3288
+      ],
+      [
+        10,
+        48.0871
+      ],
+      [
+        10,
+        48.337
+      ],
+      [
+        10,
+        46.0393
+      ],
+      [
+        10,
+        45.0098
+      ],
+      [
+        10,
+        44.6271
+      ],
+      [
+        10,
+        46.9197
+      ],
+      [
+        10,
+        48.5966
+      ]
+    ]
+  },
+  "max_tokens": 2048,
+  "timeout": 180,
+  "turns": 7,
+  "tool_calls": 6,
+  "runs": [
+    {
+      "task": "generated_escapes",
+      "parent": "e21cfda10ac7e5dbcbc9f75e66f5518cb647f32d",
+      "fix": "340cd2be0d1e973a9ca469bba29f4ff44ee50347",
+      "target": "src/tool.c and src/main.c",
+      "upstream_test": "test/recursive.sh",
+      "upfront_diagnostic_s": 1.3421,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.J2qMpbs3UV/in to=/tmp/tmp.J2qMpbs3UV/in\nFAIL: generated lookup for quote\"key\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.3421
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"blue\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.lLvr5Q7qTk/in to=/tmp/tmp.lLvr5Q7qTk/in\nSDBTOOL (mirror=1) from=/tmp/tmp.lLvr5Q7qTk/in to=/tmp/tmp.lLvr5Q7qTk/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.569
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 48.3058,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_grep"
+          ],
+          "prompt": "Fix truncated keys and values in generated C database lookups. Both recursive C generation and the CLI C exporter must preserve quotes, backslashes and escaped whitespace through compilation. Edit src/tool.c and src/main.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named files, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"generate palette.c from foo=light\\\"blue, compile and query foo\", \"expected\": \"light\\\"blue\", \"actual\": {\"code\": 0, \"stdout\": \"light\\\"\\n\", \"stderr\": \"\"}}",
+          "answer": "The bug is in `escape()`: the `default` branch writes `*c = *b` but then the loop does `c++` unconditionally \u2014 wait, actually the bug is that for the default case, `*c = *b` writes to `c`, then `c++` advances, that's fine. The real bug: in the `default` case, `*c = *b` writes but doesn't advance `c`, then `c++` at the bottom advances \u2014 OK. But for `*b == ch` case, `*c++ = '_'` advances c, then bottom `c++` double-advances, leaving a gap. Also escaped whitespace: spaces are not escaped, so gperf/C string with spaces is fine... Actually the reported failure: `foo=light\"blue` truncated at quote. The escape function escapes `\"` as `\\\"`, so that should work. But the bug: `char *a = sdb_gh_calloc((1 + strlen(b)), 4);` \u2014 allocates 4 bytes per char, fine. Hmm, but the `default` case: `*c = *b;` then `b++; c++;` \u2014 fine. The `*b == ch` case: `*c++ = '_'` then `b++; c++;` \u2014 double increments c, leaving a hole (calloc zero, so a NUL byte in the middle \u2192 truncation!). That's the bug: when ch matches (e.g. ','), the char is replaced with '_' but c advances twice, inserting a NUL. But for the failing case, ch=0 and value contains `\"` \u2014 the `\"` case: `*c++ = '\\\\'; *c++ = '\"';` advances c twice, then bottom `c++` advances once more \u2192 NUL inserted after the escaped quote \u2192 truncation at `light\"`. Yes! That's the bug.\n\nFix: remove the bottom `c++` and let each branch advance c, or restructure. Simplest: in default case do `*c++ = *b;` and remove bottom `c++`. Also handle escaped whitespace: the task says \"preserve quotes, backslashes and escaped whitespace\". Escaped whitespace \u2014 maybe `\\s`? The commented-out `case ' '` with `\\s` suggests escaping spaces as `\\s`. The task says \"escaped whitespace\" \u2014 likely the input contains `\\s` sequences? Hmm. \"preserve quotes, backslashes and escaped whitespace through compilation\" \u2014 the generated C must preserve `\\s`? Actually maybe the input has literal `\\s` (backslash-s) which should be preserved as-is. Since escape() escapes backslash as `\\\\`, a literal `\\s` in input becomes `\\\\s` which in C string is `\\s` \u2014 preserved. OK.\n\nThe main fix: fix the c++ double-advance bug. Also in tool.c same bug. Let me patch both.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 50748,
+            "outputTokens": 2217
+          },
+          "diagnostic": {
+            "passed": false,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.BsKTPebUJS/in to=/tmp/tmp.BsKTPebUJS/in\nFAIL: generated lookup for quote\"key\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.5536,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 48.9438
+        },
+        {
+          "stage": "repair",
+          "cli_s": 23.4761,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_patch",
+            "files_patch",
+            "files_patch"
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the files using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"generate palette.c from foo=light\\\"blue, compile and query foo\", \"expected\": \"light\\\"blue\", \"actual\": {\"code\": 0, \"stdout\": \"light\\\"\\n\", \"stderr\": \"\"}}",
+          "answer": "Both `escape()` functions had the same bug: the switch cases advanced `c` via `*c++` and then the loop's trailing `c++` advanced again, inserting a NUL byte mid-string and truncating values at the first escaped character (e.g. `light\"blue` \u2192 `light\"`). Fixed both files by removing the trailing `c++` and advancing `c` in the default case, and making the `ch` match case `continue` after advancing.",
+          "usage": {
+            "callCount": 4,
+            "inputTokens": 46541,
+            "outputTokens": 1803
+          },
+          "diagnostic": {
+            "passed": true,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"blue\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.6Kuek11S7N/in to=/tmp/tmp.6Kuek11S7N/in\nSDBTOOL (mirror=1) from=/tmp/tmp.6Kuek11S7N/in to=/tmp/tmp.6Kuek11S7N/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.5424,
+          "passed": true,
+          "scope_intact": true,
+          "diff": "--- a/src/tool.c\n+++ b/src/tool.c\n@@ -82,8 +82,11 @@\n \tchar *c = a;\n \twhile (*b) {\n \t\tif (*b == ch) {\n-\t\t\t*c = '_';\n-\t\t} else switch (*b) {\n+\t\t\t*c++ = '_';\n+\t\t\tb++;\n+\t\t\tcontinue;\n+\t\t}\n+\t\tswitch (*b) {\n \t\tcase '\"':\n \t\t\t*c++ = '\\\\';\n \t\t\t*c++ = '\"';\n@@ -105,11 +108,10 @@\n \t\t\t*c++ = 't';\n \t\t\tbreak;\n \t\tdefault:\n-\t\t\t*c = *b;\n+\t\t\t*c++ = *b;\n \t\t\tbreak;\n \t\t}\n \t\tb++;\n-\t\tc++;\n \t}\n \treturn a;\n }\n--- a/src/main.c\n+++ b/src/main.c\n@@ -273,7 +273,9 @@\n \twhile (*b) {\n \t\tif (*b == ch) {\n \t\t\t*c++ = '_';\n-\t\t} else\n+\t\t\tb++;\n+\t\t\tcontinue;\n+\t\t}\n \t\tswitch (*b) {\n \t\tcase '\"':\n \t\t\t*c++ = '\\\\';\n@@ -302,11 +304,10 @@\n \t\t\tbreak;\n #endif\n \t\tdefault:\n-\t\t\t*c = *b;\n+\t\t\t*c++ = *b;\n \t\t\tbreak;\n \t\t}\n \t\tb++;\n-\t\tc++;\n \t}\n \treturn a;\n }\n",
+          "wall_s": 24.1059
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 7428,
+        "drafted": 66852,
+        "verified": 66852,
+        "accepted_by_position": [
+          5189,
+          3543,
+          2449,
+          1722,
+          1282,
+          993,
+          794,
+          413,
+          281
+        ],
+        "verified_by_position": [
+          7428,
+          7428,
+          7428,
+          7428,
+          7428,
+          7428,
+          7428,
+          7428,
+          7428
+        ],
+        "suffix_match_lengths": [
+          1172,
+          3139,
+          1666,
+          633,
+          900
+        ]
+      },
+      "draft_counters_after": {
+        "blocks": 8547,
+        "drafted": 76923,
+        "verified": 76923,
+        "accepted_by_position": [
+          6014,
+          4132,
+          2851,
+          2032,
+          1531,
+          1192,
+          966,
+          510,
+          353
+        ],
+        "verified_by_position": [
+          8547,
+          8547,
+          8547,
+          8547,
+          8547,
+          8547,
+          8547,
+          8547,
+          8547
+        ],
+        "suffix_match_lengths": [
+          1323,
+          3630,
+          1900,
+          705,
+          1093
+        ]
+      }
+    }
+  ],
+  "target_graph_ms": [
+    [
+      10,
+      59.3438
+    ],
+    [
+      10,
+      63.8802
+    ],
+    [
+      10,
+      63.3939
+    ],
+    [
+      10,
+      63.2798
+    ],
+    [
+      10,
+      63.7165
+    ],
+    [
+      10,
+      66.4204
+    ],
+    [
+      10,
+      54.3139
+    ],
+    [
+      10,
+      46.3534
+    ],
+    [
+      10,
+      48.0992
+    ],
+    [
+      10,
+      47.4029
+    ],
+    [
+      10,
+      52.9385
+    ],
+    [
+      10,
+      49.6886
+    ],
+    [
+      10,
+      48.7169
+    ],
+    [
+      10,
+      47.7014
+    ],
+    [
+      10,
+      47.9755
+    ],
+    [
+      10,
+      48.9505
+    ],
+    [
+      10,
+      45.3931
+    ],
+    [
+      10,
+      44.1261
+    ],
+    [
+      10,
+      42.4336
+    ],
+    [
+      10,
+      42.7668
+    ],
+    [
+      10,
+      42.7413
+    ],
+    [
+      10,
+      42.4633
+    ],
+    [
+      10,
+      43.2608
+    ],
+    [
+      10,
+      46.7272
+    ],
+    [
+      10,
+      43.4022
+    ],
+    [
+      10,
+      47.0273
+    ],
+    [
+      10,
+      46.4015
+    ],
+    [
+      10,
+      43.8147
+    ],
+    [
+      10,
+      47.8539
+    ],
+    [
+      10,
+      48.511
+    ],
+    [
+      10,
+      47.0067
+    ],
+    [
+      10,
+      50.2456
+    ],
+    [
+      10,
+      48.978
+    ],
+    [
+      10,
+      47.4476
+    ],
+    [
+      10,
+      49.1438
+    ],
+    [
+      10,
+      50.3409
+    ],
+    [
+      10,
+      48.0963
+    ],
+    [
+      10,
+      51.9559
+    ],
+    [
+      10,
+      49.3015
+    ],
+    [
+      10,
+      50.1892
+    ],
+    [
+      10,
+      51.5716
+    ],
+    [
+      10,
+      52.5516
+    ],
+    [
+      10,
+      53.6154
+    ],
+    [
+      10,
+      49.5431
+    ],
+    [
+      10,
+      49.5833
+    ],
+    [
+      10,
+      54.5239
+    ],
+    [
+      10,
+      47.9825
+    ],
+    [
+      10,
+      48.3972
+    ],
+    [
+      10,
+      51.9566
+    ],
+    [
+      10,
+      44.8605
+    ],
+    [
+      10,
+      48.9444
+    ],
+    [
+      10,
+      52.1744
+    ],
+    [
+      10,
+      47.6636
+    ],
+    [
+      10,
+      50.4308
+    ],
+    [
+      10,
+      48.3328
+    ],
+    [
+      10,
+      45.3817
+    ],
+    [
+      10,
+      47.3288
+    ],
+    [
+      10,
+      48.0871
+    ],
+    [
+      10,
+      48.337
+    ],
+    [
+      10,
+      46.0393
+    ],
+    [
+      10,
+      45.0098
+    ],
+    [
+      10,
+      44.6271
+    ],
+    [
+      10,
+      46.9197
+    ],
+    [
+      10,
+      48.5966
+    ]
+  ]
+}

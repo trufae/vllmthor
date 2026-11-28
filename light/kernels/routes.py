@@ -38,10 +38,10 @@ def _small_routes(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
     tl.store(Rows + dest, value, (lane < B) & (dest < CAPACITY))
 
 
-def align(topk_ids, block_size, num_experts, ignore_invalid_experts=False):
+def align(topk_ids, block_size, num_experts, ignore_invalid_experts=False, *, max_routes=64):
     from vllm.models.inkling2.nvidia.ops.thor_alignment import moe_align_block_size
     n = topk_ids.numel()
-    if not (ignore_invalid_experts and 0 < n <= 64 and 0 < block_size <= 128 and 0 < num_experts <= 2048):
+    if not (ignore_invalid_experts and 0 < n <= max_routes and 0 < block_size <= 128 and 0 < num_experts <= 2048):
         return moe_align_block_size(topk_ids, block_size, num_experts, ignore_invalid_experts)
     capacity = min(n * block_size, n + num_experts * (block_size - 1))
     blocks = triton.cdiv(capacity, block_size)
