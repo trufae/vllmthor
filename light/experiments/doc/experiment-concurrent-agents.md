@@ -1,10 +1,10 @@
 # Serving one, two and four Pocket Mai sessions
 
-The default service serializes GPU work and starts vLLM with a single sequence. The draft vocabulary, fitted draft buffers and several request counters are mutable. Running more clients against this server measures queueing. Testing batched inference also requires isolating state and dispatching overlapping requests to the scheduler. [Service lock](../../service.py) · [Engine and stream state](../../target.py) · [Draft buffers](../../draft.py)
+The original service serialized GPU work and started vLLM with a single sequence. The draft vocabulary, fitted draft buffers and several request counters are mutable in that mode. Batching uses request-local state and dispatches overlapping requests to the scheduler. [Service lock](../../service.py) · [Engine and stream state](../../target.py) · [Draft buffers](../../draft.py)
 
 Start with an isolated native path. Send unique prompts, repository revisions, tool results and filenames to concurrent sessions. Check cancellation and reissue during another request. Compare each answer, tool call and counter with its own session and verify the on-disk diff using independent regressions. Turn on per-request draft/copy state only after the native isolation check passes.
 
-Benchmark one, two and four real Pocket Mai processes in separate workspaces. Interleave a short edit with a long read. Compare the serial server under the same arrival schedule with actual batching. Record aggregate solved tasks/hour, per-client median and p95 latency with sample counts, time to first token, peak memory, cross-session claims and independently passing patches. The full-vocabulary, masked-shortlist and indexed-shortlist candidates are implemented. The initial capacity-two run is recorded below. The larger paired matrix is pending.
+Benchmark one, two and four real Pocket Mai processes in separate workspaces. Interleave a short edit with a long read. Compare the serial server under the same arrival schedule with actual batching. Record aggregate solved tasks/hour, per-client median and p95 latency with sample counts, time to first token, peak memory, cross-session claims and independently passing patches. The full-vocabulary, masked-shortlist and indexed-shortlist candidates are implemented. The larger matrix across arrival rates, queue delays and heads is pending.
 
 ## Implemented comparison
 
@@ -42,3 +42,31 @@ The comparison used the same full greedy vocabulary and the same two Pocket Mai 
 With two arrivals, batching finished 18.4% to 33.0% sooner than the serial runs. It also generated 179 to 306 fewer tokens. The observed speedup combines scheduling and different completion lengths. The two serial controls produced a higher aggregate token rate. A fresh capacity-two repeat with two, one and two arrivals and the larger patch workload will test how much of the latency result replicates. [Batched run](../results/batch-smoke-full-clients2.json) · [First serial pair](../results/batch-smoke-serial-clients2.json) · [Sequential arrivals](../results/batch-smoke-serial-clients1.json) · [Second serial pair](../results/batch-smoke-serial-clients2-repeat.json) · [Executable sdb oracle](../results/claim-sdb-negative-oracle.json)
 
 Use the same `--workspace-root` for the remaining serial and batched controls. Each task and repetition gets its own checkout path, reused across arrival rates and kernel configurations. The earlier two-question pilots used different paths. [Client driver](../pmai_batch_benchmark.py)
+
+## Four-request default on Thor
+
+Run the serial server and then the default server, one at a time. Both use the `c9d0283` Inkling 2 Mini snapshot, a 262,144-token context, seven greedy DSpark proposals, a 32,768-token draft vocabulary, and checked source copying for chat. The default server uses one indexed INT8 shortlist per request. Pocket Mai 1.16.4 runs the same two acr edits and the two factual questions about radare2 sorting and sdb array access from the same workspace paths. The respective case revisions are in each report. The serial server was already warm, and the default server ran the HTTP isolation check before the timed trial.
+
+```sh
+# On the serial server started with ./light/run-inkling-light.sh --batch-sessions 0
+python3 light/experiments/pmai_batch_benchmark.py /tmp/batch-serial.json --clients 4 --workspace-root /tmp/light-batch-workspaces
+
+# On the server started with ./light/run-inkling-light.sh
+python3 light/experiments/check_batch_sessions.py /tmp/batch-isolation.json
+python3 light/experiments/pmai_batch_benchmark.py /tmp/batch-default.json --clients 4 --workspace-root /tmp/light-batch-workspaces
+```
+
+| Server with four arriving clients | Wall time | Provider output tokens | Aggregate tok/s | Tasks passed |
+| --- | ---: | ---: | ---: | ---: |
+| Serial | 161.38 s | 9,427 | 58.41 | 2/4 |
+| Four concurrent requests | 196.92 s | 11,370 | 57.74 | 2/4 |
+
+Both runs completed all four tasks. The clone-depth edit passed public and hidden tests on the first attempt in each run, and both sorting answers were exact. Both runs gave `0` for the sdb numeric accessor where the oracle gave `11`. The checkout-reuse fix failed in both modes after test feedback. That case used 8,184 output tokens in 161.36 s on the serial run and 9,910 tokens in 196.84 s on the four-request run. The timing includes fixture setup, model and tool calls, and grading. [Serial run](../results/batch-default-four-serial.json) · [Four-request run](../results/batch-default-four-rows.json)
+
+The worker returned tokens for all four sessions in 17 steps, with 152 two-session steps and 61 three-session steps. Median time from backend submission to first tokens was 0.54 s over 24 calls. The isolation check got all eight identifiers exactly, with unique reply IDs, zero foreign identifiers, and one backend abort on disconnect. Four is the default for checked serving. The single matched trial demonstrated overlap and tied on grades. Its total elapsed time rose by 35.53 s, mostly on the checkout-reuse case after the other requests had finished. [HTTP isolation check](../results/batch-default-four-isolation.json)
+
+In a separate Pocket Mai run, the default server verified 1,558 of 1,563 proposed source-copy tokens. The returned TOML matched all 84 expected sections and the requested edit byte for byte. The strict reply grade failed because Pocket Mai added a false truncation note. [Source-copy check](../results/batch-default-four-source-copy.json)
+
+```sh
+python3 light/experiments/pmai_benchmark.py /tmp/batch-source-copy.json --task edit-config --edit-sections 84 --max-tokens 4096 --single-read --single-agent --serial-tools --log-container inkling-light --repeats 1
+```

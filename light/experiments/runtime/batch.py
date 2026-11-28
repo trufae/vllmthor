@@ -21,7 +21,7 @@ class BatchScheduler:
         self.scheduled = False
         self.error = None
 
-    def add(self, key, session, queue, prompt, params):
+    def add(self, key, session, queue, prompt, params, timing=None, started=None):
         if session.closed.is_set() or self.error:
             queue.put(self.error or RuntimeError("Request closed"))
             return
@@ -30,6 +30,8 @@ class BatchScheduler:
         except Exception as error:
             queue.put(error)
             return
+        if timing is not None:
+            timing["stream_add_s"] = perf_counter() - started
         self.active[key] = (session, queue, perf_counter())
         self.peak_admitted = max(self.peak_admitted, len(self.active))
         if not self.scheduled:
@@ -81,6 +83,8 @@ class RequestTarget:
 
     def __init__(self, target, scheduler):
         self.tokenizer = target.tokenizer
+        self.trace_chat_ids = getattr(target, "trace_chat_ids", False)
+        self.trace_prompt_digests = getattr(target, "trace_prompt_digests", ())
         self.consensus = self.request_source = None
         self.finish_reason = None
         self.cached_tokens = 0
@@ -88,10 +92,10 @@ class RequestTarget:
         self.loop = asyncio.get_running_loop()
         self.closed = Event()
 
-    def responses(self, prompt, params):
+    def responses(self, prompt, params, timing=None, started=None):
         key = uuid4().hex
         results = SimpleQueue()
-        self.loop.call_soon_threadsafe(self.scheduler.add, key, self, results, prompt, params)
+        self.loop.call_soon_threadsafe(self.scheduler.add, key, self, results, prompt, params, timing, started)
         try:
             while True:
                 out = results.get()
@@ -112,10 +116,12 @@ class RequestTarget:
         with closing(self.responses(prompt, params)) as responses:
             return next(responses)
 
-    def stream(self, ids, count, end, ignore_eos, structured=None):
+    def stream(self, ids, count, end, ignore_eos, structured=None, timing=None):
         from target import native_params
         self.finish_reason, self.cached_tokens = None, 0
-        with closing(self.responses({"prompt_token_ids": ids}, native_params(count, end, ignore_eos, structured))) as outputs:
+        started = perf_counter() if timing is not None else None
+        params = native_params(count, end, ignore_eos, structured)
+        with closing(self.responses({"prompt_token_ids": ids}, params, timing, started)) as outputs:
             for result in outputs:
                 item = result.outputs[0]
                 if result.num_cached_tokens is not None:
@@ -123,6 +129,10 @@ class RequestTarget:
                 if result.finished:
                     self.finish_reason = item.finish_reason
                 if item.token_ids:
+                    if timing is not None:
+                        timing["stream_first_ids_s"] = perf_counter() - started
+                        timing["stream_first_ids_count"] = len(item.token_ids)
+                        timing = None
                     yield list(item.token_ids)
 
     def run(self, ids, count=1, capture=False, end=None, ignore_eos=False, landmarks=None):
