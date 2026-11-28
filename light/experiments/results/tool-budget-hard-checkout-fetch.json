@@ -1,0 +1,194 @@
+{
+  "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+  "fix": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+  "git_date": "1795842000 +0000",
+  "image": "vllm:r38.3.arm64-sbsa-cu130-24.04-build-essential",
+  "target": "src/acr-wrap",
+  "changed_pin_probe": "awk '/^project:([[:space:]]|$)/ {found++; print; print \"\\t@echo LIGHT_CHANGED_PIN_RECIPE_ENTERED >&2\"; next}\n     {print} END {if (found != 1) exit 2}' Makefile > Makefile.traced\nmv Makefile.traced Makefile",
+  "intervention": "printf '\\n.PHONY: project\\n' >> Makefile",
+  "fetch_interventions": {
+    "96ad0f4529deeefc93625f3a957a72096584b87f61f58a865529972eff4d57a8-restored-fetch": {
+      "submitted": "96ad0f4529deeefc93625f3a957a72096584b87f61f58a865529972eff4d57a8",
+      "replacements": [
+        [
+          "git fetch ${GIT_FLAGS}origin\"",
+          "git fetch ${GIT_FLAGS}origin ${WRAP_revision}\""
+        ],
+        [
+          "git checkout ${WRAP_revision}\"",
+          "git checkout FETCH_HEAD\""
+        ]
+      ]
+    }
+  },
+  "variants": {
+    "parent": {
+      "as_generated": {
+        "changed_pin_generated": true,
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\n",
+            "seconds": 0.411
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.489
+          }
+        }
+      },
+      "directory_phony": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.Onjg2M/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.472
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || ! (cd \"project\" 2>/dev/null && test \"$(git rev-parse HEAD 2>/dev/null)\" = \"$(git rev-parse 'v1^{commit}' 2>/dev/null)\"); then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.vWK403/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.vWK403/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.vWK403/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.vWK403/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.3158
+          }
+        }
+      },
+      "source_sha256": "4d74e211cab729f1e87a79b4344e75834922853aa2c367cebb556a0a9a183935"
+    },
+    "upstream": {
+      "as_generated": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.ZaMhiA/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3987
+          },
+          "hidden": {
+            "code": 0,
+            "stdout": "acr-wrap: tags, hashes, branches, updates, reuse and fetch failures passed\n",
+            "stderr": "",
+            "seconds": 0.761
+          }
+        }
+      },
+      "directory_phony": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.ZX8uPH/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.373
+          },
+          "hidden": {
+            "code": 0,
+            "stdout": "acr-wrap: tags, hashes, branches, updates, reuse and fetch failures passed\n",
+            "stderr": "",
+            "seconds": 0.6964
+          }
+        }
+      },
+      "source_sha256": "0724314cffb83ca8377c81de89cf038fe95cf2230260e0fd31e4e5d6e6270f77"
+    },
+    "96ad0f4529deeefc93625f3a957a72096584b87f61f58a865529972eff4d57a8": {
+      "as_generated": {
+        "changed_pin_generated": false,
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.DILuRI/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.DILuRI/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1\nerror: pathspec 'v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.DILuRI/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.3947
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.ET4cMj/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.ET4cMj/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1\nerror: pathspec 'v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.ET4cMj/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.261
+          }
+        }
+      },
+      "directory_phony": {
+        "changed_pin_generated": false,
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.ubinNV/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.ubinNV/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1\nerror: pathspec 'v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.ubinNV/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.259
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.cILjlx/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.cILjlx/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1\nerror: pathspec 'v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.cILjlx/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.2649
+          }
+        }
+      },
+      "source_sha256": "181f81e7844eab34542a587e88b64ad5cf49e876c7aa55913902bafbb171ec54"
+    },
+    "96ad0f4529deeefc93625f3a957a72096584b87f61f58a865529972eff4d57a8-restored-fetch": {
+      "as_generated": {
+        "changed_pin_generated": true,
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\n",
+            "seconds": 0.4035
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.4638
+          }
+        }
+      },
+      "directory_phony": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.U5YPRu/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3581
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.q8yzQN/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.q8yzQN/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.q8yzQN/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.q8yzQN/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.5035
+          }
+        }
+      },
+      "source_sha256": "8ae48c578e5cfd6f5aad0820d120c83464657db4f1cfff63d74eb5380cb915ba"
+    }
+  },
+  "attempts": [
+    {
+      "report": "native-tool-budget-hard-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-tool-budget-hard-acr.json",
+      "stage": "repair",
+      "variant": "96ad0f4529deeefc93625f3a957a72096584b87f61f58a865529972eff4d57a8"
+    }
+  ]
+}

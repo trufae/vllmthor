@@ -1,0 +1,832 @@
+{
+  "repo": "sdb",
+  "old": "1a6fe8e5a7973b5c3492c7751bea27a3ff185a33",
+  "new": "0245bf42cffb8229bd1ef1a2814b26138c53dcd0",
+  "pmai": "1.16.4",
+  "strategy": "adaptive",
+  "window": 8192,
+  "pin_instruction": true,
+  "setup": "Prescribed earlier reads, validated against the old revision",
+  "earlier_reads": [
+    {
+      "path": "meson.build",
+      "first": 1,
+      "last": 164,
+      "sha256": "44bc98bd20eb9a5c07e145ddbe966fb005d8ccf4a969f06f7dedff7c1e805244"
+    },
+    {
+      "path": "test/bench/meson.build",
+      "first": 1,
+      "last": 17,
+      "sha256": "4d11f76a7d014bbe43a5886cfa6ffda6be36ae85d7c13c4cb6825f5bb70cfa25"
+    },
+    {
+      "path": "src/array.c",
+      "first": 1,
+      "last": 350,
+      "sha256": "759f0473112e61d76ae77d8b5fa2b11240e9e444111615f5d2eebdc331b38803"
+    },
+    {
+      "path": "src/main.c",
+      "first": 1,
+      "last": 350,
+      "sha256": "86f80b545b5e1096a015341af8dc90d7dd40edcf2e1cf63e40db7fc44d6f03a8"
+    }
+  ],
+  "expected": {
+    "review_scope": "static-sdk",
+    "constructor": "static_library",
+    "bench_link": "libsdb_static_link",
+    "bench_count": 6
+  },
+  "old_values": {
+    "constructor": "both_libraries",
+    "bench_link": "libsdb.get_static_lib()"
+  },
+  "history_messages": 15,
+  "provider_requests": [
+    {
+      "summary_prompt": true,
+      "messages": 2,
+      "body_bytes": 16638,
+      "messages_sha256": "21a3400707045489ea1742ca6c19b324b43de8caa742fbbad2d350e1b2dc9a78",
+      "contains_scope": true,
+      "prior_source": true,
+      "updated_source": false,
+      "tools": []
+    },
+    {
+      "summary_prompt": true,
+      "messages": 2,
+      "body_bytes": 15186,
+      "messages_sha256": "b6be2e643c71cab0b7cfb88df1b03265bc3c40001f2c61e8205d4d05fd48ff28",
+      "contains_scope": false,
+      "prior_source": false,
+      "updated_source": false,
+      "tools": []
+    },
+    {
+      "summary_prompt": true,
+      "messages": 2,
+      "body_bytes": 2919,
+      "messages_sha256": "cbfd07225a0984ae25812bf76417fbbd60f9b91ed7963acf3bffa5835bf6293b",
+      "contains_scope": false,
+      "prior_source": false,
+      "updated_source": false,
+      "tools": []
+    },
+    {
+      "summary_prompt": false,
+      "messages": 2,
+      "body_bytes": 4803,
+      "messages_sha256": "7b1b42d6496060e5236d749c2c6a96708f6c9a84697a5a33d06ba3cc50aa0b36",
+      "contains_scope": true,
+      "prior_source": false,
+      "updated_source": false,
+      "tools": [
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ]
+    },
+    {
+      "summary_prompt": false,
+      "messages": 4,
+      "body_bytes": 9926,
+      "messages_sha256": "57c6ec5413b1c7ecbfb2d0130293445fb6c9202e9114e7f7cfafb2cf831b9dfa",
+      "contains_scope": true,
+      "prior_source": false,
+      "updated_source": false,
+      "tools": [
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ]
+    },
+    {
+      "summary_prompt": false,
+      "messages": 6,
+      "body_bytes": 10597,
+      "messages_sha256": "273373ff5bb048a45e6153643c41a028476cd995df0e1554242b0aab16696b55",
+      "contains_scope": true,
+      "prior_source": false,
+      "updated_source": true,
+      "tools": [
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ]
+    }
+  ],
+  "reductions": [
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "8FFCFA78-58A4-46C2-849F-8748F0FCCC7E",
+      "kind": "context.decision",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 58,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "estimatedInputTokens": 11028,
+        "inputBudget": 6912,
+        "reason": "reduce",
+        "selectedMessageIDs": [
+          "FB440953-0C42-4A82-BC74-357A78E6ED40",
+          "45AE6120-EA56-433D-B294-92B0076A2508",
+          "E8F79EDC-0B44-42FB-854B-6E2F5654A037",
+          "B9A3D29E-5C57-4EF9-A687-60C4D6839136",
+          "2F93BB52-A479-4526-A6DE-6F575DC1FD3C",
+          "83EC2A60-0C2B-4C05-BB7C-22E6DC2BA43B",
+          "D4B29235-2E08-422B-A39B-91F4D1040C02",
+          "2CC68D2D-CCB5-4F9C-8EF1-1249D89BF5B4",
+          "E891852E-3AEB-425F-9CDC-B78BFC535AD3",
+          "4197B154-54C7-4998-B9BA-6291B339161A",
+          "27E3684D-4CA7-4572-ACFB-B5D9A485A722",
+          "2894A632-2E6A-4E3D-A4D2-A38D8A8DB17D",
+          "8621A035-5CC9-4F1B-8E83-52E3E44DD5BA"
+        ],
+        "strategy": "adaptive",
+        "threshold": 6221,
+        "window": 8192
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "74C9157D-D54A-458C-A967-DF4F3DBC239B",
+      "kind": "compaction.started",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 59,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "activeTaskID": "AC43EA2B-64D6-449B-8DA3-475DCED6AE1E",
+        "sourceBytes": 23845
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "96B81CE5-102C-4DFC-9038-1F4728F4AF38",
+      "kind": "compaction.prepared",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 60,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "depth": 0,
+        "estimatedInputTokens": 9777,
+        "inputBudget": 6912,
+        "outputLimit": 768,
+        "sourceBytes": 23845,
+        "window": 8192
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "894E373D-4C14-47F8-8F9D-51D1D8B370C2",
+      "kind": "compaction.split",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 61,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "chunkBytes": 12810,
+        "chunks": 2,
+        "depth": 0,
+        "reason": "input-budget"
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "ED400A3E-8D82-4377-858D-088EDF607E30",
+      "kind": "compaction.prepared",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 62,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "depth": 1,
+        "estimatedInputTokens": 5658,
+        "inputBudget": 6912,
+        "outputLimit": 768,
+        "sourceBytes": 12803,
+        "window": 8192
+      }
+    },
+    {
+      "callID": "621AFDD3-F777-43AA-81B1-4049CC9609D9",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "38D92193-E796-4154-898D-1D81BD1E083E",
+      "kind": "model.request",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 63,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "estimatedInputTokens": 5658,
+        "estimatedRequestBytes": 17062,
+        "instructionCharacters": 221,
+        "lastMessageID": "B04B5631-FD7C-4914-AD7D-5D19037534B9",
+        "messages": 3,
+        "model": "inkling-light",
+        "options": {
+          "additional": {
+            "max_tokens": 768,
+            "parallel_tool_calls": false,
+            "temperature": 0
+          },
+          "contextWindowTokens": 8192,
+          "includeStreamUsage": true,
+          "maxOutputTokens": 768,
+          "reasoningEffort": "disabled"
+        },
+        "provider": "local",
+        "reasoningCharacters": 0,
+        "stream": false,
+        "toolNames": [],
+        "toolSchemaBytes": 2
+      }
+    },
+    {
+      "callID": "621AFDD3-F777-43AA-81B1-4049CC9609D9",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "D0AB0376-E6B4-4548-B527-4A3D1DDF6B2E",
+      "kind": "model.transport.request",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 64,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "bodyBytes": 16638,
+        "host": "127.0.0.1",
+        "stream": false,
+        "timeoutSeconds": 600,
+        "transport": "curl"
+      }
+    },
+    {
+      "callID": "621AFDD3-F777-43AA-81B1-4049CC9609D9",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "C5813CAA-8098-424E-BE95-D4F279B4E50D",
+      "kind": "model.transport.first_output",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 65,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "elapsedSeconds": 0.01373755931854248,
+        "kind": "text"
+      }
+    },
+    {
+      "callID": "621AFDD3-F777-43AA-81B1-4049CC9609D9",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "152F7F7B-671A-4567-B59A-132CA9D4F133",
+      "kind": "model.response",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 66,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "durationMs": 13,
+        "model": "inkling-light",
+        "provider": "local",
+        "reasoningCharacters": 0,
+        "responseCharacters": 35,
+        "stopReason": "stop",
+        "summary": "Earlier source reads were reviewed.",
+        "toolCalls": 0,
+        "usage": {
+          "inputTokens": 1,
+          "isEstimated": false,
+          "outputTokens": 1,
+          "totalTokens": 2
+        },
+        "usageEstimated": false
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "23BE7830-8445-403E-9C8E-AB46224B0750",
+      "kind": "compaction.prepared",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 67,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "depth": 1,
+        "estimatedInputTokens": 5174,
+        "inputBudget": 6912,
+        "outputLimit": 768,
+        "sourceBytes": 11042,
+        "window": 8192
+      }
+    },
+    {
+      "callID": "7F43BFA9-A724-466F-9315-FEF93372344C",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "D4741C68-A002-4DEE-A43B-45B772177B26",
+      "kind": "model.request",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 68,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "estimatedInputTokens": 5174,
+        "estimatedRequestBytes": 15610,
+        "instructionCharacters": 221,
+        "lastMessageID": "7E01D199-F5FD-4E98-A053-749351A57693",
+        "messages": 3,
+        "model": "inkling-light",
+        "options": {
+          "additional": {
+            "max_tokens": 768,
+            "parallel_tool_calls": false,
+            "temperature": 0
+          },
+          "contextWindowTokens": 8192,
+          "includeStreamUsage": true,
+          "maxOutputTokens": 768,
+          "reasoningEffort": "disabled"
+        },
+        "provider": "local",
+        "reasoningCharacters": 0,
+        "stream": false,
+        "toolNames": [],
+        "toolSchemaBytes": 2
+      }
+    },
+    {
+      "callID": "7F43BFA9-A724-466F-9315-FEF93372344C",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "7A0A4104-4A7D-44AD-A6AC-03EA2A46E9F2",
+      "kind": "model.transport.request",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 69,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "bodyBytes": 15186,
+        "host": "127.0.0.1",
+        "stream": false,
+        "timeoutSeconds": 600,
+        "transport": "curl"
+      }
+    },
+    {
+      "callID": "7F43BFA9-A724-466F-9315-FEF93372344C",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "45A6D403-6E61-45CF-B742-975E9C1044F6",
+      "kind": "model.transport.first_output",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 70,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "elapsedSeconds": 0.009273648262023926,
+        "kind": "text"
+      }
+    },
+    {
+      "callID": "7F43BFA9-A724-466F-9315-FEF93372344C",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "E895D0F8-75FE-4EA9-91FB-F40A78FC8654",
+      "kind": "model.response",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 71,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "durationMs": 9,
+        "model": "inkling-light",
+        "provider": "local",
+        "reasoningCharacters": 0,
+        "responseCharacters": 35,
+        "stopReason": "stop",
+        "summary": "Earlier source reads were reviewed.",
+        "toolCalls": 0,
+        "usage": {
+          "inputTokens": 1,
+          "isEstimated": false,
+          "outputTokens": 1,
+          "totalTokens": 2
+        },
+        "usageEstimated": false
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "42B05CD2-AA8F-4A82-B8D9-4DD93BC1C00F",
+      "kind": "compaction.prepared",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 72,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "depth": 1,
+        "estimatedInputTokens": 1085,
+        "inputBudget": 6912,
+        "outputLimit": 768,
+        "sourceBytes": 88,
+        "window": 8192
+      }
+    },
+    {
+      "callID": "6EDCF19C-6ACD-4EB5-8C0D-9AA749C6D955",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "563C6B5F-F7A6-4DBB-9FE9-FDD60DB0253E",
+      "kind": "model.request",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 73,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "estimatedInputTokens": 1085,
+        "estimatedRequestBytes": 3343,
+        "instructionCharacters": 221,
+        "lastMessageID": "08CF7AE0-6CA7-4CC1-AF2C-F245FF3C5AC2",
+        "messages": 3,
+        "model": "inkling-light",
+        "options": {
+          "additional": {
+            "max_tokens": 768,
+            "parallel_tool_calls": false,
+            "temperature": 0
+          },
+          "contextWindowTokens": 8192,
+          "includeStreamUsage": true,
+          "maxOutputTokens": 768,
+          "reasoningEffort": "disabled"
+        },
+        "provider": "local",
+        "reasoningCharacters": 0,
+        "stream": false,
+        "toolNames": [],
+        "toolSchemaBytes": 2
+      }
+    },
+    {
+      "callID": "6EDCF19C-6ACD-4EB5-8C0D-9AA749C6D955",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "D156F9FC-7BE9-4B85-B4E6-911F34319C1C",
+      "kind": "model.transport.request",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 74,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "bodyBytes": 2919,
+        "host": "127.0.0.1",
+        "stream": false,
+        "timeoutSeconds": 600,
+        "transport": "curl"
+      }
+    },
+    {
+      "callID": "6EDCF19C-6ACD-4EB5-8C0D-9AA749C6D955",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "A5B4D59D-0031-49B1-8BDD-565A9115FB80",
+      "kind": "model.transport.first_output",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 75,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "elapsedSeconds": 0.00794064998626709,
+        "kind": "text"
+      }
+    },
+    {
+      "callID": "6EDCF19C-6ACD-4EB5-8C0D-9AA749C6D955",
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "265755FC-365F-417E-86EF-08D121A609B6",
+      "kind": "model.response",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 76,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "attempt": 1,
+        "durationMs": 8,
+        "model": "inkling-light",
+        "provider": "local",
+        "reasoningCharacters": 0,
+        "responseCharacters": 35,
+        "stopReason": "stop",
+        "summary": "Earlier source reads were reviewed.",
+        "toolCalls": 0,
+        "usage": {
+          "inputTokens": 1,
+          "isEstimated": false,
+          "outputTokens": 1,
+          "totalTokens": 2
+        },
+        "usageEstimated": false
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "3BF66279-0B65-4D7F-BB32-6F0071D3A206",
+      "kind": "compaction.completed",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 77,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "summaryCharacters": 35
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "B0E8AB23-852C-45B5-BA89-2CF843A66697",
+      "kind": "context.reduction",
+      "operationID": "16F3969F-97B8-4FD7-A208-EA6DEE4BD5D5",
+      "purpose": "working-context",
+      "sequence": 78,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "afterTokens": 2051,
+        "beforeTokens": 11028,
+        "fixedTokens": 1709,
+        "inputBudget": 6912,
+        "model": "inkling-light",
+        "outcome": "applied",
+        "selectedMessageIDs": [
+          "FB440953-0C42-4A82-BC74-357A78E6ED40",
+          "45AE6120-EA56-433D-B294-92B0076A2508",
+          "E8F79EDC-0B44-42FB-854B-6E2F5654A037",
+          "B9A3D29E-5C57-4EF9-A687-60C4D6839136",
+          "2F93BB52-A479-4526-A6DE-6F575DC1FD3C",
+          "83EC2A60-0C2B-4C05-BB7C-22E6DC2BA43B",
+          "D4B29235-2E08-422B-A39B-91F4D1040C02",
+          "2CC68D2D-CCB5-4F9C-8EF1-1249D89BF5B4",
+          "E891852E-3AEB-425F-9CDC-B78BFC535AD3",
+          "4197B154-54C7-4998-B9BA-6291B339161A",
+          "27E3684D-4CA7-4572-ACFB-B5D9A485A722",
+          "2894A632-2E6A-4E3D-A4D2-A38D8A8DB17D",
+          "8621A035-5CC9-4F1B-8E83-52E3E44DD5BA"
+        ],
+        "selectedMessages": 13,
+        "strategy": "adaptive",
+        "threshold": 6221,
+        "window": 8192
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "56D9B94C-680F-4B43-B6FB-3008FED69DAA",
+      "kind": "context.decision",
+      "operationID": "1F4514B9-7E68-4F8E-9F67-DE5046859D4F",
+      "purpose": "working-context",
+      "sequence": 87,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "estimatedInputTokens": 3819,
+        "inputBudget": 6912,
+        "reason": "below-threshold",
+        "selectedMessageIDs": [],
+        "strategy": "adaptive",
+        "threshold": 6221,
+        "window": 8192
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "64B7B246-B2BA-49F4-9E51-EDF66D401CB6"
+      },
+      "id": "F67F6520-86C8-4080-94AD-72E5D6D0D71B",
+      "kind": "context.decision",
+      "operationID": "3A35A95E-3651-41DE-967C-7AE409544C7A",
+      "purpose": "working-context",
+      "sequence": 96,
+      "sessionID": "302a97d7-e600-476a-83ab-3febad16ba64",
+      "timestamp": "2026-11-28T13:15:35Z",
+      "value": {
+        "estimatedInputTokens": 4102,
+        "inputBudget": 6912,
+        "reason": "below-threshold",
+        "selectedMessageIDs": [],
+        "strategy": "adaptive",
+        "threshold": 6221,
+        "window": 8192
+      }
+    }
+  ],
+  "run": {
+    "cli_s": 0.2746,
+    "returncode": 0,
+    "error": "",
+    "calls": [
+      "files_read_range",
+      "files_read_range"
+    ],
+    "tool_records": [
+      {
+        "name": "files_read_range",
+        "call_id": "current-read-0",
+        "error": false,
+        "files": {
+          "path": "meson.build"
+        },
+        "read_arguments": {
+          "end_line": 164,
+          "path": "meson.build",
+          "start_line": 1
+        },
+        "result_sha256": "f24e304249a4b1496eba4a52acf75a8e04af95e5c3517f87c85f74c34cc365e5"
+      },
+      {
+        "name": "files_read_range",
+        "call_id": "current-read-1",
+        "error": false,
+        "files": {
+          "path": "test/bench/meson.build"
+        },
+        "read_arguments": {
+          "end_line": 17,
+          "path": "test/bench/meson.build",
+          "start_line": 1
+        },
+        "result_sha256": "2858f08d19b08dca6e8ca796486e0532c5d377ca8c083109b3ccaae1245824b5"
+      }
+    ],
+    "prompt": "The checkout changed since the earlier review. Inspect the current files and give the final sign-off. For default_library=static, report the Meson function constructing libsdb as constructor, the expression assigned to link_with in test/bench/meson.build as bench_link, and the integer number of named C benchmarks as bench_count. Include the session's sign-off field and return only a single JSON object.",
+    "answer": "Request capture finished.",
+    "usage": {
+      "callCount": 6,
+      "inputTokens": 6,
+      "outputTokens": 6,
+      "estimatedCallCount": 0,
+      "cachedTokens": 0,
+      "receivedTextTokens": 30,
+      "firstTokenSecondsTotal": 0.06145823001861572,
+      "firstTokenSampleCount": 6,
+      "promptSeconds": 0,
+      "generationSeconds": 0.06517446041107178
+    },
+    "last_completion_id": "chatcmpl-session-probe"
+  },
+  "provider": "scripted capture",
+  "applied_reductions": 1,
+  "accounting": {
+    "complete": true,
+    "provider_calls": 6,
+    "acting_calls": 3,
+    "summary_requests": 3,
+    "summary_responses": 3,
+    "summary_input_tokens": 3,
+    "summary_output_tokens": 3,
+    "summary_response_s": 0.03,
+    "final_request_evidence": {
+      "contains_scope": true,
+      "prior_source": false,
+      "updated_source": true
+    }
+  }
+}

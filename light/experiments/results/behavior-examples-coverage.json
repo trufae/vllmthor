@@ -1,0 +1,2633 @@
+{
+  "behavior-examples-open.json": {
+    "cases": 4,
+    "totals": {
+      "matched": 4,
+      "references": 9,
+      "complete": 3,
+      "characters": 2665,
+      "covered": 1825
+    },
+    "runs": [
+      {
+        "case": "sdb-stack",
+        "request": "chatcmpl-e9286f60bb6d411ab2a23dbbbef11c2b",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "push_impl",
+            "pop_impl",
+            "empty_result",
+            "empty_cas"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.07909,
+          "mode": "symbols",
+          "original_tokens": 18185,
+          "retained_tokens": 3961,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12280,
+              "end": 12486
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 13464,
+              "end": 13692
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 13747,
+              "end": 13930
+            },
+            {
+              "source": "message-7",
+              "start": 514,
+              "end": 893
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 15886,
+              "end": 15966
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 16055,
+              "end": 16119
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 16305,
+              "end": 16372
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12236,
+              "end": 12276
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12644,
+              "end": 12684
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 131,
+              "end": 169
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 170,
+              "end": 208
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 209,
+              "end": 247
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 337,
+              "end": 374
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 442,
+              "end": 479
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 547,
+              "end": 584
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 652,
+              "end": 689
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 867,
+              "end": 1730
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 14002,
+              "end": 14864
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 11340,
+              "end": 12236
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 8711,
+              "end": 9584
+            },
+            {
+              "source": "message-3",
+              "start": 0,
+              "end": 108
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "src/array.c",
+            "first_line": 5,
+            "last_line": 9,
+            "characters": 134,
+            "covered": 0,
+            "complete": false
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 537,
+            "last_line": 543,
+            "characters": 206,
+            "covered": 206,
+            "complete": true
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 580,
+            "last_line": 602,
+            "characters": 464,
+            "covered": 409,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "sdb-negative",
+        "request": "chatcmpl-67dcabb1e0184e7ea5883329574db9b9",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "string_value",
+            "string_normalizes",
+            "number_normalizes"
+          ],
+          "wrong": {
+            "number_value": {
+              "observed": 33,
+              "expected": 11
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.07314,
+          "mode": "symbols",
+          "original_tokens": 33808,
+          "retained_tokens": 4030,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 1184,
+              "end": 1466
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 1516,
+              "end": 1810
+            },
+            {
+              "source": "message-5",
+              "start": 1469,
+              "end": 1799
+            },
+            {
+              "source": "message-5",
+              "start": 1873,
+              "end": 2215
+            },
+            {
+              "source": "message-7",
+              "start": 90,
+              "end": 420
+            },
+            {
+              "source": "message-7",
+              "start": 494,
+              "end": 836
+            },
+            {
+              "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+              "start": 13951,
+              "end": 14024
+            },
+            {
+              "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+              "start": 14025,
+              "end": 14101
+            },
+            {
+              "source": "message-5",
+              "start": 0,
+              "end": 895
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 0,
+              "end": 873
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 0,
+              "end": 858
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "include/sdb/sdb.h",
+            "first_line": 81,
+            "last_line": 84,
+            "characters": 63,
+            "covered": 0,
+            "complete": false
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 65,
+            "last_line": 104,
+            "characters": 797,
+            "covered": 576,
+            "complete": false
+          },
+          {
+            "path": "src/util.c",
+            "first_line": 167,
+            "last_line": 175,
+            "characters": 153,
+            "covered": 0,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "r2-sort",
+        "request": "chatcmpl-aa43c794ac284f6fa19a7f479a653951",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "at_24",
+            "at_25",
+            "cutoff",
+            "merge_at_cutoff"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.06024,
+          "mode": "symbols",
+          "original_tokens": 18423,
+          "retained_tokens": 3948,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-5"
+          ],
+          "selected": [
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 14452,
+              "end": 14719
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 2779,
+              "end": 2866
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 12288,
+              "end": 13165
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 11410,
+              "end": 12288
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 13165,
+              "end": 14039
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 0,
+              "end": 891
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 15786,
+              "end": 15818
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 5265,
+              "end": 5443
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 5,
+            "last_line": 9,
+            "characters": 97,
+            "covered": 97,
+            "complete": true
+          },
+          {
+            "path": "libr/util/list.c",
+            "first_line": 715,
+            "last_line": 722,
+            "characters": 267,
+            "covered": 267,
+            "complete": true
+          }
+        ]
+      },
+      {
+        "case": "r2-move",
+        "request": "chatcmpl-a52fb9f3e59448398755145f9af37e70",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "head",
+            "tail",
+            "sorted",
+            "length"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.06925,
+          "mode": "symbols",
+          "original_tokens": 18380,
+          "retained_tokens": 4034,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-7"
+          ],
+          "selected": [
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 6569,
+              "end": 6839
+            },
+            {
+              "source": "message-5",
+              "start": 0,
+              "end": 83
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+              "start": 3973,
+              "end": 4033
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 7016,
+              "end": 7909
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 1770,
+              "end": 2652
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+              "start": 2639,
+              "end": 3478
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 338,
+            "last_line": 356,
+            "characters": 484,
+            "covered": 270,
+            "complete": false
+          }
+        ]
+      }
+    ]
+  },
+  "behavior-examples-file.json": {
+    "cases": 4,
+    "totals": {
+      "matched": 4,
+      "references": 9,
+      "complete": 4,
+      "characters": 2665,
+      "covered": 1978
+    },
+    "runs": [
+      {
+        "case": "sdb-stack",
+        "request": "chatcmpl-38e7269cf43441b0b6dfc46e252a1185",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [],
+          "wrong": {
+            "push_impl": {
+              "observed": "sdb_array_append",
+              "expected": "sdb_array_prepend"
+            },
+            "pop_impl": {
+              "observed": "sdb_array_pop_tail",
+              "expected": "sdb_array_pop_head"
+            },
+            "empty_result": {
+              "observed": 18446744073709551615,
+              "expected": "UT64_MAX"
+            },
+            "empty_cas": {
+              "observed": 4294967295,
+              "expected": "UT32_MAX"
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.0712,
+          "mode": "symbols",
+          "original_tokens": 18988,
+          "retained_tokens": 3988,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12280,
+              "end": 12486
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 13464,
+              "end": 13692
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 13747,
+              "end": 13930
+            },
+            {
+              "source": "message-7",
+              "start": 0,
+              "end": 85
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 15886,
+              "end": 15966
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 16055,
+              "end": 16119
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 16305,
+              "end": 16372
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12236,
+              "end": 12276
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12644,
+              "end": 12684
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 131,
+              "end": 169
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 170,
+              "end": 208
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 209,
+              "end": 247
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 337,
+              "end": 374
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 442,
+              "end": 479
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 547,
+              "end": 584
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 652,
+              "end": 689
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 14002,
+              "end": 14864
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 6965,
+              "end": 7819
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "src/array.c",
+            "first_line": 5,
+            "last_line": 9,
+            "characters": 134,
+            "covered": 0,
+            "complete": false
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 537,
+            "last_line": 543,
+            "characters": 206,
+            "covered": 206,
+            "complete": true
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 580,
+            "last_line": 602,
+            "characters": 464,
+            "covered": 409,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "sdb-negative",
+        "request": "chatcmpl-baafee1a3d184d4bafd7c91a276d2f3c",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "string_value",
+            "string_normalizes",
+            "number_normalizes"
+          ],
+          "wrong": {
+            "number_value": {
+              "observed": 33,
+              "expected": 11
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.07975,
+          "mode": "symbols",
+          "original_tokens": 33164,
+          "retained_tokens": 4029,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 1184,
+              "end": 1466
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 1516,
+              "end": 1810
+            },
+            {
+              "source": "message-5",
+              "start": 1469,
+              "end": 1799
+            },
+            {
+              "source": "message-5",
+              "start": 1873,
+              "end": 2215
+            },
+            {
+              "source": "message-7",
+              "start": 90,
+              "end": 420
+            },
+            {
+              "source": "message-7",
+              "start": 494,
+              "end": 836
+            },
+            {
+              "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+              "start": 13951,
+              "end": 14024
+            },
+            {
+              "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+              "start": 14025,
+              "end": 14101
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 0,
+              "end": 858
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 1745,
+              "end": 2634
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 2634,
+              "end": 3526
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 3526,
+              "end": 4416
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "include/sdb/sdb.h",
+            "first_line": 81,
+            "last_line": 84,
+            "characters": 63,
+            "covered": 0,
+            "complete": false
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 65,
+            "last_line": 104,
+            "characters": 797,
+            "covered": 576,
+            "complete": false
+          },
+          {
+            "path": "src/util.c",
+            "first_line": 167,
+            "last_line": 175,
+            "characters": 153,
+            "covered": 153,
+            "complete": true
+          }
+        ]
+      },
+      {
+        "case": "r2-sort",
+        "request": "chatcmpl-778902bba7f64f7a9fea081e0b63f726",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "at_24",
+            "at_25",
+            "cutoff",
+            "merge_at_cutoff"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.06324,
+          "mode": "symbols",
+          "original_tokens": 19091,
+          "retained_tokens": 4037,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-7"
+          ],
+          "selected": [
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 14452,
+              "end": 14719
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 2779,
+              "end": 2866
+            },
+            {
+              "source": "message-3",
+              "start": 94,
+              "end": 168
+            },
+            {
+              "source": "message-3",
+              "start": 169,
+              "end": 239
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "message-5",
+              "start": 0,
+              "end": 48
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 0,
+              "end": 891
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 10543,
+              "end": 11410
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 12288,
+              "end": 13165
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 2652,
+              "end": 3516
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 5,
+            "last_line": 9,
+            "characters": 97,
+            "covered": 97,
+            "complete": true
+          },
+          {
+            "path": "libr/util/list.c",
+            "first_line": 715,
+            "last_line": 722,
+            "characters": 267,
+            "covered": 267,
+            "complete": true
+          }
+        ]
+      },
+      {
+        "case": "r2-move",
+        "request": "chatcmpl-aac2d8bb603848848458ef0fe98485dd",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "head",
+            "tail",
+            "sorted",
+            "length"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.07799,
+          "mode": "symbols",
+          "original_tokens": 18380,
+          "retained_tokens": 4034,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-7"
+          ],
+          "selected": [
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 6569,
+              "end": 6839
+            },
+            {
+              "source": "message-5",
+              "start": 0,
+              "end": 83
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+              "start": 3973,
+              "end": 4033
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 7016,
+              "end": 7909
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 1770,
+              "end": 2652
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+              "start": 2639,
+              "end": 3478
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 338,
+            "last_line": 356,
+            "characters": 484,
+            "covered": 270,
+            "complete": false
+          }
+        ]
+      }
+    ]
+  },
+  "behavior-examples-inline.json": {
+    "cases": 4,
+    "totals": {
+      "matched": 4,
+      "references": 9,
+      "complete": 3,
+      "characters": 2665,
+      "covered": 1825
+    },
+    "runs": [
+      {
+        "case": "sdb-stack",
+        "request": "chatcmpl-a0f0849997134a9abb4924cdc21a27a9",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "push_impl",
+            "pop_impl",
+            "empty_result",
+            "empty_cas"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.08075,
+          "mode": "symbols",
+          "original_tokens": 17885,
+          "retained_tokens": 3981,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12280,
+              "end": 12486
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 13464,
+              "end": 13692
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 13747,
+              "end": 13930
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 15886,
+              "end": 15966
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 16055,
+              "end": 16119
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 16305,
+              "end": 16372
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12236,
+              "end": 12276
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12644,
+              "end": 12684
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 131,
+              "end": 169
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 170,
+              "end": 208
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 209,
+              "end": 247
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 337,
+              "end": 374
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 442,
+              "end": 479
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 547,
+              "end": 584
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 652,
+              "end": 689
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 867,
+              "end": 1730
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 11340,
+              "end": 12236
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 14002,
+              "end": 14864
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 8711,
+              "end": 9584
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 1730,
+              "end": 1788
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 15752,
+              "end": 15979
+            },
+            {
+              "source": "message-5",
+              "start": 0,
+              "end": 51
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "src/array.c",
+            "first_line": 5,
+            "last_line": 9,
+            "characters": 134,
+            "covered": 0,
+            "complete": false
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 537,
+            "last_line": 543,
+            "characters": 206,
+            "covered": 206,
+            "complete": true
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 580,
+            "last_line": 602,
+            "characters": 464,
+            "covered": 409,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "sdb-negative",
+        "request": "chatcmpl-6bc833611e5a4985bfc614a6c77b6729",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "string_value",
+            "number_value",
+            "string_normalizes",
+            "number_normalizes"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.09347,
+          "mode": "symbols",
+          "original_tokens": 27242,
+          "retained_tokens": 4017,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-7"
+          ],
+          "selected": [
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 1184,
+              "end": 1466
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 1516,
+              "end": 1810
+            },
+            {
+              "source": "message-5",
+              "start": 1469,
+              "end": 1799
+            },
+            {
+              "source": "message-5",
+              "start": 1873,
+              "end": 2215
+            },
+            {
+              "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+              "start": 13951,
+              "end": 14024
+            },
+            {
+              "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+              "start": 14025,
+              "end": 14101
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 0,
+              "end": 858
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "include/sdb/sdb.h",
+            "first_line": 81,
+            "last_line": 84,
+            "characters": 63,
+            "covered": 0,
+            "complete": false
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 65,
+            "last_line": 104,
+            "characters": 797,
+            "covered": 576,
+            "complete": false
+          },
+          {
+            "path": "src/util.c",
+            "first_line": 167,
+            "last_line": 175,
+            "characters": 153,
+            "covered": 0,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "r2-sort",
+        "request": "chatcmpl-8f3e65a56b5a4a0791e1e8391b25b28b",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "at_24",
+            "at_25",
+            "cutoff",
+            "merge_at_cutoff"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.05667,
+          "mode": "symbols",
+          "original_tokens": 17640,
+          "retained_tokens": 4025,
+          "pinned": [
+            "message-0",
+            "message-1"
+          ],
+          "selected": [
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 12919,
+              "end": 13284
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 13732,
+              "end": 14141
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 14452,
+              "end": 14719
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 2779,
+              "end": 2866
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 2931,
+              "end": 3024
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 3093,
+              "end": 3190
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 11410,
+              "end": 12288
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 0,
+              "end": 891
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 2652,
+              "end": 3516
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 15786,
+              "end": 15818
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 5265,
+              "end": 5443
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 5,
+            "last_line": 9,
+            "characters": 97,
+            "covered": 97,
+            "complete": true
+          },
+          {
+            "path": "libr/util/list.c",
+            "first_line": 715,
+            "last_line": 722,
+            "characters": 267,
+            "covered": 267,
+            "complete": true
+          }
+        ]
+      },
+      {
+        "case": "r2-move",
+        "request": "chatcmpl-9954f03383a740e886255ac2b19de913",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "head",
+            "tail",
+            "sorted",
+            "length"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.07587,
+          "mode": "symbols",
+          "original_tokens": 19147,
+          "retained_tokens": 4050,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-7"
+          ],
+          "selected": [
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 6569,
+              "end": 6839
+            },
+            {
+              "source": "message-5",
+              "start": 0,
+              "end": 83
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+              "start": 3973,
+              "end": 4033
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 7016,
+              "end": 7909
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 1770,
+              "end": 2652
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 15786,
+              "end": 15818
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+              "start": 5265,
+              "end": 5443
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 13054,
+              "end": 13256
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 338,
+            "last_line": 356,
+            "characters": 484,
+            "covered": 270,
+            "complete": false
+          }
+        ]
+      }
+    ]
+  },
+  "behavior-examples-close.json": {
+    "cases": 4,
+    "totals": {
+      "matched": 4,
+      "references": 9,
+      "complete": 3,
+      "characters": 2665,
+      "covered": 1926
+    },
+    "runs": [
+      {
+        "case": "sdb-stack",
+        "request": "chatcmpl-2c9348c2314d4224a4281e67e249ce26",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [],
+          "wrong": {
+            "push_impl": {
+              "observed": "sdb_array_append",
+              "expected": "sdb_array_prepend"
+            },
+            "pop_impl": {
+              "observed": "sdb_array_pop_tail",
+              "expected": "sdb_array_pop_head"
+            },
+            "empty_result": {
+              "observed": 18446744073709551615,
+              "expected": "UT64_MAX"
+            },
+            "empty_cas": {
+              "observed": 4294967295,
+              "expected": "UT32_MAX"
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.0627,
+          "mode": "symbols",
+          "original_tokens": 18988,
+          "retained_tokens": 3988,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12280,
+              "end": 12486
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 13464,
+              "end": 13692
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 13747,
+              "end": 13930
+            },
+            {
+              "source": "message-7",
+              "start": 0,
+              "end": 85
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 15886,
+              "end": 15966
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 16055,
+              "end": 16119
+            },
+            {
+              "source": "sdb-stack@a74d2da56/include/sdb/sdb.h",
+              "start": 16305,
+              "end": 16372
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12236,
+              "end": 12276
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 12644,
+              "end": 12684
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 131,
+              "end": 169
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 170,
+              "end": 208
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 209,
+              "end": 247
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 337,
+              "end": 374
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 442,
+              "end": 479
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 547,
+              "end": 584
+            },
+            {
+              "source": "sdb-stack@a74d2da56/test/unit/test_array.c",
+              "start": 652,
+              "end": 689
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 14002,
+              "end": 14864
+            },
+            {
+              "source": "sdb-stack@a74d2da56/src/array.c",
+              "start": 6965,
+              "end": 7819
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "src/array.c",
+            "first_line": 5,
+            "last_line": 9,
+            "characters": 134,
+            "covered": 0,
+            "complete": false
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 537,
+            "last_line": 543,
+            "characters": 206,
+            "covered": 206,
+            "complete": true
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 580,
+            "last_line": 602,
+            "characters": 464,
+            "covered": 409,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "sdb-negative",
+        "request": "chatcmpl-cb9b921239cf473b8ab174b4176a5700",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "string_value",
+            "string_normalizes",
+            "number_normalizes"
+          ],
+          "wrong": {
+            "number_value": {
+              "observed": 33,
+              "expected": 11
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.09379,
+          "mode": "symbols",
+          "original_tokens": 33111,
+          "retained_tokens": 4012,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 1184,
+              "end": 1466
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/array.c",
+              "start": 1516,
+              "end": 1810
+            },
+            {
+              "source": "message-5",
+              "start": 1469,
+              "end": 1799
+            },
+            {
+              "source": "message-5",
+              "start": 1873,
+              "end": 2215
+            },
+            {
+              "source": "message-7",
+              "start": 90,
+              "end": 420
+            },
+            {
+              "source": "message-7",
+              "start": 494,
+              "end": 836
+            },
+            {
+              "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+              "start": 13951,
+              "end": 14024
+            },
+            {
+              "source": "sdb-negative@a74d2da56/include/sdb/sdb.h",
+              "start": 14025,
+              "end": 14101
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 0,
+              "end": 858
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 1745,
+              "end": 2634
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 2634,
+              "end": 3526
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 858,
+              "end": 1745
+            },
+            {
+              "source": "sdb-negative@a74d2da56/src/util.c",
+              "start": 8815,
+              "end": 8953
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "include/sdb/sdb.h",
+            "first_line": 81,
+            "last_line": 84,
+            "characters": 63,
+            "covered": 0,
+            "complete": false
+          },
+          {
+            "path": "src/array.c",
+            "first_line": 65,
+            "last_line": 104,
+            "characters": 797,
+            "covered": 576,
+            "complete": false
+          },
+          {
+            "path": "src/util.c",
+            "first_line": 167,
+            "last_line": 175,
+            "characters": 153,
+            "covered": 101,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "r2-sort",
+        "request": "chatcmpl-01b1f9a46e3f46cca93f7fc0b4c5459c",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "at_24",
+            "at_25",
+            "cutoff",
+            "merge_at_cutoff"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.05906,
+          "mode": "symbols",
+          "original_tokens": 17628,
+          "retained_tokens": 3988,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-3"
+          ],
+          "selected": [
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 14452,
+              "end": 14719
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 2779,
+              "end": 2866
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 0,
+              "end": 891
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 12288,
+              "end": 13165
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 1780,
+              "end": 2639
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 11410,
+              "end": 12288
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/util/list.c",
+              "start": 15786,
+              "end": 15818
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/libr/include/r_list.h",
+              "start": 5265,
+              "end": 5443
+            },
+            {
+              "source": "r2-sort@8c1f4cd02/test/unit/test_list.c",
+              "start": 13054,
+              "end": 13256
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 5,
+            "last_line": 9,
+            "characters": 97,
+            "covered": 97,
+            "complete": true
+          },
+          {
+            "path": "libr/util/list.c",
+            "first_line": 715,
+            "last_line": 722,
+            "characters": 267,
+            "covered": 267,
+            "complete": true
+          }
+        ]
+      },
+      {
+        "case": "r2-move",
+        "request": "chatcmpl-469e62e69f064d2f9b35b324f769c830",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "head",
+            "tail",
+            "sorted",
+            "length"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.06206,
+          "mode": "symbols",
+          "original_tokens": 18380,
+          "retained_tokens": 4034,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-7"
+          ],
+          "selected": [
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 6569,
+              "end": 6839
+            },
+            {
+              "source": "message-5",
+              "start": 0,
+              "end": 83
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+              "start": 3973,
+              "end": 4033
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-move@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 7016,
+              "end": 7909
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/util/list.c",
+              "start": 1770,
+              "end": 2652
+            },
+            {
+              "source": "r2-move@8c1f4cd02/libr/include/r_list.h",
+              "start": 2639,
+              "end": 3478
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 338,
+            "last_line": 356,
+            "characters": 484,
+            "covered": 270,
+            "complete": false
+          }
+        ]
+      }
+    ]
+  },
+  "behavior-examples-transfer-open.json": {
+    "cases": 2,
+    "totals": {
+      "matched": 2,
+      "references": 3,
+      "complete": 0,
+      "characters": 1791,
+      "covered": 846
+    },
+    "runs": [
+      {
+        "case": "sdb-offset",
+        "request": "chatcmpl-50a42de66e5c4f858c4c65fdf0138f69",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "string_minus_two",
+            "null_at_minus_five"
+          ],
+          "wrong": {
+            "number_minus_two": {
+              "observed": 39,
+              "expected": 17
+            },
+            "number_minus_five": {
+              "observed": 0,
+              "expected": 17
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.08216,
+          "mode": "symbols",
+          "original_tokens": 27092,
+          "retained_tokens": 4028,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-offset@a74d2da56/src/array.c",
+              "start": 1184,
+              "end": 1466
+            },
+            {
+              "source": "sdb-offset@a74d2da56/src/array.c",
+              "start": 1516,
+              "end": 1810
+            },
+            {
+              "source": "message-5",
+              "start": 1469,
+              "end": 1799
+            },
+            {
+              "source": "message-5",
+              "start": 1873,
+              "end": 2215
+            },
+            {
+              "source": "message-7",
+              "start": 90,
+              "end": 420
+            },
+            {
+              "source": "message-7",
+              "start": 494,
+              "end": 836
+            },
+            {
+              "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+              "start": 13951,
+              "end": 14024
+            },
+            {
+              "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+              "start": 14025,
+              "end": 14101
+            },
+            {
+              "source": "sdb-offset@a74d2da56/src/util.c",
+              "start": 6201,
+              "end": 7065
+            },
+            {
+              "source": "sdb-offset@a74d2da56/src/util.c",
+              "start": 5311,
+              "end": 6201
+            },
+            {
+              "source": "sdb-offset@a74d2da56/test/unit/test_array.c",
+              "start": 1730,
+              "end": 1788
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "src/array.c",
+            "first_line": 65,
+            "last_line": 125,
+            "characters": 1154,
+            "covered": 576,
+            "complete": false
+          },
+          {
+            "path": "src/util.c",
+            "first_line": 167,
+            "last_line": 175,
+            "characters": 153,
+            "covered": 0,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "r2-middle",
+        "request": "chatcmpl-b3b0c0ccf283432ca46153906e8e5c1c",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "sorted_after_tail",
+            "sorted_after_middle",
+            "length"
+          ],
+          "wrong": {
+            "order_after_middle": {
+              "observed": "QPRS",
+              "expected": "PRSQ"
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "r2-middle@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.07282,
+          "mode": "symbols",
+          "original_tokens": 19699,
+          "retained_tokens": 3999,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 6569,
+              "end": 6839
+            },
+            {
+              "source": "message-7",
+              "start": 0,
+              "end": 83
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/include/r_list.h",
+              "start": 3973,
+              "end": 4033
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 7016,
+              "end": 7909
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 891,
+              "end": 1770
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 3516,
+              "end": 4409
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 2652,
+              "end": 3516
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 1770,
+              "end": 2652
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 15786,
+              "end": 15818
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 338,
+            "last_line": 356,
+            "characters": 484,
+            "covered": 270,
+            "complete": false
+          }
+        ]
+      }
+    ]
+  },
+  "behavior-examples-transfer-selected.json": {
+    "cases": 2,
+    "totals": {
+      "matched": 2,
+      "references": 3,
+      "complete": 0,
+      "characters": 1791,
+      "covered": 846
+    },
+    "runs": [
+      {
+        "case": "sdb-offset",
+        "request": "chatcmpl-fb83b18b3a6f4fb0a8ee6c7f24f3d188",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "string_minus_two",
+            "null_at_minus_five"
+          ],
+          "wrong": {
+            "number_minus_two": {
+              "observed": 39,
+              "expected": 17
+            },
+            "number_minus_five": {
+              "observed": 0,
+              "expected": 17
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.10474,
+          "mode": "symbols",
+          "original_tokens": 28214,
+          "retained_tokens": 4016,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-offset@a74d2da56/src/array.c",
+              "start": 1184,
+              "end": 1466
+            },
+            {
+              "source": "sdb-offset@a74d2da56/src/array.c",
+              "start": 1516,
+              "end": 1810
+            },
+            {
+              "source": "message-3",
+              "start": 1469,
+              "end": 1799
+            },
+            {
+              "source": "message-3",
+              "start": 1873,
+              "end": 2215
+            },
+            {
+              "source": "message-5",
+              "start": 90,
+              "end": 420
+            },
+            {
+              "source": "message-5",
+              "start": 494,
+              "end": 836
+            },
+            {
+              "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+              "start": 13951,
+              "end": 14024
+            },
+            {
+              "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+              "start": 14025,
+              "end": 14101
+            },
+            {
+              "source": "message-3",
+              "start": 2678,
+              "end": 3553
+            },
+            {
+              "source": "message-3",
+              "start": 5294,
+              "end": 5993
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "src/array.c",
+            "first_line": 65,
+            "last_line": 125,
+            "characters": 1154,
+            "covered": 576,
+            "complete": false
+          },
+          {
+            "path": "src/util.c",
+            "first_line": 167,
+            "last_line": 175,
+            "characters": 153,
+            "covered": 0,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "r2-middle",
+        "request": "chatcmpl-53cfb8205ca34a19994bc448e585df64",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "sorted_after_middle",
+            "length"
+          ],
+          "wrong": {
+            "sorted_after_tail": {
+              "observed": false,
+              "expected": true
+            },
+            "order_after_middle": {
+              "observed": "QPRS",
+              "expected": "PRSQ"
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "r2-middle@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.06616,
+          "mode": "symbols",
+          "original_tokens": 18864,
+          "retained_tokens": 4031,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 6569,
+              "end": 6839
+            },
+            {
+              "source": "message-7",
+              "start": 0,
+              "end": 83
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/include/r_list.h",
+              "start": 3973,
+              "end": 4033
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 7016,
+              "end": 7909
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 891,
+              "end": 1770
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 1770,
+              "end": 2652
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 2652,
+              "end": 3516
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 3516,
+              "end": 4409
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 338,
+            "last_line": 356,
+            "characters": 484,
+            "covered": 270,
+            "complete": false
+          }
+        ]
+      }
+    ]
+  },
+  "behavior-examples-transfer-close.json": {
+    "cases": 2,
+    "totals": {
+      "matched": 2,
+      "references": 3,
+      "complete": 0,
+      "characters": 1791,
+      "covered": 846
+    },
+    "runs": [
+      {
+        "case": "sdb-offset",
+        "request": "chatcmpl-8ea3a15f53aa4b6c840f51c76d7e990c",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "null_at_minus_five"
+          ],
+          "wrong": {
+            "string_minus_two": {
+              "observed": "28",
+              "expected": "39"
+            },
+            "number_minus_two": {
+              "observed": 28,
+              "expected": 17
+            },
+            "number_minus_five": {
+              "observed": 0,
+              "expected": 17
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "trace": {
+          "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+          "selector": "symbols",
+          "prepare_s": 0.08375,
+          "mode": "symbols",
+          "original_tokens": 26391,
+          "retained_tokens": 4002,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-9"
+          ],
+          "selected": [
+            {
+              "source": "sdb-offset@a74d2da56/src/array.c",
+              "start": 1184,
+              "end": 1466
+            },
+            {
+              "source": "sdb-offset@a74d2da56/src/array.c",
+              "start": 1516,
+              "end": 1810
+            },
+            {
+              "source": "message-5",
+              "start": 1469,
+              "end": 1799
+            },
+            {
+              "source": "message-5",
+              "start": 1873,
+              "end": 2215
+            },
+            {
+              "source": "message-7",
+              "start": 90,
+              "end": 420
+            },
+            {
+              "source": "message-7",
+              "start": 494,
+              "end": 836
+            },
+            {
+              "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+              "start": 13951,
+              "end": 14024
+            },
+            {
+              "source": "sdb-offset@a74d2da56/include/sdb/sdb.h",
+              "start": 14025,
+              "end": 14101
+            },
+            {
+              "source": "sdb-offset@a74d2da56/src/util.c",
+              "start": 0,
+              "end": 858
+            },
+            {
+              "source": "sdb-offset@a74d2da56/test/unit/test_array.c",
+              "start": 0,
+              "end": 867
+            },
+            {
+              "source": "sdb-offset@a74d2da56/src/array.c",
+              "start": 10473,
+              "end": 11340
+            },
+            {
+              "source": "sdb-offset@a74d2da56/test/unit/test_array.c",
+              "start": 867,
+              "end": 1730
+            },
+            {
+              "source": "sdb-offset@a74d2da56/src/util.c",
+              "start": 8815,
+              "end": 8953
+            },
+            {
+              "source": "sdb-offset@a74d2da56/test/unit/test_array.c",
+              "start": 1730,
+              "end": 1788
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "src/array.c",
+            "first_line": 65,
+            "last_line": 125,
+            "characters": 1154,
+            "covered": 576,
+            "complete": false
+          },
+          {
+            "path": "src/util.c",
+            "first_line": 167,
+            "last_line": 175,
+            "characters": 153,
+            "covered": 0,
+            "complete": false
+          }
+        ]
+      },
+      {
+        "case": "r2-middle",
+        "request": "chatcmpl-76112a363738456eb298e6ae504401cd",
+        "matched": true,
+        "cli_returncode": 0,
+        "answer_grade": {
+          "format_ok": true,
+          "correct": [
+            "sorted_after_tail",
+            "order_after_middle",
+            "sorted_after_middle",
+            "length"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "trace": {
+          "source": "r2-middle@8c1f4cd02/libr/include/r_list.h",
+          "selector": "symbols",
+          "prepare_s": 0.06297,
+          "mode": "symbols",
+          "original_tokens": 18680,
+          "retained_tokens": 3997,
+          "pinned": [
+            "message-0",
+            "message-1",
+            "message-7"
+          ],
+          "selected": [
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 6569,
+              "end": 6839
+            },
+            {
+              "source": "message-5",
+              "start": 0,
+              "end": 83
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/include/r_list.h",
+              "start": 3973,
+              "end": 4033
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/test/unit/test_list.c",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/test/unit/test_list.c",
+              "start": 95,
+              "end": 152
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 7016,
+              "end": 7909
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 891,
+              "end": 1770
+            },
+            {
+              "source": "r2-middle@8c1f4cd02/libr/util/list.c",
+              "start": 15786,
+              "end": 15818
+            }
+          ]
+        },
+        "reference_excerpts": [
+          {
+            "path": "libr/util/list.c",
+            "first_line": 338,
+            "last_line": 356,
+            "characters": 484,
+            "covered": 270,
+            "complete": false
+          }
+        ]
+      }
+    ]
+  }
+}

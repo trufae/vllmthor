@@ -1,0 +1,319 @@
+{
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "trace_chat_ids": true,
+    "draft_counters": {
+      "blocks": 0,
+      "drafted": 0,
+      "verified": 0,
+      "accepted_by_position": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_by_position": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "target_graph_ms": []
+  },
+  "pmai": "1.16.4",
+  "layout": "append",
+  "output_tokens_per_request": 768,
+  "revisions": [
+    "1a6fe8e5a7973b5c3492c7751bea27a3ff185a33",
+    "0245bf42cffb8229bd1ef1a2814b26138c53dcd0"
+  ],
+  "radare2": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+  "runs": [
+    {
+      "size": 126976,
+      "stage": "cold",
+      "revision": "1a6fe8e5a7973b5c3492c7751bea27a3ff185a33",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-snapshot-126976/workspace",
+      "source_sha256": "5ce7ab3369d07f8a7d5feb89c73c69ea11c55d4d14b3b93f890b77f023d6e77f",
+      "source_tokens": 126959,
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "constructor",
+          "bench_link",
+          "bench_count"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "stale": [],
+      "last_request": {
+        "cachedTokens": 0,
+        "callCount": 1,
+        "completionID": "chatcmpl-ca9336d549e74cdaa4392b93e4cd2b23",
+        "firstTokenSeconds": 76.6827701330185,
+        "generationSeconds": 0.43419110774993896,
+        "inputTokens": 128060,
+        "modelID": "inkling-light",
+        "outputTokens": 489,
+        "promptSeconds": 76.6827701330185,
+        "providerLabel": "local",
+        "reasoningTokens": 445,
+        "receivedTextTokens": 21,
+        "requestWallSeconds": 77.12274158000946,
+        "tokensEstimated": false,
+        "userInputTokens": 87
+      },
+      "cli_s": 77.3063,
+      "returncode": 0,
+      "error": "",
+      "calls": [],
+      "tool_records": [],
+      "prompt": "Review the current sdb Meson build. With default_library=static, give the name of the Meson function constructing libsdb, the expression assigned to link_with in test/bench/meson.build, and the number of named C benchmarks in that file. Use the newest revision for each path. Return only one JSON object with keys constructor, bench_link, bench_count.",
+      "answer": "{\"constructor\":\"both_libraries\",\"bench_link\":\"libsdb.get_static_lib()\",\"bench_count\":6}",
+      "usage": {
+        "callCount": 1,
+        "inputTokens": 128060,
+        "outputTokens": 489,
+        "estimatedCallCount": 0,
+        "cachedTokens": 0,
+        "receivedTextTokens": 21,
+        "reasoningTokens": 445,
+        "firstTokenSecondsTotal": 76.6827701330185,
+        "firstTokenSampleCount": 1,
+        "promptSeconds": 76.6827701330185,
+        "generationSeconds": 0.43419110774993896
+      },
+      "last_completion_id": "chatcmpl-ca9336d549e74cdaa4392b93e4cd2b23"
+    },
+    {
+      "size": 126976,
+      "stage": "warm",
+      "revision": "1a6fe8e5a7973b5c3492c7751bea27a3ff185a33",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-snapshot-126976/workspace",
+      "source_sha256": "5ce7ab3369d07f8a7d5feb89c73c69ea11c55d4d14b3b93f890b77f023d6e77f",
+      "source_tokens": 126959,
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "constructor",
+          "bench_link",
+          "bench_count"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "stale": [],
+      "last_request": {
+        "cachedTokens": 128000,
+        "callCount": 1,
+        "completionID": "chatcmpl-ef02a445ae8b4c96a4b5d8728c5a8f7e",
+        "firstTokenSeconds": 9.527853608131409,
+        "generationSeconds": 0.36701035499572754,
+        "inputTokens": 128141,
+        "modelID": "inkling-light",
+        "outputTokens": 554,
+        "promptSeconds": 9.527853608131409,
+        "providerLabel": "local",
+        "reasoningTokens": 510,
+        "receivedTextTokens": 21,
+        "requestWallSeconds": 9.900279521942139,
+        "tokensEstimated": false
+      },
+      "cli_s": 14.4453,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "list-tools"
+      ],
+      "tool_records": [
+        {
+          "name": "list-tools",
+          "call_id": "chatcmpl-tool-9a6e44499f7e0c4d",
+          "error": true,
+          "files": {},
+          "detail": "[{'text': {'_0': \"Error: tool 'list-tools' is not available to this agent. Retry with an exact tool name; keep reasoning and arguments out of the name. Enabled tools: files_read_range.\"}}]"
+        }
+      ],
+      "prompt": "Review the current sdb Meson build. With default_library=static, give the name of the Meson function constructing libsdb, the expression assigned to link_with in test/bench/meson.build, and the number of named C benchmarks in that file. Use the newest revision for each path. Return only one JSON object with keys constructor, bench_link, bench_count.",
+      "answer": "{\"constructor\":\"both_libraries\",\"bench_link\":\"libsdb.get_static_lib()\",\"bench_count\":6}",
+      "usage": {
+        "callCount": 2,
+        "inputTokens": 256201,
+        "outputTokens": 745,
+        "estimatedCallCount": 0,
+        "cachedTokens": 256000,
+        "receivedTextTokens": 21,
+        "reasoningTokens": 666,
+        "firstTokenSecondsTotal": 13.867782235145569,
+        "firstTokenSampleCount": 2,
+        "promptSeconds": 9.527853608131409,
+        "generationSeconds": 4.708304166793823
+      },
+      "last_completion_id": "chatcmpl-ef02a445ae8b4c96a4b5d8728c5a8f7e"
+    },
+    {
+      "size": 126976,
+      "stage": "edited",
+      "revision": "0245bf42cffb8229bd1ef1a2814b26138c53dcd0",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-snapshot-126976/workspace",
+      "source_sha256": "9bbbc2cec7db443b27c37dfdd12325a6b4f12727a0d4ededa136cdd8eacaeeaf",
+      "source_tokens": 128969,
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "constructor",
+          "bench_link",
+          "bench_count"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "stale": [],
+      "last_request": {
+        "cachedTokens": 98304,
+        "callCount": 1,
+        "completionID": "chatcmpl-13725816530246eea38f8bb023ec43dd",
+        "firstTokenSeconds": 30.28465485572815,
+        "generationSeconds": 0.29069769382476807,
+        "inputTokens": 130070,
+        "modelID": "inkling-light",
+        "outputTokens": 423,
+        "promptSeconds": 30.28465485572815,
+        "providerLabel": "local",
+        "reasoningTokens": 382,
+        "receivedTextTokens": 20,
+        "requestWallSeconds": 30.65144169330597,
+        "tokensEstimated": false,
+        "userInputTokens": 87
+      },
+      "cli_s": 30.8257,
+      "returncode": 0,
+      "error": "",
+      "calls": [],
+      "tool_records": [],
+      "prompt": "Review the current sdb Meson build. With default_library=static, give the name of the Meson function constructing libsdb, the expression assigned to link_with in test/bench/meson.build, and the number of named C benchmarks in that file. Use the newest revision for each path. Return only one JSON object with keys constructor, bench_link, bench_count.",
+      "answer": "{\"constructor\":\"static_library\",\"bench_link\":\"libsdb_static_link\",\"bench_count\":6}",
+      "usage": {
+        "callCount": 1,
+        "inputTokens": 130070,
+        "outputTokens": 423,
+        "estimatedCallCount": 0,
+        "cachedTokens": 98304,
+        "receivedTextTokens": 20,
+        "reasoningTokens": 382,
+        "firstTokenSecondsTotal": 30.28465485572815,
+        "firstTokenSampleCount": 1,
+        "promptSeconds": 30.28465485572815,
+        "generationSeconds": 0.29069769382476807
+      },
+      "last_completion_id": "chatcmpl-13725816530246eea38f8bb023ec43dd"
+    },
+    {
+      "size": 126976,
+      "stage": "edited-warm",
+      "revision": "0245bf42cffb8229bd1ef1a2814b26138c53dcd0",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-snapshot-126976/workspace",
+      "source_sha256": "9bbbc2cec7db443b27c37dfdd12325a6b4f12727a0d4ededa136cdd8eacaeeaf",
+      "source_tokens": 128969,
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "constructor",
+          "bench_link",
+          "bench_count"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "stale": [],
+      "last_request": {
+        "cachedTokens": 130048,
+        "callCount": 1,
+        "completionID": "chatcmpl-dc15c540a516458c97ace4aa5540b7c7",
+        "firstTokenSeconds": 6.61370587348938,
+        "generationSeconds": 0.378887414932251,
+        "inputTokens": 130070,
+        "modelID": "inkling-light",
+        "outputTokens": 440,
+        "promptSeconds": 6.61370587348938,
+        "providerLabel": "local",
+        "reasoningTokens": 399,
+        "receivedTextTokens": 20,
+        "requestWallSeconds": 7.06943953037262,
+        "tokensEstimated": false,
+        "userInputTokens": 87
+      },
+      "cli_s": 7.2512,
+      "returncode": 0,
+      "error": "",
+      "calls": [],
+      "tool_records": [],
+      "prompt": "Review the current sdb Meson build. With default_library=static, give the name of the Meson function constructing libsdb, the expression assigned to link_with in test/bench/meson.build, and the number of named C benchmarks in that file. Use the newest revision for each path. Return only one JSON object with keys constructor, bench_link, bench_count.",
+      "answer": "{\"constructor\":\"static_library\",\"bench_link\":\"libsdb_static_link\",\"bench_count\":6}",
+      "usage": {
+        "callCount": 1,
+        "inputTokens": 130070,
+        "outputTokens": 440,
+        "estimatedCallCount": 0,
+        "cachedTokens": 130048,
+        "receivedTextTokens": 20,
+        "reasoningTokens": 399,
+        "firstTokenSecondsTotal": 6.61370587348938,
+        "firstTokenSampleCount": 1,
+        "promptSeconds": 6.61370587348938,
+        "generationSeconds": 0.378887414932251
+      },
+      "last_completion_id": "chatcmpl-dc15c540a516458c97ace4aa5540b7c7"
+    }
+  ]
+}

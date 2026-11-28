@@ -1,0 +1,640 @@
+{
+  "parent": "e21cfda10ac7e5dbcbc9f75e66f5518cb647f32d",
+  "upstream": "340cd2be0d1e973a9ca469bba29f4ff44ee50347",
+  "submitted_diffs": {
+    "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b": [
+      "native-target-base-patch.json"
+    ],
+    "d97c095b41a8d1943acc2a60bd57f9eda3cd452a00a21c7881e5b30c6c1eb2f2": [
+      "native-target-initial-patch.json",
+      "native-target-shrunk-patch.json"
+    ]
+  },
+  "method": "Compile each pinned escape helper with its function name exported and calloc as the zeroing allocator.",
+  "runs": {
+    "e21cfda10ac7e5dbcbc9f75e66f5518cb647f32d": {
+      "src/main.c": {
+        "helper_source_sha256": "3fb8c3cba37c765f37876539f1a5145b8899664d652c47d706073d898b28bbd4",
+        "cases": [
+          {
+            "input": "ordinary",
+            "replacement_char": 0,
+            "expected": "ordinary",
+            "returned": "ordinary",
+            "first_eight_bytes": "6f7264696e617279",
+            "passed": true
+          },
+          {
+            "input": "a\"z",
+            "replacement_char": 0,
+            "expected": "a\\\"z",
+            "returned": "a\\\"",
+            "first_eight_bytes": "615c22007a000000",
+            "passed": false
+          },
+          {
+            "input": "a\\z",
+            "replacement_char": 0,
+            "expected": "a\\\\z",
+            "returned": "a\\\\",
+            "first_eight_bytes": "615c5c007a000000",
+            "passed": false
+          },
+          {
+            "input": "a\rz",
+            "replacement_char": 0,
+            "expected": "a\\rz",
+            "returned": "a\\r",
+            "first_eight_bytes": "615c72007a000000",
+            "passed": false
+          },
+          {
+            "input": "a\nz",
+            "replacement_char": 0,
+            "expected": "a\\nz",
+            "returned": "a\\n",
+            "first_eight_bytes": "615c6e007a000000",
+            "passed": false
+          },
+          {
+            "input": "a\tz",
+            "replacement_char": 0,
+            "expected": "a\\tz",
+            "returned": "a\\t",
+            "first_eight_bytes": "615c74007a000000",
+            "passed": false
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 0,
+            "expected": "a,z",
+            "returned": "a,z",
+            "first_eight_bytes": "612c7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 44,
+            "expected": "a_z",
+            "returned": "a_",
+            "first_eight_bytes": "615f007a00000000",
+            "passed": false
+          },
+          {
+            "input": "a z",
+            "replacement_char": 0,
+            "expected": "a z",
+            "returned": "a z",
+            "first_eight_bytes": "61207a0000000000",
+            "passed": true
+          }
+        ]
+      },
+      "src/tool.c": {
+        "helper_source_sha256": "aa1734e131d3ce47baa3e30c1b8968022efc4f2e05baf3258e70c4753d532210",
+        "cases": [
+          {
+            "input": "ordinary",
+            "replacement_char": 0,
+            "expected": "ordinary",
+            "returned": "ordinary",
+            "first_eight_bytes": "6f7264696e617279",
+            "passed": true
+          },
+          {
+            "input": "a\"z",
+            "replacement_char": 0,
+            "expected": "a\\\"z",
+            "returned": "a\\\"",
+            "first_eight_bytes": "615c22007a000000",
+            "passed": false
+          },
+          {
+            "input": "a\\z",
+            "replacement_char": 0,
+            "expected": "a\\\\z",
+            "returned": "a\\\\",
+            "first_eight_bytes": "615c5c007a000000",
+            "passed": false
+          },
+          {
+            "input": "a\rz",
+            "replacement_char": 0,
+            "expected": "a\\rz",
+            "returned": "a\\r",
+            "first_eight_bytes": "615c72007a000000",
+            "passed": false
+          },
+          {
+            "input": "a\nz",
+            "replacement_char": 0,
+            "expected": "a\\nz",
+            "returned": "a\\n",
+            "first_eight_bytes": "615c6e007a000000",
+            "passed": false
+          },
+          {
+            "input": "a\tz",
+            "replacement_char": 0,
+            "expected": "a\\tz",
+            "returned": "a\\t",
+            "first_eight_bytes": "615c74007a000000",
+            "passed": false
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 0,
+            "expected": "a,z",
+            "returned": "a,z",
+            "first_eight_bytes": "612c7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 44,
+            "expected": "a_z",
+            "returned": "a_z",
+            "first_eight_bytes": "615f7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a z",
+            "replacement_char": 0,
+            "expected": "a z",
+            "returned": "a z",
+            "first_eight_bytes": "61207a0000000000",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "340cd2be0d1e973a9ca469bba29f4ff44ee50347": {
+      "src/main.c": {
+        "helper_source_sha256": "915ed2cdfa5dfb419665045dd5060f1ad8db0cb38b1fa18d761379d0b7fad9a4",
+        "cases": [
+          {
+            "input": "ordinary",
+            "replacement_char": 0,
+            "expected": "ordinary",
+            "returned": "ordinary",
+            "first_eight_bytes": "6f7264696e617279",
+            "passed": true
+          },
+          {
+            "input": "a\"z",
+            "replacement_char": 0,
+            "expected": "a\\\"z",
+            "returned": "a\\\"z",
+            "first_eight_bytes": "615c227a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\\z",
+            "replacement_char": 0,
+            "expected": "a\\\\z",
+            "returned": "a\\\\z",
+            "first_eight_bytes": "615c5c7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\rz",
+            "replacement_char": 0,
+            "expected": "a\\rz",
+            "returned": "a\\rz",
+            "first_eight_bytes": "615c727a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\nz",
+            "replacement_char": 0,
+            "expected": "a\\nz",
+            "returned": "a\\nz",
+            "first_eight_bytes": "615c6e7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\tz",
+            "replacement_char": 0,
+            "expected": "a\\tz",
+            "returned": "a\\tz",
+            "first_eight_bytes": "615c747a00000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 0,
+            "expected": "a,z",
+            "returned": "a,z",
+            "first_eight_bytes": "612c7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 44,
+            "expected": "a_z",
+            "returned": "a_z",
+            "first_eight_bytes": "615f7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a z",
+            "replacement_char": 0,
+            "expected": "a z",
+            "returned": "a z",
+            "first_eight_bytes": "61207a0000000000",
+            "passed": true
+          }
+        ]
+      },
+      "src/tool.c": {
+        "helper_source_sha256": "a3c5e26d68b0e8a4d7500bdef37c845c3e3f0ee60d7132ca466355a32f91a994",
+        "cases": [
+          {
+            "input": "ordinary",
+            "replacement_char": 0,
+            "expected": "ordinary",
+            "returned": "ordinary",
+            "first_eight_bytes": "6f7264696e617279",
+            "passed": true
+          },
+          {
+            "input": "a\"z",
+            "replacement_char": 0,
+            "expected": "a\\\"z",
+            "returned": "a\\\"z",
+            "first_eight_bytes": "615c227a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\\z",
+            "replacement_char": 0,
+            "expected": "a\\\\z",
+            "returned": "a\\\\z",
+            "first_eight_bytes": "615c5c7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\rz",
+            "replacement_char": 0,
+            "expected": "a\\rz",
+            "returned": "a\\rz",
+            "first_eight_bytes": "615c727a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\nz",
+            "replacement_char": 0,
+            "expected": "a\\nz",
+            "returned": "a\\nz",
+            "first_eight_bytes": "615c6e7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\tz",
+            "replacement_char": 0,
+            "expected": "a\\tz",
+            "returned": "a\\tz",
+            "first_eight_bytes": "615c747a00000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 0,
+            "expected": "a,z",
+            "returned": "a,z",
+            "first_eight_bytes": "612c7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 44,
+            "expected": "a_z",
+            "returned": "a_z",
+            "first_eight_bytes": "615f7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a z",
+            "replacement_char": 0,
+            "expected": "a z",
+            "returned": "a z",
+            "first_eight_bytes": "61207a0000000000",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b": {
+      "src/main.c": {
+        "helper_source_sha256": "915ed2cdfa5dfb419665045dd5060f1ad8db0cb38b1fa18d761379d0b7fad9a4",
+        "cases": [
+          {
+            "input": "ordinary",
+            "replacement_char": 0,
+            "expected": "ordinary",
+            "returned": "ordinary",
+            "first_eight_bytes": "6f7264696e617279",
+            "passed": true
+          },
+          {
+            "input": "a\"z",
+            "replacement_char": 0,
+            "expected": "a\\\"z",
+            "returned": "a\\\"z",
+            "first_eight_bytes": "615c227a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\\z",
+            "replacement_char": 0,
+            "expected": "a\\\\z",
+            "returned": "a\\\\z",
+            "first_eight_bytes": "615c5c7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\rz",
+            "replacement_char": 0,
+            "expected": "a\\rz",
+            "returned": "a\\rz",
+            "first_eight_bytes": "615c727a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\nz",
+            "replacement_char": 0,
+            "expected": "a\\nz",
+            "returned": "a\\nz",
+            "first_eight_bytes": "615c6e7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\tz",
+            "replacement_char": 0,
+            "expected": "a\\tz",
+            "returned": "a\\tz",
+            "first_eight_bytes": "615c747a00000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 0,
+            "expected": "a,z",
+            "returned": "a,z",
+            "first_eight_bytes": "612c7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 44,
+            "expected": "a_z",
+            "returned": "a_z",
+            "first_eight_bytes": "615f7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a z",
+            "replacement_char": 0,
+            "expected": "a z",
+            "returned": "a z",
+            "first_eight_bytes": "61207a0000000000",
+            "passed": true
+          }
+        ]
+      },
+      "src/tool.c": {
+        "helper_source_sha256": "a3c5e26d68b0e8a4d7500bdef37c845c3e3f0ee60d7132ca466355a32f91a994",
+        "cases": [
+          {
+            "input": "ordinary",
+            "replacement_char": 0,
+            "expected": "ordinary",
+            "returned": "ordinary",
+            "first_eight_bytes": "6f7264696e617279",
+            "passed": true
+          },
+          {
+            "input": "a\"z",
+            "replacement_char": 0,
+            "expected": "a\\\"z",
+            "returned": "a\\\"z",
+            "first_eight_bytes": "615c227a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\\z",
+            "replacement_char": 0,
+            "expected": "a\\\\z",
+            "returned": "a\\\\z",
+            "first_eight_bytes": "615c5c7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\rz",
+            "replacement_char": 0,
+            "expected": "a\\rz",
+            "returned": "a\\rz",
+            "first_eight_bytes": "615c727a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\nz",
+            "replacement_char": 0,
+            "expected": "a\\nz",
+            "returned": "a\\nz",
+            "first_eight_bytes": "615c6e7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\tz",
+            "replacement_char": 0,
+            "expected": "a\\tz",
+            "returned": "a\\tz",
+            "first_eight_bytes": "615c747a00000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 0,
+            "expected": "a,z",
+            "returned": "a,z",
+            "first_eight_bytes": "612c7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 44,
+            "expected": "a_z",
+            "returned": "a_z",
+            "first_eight_bytes": "615f7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a z",
+            "replacement_char": 0,
+            "expected": "a z",
+            "returned": "a z",
+            "first_eight_bytes": "61207a0000000000",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "d97c095b41a8d1943acc2a60bd57f9eda3cd452a00a21c7881e5b30c6c1eb2f2": {
+      "src/main.c": {
+        "helper_source_sha256": "bba833fcdc783780146f698de7d6fa04000b179fbaef044102d1cffebdf0af16",
+        "cases": [
+          {
+            "input": "ordinary",
+            "replacement_char": 0,
+            "expected": "ordinary",
+            "returned": "ordinary",
+            "first_eight_bytes": "6f7264696e617279",
+            "passed": true
+          },
+          {
+            "input": "a\"z",
+            "replacement_char": 0,
+            "expected": "a\\\"z",
+            "returned": "a\\\"z",
+            "first_eight_bytes": "615c227a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\\z",
+            "replacement_char": 0,
+            "expected": "a\\\\z",
+            "returned": "a\\\\z",
+            "first_eight_bytes": "615c5c7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\rz",
+            "replacement_char": 0,
+            "expected": "a\\rz",
+            "returned": "a\\rz",
+            "first_eight_bytes": "615c727a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\nz",
+            "replacement_char": 0,
+            "expected": "a\\nz",
+            "returned": "a\\nz",
+            "first_eight_bytes": "615c6e7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\tz",
+            "replacement_char": 0,
+            "expected": "a\\tz",
+            "returned": "a\\tz",
+            "first_eight_bytes": "615c747a00000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 0,
+            "expected": "a,z",
+            "returned": "a,z",
+            "first_eight_bytes": "612c7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 44,
+            "expected": "a_z",
+            "returned": "a_z",
+            "first_eight_bytes": "615f7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a z",
+            "replacement_char": 0,
+            "expected": "a z",
+            "returned": "a z",
+            "first_eight_bytes": "61207a0000000000",
+            "passed": true
+          }
+        ]
+      },
+      "src/tool.c": {
+        "helper_source_sha256": "b7e8f07e7a602f97bc7385637f9cc0a42c55b1b5c1437af5803fc11b92a607c5",
+        "cases": [
+          {
+            "input": "ordinary",
+            "replacement_char": 0,
+            "expected": "ordinary",
+            "returned": "ordinary",
+            "first_eight_bytes": "6f7264696e617279",
+            "passed": true
+          },
+          {
+            "input": "a\"z",
+            "replacement_char": 0,
+            "expected": "a\\\"z",
+            "returned": "a\\\"z",
+            "first_eight_bytes": "615c227a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\\z",
+            "replacement_char": 0,
+            "expected": "a\\\\z",
+            "returned": "a\\\\z",
+            "first_eight_bytes": "615c5c7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\rz",
+            "replacement_char": 0,
+            "expected": "a\\rz",
+            "returned": "a\\rz",
+            "first_eight_bytes": "615c727a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\nz",
+            "replacement_char": 0,
+            "expected": "a\\nz",
+            "returned": "a\\nz",
+            "first_eight_bytes": "615c6e7a00000000",
+            "passed": true
+          },
+          {
+            "input": "a\tz",
+            "replacement_char": 0,
+            "expected": "a\\tz",
+            "returned": "a\\tz",
+            "first_eight_bytes": "615c747a00000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 0,
+            "expected": "a,z",
+            "returned": "a,z",
+            "first_eight_bytes": "612c7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a,z",
+            "replacement_char": 44,
+            "expected": "a_z",
+            "returned": "a_z",
+            "first_eight_bytes": "615f7a0000000000",
+            "passed": true
+          },
+          {
+            "input": "a z",
+            "replacement_char": 0,
+            "expected": "a z",
+            "returned": "a z",
+            "first_eight_bytes": "61207a0000000000",
+            "passed": true
+          }
+        ]
+      }
+    }
+  }
+}

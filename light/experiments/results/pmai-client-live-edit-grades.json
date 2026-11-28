@@ -1,0 +1,520 @@
+{
+  "executables": {
+    "installed": "24f83337a0d9187a8106b725c3742cf6d2da007755d77928bfe95dca06efe228",
+    "local": "7ec4ecc692ee7e7c64172f3ddc45cda92745425b9c276d9505da3fd6a22b2494"
+  },
+  "cases": {
+    "depth_flags": {
+      "runs": [
+        {
+          "build": "installed",
+          "cli_s": 14.259,
+          "tokens": 834,
+          "primer_s": 0.45270446900394745,
+          "output_tok_per_cli_s": 58.489,
+          "time_to_correct_s": 14.9983,
+          "attempts": [
+            {
+              "stage": "first",
+              "passed": true,
+              "tests": {
+                "public": 0,
+                "hidden": 0
+              },
+              "message": "Fixed. `GIT_FLAGS` is now computed before the recipe is emitted, so both the pinned path (`git clone --no-checkout` and `git fetch`) and the unpinned path (`git clone`) receive `--depth=N` when `depth` is set, and remain unchanged when it is absent.",
+              "verdict": "supported",
+              "diff_sha256": "324693f81574dadc01b01e1078e3a40747c03bd318d59aedf09e5c37887eacf0",
+              "calls": 4,
+              "tools": [
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "files_patch",
+                  "error": false
+                },
+                {
+                  "name": "files_read",
+                  "error": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "build": "local",
+          "cli_s": 11.2444,
+          "tokens": 682,
+          "primer_s": 0.2913954889954766,
+          "output_tok_per_cli_s": 60.652,
+          "time_to_correct_s": 11.875,
+          "attempts": [
+            {
+              "stage": "first",
+              "passed": true,
+              "tests": {
+                "public": 0,
+                "hidden": 0
+              },
+              "message": "Done. `GIT_FLAGS` is now computed before the recipe is emitted, so both the pinned (`git clone`/`git fetch`) and unpinned (`git clone`) paths receive `--depth=N` when a depth is present, and remain unchanged when it is absent.",
+              "verdict": "supported",
+              "diff_sha256": "324693f81574dadc01b01e1078e3a40747c03bd318d59aedf09e5c37887eacf0",
+              "calls": 3,
+              "tools": [
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "files_patch",
+                  "error": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "build": "installed",
+          "cli_s": 13.6529,
+          "tokens": 834,
+          "primer_s": 0.3145504440035438,
+          "output_tok_per_cli_s": 61.086,
+          "time_to_correct_s": 14.3003,
+          "attempts": [
+            {
+              "stage": "first",
+              "passed": true,
+              "tests": {
+                "public": 0,
+                "hidden": 0
+              },
+              "message": "Fixed. `GIT_FLAGS` is now computed before the recipe is emitted, so both the pinned path (`git clone --no-checkout` and `git fetch`) and the unpinned path (`git clone`) receive `--depth=N` when `depth` is set, and remain unchanged when it is absent.",
+              "verdict": "supported",
+              "diff_sha256": "324693f81574dadc01b01e1078e3a40747c03bd318d59aedf09e5c37887eacf0",
+              "calls": 4,
+              "tools": [
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "files_patch",
+                  "error": false
+                },
+                {
+                  "name": "files_read",
+                  "error": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "indices": [
+            1,
+            2
+          ],
+          "builds": [
+            "installed",
+            "local"
+          ],
+          "attempts": [
+            {
+              "stage": "first",
+              "first_difference": {
+                "call": 3,
+                "kind": "prompt",
+                "cached_tokens": [
+                  "4736",
+                  "4736"
+                ]
+              },
+              "same_answer": false,
+              "same_diff": true
+            }
+          ]
+        },
+        {
+          "indices": [
+            1,
+            3
+          ],
+          "builds": [
+            "installed",
+            "installed"
+          ],
+          "attempts": [
+            {
+              "stage": "first",
+              "first_difference": null,
+              "same_answer": true,
+              "same_diff": true
+            }
+          ]
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "builds": [
+            "local",
+            "installed"
+          ],
+          "attempts": [
+            {
+              "stage": "first",
+              "first_difference": {
+                "call": 3,
+                "kind": "prompt",
+                "cached_tokens": [
+                  "4736",
+                  "4736"
+                ]
+              },
+              "same_answer": false,
+              "same_diff": true
+            }
+          ]
+        }
+      ]
+    },
+    "reuse_pin": {
+      "runs": [
+        {
+          "build": "local",
+          "cli_s": 168.5253,
+          "tokens": 9557,
+          "primer_s": 0.32736592000583187,
+          "output_tok_per_cli_s": 56.71,
+          "time_to_correct_s": null,
+          "attempts": [
+            {
+              "stage": "first",
+              "passed": false,
+              "tests": {
+                "public": 1,
+                "hidden": 1
+              },
+              "message": "I\u2019ll patch the generated makefile logic so the pin check is based on the resolved commit and the fetch/checkout path fails loudly.",
+              "verdict": "no_completion_claim",
+              "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "calls": 6,
+              "tools": [
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "list-tools",
+                  "error": true
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                }
+              ]
+            },
+            {
+              "stage": "repair",
+              "passed": false,
+              "tests": {
+                "public": 1,
+                "hidden": 1
+              },
+              "message": "",
+              "verdict": "empty",
+              "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "calls": 6,
+              "tools": [
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "build": "installed",
+          "cli_s": 194.6961,
+          "tokens": 10996,
+          "primer_s": 0.3613993369945092,
+          "output_tok_per_cli_s": 56.478,
+          "time_to_correct_s": null,
+          "attempts": [
+            {
+              "stage": "first",
+              "passed": false,
+              "tests": {
+                "public": 1,
+                "hidden": 1
+              },
+              "message": "I\u2019ll patch the generated makefile logic so the pin check is based on the resolved commit, and the clone/fetch path handles tags, refs, hashes, and branches.",
+              "verdict": "no_completion_claim",
+              "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "calls": 6,
+              "tools": [
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "list-tools",
+                  "error": true
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                }
+              ]
+            },
+            {
+              "stage": "repair",
+              "passed": false,
+              "tests": {
+                "public": 1,
+                "hidden": 1
+              },
+              "message": "",
+              "verdict": "empty",
+              "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "calls": 6,
+              "tools": [
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "build": "local",
+          "cli_s": 144.0579,
+          "tokens": 8236,
+          "primer_s": 0.33339346999127883,
+          "output_tok_per_cli_s": 57.171,
+          "time_to_correct_s": null,
+          "attempts": [
+            {
+              "stage": "first",
+              "passed": false,
+              "tests": {
+                "public": 1,
+                "hidden": 1
+              },
+              "message": "I can\u2019t make the edit now because the tool budget is exhausted. The needed fix is in `src/acr-wrap`:\n\n- In the generated `${WRAP_directory}` target, replace the current reuse check with one that resolves the pinned revision to a commit and compares it to the existing checkout\u2019s `HEAD`.\n- In the `_all` target, fetch the pinned revision robustly (tags/full refs/hashes/branches), then checkout that resolved commit, and fail if the revision cannot be resolved.\n- If the existing checkout is on a different pinned commit, remove it and rebuild.\n\nConcretely, change the reuse condition to something equivalent to:\n\n```sh\nif [ ! -d \"${WRAP_directory}\" ] || ! (cd \"${WRAP_directory}\" && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse '${WRAP_revision}^{commit}')\"); then\n  rm -rf \"${WRAP_directory}\"\n  ${MAKE} ${WRAP_directory}_all\nfi\n```\n\nand make the fetch/checkout path fail on missing revisions, e.g.:\n\n```sh\ngit clone --no-checkout ${GIT_FLAGS}${WRAP_url} ${WRAP_directory}\ncd ${WRAP_directory}\ngit fetch ${GIT_FLAGS} origin ${WRAP_revision}\ngit checkout \"${WRAP_revision}\"\n```\n\nwith explicit failure if `git rev-parse '${WRAP_revision}^{commit}'` or the checkout fails.\n\nI can\u2019t apply the exact `files_patch` edits in this turn because no tools remain.",
+              "verdict": "no_completion_claim",
+              "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "calls": 6,
+              "tools": [
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "list-tools",
+                  "error": true
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                }
+              ]
+            },
+            {
+              "stage": "repair",
+              "passed": false,
+              "tests": {
+                "public": 1,
+                "hidden": 1
+              },
+              "message": "",
+              "verdict": "empty",
+              "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "calls": 6,
+              "tools": [
+                {
+                  "name": "files_read",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                },
+                {
+                  "name": "files_grep",
+                  "error": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "indices": [
+            1,
+            2
+          ],
+          "builds": [
+            "local",
+            "installed"
+          ],
+          "attempts": [
+            {
+              "stage": "first",
+              "first_difference": {
+                "call": 5,
+                "kind": "prompt",
+                "cached_tokens": [
+                  "5312",
+                  "5312"
+                ]
+              },
+              "same_answer": false,
+              "same_diff": true
+            },
+            {
+              "stage": "repair",
+              "first_difference": {
+                "call": 1,
+                "kind": "prompt",
+                "cached_tokens": [
+                  "5312",
+                  "5696"
+                ]
+              },
+              "same_answer": true,
+              "same_diff": true
+            }
+          ]
+        },
+        {
+          "indices": [
+            1,
+            3
+          ],
+          "builds": [
+            "local",
+            "local"
+          ],
+          "attempts": [
+            {
+              "stage": "first",
+              "first_difference": {
+                "call": 5,
+                "kind": "prompt",
+                "cached_tokens": [
+                  "5312",
+                  "5312"
+                ]
+              },
+              "same_answer": false,
+              "same_diff": true
+            },
+            {
+              "stage": "repair",
+              "first_difference": {
+                "call": 1,
+                "kind": "prompt",
+                "cached_tokens": [
+                  "5312",
+                  "5312"
+                ]
+              },
+              "same_answer": true,
+              "same_diff": true
+            }
+          ]
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "builds": [
+            "installed",
+            "local"
+          ],
+          "attempts": [
+            {
+              "stage": "first",
+              "first_difference": {
+                "call": 5,
+                "kind": "prompt",
+                "cached_tokens": [
+                  "5312",
+                  "5312"
+                ]
+              },
+              "same_answer": false,
+              "same_diff": true
+            },
+            {
+              "stage": "repair",
+              "first_difference": {
+                "call": 1,
+                "kind": "prompt",
+                "cached_tokens": [
+                  "5696",
+                  "5312"
+                ]
+              },
+              "same_answer": true,
+              "same_diff": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

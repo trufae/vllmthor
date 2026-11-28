@@ -1,0 +1,91 @@
+{
+  "original": "source-32-auto-acr.json",
+  "image": "vllm:r38.3.arm64-sbsa-cu130-24.04-build-essential",
+  "cases": [
+    {
+      "case": "depth_flags",
+      "parent": "7be29fd0e2666838e349ef4dd966f7920224889b",
+      "fix": "048e1722d3c666123010fe0309435a9d9869de87",
+      "attempts": [
+        {
+          "stage": "first",
+          "strict_applied": false,
+          "strict_passed": false,
+          "extracted": true,
+          "passes_independent_tests": true,
+          "tests": {
+            "public": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.2334
+            },
+            "hidden": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.2867
+            }
+          }
+        },
+        {
+          "stage": "repair",
+          "strict_applied": true,
+          "strict_passed": true,
+          "extracted": true,
+          "passes_independent_tests": true,
+          "tests": {
+            "public": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.2745
+            },
+            "hidden": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.2926
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "reuse_pin",
+      "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+      "fix": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+      "attempts": [
+        {
+          "stage": "first",
+          "strict_applied": true,
+          "strict_passed": false,
+          "extracted": true,
+          "passes_independent_tests": false,
+          "tests": {
+            "public": {
+              "code": 1,
+              "stdout": "Changed pin was ignored: expected b45e0d546f86f215ecea377f3c9fd18db0814f6d, found 7190bea09711b9f1d74abbc31a432d128c4b0373\n",
+              "stderr": "",
+              "seconds": 0.2988
+            },
+            "hidden": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.4616
+            }
+          }
+        },
+        {
+          "stage": "repair",
+          "strict_applied": false,
+          "strict_passed": false,
+          "extracted": false,
+          "passes_independent_tests": false,
+          "tests": null
+        }
+      ]
+    }
+  ]
+}

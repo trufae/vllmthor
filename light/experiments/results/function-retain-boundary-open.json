@@ -1,0 +1,541 @@
+{
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "draft_counters": {
+      "blocks": 15991,
+      "drafted": 111937,
+      "verified": 111937,
+      "accepted_by_position": [
+        11389,
+        7954,
+        5575,
+        4060,
+        3125,
+        2421,
+        1943
+      ],
+      "verified_by_position": [
+        15991,
+        15991,
+        15991,
+        15991,
+        15991,
+        15991,
+        15991
+      ]
+    },
+    "target_graph_ms": [
+      [
+        8,
+        57.7044
+      ],
+      [
+        8,
+        55.9268
+      ],
+      [
+        8,
+        56.7448
+      ],
+      [
+        8,
+        56.3181
+      ],
+      [
+        8,
+        58.5084
+      ],
+      [
+        8,
+        56.8033
+      ],
+      [
+        8,
+        53.3583
+      ],
+      [
+        8,
+        45.7955
+      ],
+      [
+        8,
+        42.7939
+      ],
+      [
+        8,
+        43.2896
+      ],
+      [
+        8,
+        47.0004
+      ],
+      [
+        8,
+        49.2964
+      ],
+      [
+        8,
+        45.5578
+      ],
+      [
+        8,
+        44.4887
+      ],
+      [
+        8,
+        46.3748
+      ],
+      [
+        8,
+        42.6203
+      ],
+      [
+        8,
+        41.1484
+      ],
+      [
+        8,
+        41.8971
+      ],
+      [
+        8,
+        39.2151
+      ],
+      [
+        8,
+        36.2947
+      ],
+      [
+        8,
+        38.4944
+      ],
+      [
+        8,
+        39.382
+      ],
+      [
+        8,
+        39.9679
+      ],
+      [
+        8,
+        43.3688
+      ],
+      [
+        8,
+        40.6836
+      ],
+      [
+        8,
+        43.4892
+      ],
+      [
+        8,
+        42.6639
+      ],
+      [
+        8,
+        41.7474
+      ],
+      [
+        8,
+        43.7165
+      ],
+      [
+        8,
+        44.1477
+      ],
+      [
+        8,
+        42.5661
+      ],
+      [
+        8,
+        46.6704
+      ],
+      [
+        8,
+        43.5461
+      ],
+      [
+        8,
+        43.3725
+      ],
+      [
+        8,
+        42.5666
+      ],
+      [
+        8,
+        45.526
+      ],
+      [
+        8,
+        42.363
+      ],
+      [
+        8,
+        45.3918
+      ],
+      [
+        8,
+        44.2215
+      ],
+      [
+        8,
+        43.7733
+      ],
+      [
+        8,
+        43.8158
+      ],
+      [
+        8,
+        45.183
+      ],
+      [
+        8,
+        46.5237
+      ],
+      [
+        8,
+        43.5199
+      ],
+      [
+        8,
+        43.0711
+      ],
+      [
+        8,
+        46.2161
+      ],
+      [
+        8,
+        41.5817
+      ],
+      [
+        8,
+        44.4531
+      ],
+      [
+        8,
+        46.875
+      ],
+      [
+        8,
+        41.6256
+      ],
+      [
+        8,
+        42.8451
+      ],
+      [
+        8,
+        44.5133
+      ],
+      [
+        8,
+        43.4016
+      ],
+      [
+        8,
+        47.1346
+      ],
+      [
+        8,
+        42.2762
+      ],
+      [
+        8,
+        42.5532
+      ],
+      [
+        8,
+        42.5465
+      ],
+      [
+        8,
+        46.2003
+      ],
+      [
+        8,
+        43.1492
+      ],
+      [
+        8,
+        42.8354
+      ],
+      [
+        8,
+        43.3591
+      ],
+      [
+        8,
+        43.0315
+      ],
+      [
+        8,
+        43.4084
+      ],
+      [
+        8,
+        44.4077
+      ]
+    ]
+  },
+  "pmai": "1.16.4",
+  "max_tokens": 768,
+  "timeout": 90,
+  "evidence": "symbols",
+  "effort": "low",
+  "focus_tokens": 4096,
+  "grammar": "none",
+  "runs": [
+    {
+      "case": "sdb-offset",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c",
+        "src/util.c"
+      ],
+      "expected": {
+        "string_minus_two": "39",
+        "number_minus_two": 17,
+        "null_at_minus_five": true,
+        "number_minus_five": 17
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/retained-function-workspaces/light-claims-sdb-offset/workspace",
+      "cli_s": 9.7908,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_get_function",
+        "files_read_range",
+        "files_read_range",
+        "files_read_range"
+      ],
+      "tool_records": [
+        {
+          "name": "files_get_function",
+          "call_id": "chatcmpl-tool-98659636349e28e5",
+          "error": true,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "line": 1516,
+            "name": "sdb_array_get",
+            "path": "src/array.c"
+          },
+          "result_sha256": "1c3734de36030abe5d7e96d6b77b480011ce57e8b96ac75ac66a58f64d43345c",
+          "function_result": [
+            {
+              "text": {
+                "_0": "Error: Could not find a complete function named 'sdb_array_get' in 'src/array.c'. Use files_read_index to inspect the available declarations."
+              }
+            }
+          ],
+          "detail": "[{'text': {'_0': \"Error: Could not find a complete function named 'sdb_array_get' in 'src/array.c'. Use files_read_index to inspect the available declarations.\"}}]",
+          "result_message_index": 3,
+          "latest_result": false
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-9b45625ee483ef88",
+          "error": true,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 1700,
+            "path": "src/array.c",
+            "start_line": 1180
+          },
+          "result_sha256": "241e2c29e61182c2fb2f1e66deda34f17b732fcbc0f804af863da3524006db98",
+          "detail": "[{'text': {'_0': \"Error: Line 1180 is outside this file's 712 lines.\"}}]"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-89b614fa4591fd60",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 712,
+            "path": "src/array.c",
+            "start_line": 1
+          },
+          "result_sha256": "ceb98b6146840dd96a5c921ad98ae935cd47c9324b6da158e66fe3cafa7e5f9c"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-ab6b4042a3548996",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 180,
+            "path": "src/array.c",
+            "start_line": 60
+          },
+          "result_sha256": "4d601925829ef89677bcdfdc9b97df4442e63d9e8c2173c3d9a83360c0b481cc"
+        }
+      ],
+      "prompt": "A stored array contains \"17,28,39,50\". At idx=-2 give the string returned by sdb_array_get and the integer returned by sdb_array_get_num. At idx=-5 say whether the string accessor returns a null pointer and give the integer returned by the numeric accessor. Use files_get_function to read the complete implementations named in the question and any called helper you need to determine the result. Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c, src/util.c. Return exactly one JSON object with keys string_minus_two, number_minus_two, null_at_minus_five, number_minus_five. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"string_minus_two\":\"39\",\"number_minus_two\":39,\"null_at_minus_five\":true,\"number_minus_five\":0}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 20170,
+        "outputTokens": 345,
+        "estimatedCallCount": 0,
+        "cachedTokens": 4352,
+        "receivedTextTokens": 23,
+        "reasoningTokens": 62,
+        "firstTokenSecondsTotal": 9.121056079864502,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 1.6315019130706787,
+        "generationSeconds": 7.9805275201797485
+      },
+      "last_completion_id": "chatcmpl-aa2c7fbabfd145618f52286812862858",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "string_minus_two",
+          "null_at_minus_five"
+        ],
+        "wrong": {
+          "number_minus_two": {
+            "observed": 39,
+            "expected": 17
+          },
+          "number_minus_five": {
+            "observed": 0,
+            "expected": 17
+          }
+        },
+        "omitted": [],
+        "extra": [],
+        "passed": false
+      },
+      "setup_s": 0.0006
+    },
+    {
+      "case": "r2-middle",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "sorted_after_tail": true,
+        "order_after_middle": "PRSQ",
+        "sorted_after_middle": false,
+        "length": 4
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/retained-function-workspaces/light-claims-r2-middle/workspace",
+      "cli_s": 12.4678,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_get_function"
+      ],
+      "tool_records": [
+        {
+          "name": "files_get_function",
+          "call_id": "chatcmpl-tool-aea0edc17af3df11",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "name": "r_list_iter_to_top",
+            "path": "libr/util/list.c"
+          },
+          "result_sha256": "1c9071becb8a1686597acd3309992c8fed51b905421ba545fd565ed25548999a",
+          "function_result": [
+            {
+              "text": {
+                "_0": "Function r_list_iter_to_top in libr/util/list.c\nLines: 340-356; UTF-8 bytes: 6569-6923 (354 bytes)\nBody lines: 340-356; UTF-8 bytes: 6630-6922 (292 bytes)\nRevision: fnv1a64:6ca7373def5e14d7:292\n\nR_API void r_list_iter_to_top(RList *list, RListIter *iter) {\n\tR_RETURN_IF_FAIL (list && iter);\n\tif (list->tail == iter) {\n\t\treturn;\n\t}\n\titer->n->p = iter->p;\n\tif (list->head == iter) {\n\t\tlist->head = iter->n;\n\t} else {\n\t\titer->p->n = iter->n;\n\t}\n\titer->p = list->tail;\n\tlist->tail->n = iter;\n\titer->n = NULL;\n\tlist->tail = iter;\n\tlist->sorted = false;\n}"
+              }
+            }
+          ],
+          "result_message_index": 3,
+          "latest_result": true
+        }
+      ],
+      "prompt": "A sorted RList holds P,Q,R,S. Call r_list_iter_to_top on the current tail S. Record the sorted flag immediately afterward. Next call the same function on Q. Give the final order as four letters without separators, the final sorted flag and list length. Use files_get_function to read the complete implementations named in the question and any called helper you need to determine the result. Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys sorted_after_tail, order_after_middle, sorted_after_middle, length. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"sorted_after_tail\":true,\"order_after_middle\":\"PRSQ\",\"sorted_after_middle\":false,\"length\":4}",
+      "usage": {
+        "callCount": 2,
+        "inputTokens": 8093,
+        "outputTokens": 685,
+        "estimatedCallCount": 0,
+        "cachedTokens": 1472,
+        "receivedTextTokens": 23,
+        "reasoningTokens": 578,
+        "firstTokenSecondsTotal": 11.999008893966675,
+        "firstTokenSampleCount": 2,
+        "promptSeconds": 9.708804488182068,
+        "generationSeconds": 2.666252851486206
+      },
+      "last_completion_id": "chatcmpl-65c7f25d9fba41869b4f1acde51dda57",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "sorted_after_tail",
+          "order_after_middle",
+          "sorted_after_middle",
+          "length"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0006
+    }
+  ],
+  "function_tool": "guided",
+  "function_name_first": false
+}

@@ -1,0 +1,729 @@
+{
+  "repository": "https://github.com/radareorg/sdb",
+  "diagnose_first": true,
+  "client": "1.16.4",
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "draft_vocab_refresh": 64,
+    "refresh_kernel": "torch",
+    "refresh_upload": "sync",
+    "trace_chat_ids": true,
+    "draft_counters": {
+      "blocks": 0,
+      "drafted": 0,
+      "verified": 0,
+      "accepted_by_position": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_by_position": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "shortlist_refreshes": 0,
+      "shortlist_rows": 0,
+      "shortlist_refresh_wall_s": 0.0,
+      "shortlist_index_upload_wall_s": 0.0,
+      "shortlist_row_dispatch_wall_s": 0.0
+    },
+    "target_graph_ms": []
+  },
+  "max_tokens": 2048,
+  "effort": "low",
+  "timeout": 180,
+  "turns": 7,
+  "tool_calls": 6,
+  "runs": [
+    {
+      "task": "recursive_output",
+      "parent": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+      "fix": "105c54560e8a23b7699112fad5bc7416aa20fbe1",
+      "target": "src/tool.c",
+      "upstream_test": "test/recursive.sh",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/workspace-b/light-sdb-recursive_output/workspace",
+      "upfront_diagnostic_s": 1.3382,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.j7roetuXMM/in to=/tmp/tmp.j7roetuXMM/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.3382
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.4Yi3m7mK5q/in to=/tmp/tmp.4Yi3m7mK5q/in\nSDBTOOL (mirror=1) from=/tmp/tmp.4Yi3m7mK5q/in to=/tmp/tmp.4Yi3m7mK5q/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4652
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 24.1439,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_patch",
+            "files_read_range"
+          ],
+          "tool_records": [
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-ac0a85e1df962569",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "query": "sdb.txt"
+              },
+              "result_sha256": "ec42c67980be7592b9e0181ea92296905a87de6b7cd7e85d04a2722fc3360c6f"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-8f17191f7a384a32",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 560,
+                "path": "src/tool.c",
+                "start_line": 430
+              },
+              "result_sha256": "55c99bb16b0a7f2b2ecd2fc954675c74ebf6eb9f2bc1619b39b16c1bede3bfb6"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-b8caeab986f1bb76",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "query": "dothething"
+              },
+              "result_sha256": "bcc0d32a62882d4bad154dbcf050a5b2bb8cc04257e20b58cff054262e800bfa"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-9c8635226972f487",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 430,
+                "path": "src/tool.c",
+                "start_line": 358
+              },
+              "result_sha256": "dee9d46b476487a45016b26480a6dc93514df6935a4fa38766f1c352503ba008"
+            },
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-9117ea796d175d96",
+              "error": true,
+              "files": {},
+              "edit_paths": [
+                "src/tool.c"
+              ],
+              "detail": "[{'text': {'_0': \"Error: Edit 1 of 1: Expected 1 patch matches, found 0 in 'src/tool.c'. No changes were made. Read this same path with files_read or files_read_range (use files_grep to locate the text), then correct find to match the current content, including whitespace. Do not retry the identical call. No files were changed; the entire batch was rejected. Candidates reflect earlier staged edits; correct the failing edit and resubmit the batch.\"}}]"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-acd22323f6300999",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 408,
+                "path": "src/tool.c",
+                "start_line": 358
+              },
+              "result_sha256": "74e4e6815b139acf5aace41938d3f8b01e5cf1f2e80599f229762eca2a380158"
+            }
+          ],
+          "prompt": "Fix recursive C output filenames. Given a name.sdb.txt source, sdb -r -r must generate name.sdb and compilable name.c both alongside the input and when SDB_OUTPUT_DIR is set. Edit src/tool.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named file, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "I'll apply a smaller targeted patch instead.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 39187,
+            "outputTokens": 1947,
+            "estimatedCallCount": 0,
+            "cachedTokens": 24704,
+            "receivedTextTokens": 11,
+            "reasoningTokens": 246,
+            "firstTokenSecondsTotal": 23.718108415603638,
+            "firstTokenSampleCount": 7,
+            "promptSeconds": 1.9233249425888062,
+            "generationSeconds": 22.058706402778625
+          },
+          "last_completion_id": "chatcmpl-d16635ec921c43c199ca93b02f1a08b3",
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.06JZkkOGCI/in to=/tmp/tmp.06JZkkOGCI/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4554,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 24.687,
+          "graded_wall_s": 24.6998
+        },
+        {
+          "stage": "repair",
+          "cli_s": 27.8572,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_patch",
+            "files_read_range",
+            "files_patch"
+          ],
+          "tool_records": [
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-a9de431c26ce0d66",
+              "error": true,
+              "files": {},
+              "edit_paths": [
+                "src/tool.c"
+              ],
+              "detail": "[{'text': {'_0': 'Error: Edit 2 of 2: Expected 1 patch matches, found 0 in \\'src/tool.c\\'. No changes were made. Read this same path with files_read or files_read_range (use files_grep to locate the text), then correct find to match the current content, including whitespace. Do not retry the identical call.\\nCurrent candidate text (JSON strings preserve exact whitespace; check replacement indentation too):\\nLine 398: \"\\\\t\\\\tfile_c = sdb_strdup (file_sdb);\\\\n\\\\t\\\\tif (!file_c) {\\\\n\\\\t\\\\t\\\\tsdb_gh"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-a3ed3bb835052bcc",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 407,
+                "path": "src/tool.c",
+                "start_line": 358
+              },
+              "result_sha256": "423b19df9ec1472a926c16d33911154ebc94ea9acbcc025e357eca5266633691"
+            },
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-8167dad74df82f49",
+              "error": false,
+              "files": {},
+              "edit_paths": [
+                "src/tool.c"
+              ]
+            }
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the file using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "The patch is applied. The fix: previously `file_sdb` was derived by truncating `.txt` (leaving `.sdb`), then the C name was derived by replacing the last char with `c`, producing `.sdc`. Now the base name is stripped of `.sdb.txt` (8 chars) and `.sdb`/`.c` are appended explicitly, with `SDB_OUTPUT_DIR` prepended correctly for both outputs.",
+          "usage": {
+            "callCount": 4,
+            "inputTokens": 44425,
+            "outputTokens": 2647,
+            "estimatedCallCount": 0,
+            "cachedTokens": 38784,
+            "receivedTextTokens": 85,
+            "reasoningTokens": 444,
+            "firstTokenSecondsTotal": 25.50394904613495,
+            "firstTokenSampleCount": 4,
+            "promptSeconds": 1.9940153360366821,
+            "generationSeconds": 25.61211335659027
+          },
+          "last_completion_id": "chatcmpl-4de49e6e6d554e908679319d0eb7813c",
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.rbmuuYXDmx/in to=/tmp/tmp.rbmuuYXDmx/in\nSDBTOOL (mirror=1) from=/tmp/tmp.rbmuuYXDmx/in to=/tmp/tmp.rbmuuYXDmx/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4439,
+          "passed": true,
+          "scope_intact": true,
+          "diff": "--- a/src/tool.c\n+++ b/src/tool.c\n@@ -357,54 +357,40 @@\n \n static bool dothething(const char *basedir, const char *file_txt, bool mirror_mode, const char *output_dir) {\n \tbool compile_gperf = COMPILE_GPERF;\n-\tchar *file_sdb = sdb_strdup (file_txt);\n+\tsize_t txt_len = strlen (file_txt);\n+\tsize_t base_len = (txt_len > 8) ? txt_len - 8 : 0;\n+\tchar *base_name = (char *)sdb_gh_malloc (base_len + 1);\n+\tif (!base_name) {\n+\t\treturn false;\n+\t}\n+\tmemcpy (base_name, file_txt, base_len);\n+\tbase_name[base_len] = 0;\n+\n+\tsize_t out_len = (output_dir ? strlen(output_dir) + 1 : 0) + base_len + 5; // \".sdb\" + null\n+\tchar *file_sdb = (char *)sdb_gh_malloc (out_len);\n \tif (!file_sdb) {\n-\t\treturn false;\n-\t}\n-\tfile_sdb [strlen (file_txt) - 4] = 0;\n-\t// If output directory is specified, prepend it to output filenames\n-\tchar *out_file_sdb = NULL;\n+\t\tsdb_gh_free (base_name);\n+\t\treturn false;\n+\t}\n \tif (output_dir) {\n-\t\tsize_t len = strlen(output_dir) + strlen(file_sdb) + 2; // +2 for '/' and null terminator\n-\t\tout_file_sdb = (char *)sdb_gh_malloc(len);\n-\t\tif (out_file_sdb) {\n-\t\t\tsnprintf(out_file_sdb, len, \"%s/%s\", output_dir, file_sdb);\n-\t\t\t// Use the path with output directory for output files\n-\t\t\tsdb_gh_free(file_sdb);\n-\t\t\tfile_sdb = out_file_sdb;\n-\t\t}\n-\t}\n-\n-\tchar *file_c = NULL;\n+\t\tsnprintf (file_sdb, out_len, \"%s/%s.sdb\", output_dir, base_name);\n+\t} else {\n+\t\tsnprintf (file_sdb, out_len, \"%s.sdb\", base_name);\n+\t}\n+\n+\tsize_t c_len = (output_dir ? strlen(output_dir) + 1 : 0) + base_len + 3; // \".c\" + null\n+\tchar *file_c = (char *)sdb_gh_malloc (c_len);\n+\tif (!file_c) {\n+\t\tsdb_gh_free (base_name);\n+\t\tsdb_gh_free (file_sdb);\n+\t\treturn false;\n+\t}\n \tif (output_dir) {\n-\t\t// Extract the base filename without path for C file name\n-\t\tconst char *base_name = file_sdb;\n-\t\tconst char *slash = strrchr(file_sdb, '/');\n-\t\tif (slash) {\n-\t\t\tbase_name = slash + 1;\n-\t\t}\n-\t\tsize_t len = strlen(output_dir) + strlen(base_name) + 2;\n-\t\tfile_c = (char *)sdb_gh_malloc(len);\n-\t\tif (!file_c) {\n-\t\t\tsdb_gh_free(file_sdb);\n-\t\t\treturn false;\n-\t\t}\n-\t\tsnprintf(file_c, len, \"%s/%s\", output_dir, base_name);\n-\t\tsize_t len_c = strlen(file_c);\n-\t\tif (len_c >= 3) {\n-\t\t\tfile_c[len_c - 1] = 'c';\n-\t\t}\n+\t\tsnprintf (file_c, c_len, \"%s/%s.c\", output_dir, base_name);\n \t} else {\n-\t\tfile_c = sdb_strdup (file_sdb);\n-\t\tif (!file_c) {\n-\t\t\tsdb_gh_free (file_sdb);\n-\t\t\treturn false;\n-\t\t}\n-\t\tsize_t len_c = strlen(file_c);\n-\t\tif (len_c >= 3) {\n-\t\t\tfile_c[len_c - 1] = 'c';\n-\t\t}\n-\t}\n+\t\tsnprintf (file_c, c_len, \"%s.c\", base_name);\n+\t}\n+\tsdb_gh_free (base_name);\n \n \tchar *file_gperf = sdb_strdup(file_c);\n \tif (!file_gperf) {\n",
+          "wall_s": 28.3832,
+          "graded_wall_s": 28.4853
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 0,
+        "drafted": 0,
+        "verified": 0,
+        "accepted_by_position": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "verified_by_position": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortlist_refreshes": 0,
+        "shortlist_rows": 0,
+        "shortlist_refresh_wall_s": 0.0,
+        "shortlist_index_upload_wall_s": 0.0,
+        "shortlist_row_dispatch_wall_s": 0.0
+      },
+      "draft_counters_after": {
+        "blocks": 796,
+        "drafted": 5572,
+        "verified": 5572,
+        "accepted_by_position": [
+          716,
+          646,
+          584,
+          528,
+          479,
+          442,
+          418
+        ],
+        "verified_by_position": [
+          796,
+          796,
+          796,
+          796,
+          796,
+          796,
+          796
+        ],
+        "shortlist_refreshes": 65,
+        "shortlist_rows": 113,
+        "shortlist_refresh_wall_s": 1.8322800680907676,
+        "shortlist_index_upload_wall_s": 1.819239376927726,
+        "shortlist_row_dispatch_wall_s": 0.007349906038143672
+      }
+    }
+  ],
+  "patch_review": "none",
+  "stop_blank_repair": false,
+  "target_graph_ms": [
+    [
+      8,
+      43.5926
+    ],
+    [
+      8,
+      45.7984
+    ],
+    [
+      8,
+      46.2746
+    ],
+    [
+      8,
+      45.6523
+    ],
+    [
+      8,
+      44.4601
+    ],
+    [
+      8,
+      45.0532
+    ],
+    [
+      8,
+      47.614
+    ],
+    [
+      8,
+      47.2077
+    ],
+    [
+      8,
+      47.1522
+    ],
+    [
+      8,
+      47.41
+    ],
+    [
+      8,
+      44.6619
+    ],
+    [
+      8,
+      46.2678
+    ],
+    [
+      8,
+      46.1476
+    ],
+    [
+      8,
+      48.4396
+    ],
+    [
+      8,
+      50.676
+    ],
+    [
+      8,
+      48.1025
+    ],
+    [
+      8,
+      49.5049
+    ],
+    [
+      8,
+      49.9916
+    ],
+    [
+      8,
+      46.5849
+    ],
+    [
+      8,
+      49.875
+    ],
+    [
+      8,
+      51.0721
+    ],
+    [
+      8,
+      47.7512
+    ],
+    [
+      8,
+      50.1333
+    ],
+    [
+      8,
+      48.9668
+    ],
+    [
+      8,
+      46.0883
+    ],
+    [
+      8,
+      44.4128
+    ],
+    [
+      8,
+      47.7844
+    ],
+    [
+      8,
+      49.05
+    ],
+    [
+      8,
+      47.5057
+    ],
+    [
+      8,
+      48.1594
+    ],
+    [
+      8,
+      51.2255
+    ],
+    [
+      8,
+      45.8885
+    ],
+    [
+      8,
+      46.4705
+    ],
+    [
+      8,
+      50.394
+    ],
+    [
+      8,
+      48.6522
+    ],
+    [
+      8,
+      48.5452
+    ],
+    [
+      8,
+      54.4324
+    ],
+    [
+      8,
+      54.407
+    ],
+    [
+      8,
+      47.3487
+    ],
+    [
+      8,
+      48.9759
+    ],
+    [
+      8,
+      45.2045
+    ],
+    [
+      8,
+      45.0586
+    ],
+    [
+      8,
+      44.9679
+    ],
+    [
+      8,
+      42.1839
+    ],
+    [
+      8,
+      41.6573
+    ],
+    [
+      8,
+      43.0285
+    ],
+    [
+      8,
+      41.1872
+    ],
+    [
+      8,
+      43.1811
+    ],
+    [
+      8,
+      42.5476
+    ],
+    [
+      8,
+      42.3775
+    ],
+    [
+      8,
+      44.8828
+    ],
+    [
+      8,
+      43.4502
+    ],
+    [
+      8,
+      44.6198
+    ],
+    [
+      8,
+      45.0055
+    ],
+    [
+      8,
+      43.1129
+    ],
+    [
+      8,
+      42.6577
+    ],
+    [
+      8,
+      44.4724
+    ],
+    [
+      8,
+      45.9427
+    ],
+    [
+      8,
+      45.5515
+    ],
+    [
+      8,
+      47.5701
+    ],
+    [
+      8,
+      45.2504
+    ],
+    [
+      8,
+      49.8027
+    ],
+    [
+      8,
+      44.0093
+    ],
+    [
+      8,
+      44.0617
+    ]
+  ]
+}

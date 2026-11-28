@@ -1,10 +1,8 @@
 """Budgeted, verbatim context selection for source files and conversation history."""
 
 from collections import Counter
-from dataclasses import dataclass
-import math
-import re
 
+from evidence import RULE, Span, passages, ranked, symbol_spans, ranked_symbols
 from pydantic import BaseModel, ConfigDict, Field
 from vllm.renderers.inkling import _resolve_inkling2_reasoning_effort, render_inkling2_messages
 
@@ -21,76 +19,6 @@ class FocusBudgetError(ValueError):
         super().__init__(message)
         self.budget = budget
         self.required = required
-
-
-STOP = set("a an the in for by is at how be it of to on and are do me its with or as use what which this that "
-           "only give return json keys source sources following please".split())
-WORDS = re.compile(r"[^\W_]+(?:[._/-][^\W_]+)*", re.UNICODE)
-RULE = re.compile(r"\b(must|never|without|exclude|instead|replaces|constraint|no longer|avoid|required)\b", re.I)
-
-
-def terms(text):
-    counts = Counter()
-    for original in WORDS.findall(text):
-        split = re.sub(r"([a-z])([A-Z])", r"\1 \2", original)
-        for word in {original.lower(), *re.findall(r"[^\W_]+", split.lower())} - STOP:
-            if len(word) > 1 or word.isdigit():
-                counts[word] += 1
-    return counts
-
-
-@dataclass
-class Span:
-    order: int
-    name: str
-    text: str
-    start: int
-    end: int
-    words: Counter
-    label: str
-
-
-def passages(order, name, text):
-    # Character offsets keep source evidence traceable even for a single minified line.
-    start = 0
-    while start < len(text):
-        end = min(start + 896, len(text))
-        if end < len(text):
-            split = text.rfind("\n", start + 384, end)
-            if split >= 0:
-                end = split + 1
-        body = text[start:end]
-        yield Span(order, name, body, start, end, terms(body),
-                   f"[{name} chars {start}..{end}]")
-        start = end
-
-
-def ranked(spans, question):
-    query = terms(question)
-    freq = Counter(w for s in spans for w in s.words)
-    total = len(spans)
-    file_terms = {name: terms(name) for name in {s.name for s in spans}}
-    def score(s):
-        value = 0.0
-        for w in query.keys() & (s.words.keys() | file_terms[s.name].keys()):
-            idf = math.log1p((total - freq[w] + 0.5) / (freq[w] + 0.5))
-            n = s.words[w]
-            value += min(query[w], 3) * idf * (n / (n + 1.4) + 1.5 * (w in file_terms[s.name]))
-        return value
-    scores = [score(s) for s in spans]
-    # Resolve concrete cross-file references from the best first-hop matches.
-    order = sorted(range(total), key=lambda i: scores[i], reverse=True)
-    links = set()
-    for i in order[:4]:
-        if scores[i] > 0:
-            links.update(w for w in spans[i].words if any(c in w for c in "._/") and 1 < freq[w] <= 12)
-    for i, s in enumerate(spans):
-        scores[i] += 1.8 * len(links & (s.words.keys() | file_terms[s.name].keys()))
-        if scores[i] and RULE.search(s.text):
-            scores[i] *= 1.12
-    threshold = max(0.75, 0.10 * max(scores, default=0))
-    relevant = (i for i in range(total) if scores[i] >= threshold)
-    return sorted(relevant, key=lambda i: (scores[i], spans[i].order, spans[i].start), reverse=True)
 
 
 def prepare(req, engine, *, header_tokens=2, routing_tokens=0, parallel_tool_calls=False):
@@ -118,7 +46,7 @@ def prepare(req, engine, *, header_tokens=2, routing_tokens=0, parallel_tool_cal
     if req.context_mode != "native":
         if req.focus_tokens is not None:
             budget = min(capacity, req.focus_tokens)
-        elif req.context_mode == "focused":
+        elif req.context_mode in ("focused", "symbols"):
             budget = min(capacity, 3072)
 
     def exceeds_budget(kind, needed):
@@ -135,7 +63,7 @@ def prepare(req, engine, *, header_tokens=2, routing_tokens=0, parallel_tool_cal
             budget=budget, required=needed)
 
     if original <= budget:
-        mode = "focused" if req.context_mode == "focused" else "native"
+        mode = req.context_mode if req.context_mode in ("focused", "symbols") else "native"
         return ids, dict(mode=mode, original_tokens=original, retained_tokens=len(ids), selected=[])
     if req.context_mode == "native" or capacity <= 0:
         raise exceeds_budget("Rendered prompt", original)
@@ -172,8 +100,17 @@ def prepare(req, engine, *, header_tokens=2, routing_tokens=0, parallel_tool_cal
     base = []
     spans = []
     pinned = []
+    function_calls = set()
+    whole_functions = []
     for i, (m, name, protect, doc) in enumerate(units):
         body = m.get("content") or ""
+        if req.prefer_function_results and m["role"] == "assistant":
+            for call in m.get("tool_calls") or []:
+                if call.get("id") and call.get("function", {}).get("name") == "files_get_function":
+                    function_calls.add(call["id"])
+        if req.prefer_function_results and m["role"] == "user" and not doc:
+            function_calls.clear()
+            whole_functions.clear()
         if protect:
             base.append(dict(m, content=f"\n### Source {name}\n{body}") if doc else m)
             if body:
@@ -182,9 +119,14 @@ def prepare(req, engine, *, header_tokens=2, routing_tokens=0, parallel_tool_cal
             if m["role"] == "tool":
                 bounds = body[:640] + "\n[…]\n" + body[-1800:] if i == len(units) - 1 else ""
                 base.append(dict(m, content=bounds))
+                if not bounds and m.get("tool_call_id") in function_calls and body.startswith("Function "):
+                    whole_functions.append(Span(i, name, body, 0, len(body), Counter(),
+                                                f"[{name} chars 0..{len(body)} complete function]"))
             else:
                 base.append(None)
             spans.extend(passages(i, name, body))
+            if req.context_mode == "symbols":
+                spans.extend(symbol_spans(i, name, body, query))
     def assemble(selected):
         chunks = {}
         for idx in sorted(selected, key=lambda n: (spans[n].order, spans[n].start)):
@@ -208,8 +150,17 @@ def prepare(req, engine, *, header_tokens=2, routing_tokens=0, parallel_tool_cal
         question += "\n" + (messages[-1].get("content") or "")[-1500:]
     available = budget - len(initial)
     selected = []
-    for idx in ranked(spans, question):
+    ranking = ranked_symbols(spans, question) if req.context_mode == "symbols" else ranked(spans, question)
+    if whole_functions:
+        # Prefer recent reads; if a full result exceeds the remaining budget its normal excerpts still compete.
+        start = len(spans)
+        spans.extend(reversed(whole_functions))
+        ranking = [*range(start, len(spans)), *ranking]
+    for idx in ranking:
         s = spans[idx]
+        if (req.context_mode == "symbols" or whole_functions) and any(
+                spans[j].order == s.order and spans[j].start < s.end and s.start < spans[j].end for j in selected):
+            continue
         if available < 24:
             break
         cost = len(engine.renderer.encode_text(s.label + "\n" + s.text)) + 5
@@ -220,5 +171,5 @@ def prepare(req, engine, *, header_tokens=2, routing_tokens=0, parallel_tool_cal
     while len(ids) > budget and selected:
         selected.pop()
         ids = assemble(selected)
-    return ids, dict(mode="focused", original_tokens=original, retained_tokens=len(ids), pinned=pinned,
+    return ids, dict(mode="symbols" if req.context_mode == "symbols" else "focused", original_tokens=original, retained_tokens=len(ids), pinned=pinned,
                      selected=[dict(source=spans[i].name, start=spans[i].start, end=spans[i].end) for i in selected])

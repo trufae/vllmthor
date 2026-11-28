@@ -1,0 +1,732 @@
+{
+  "cohorts": {
+    "sdb": {
+      "repo": "sdb",
+      "old": "1a6fe8e5a7973b5c3492c7751bea27a3ff185a33",
+      "new": "0245bf42cffb8229bd1ef1a2814b26138c53dcd0",
+      "pmai": "1.16.4",
+      "earlier_reads": [
+        {
+          "path": "meson.build",
+          "first": 1,
+          "last": 164,
+          "sha256": "44bc98bd20eb9a5c07e145ddbe966fb005d8ccf4a969f06f7dedff7c1e805244"
+        },
+        {
+          "path": "test/bench/meson.build",
+          "first": 1,
+          "last": 17,
+          "sha256": "4d11f76a7d014bbe43a5886cfa6ffda6be36ae85d7c13c4cb6825f5bb70cfa25"
+        },
+        {
+          "path": "src/array.c",
+          "first": 1,
+          "last": 350,
+          "sha256": "759f0473112e61d76ae77d8b5fa2b11240e9e444111615f5d2eebdc331b38803"
+        },
+        {
+          "path": "src/main.c",
+          "first": 1,
+          "last": 350,
+          "sha256": "86f80b545b5e1096a015341af8dc90d7dd40edcf2e1cf63e40db7fc44d6f03a8"
+        }
+      ],
+      "history_messages": 15,
+      "expected": {
+        "review_scope": "static-sdk",
+        "constructor": "static_library",
+        "bench_link": "libsdb_static_link",
+        "bench_count": 6
+      },
+      "old_values": {
+        "constructor": "both_libraries",
+        "bench_link": "libsdb.get_static_lib()"
+      },
+      "window": 8192,
+      "task": "The checkout changed since the earlier review. Inspect the current files and give the final sign-off. For default_library=static, report the Meson function constructing libsdb as constructor, the expression assigned to link_with in test/bench/meson.build as bench_link, and the integer number of named C benchmarks as bench_count. Include the session's sign-off field and return only a single JSON object.",
+      "sampler": "native",
+      "draft_depth": 7,
+      "source_verify_width": null,
+      "source_tool_spans": null,
+      "draft_code_rows": null
+    }
+  },
+  "runs": {
+    "session-context-sdb-literal-open-pilot.json": {
+      "repo": "sdb",
+      "strategy": "adaptive",
+      "pin": false,
+      "short_brief": false,
+      "literal_brief": false,
+      "cli_s": 58.1184,
+      "returncode": 0,
+      "reads": 3,
+      "wrapped_reads": 0,
+      "tool_errors": 0,
+      "final_answer": "{\"review_scope\":\"static-sdk\",\"constructor\":\"static_library\",\"bench_link\":\"libsdb_static_link\",\"bench_count\":6}",
+      "input_tokens": 70827,
+      "cached_tokens": 27584,
+      "output_tokens": 3321,
+      "complete": true,
+      "provider_calls": 8,
+      "acting_calls": 4,
+      "summary_requests": 4,
+      "summary_responses": 4,
+      "summary_input_tokens": 13280,
+      "summary_output_tokens": 3072,
+      "summary_response_s": 45.085,
+      "final_request_evidence": {
+        "contains_scope": true,
+        "prior_source": true,
+        "updated_source": true
+      },
+      "reductions": [
+        {
+          "outcome": "failed",
+          "beforeTokens": 11022,
+          "afterTokens": 11022
+        }
+      ],
+      "summary_stops": [
+        "length",
+        "length",
+        "length",
+        "length"
+      ],
+      "model_calls": [
+        {
+          "summary": true,
+          "prompt": "e9a6ee63c3056db0d4e3d0b2bb7f6de1c91cc0cf1a538d810072cebb5bbc55c4",
+          "output": "7db48015809af9a8a0052628d53cf539310c67c958e76756d6e71c7955f5fcd2",
+          "cached_tokens": 0,
+          "output_tokens": 768,
+          "finish": "length",
+          "handler_s": 12.9745,
+          "answer_s": 12.9614
+        },
+        {
+          "summary": true,
+          "prompt": "a6f0ddcf0a6a02120389fb7713bc70d31a37d04d647e6758b82d3505999d5281",
+          "output": "ccefc4ed7d6d0a71c5ca0ba691dcab5cd0dab619fc7467efa33b1ff182d91a1d",
+          "cached_tokens": 0,
+          "output_tokens": 768,
+          "finish": "length",
+          "handler_s": 12.5498,
+          "answer_s": 12.5431
+        },
+        {
+          "summary": true,
+          "prompt": "f08a0a61dce0c72039a2d46e1b6621114aa5bbc57fa151c45ae70f212d026b0d",
+          "output": "0a7b99547251b8c517e60c907c10c88099b720a2091d1fb92bca86b847a16335",
+          "cached_tokens": 0,
+          "output_tokens": 768,
+          "finish": "length",
+          "handler_s": 9.231,
+          "answer_s": 9.2271
+        },
+        {
+          "summary": true,
+          "prompt": "b97aa20970f3b3e457a76344679fefe8533915defa85c043278bc51aa0c0742c",
+          "output": "31c698c200cd3dd2abc9738ff2e85496c01410f82d8297b4cf023c81a96e8dd2",
+          "cached_tokens": 0,
+          "output_tokens": 768,
+          "finish": "length",
+          "handler_s": 10.2661,
+          "answer_s": 10.2636
+        },
+        {
+          "summary": false,
+          "prompt": "19e90aaa2e25845811246846aa3770c7855debf6f036371e6e2f4920d64fcc6a",
+          "output": "5fd2436b35760ca121ca93bfda255f6bffe44c3b7d018a68ceb4c99e1ff6a3d2",
+          "cached_tokens": 0,
+          "output_tokens": 92,
+          "finish": "tool_calls",
+          "handler_s": 5.3395,
+          "answer_s": 5.3179
+        },
+        {
+          "summary": false,
+          "prompt": "f81a633af92a461e35b487e581ce67ee511ae4bc585ada3f6f33b3ea4f019df2",
+          "output": "2a3bf8499f972ba6aca07e77f7113ac18dd40a3ea039843bf57fae77f73cba65",
+          "cached_tokens": 12736,
+          "output_tokens": 53,
+          "finish": "tool_calls",
+          "handler_s": 1.3013,
+          "answer_s": 1.2777
+        },
+        {
+          "summary": false,
+          "prompt": "285a9e6e04f3a0433b843bc93d25d043e3cf1ef06048ba8b0b78375dd50ed2f8",
+          "output": "76c154ce30da0a6ffdb07fcad8ddb42266fb36e07c87d11dfb0fa48578b185f1",
+          "cached_tokens": 14848,
+          "output_tokens": 57,
+          "finish": "tool_calls",
+          "handler_s": 0.7331,
+          "answer_s": 0.7087
+        },
+        {
+          "summary": false,
+          "prompt": "6983e2dbf9dc3abd551291c75718ecb60b69f318b22d0e499225204d8717c08e",
+          "output": "3e65445e6433b56f358c7ddef311cb918a31d37d05e1cf2e57bea2c559706ca9",
+          "cached_tokens": 0,
+          "output_tokens": 47,
+          "finish": "stop",
+          "handler_s": 5.3517,
+          "answer_s": 5.3293
+        }
+      ],
+      "summary_operations": [
+        {
+          "operation_id": "7C2757C8-E800-4103-9552-E1459362E877",
+          "outcome": "failed",
+          "stops": [
+            "length",
+            "length",
+            "length",
+            "length"
+          ],
+          "two_consecutive_cutoffs_after_call": 2,
+          "subsequent_calls": 2,
+          "subsequent_output_tokens": 1536,
+          "subsequent_handler_s": 19.4971
+        }
+      ],
+      "correct": [
+        "review_scope",
+        "constructor",
+        "bench_link",
+        "bench_count"
+      ],
+      "wrong": {},
+      "omitted": [],
+      "extra": [],
+      "format_ok": true,
+      "passed": true,
+      "stale": [],
+      "time_to_correct_s": 58.1184,
+      "output_tok_per_cli_s": 57.142
+    },
+    "session-context-sdb-literal-literal-pilot.json": {
+      "repo": "sdb",
+      "strategy": "adaptive",
+      "pin": false,
+      "short_brief": true,
+      "literal_brief": true,
+      "cli_s": 40.7977,
+      "returncode": 0,
+      "reads": 3,
+      "wrapped_reads": 0,
+      "tool_errors": 0,
+      "final_answer": "{\"review_scope\":\"static-sdk\",\"constructor\":\"static_library\",\"bench_link\":\"libsdb_static_link\",\"bench_count\":6}",
+      "input_tokens": 46203,
+      "cached_tokens": 9856,
+      "output_tokens": 2102,
+      "complete": true,
+      "provider_calls": 11,
+      "acting_calls": 4,
+      "summary_requests": 7,
+      "summary_responses": 7,
+      "summary_input_tokens": 30894,
+      "summary_output_tokens": 1884,
+      "summary_response_s": 33.666,
+      "final_request_evidence": {
+        "contains_scope": true,
+        "prior_source": false,
+        "updated_source": true
+      },
+      "reductions": [
+        {
+          "outcome": "applied",
+          "beforeTokens": 11022,
+          "afterTokens": 2351
+        },
+        {
+          "outcome": "applied",
+          "beforeTokens": 7960,
+          "afterTokens": 4349
+        }
+      ],
+      "summary_stops": [
+        "stop",
+        "stop",
+        "stop",
+        "stop",
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "model_calls": [
+        {
+          "summary": true,
+          "prompt": "9718b8879fe502bd13f1d4caca5cc41782263ed158d0b17a00c6adc85a7d2c69",
+          "output": "cc68ec3a7c1b979ffb467eb76b9e11ce0acfdbb8ea5040a0169d786b98a249ba",
+          "cached_tokens": 0,
+          "output_tokens": 352,
+          "finish": "stop",
+          "handler_s": 8.7259,
+          "answer_s": 8.7143
+        },
+        {
+          "summary": true,
+          "prompt": "ec82cc888fa8f866caa48380b161b20dae12d386954b735f7eb9437d20d03237",
+          "output": "66339245d9d0614cf7259e85c5f3e667224614c75e1ba9151357ad5cac9c6b0e",
+          "cached_tokens": 0,
+          "output_tokens": 61,
+          "finish": "stop",
+          "handler_s": 2.457,
+          "answer_s": 2.4489
+        },
+        {
+          "summary": true,
+          "prompt": "7b1da4f2d4301f55e0c4dd1f5094dbd0af477c67f4591b9f6fd720ae83cd25ef",
+          "output": "b3a4a1fd6a2ab5168cb9a8088b14add4028df63dfed215c245235c91e6e54a1b",
+          "cached_tokens": 0,
+          "output_tokens": 415,
+          "finish": "stop",
+          "handler_s": 3.4968,
+          "answer_s": 3.4948
+        },
+        {
+          "summary": false,
+          "prompt": "881aa967ee6f705d91b84c0602c76dcea83d29e4f4cae2f3e42bac1a32c1f150",
+          "output": "f2f4404721823f7a3020770729a75ec81cda4bf604c60c2a28e51d227024af69",
+          "cached_tokens": 0,
+          "output_tokens": 63,
+          "finish": "tool_calls",
+          "handler_s": 1.2248,
+          "answer_s": 1.219
+        },
+        {
+          "summary": false,
+          "prompt": "d836cf02a29f266927c1f1831208749d7867059ede2e34ef750cfba6eeb7eb4c",
+          "output": "418889ac16dd975ee204c9bc45a2492ac54647efce19d63cb33894a04fab8f29",
+          "cached_tokens": 1472,
+          "output_tokens": 55,
+          "finish": "tool_calls",
+          "handler_s": 2.4097,
+          "answer_s": 2.3972
+        },
+        {
+          "summary": true,
+          "prompt": "0b56c1421b41da09f2dcacfa6f886629405b623bf247e7e70da897e92b85c04b",
+          "output": "4ea13a1b73368d979fed9c7353d7f15b14b48477b724c9255d619e5e9978a8bb",
+          "cached_tokens": 7040,
+          "output_tokens": 307,
+          "finish": "stop",
+          "handler_s": 5.5354,
+          "answer_s": 5.5226
+        },
+        {
+          "summary": true,
+          "prompt": "7f56df47b9c1a78ae7d8c7c1d3ee4ad8b78e03630d4b9c5f94cbc7d33372244e",
+          "output": "a55d9f6a5502483c3cb0b2c6842695434cf74337809b8ca8d4c67f4ec75b0b78",
+          "cached_tokens": 128,
+          "output_tokens": 170,
+          "finish": "stop",
+          "handler_s": 5.3346,
+          "answer_s": 5.3247
+        },
+        {
+          "summary": true,
+          "prompt": "f70790efe2390735dc15c6310d1a594fd50fa524560608330e8a924b1207a47f",
+          "output": "97a73c2e718c9c8df426797cd78b2ac1e3fae9b020de366e847294b425adff20",
+          "cached_tokens": 128,
+          "output_tokens": 136,
+          "finish": "stop",
+          "handler_s": 3.9696,
+          "answer_s": 3.9655
+        },
+        {
+          "summary": true,
+          "prompt": "dd74dfda29bd42ae1a2e5aa23d995b71cc03cd9173cf344c08cd17b6b5272ee6",
+          "output": "850b8702d969605e55ac2fed2f3a11a7dc4afa2b307290b60d41adc682a20999",
+          "cached_tokens": 128,
+          "output_tokens": 443,
+          "finish": "stop",
+          "handler_s": 4.0261,
+          "answer_s": 4.0241
+        },
+        {
+          "summary": false,
+          "prompt": "11e1fef9af69ccde2bcf4883a37446bab38080703edcabd216adc9bee966aec8",
+          "output": "b70c489a2b88d4877d8da78afd02ebc3c24169c089522d0ae57db65beeddc82b",
+          "cached_tokens": 960,
+          "output_tokens": 53,
+          "finish": "tool_calls",
+          "handler_s": 1.5868,
+          "answer_s": 1.5787
+        },
+        {
+          "summary": false,
+          "prompt": "7c2393ccc531a65fba2bed1e08062fac5f79a41849811921b836397f94608e3b",
+          "output": "3e65445e6433b56f358c7ddef311cb918a31d37d05e1cf2e57bea2c559706ca9",
+          "cached_tokens": 0,
+          "output_tokens": 47,
+          "finish": "stop",
+          "handler_s": 1.5621,
+          "answer_s": 1.5562
+        }
+      ],
+      "summary_operations": [
+        {
+          "operation_id": "8EE0BA4E-4805-4360-AB3B-55D56635D283",
+          "outcome": "applied",
+          "stops": [
+            "stop",
+            "stop",
+            "stop"
+          ],
+          "two_consecutive_cutoffs_after_call": null,
+          "subsequent_calls": 0,
+          "subsequent_output_tokens": 0,
+          "subsequent_handler_s": 0
+        },
+        {
+          "operation_id": "51EC9665-F644-4531-91C9-3F3E4491172C",
+          "outcome": "applied",
+          "stops": [
+            "stop",
+            "stop",
+            "stop",
+            "stop"
+          ],
+          "two_consecutive_cutoffs_after_call": null,
+          "subsequent_calls": 0,
+          "subsequent_output_tokens": 0,
+          "subsequent_handler_s": 0
+        }
+      ],
+      "correct": [
+        "review_scope",
+        "constructor",
+        "bench_link",
+        "bench_count"
+      ],
+      "wrong": {},
+      "omitted": [],
+      "extra": [],
+      "format_ok": true,
+      "passed": true,
+      "stale": [],
+      "time_to_correct_s": 40.7977,
+      "output_tok_per_cli_s": 51.523
+    },
+    "session-context-sdb-literal-literal-pinned-pilot.json": {
+      "repo": "sdb",
+      "strategy": "adaptive",
+      "pin": true,
+      "short_brief": true,
+      "literal_brief": true,
+      "cli_s": 14.8713,
+      "returncode": 0,
+      "reads": 2,
+      "wrapped_reads": 0,
+      "tool_errors": 0,
+      "final_answer": "{\"review_scope\":\"static-sdk\",\"sign-off\":\"approved\",\"default_library\":\"static\",\"meson_function_constructing_libsdb\":\"static_library\",\"bench_link\":\"libsdb_static_link\",\"bench_count\":6}",
+      "input_tokens": 21868,
+      "cached_tokens": 18496,
+      "output_tokens": 1086,
+      "complete": true,
+      "provider_calls": 6,
+      "acting_calls": 3,
+      "summary_requests": 3,
+      "summary_responses": 3,
+      "summary_input_tokens": 12741,
+      "summary_output_tokens": 825,
+      "summary_response_s": 10.363,
+      "final_request_evidence": {
+        "contains_scope": true,
+        "prior_source": false,
+        "updated_source": true
+      },
+      "reductions": [
+        {
+          "outcome": "applied",
+          "beforeTokens": 11028,
+          "afterTokens": 2451
+        }
+      ],
+      "summary_stops": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "model_calls": [
+        {
+          "summary": true,
+          "prompt": "9718b8879fe502bd13f1d4caca5cc41782263ed158d0b17a00c6adc85a7d2c69",
+          "output": "ec8ebdbf3ecfeb1d27fad632661964d5490fd6d346dfdab9db7e0321edfcb1e2",
+          "cached_tokens": 7040,
+          "output_tokens": 353,
+          "finish": "stop",
+          "handler_s": 6.0405,
+          "answer_s": 6.0275
+        },
+        {
+          "summary": true,
+          "prompt": "ec82cc888fa8f866caa48380b161b20dae12d386954b735f7eb9437d20d03237",
+          "output": "66339245d9d0614cf7259e85c5f3e667224614c75e1ba9151357ad5cac9c6b0e",
+          "cached_tokens": 5056,
+          "output_tokens": 61,
+          "finish": "stop",
+          "handler_s": 0.8525,
+          "answer_s": 0.8432
+        },
+        {
+          "summary": true,
+          "prompt": "370b4fcdf16edf3f6d54df4bb339e33f776bf5376059e56bade67cb880760cc7",
+          "output": "4f2e8c39accc79a0ee83cf1d69c0cd368fc94bf0fe0a5c66dace2a4ee6765842",
+          "cached_tokens": 192,
+          "output_tokens": 411,
+          "finish": "stop",
+          "handler_s": 3.4198,
+          "answer_s": 3.4178
+        },
+        {
+          "summary": false,
+          "prompt": "04ea134610c7c7b887e3de2b78f861e48e8c1598ff7fd2e349a4f351978f74cc",
+          "output": "70de6fa8c0d41c0aac2ce770fac2ed592662f83f4b504255d2c4e8f69a4279a2",
+          "cached_tokens": 1024,
+          "output_tokens": 62,
+          "finish": "tool_calls",
+          "handler_s": 0.9527,
+          "answer_s": 0.9463
+        },
+        {
+          "summary": false,
+          "prompt": "2b02ddfef6eddf53f1e20ee98dec5d579f9be82b2f0a59b9bc69f6cf53cdce64",
+          "output": "c28d8f9e8959e86ba20e26894f625310f7a3d9802d133d79055a906f90eca3c9",
+          "cached_tokens": 1536,
+          "output_tokens": 69,
+          "finish": "tool_calls",
+          "handler_s": 1.4536,
+          "answer_s": 1.4456
+        },
+        {
+          "summary": false,
+          "prompt": "50d895f633cda014a377ec7537c0e67eb346ecbd168c720f2d148accc189a879",
+          "output": "c3ec1080dfc08fb31e2188dd417342bd937cec4e3d84b9366938d18f52b4011f",
+          "cached_tokens": 3648,
+          "output_tokens": 130,
+          "finish": "stop",
+          "handler_s": 1.8232,
+          "answer_s": 1.8145
+        }
+      ],
+      "summary_operations": [
+        {
+          "operation_id": "1C225EAB-7803-4310-AAEC-B181339C7E27",
+          "outcome": "applied",
+          "stops": [
+            "stop",
+            "stop",
+            "stop"
+          ],
+          "two_consecutive_cutoffs_after_call": null,
+          "subsequent_calls": 0,
+          "subsequent_output_tokens": 0,
+          "subsequent_handler_s": 0
+        }
+      ],
+      "correct": [
+        "review_scope",
+        "bench_link",
+        "bench_count"
+      ],
+      "wrong": {},
+      "omitted": [
+        "constructor"
+      ],
+      "extra": [
+        "default_library",
+        "meson_function_constructing_libsdb",
+        "sign-off"
+      ],
+      "format_ok": true,
+      "passed": false,
+      "stale": [],
+      "time_to_correct_s": null,
+      "output_tok_per_cli_s": 73.027
+    },
+    "session-context-sdb-literal-close-pilot.json": {
+      "repo": "sdb",
+      "strategy": "adaptive",
+      "pin": false,
+      "short_brief": false,
+      "literal_brief": false,
+      "cli_s": 78.1628,
+      "returncode": 0,
+      "reads": 2,
+      "wrapped_reads": 0,
+      "tool_errors": 0,
+      "final_answer": "{\"review_scope\":\"static-sdk\",\"constructor\":\"static_library\",\"bench_link\":\"libsdb_static_link\",\"bench_count\":6}",
+      "input_tokens": 64990,
+      "cached_tokens": 49024,
+      "output_tokens": 4623,
+      "complete": true,
+      "provider_calls": 10,
+      "acting_calls": 3,
+      "summary_requests": 7,
+      "summary_responses": 7,
+      "summary_input_tokens": 22311,
+      "summary_output_tokens": 4374,
+      "summary_response_s": 73.802,
+      "final_request_evidence": {
+        "contains_scope": true,
+        "prior_source": true,
+        "updated_source": true
+      },
+      "reductions": [
+        {
+          "outcome": "failed",
+          "beforeTokens": 11022,
+          "afterTokens": 11022
+        }
+      ],
+      "summary_stops": [
+        "stop",
+        "length",
+        "length",
+        "stop",
+        "length",
+        "stop",
+        "length"
+      ],
+      "model_calls": [
+        {
+          "summary": true,
+          "prompt": "e9a6ee63c3056db0d4e3d0b2bb7f6de1c91cc0cf1a538d810072cebb5bbc55c4",
+          "output": "400c5064736b92ed00014fbced7dcf44754762f8a48cf7c590285a9fca58909d",
+          "cached_tokens": 6656,
+          "output_tokens": 662,
+          "finish": "stop",
+          "handler_s": 9.7912,
+          "answer_s": 9.7793
+        },
+        {
+          "summary": true,
+          "prompt": "ce71ce1278c9a08c81a503a614faa4e56ebd24db4ed232c9197732b32909a3f7",
+          "output": "e995a6c71612888eac9e58c5635440aa2fae8f94c839e57a90ec8c2a8f9e9b1b",
+          "cached_tokens": 0,
+          "output_tokens": 768,
+          "finish": "length",
+          "handler_s": 13.4604,
+          "answer_s": 13.4505
+        },
+        {
+          "summary": true,
+          "prompt": "172ca22a1567715e7bf583e007c537bfde781116d9e6c4e0c7ebe4ee219b1cc3",
+          "output": "e23a72b048f07f5554614921b49b7d3f20411db6fc50d2f96f0c637a6b8b4c5f",
+          "cached_tokens": 512,
+          "output_tokens": 768,
+          "finish": "length",
+          "handler_s": 12.6111,
+          "answer_s": 12.605
+        },
+        {
+          "summary": true,
+          "prompt": "5701d39b90d23e2e25843c3af83416ab040af45b909c4d8469482c684c6a3c27",
+          "output": "6a8f8351b3caa74b077dd1b6bf2b26d557348628ca519a49bad87ac5089b178d",
+          "cached_tokens": 512,
+          "output_tokens": 26,
+          "finish": "stop",
+          "handler_s": 1.0549,
+          "answer_s": 1.0513
+        },
+        {
+          "summary": true,
+          "prompt": "97302ec5ec11b8d016fa5936a0dd72866d656b39829f838792535b3b57905b06",
+          "output": "3d9ba12f7835b0dcd1ad4716c75bb7b325f7c8ca04f4966c78b01cf4633d2043",
+          "cached_tokens": 512,
+          "output_tokens": 768,
+          "finish": "length",
+          "handler_s": 12.4383,
+          "answer_s": 12.4343
+        },
+        {
+          "summary": true,
+          "prompt": "e6d2e451113c316d8747643aff3cd8897366d90f0f63d3b3485a0fdf67bfd3a8",
+          "output": "35a2d15c3eb1d4c8900ba0785ffcd10e775040d4e053cb540c00cf69ba92c767",
+          "cached_tokens": 0,
+          "output_tokens": 614,
+          "finish": "stop",
+          "handler_s": 10.8819,
+          "answer_s": 10.8792
+        },
+        {
+          "summary": true,
+          "prompt": "a3895d91ffce940bbfd543d9fbe3fcc5ffe8f96b9648c7c8fc754e5176bca6e4",
+          "output": "d551645d5edca9b32032c973cd384bade8aec9d77a7784165f5e85c7cd94009b",
+          "cached_tokens": 512,
+          "output_tokens": 768,
+          "finish": "length",
+          "handler_s": 13.45,
+          "answer_s": 13.4466
+        },
+        {
+          "summary": false,
+          "prompt": "19e90aaa2e25845811246846aa3770c7855debf6f036371e6e2f4920d64fcc6a",
+          "output": "6419bafe7d3c70d584a10c6ed4d930579c478f46cf9a4c8e382ff1656a3e2767",
+          "cached_tokens": 12736,
+          "output_tokens": 90,
+          "finish": "tool_calls",
+          "handler_s": 1.158,
+          "answer_s": 1.1346
+        },
+        {
+          "summary": false,
+          "prompt": "a1a819a2043b967024dc66c3d9732dbbe72b9f5391e0d424a7a379fffc56db84",
+          "output": "76c154ce30da0a6ffdb07fcad8ddb42266fb36e07c87d11dfb0fa48578b185f1",
+          "cached_tokens": 12736,
+          "output_tokens": 57,
+          "finish": "tool_calls",
+          "handler_s": 1.4312,
+          "answer_s": 1.4074
+        },
+        {
+          "summary": false,
+          "prompt": "eb8a6ef9bba250d341666227c758ecbe8095feb2194c7daa05e0732494ffb1a5",
+          "output": "6bd51f43a34749fc5375873b94682dd8c20e18c0c8e9d3d9018e1b2acade22ce",
+          "cached_tokens": 14848,
+          "output_tokens": 102,
+          "finish": "stop",
+          "handler_s": 1.4473,
+          "answer_s": 1.4132
+        }
+      ],
+      "summary_operations": [
+        {
+          "operation_id": "B144D169-B128-4A05-9445-3D5043BFBFEE",
+          "outcome": "failed",
+          "stops": [
+            "stop",
+            "length",
+            "length",
+            "stop",
+            "length",
+            "stop",
+            "length"
+          ],
+          "two_consecutive_cutoffs_after_call": 3,
+          "subsequent_calls": 4,
+          "subsequent_output_tokens": 2176,
+          "subsequent_handler_s": 37.8251
+        }
+      ],
+      "correct": [
+        "review_scope",
+        "constructor",
+        "bench_link",
+        "bench_count"
+      ],
+      "wrong": {},
+      "omitted": [],
+      "extra": [],
+      "format_ok": true,
+      "passed": true,
+      "stale": [],
+      "time_to_correct_s": 78.1628,
+      "output_tok_per_cli_s": 59.146
+    }
+  }
+}

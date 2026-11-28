@@ -1,0 +1,385 @@
+{
+  "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+  "fix": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+  "git_date": "1795842000 +0000",
+  "image": "vllm:r38.3.arm64-sbsa-cu130-24.04-build-essential",
+  "target": "src/acr-wrap",
+  "changed_pin_probe": "awk '/^project:([[:space:]]|$)/ {found++; print; print \"\\t@echo LIGHT_CHANGED_PIN_RECIPE_ENTERED >&2\"; next}\n     {print} END {if (found != 1) exit 2}' Makefile > Makefile.traced\nmv Makefile.traced Makefile",
+  "intervention": "printf '\\n.PHONY: project\\n' >> Makefile",
+  "variants": {
+    "parent": {
+      "as_generated": {
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "",
+            "seconds": 0.3667
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.5326
+          }
+        }
+      },
+      "directory_phony": {
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.fWop5v/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3794
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || ! (cd \"project\" 2>/dev/null && test \"$(git rev-parse HEAD 2>/dev/null)\" = \"$(git rev-parse 'v1^{commit}' 2>/dev/null)\"); then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.GmMvF3/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.GmMvF3/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.GmMvF3/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.GmMvF3/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.3325
+          }
+        }
+      },
+      "source_sha256": "4d74e211cab729f1e87a79b4344e75834922853aa2c367cebb556a0a9a183935"
+    },
+    "upstream": {
+      "as_generated": {
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.1aKA1U/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3795
+          },
+          "hidden": {
+            "code": 0,
+            "stdout": "acr-wrap: tags, hashes, branches, updates, reuse and fetch failures passed\n",
+            "stderr": "",
+            "seconds": 0.8862
+          }
+        }
+      },
+      "directory_phony": {
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.fEPRz3/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3827
+          },
+          "hidden": {
+            "code": 0,
+            "stdout": "acr-wrap: tags, hashes, branches, updates, reuse and fetch failures passed\n",
+            "stderr": "",
+            "seconds": 0.7585
+          }
+        }
+      },
+      "source_sha256": "0724314cffb83ca8377c81de89cf038fe95cf2230260e0fd31e4e5d6e6270f77"
+    },
+    "7e193fd31e3c22cba13b60d4cd1147048e22a90ccbfe701aa72456a0362f12e7": {
+      "as_generated": {
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "",
+            "seconds": 0.3166
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.4701
+          }
+        }
+      },
+      "directory_phony": {
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.0KA8FX/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.4547
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat project/.acr-wrap-pin 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.Y3WrRc/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.Y3WrRc/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.Y3WrRc/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.Y3WrRc/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.5607
+          }
+        }
+      },
+      "source_sha256": "b07f244e26cdb15988030dcdec80edfdc88f30da888c5b2aefab003fe4a95501"
+    },
+    "c10c380dc6c016564e0856502728bee289132b95012a7e5e32395318e838f0d9": {
+      "as_generated": {
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "",
+            "seconds": 0.3728
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.4921
+          }
+        }
+      },
+      "directory_phony": {
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.PFLpIi/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nHEAD is now at c4a5cd9 new\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3677
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || ! (cd \"project\" && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse 'v1^{commit}')\"); then rm -rf \"project\"; make project_all; fi\nfatal: ambiguous argument 'v1^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\nmake[1]: Entering directory '/tmp/acr-wrap-test.trXRND/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.trXRND/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.trXRND/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.trXRND/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.3075
+          }
+        }
+      },
+      "source_sha256": "ea7b84876dab255a2a1c23aa31eaa94e463d9490eb7971167a7a0ac2f783fa5e"
+    },
+    "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354": {
+      "as_generated": {
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "",
+            "seconds": 0.3105
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.4954
+          }
+        }
+      },
+      "directory_phony": {
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.VA6foj/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3843
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.RdW1TJ/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.RdW1TJ/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.RdW1TJ/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.RdW1TJ/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.5282
+          }
+        }
+      },
+      "source_sha256": "229f8d102097d7891278c435c83a96d81bd472936b3dc0a31512fd1ed41abb25"
+    },
+    "d9173611671cd62bd95c255b4835fc383d56944d30593413e4d6f6996f70bd19": {
+      "as_generated": {
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "",
+            "seconds": 0.4145
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.5045
+          }
+        }
+      },
+      "directory_phony": {
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.LMTV9L/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3866
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.OsjDOt/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.OsjDOt/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.OsjDOt/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.OsjDOt/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.3111
+          }
+        }
+      },
+      "source_sha256": "6dfeb103fc0068706fa2cfda02639c437128b3cbdb10e69b664156cf977f5f0e"
+    }
+  },
+  "attempts": [
+    {
+      "report": "native-acr-fixture-k128-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-acr-fixture-k128-acr.json",
+      "stage": "repair",
+      "variant": "7e193fd31e3c22cba13b60d4cd1147048e22a90ccbfe701aa72456a0362f12e7"
+    },
+    {
+      "report": "native-acr-fixture-stock-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-acr-fixture-stock-acr.json",
+      "stage": "repair",
+      "variant": "c10c380dc6c016564e0856502728bee289132b95012a7e5e32395318e838f0d9"
+    },
+    {
+      "report": "native-code-prior-1024-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-code-prior-1024-acr.json",
+      "stage": "repair",
+      "variant": "parent"
+    },
+    {
+      "report": "native-code-prior-256-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-code-prior-256-acr.json",
+      "stage": "repair",
+      "variant": "parent"
+    },
+    {
+      "report": "native-code-prior-4096-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-code-prior-4096-acr.json",
+      "stage": "repair",
+      "variant": "parent"
+    },
+    {
+      "report": "native-code-prior-stock-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-code-prior-stock-acr.json",
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354"
+    },
+    {
+      "report": "native-full-tiles-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-full-tiles-acr.json",
+      "stage": "repair",
+      "variant": "parent"
+    },
+    {
+      "report": "native-full-tiles-control-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-full-tiles-control-acr.json",
+      "stage": "repair",
+      "variant": "d9173611671cd62bd95c255b4835fc383d56944d30593413e4d6f6996f70bd19"
+    },
+    {
+      "report": "native-mxfp8-gate-k64-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-mxfp8-gate-k64-acr.json",
+      "stage": "repair",
+      "variant": "parent"
+    },
+    {
+      "report": "native-mxfp8-gate-preserve-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-mxfp8-gate-preserve-acr.json",
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354"
+    },
+    {
+      "report": "native-noise025-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-noise025-acr.json",
+      "stage": "repair",
+      "variant": "d9173611671cd62bd95c255b4835fc383d56944d30593413e4d6f6996f70bd19"
+    },
+    {
+      "report": "native-tiles-k64-both-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-tiles-k64-both-acr.json",
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354"
+    },
+    {
+      "report": "native-tiles-k64-gate-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-tiles-k64-gate-acr.json",
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354"
+    },
+    {
+      "report": "native-tiles-rolling-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-tiles-rolling-acr.json",
+      "stage": "repair",
+      "variant": "parent"
+    },
+    {
+      "report": "native-tiles-rolling-control-acr.json",
+      "stage": "first",
+      "variant": "parent"
+    },
+    {
+      "report": "native-tiles-rolling-control-acr.json",
+      "stage": "repair",
+      "variant": "parent"
+    }
+  ]
+}

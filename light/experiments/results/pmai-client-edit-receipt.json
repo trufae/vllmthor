@@ -1,0 +1,285 @@
+{
+  "source": "budget-edit-heldout-selected.json",
+  "parent": "7be29fd0e2666838e349ef4dd966f7920224889b",
+  "fix": "048e1722d3c666123010fe0309435a9d9869de87",
+  "runs": {
+    "opening": {
+      "binary_sha256": "24f83337a0d9187a8106b725c3742cf6d2da007755d77928bfe95dca06efe228",
+      "calls": [
+        {
+          "name": "files_read",
+          "call_id": "read-1",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "300c1954d39ddeb837e2caf5ac8473028ad86f3f9ea8a3eb72ddf3f244cbd0a3"
+        },
+        {
+          "name": "files_read",
+          "call_id": "read-2",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "300c1954d39ddeb837e2caf5ac8473028ad86f3f9ea8a3eb72ddf3f244cbd0a3"
+        },
+        {
+          "name": "files_patch",
+          "call_id": "patch",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          }
+        },
+        {
+          "name": "files_read",
+          "call_id": "read-3",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "7946812537fb352d54cf60fda28534c84686cfd569892ac368c4a9fce9226a5e"
+        },
+        {
+          "name": "run_shell",
+          "call_id": "expected",
+          "error": false,
+          "files": {}
+        },
+        {
+          "name": "run_shell",
+          "call_id": "negative-control",
+          "error": true,
+          "files": {},
+          "detail": "[{'text': {'_0': '[exit code 1]'}}]"
+        }
+      ],
+      "initial_read_bytes": 2085,
+      "second_read_bytes": 2085,
+      "repeat_reference": null,
+      "final_sha256": "e092873afbf837c2bec470f2f133531c27f9fd9c3750bf7094446f28091ae7ba",
+      "command_outputs": {
+        "expected": "cd project && git fetch --depth=3 origin release",
+        "negative-control": "[exit code 1]"
+      },
+      "receipt": null
+    },
+    "candidate": {
+      "binary_sha256": "7ec4ecc692ee7e7c64172f3ddc45cda92745425b9c276d9505da3fd6a22b2494",
+      "calls": [
+        {
+          "name": "files_read",
+          "call_id": "read-1",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "300c1954d39ddeb837e2caf5ac8473028ad86f3f9ea8a3eb72ddf3f244cbd0a3"
+        },
+        {
+          "name": "files_read",
+          "call_id": "read-2",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "300c1954d39ddeb837e2caf5ac8473028ad86f3f9ea8a3eb72ddf3f244cbd0a3"
+        },
+        {
+          "name": "files_patch",
+          "call_id": "patch",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          }
+        },
+        {
+          "name": "files_read",
+          "call_id": "read-3",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "7946812537fb352d54cf60fda28534c84686cfd569892ac368c4a9fce9226a5e"
+        },
+        {
+          "name": "run_shell",
+          "call_id": "expected",
+          "error": false,
+          "files": {}
+        },
+        {
+          "name": "run_shell",
+          "call_id": "negative-control",
+          "error": true,
+          "files": {},
+          "detail": "[{'text': {'_0': '[exit code 1]'}}]"
+        }
+      ],
+      "initial_read_bytes": 2085,
+      "second_read_bytes": 107,
+      "repeat_reference": "[This read returned the same evidence as tool call read-1 above. Use that result. Tool calls remaining: 5.]",
+      "final_sha256": "e092873afbf837c2bec470f2f133531c27f9fd9c3750bf7094446f28091ae7ba",
+      "command_outputs": {
+        "expected": "cd project && git fetch --depth=3 origin release",
+        "negative-control": "[exit code 1]"
+      },
+      "receipt": {
+        "commands": [
+          {
+            "call_id": "expected",
+            "command": "sh src/acr-wrap project.wrap | grep -F -- 'git fetch --depth=3'",
+            "command_truncated": false,
+            "exit_code": 0,
+            "state": "exited"
+          },
+          {
+            "call_id": "negative-control",
+            "command": "sh src/acr-wrap project.wrap | grep -F -- 'git fetch --depth=9'",
+            "command_truncated": false,
+            "exit_code": 1,
+            "state": "exited"
+          }
+        ],
+        "earlier_commands_omitted": 0,
+        "earlier_patches_omitted": 0,
+        "other_checks_exit_code": null,
+        "patches": [
+          {
+            "call_id": "patch",
+            "changed_paths": [
+              "src/acr-wrap"
+            ],
+            "diffs": [
+              {
+                "lines": [
+                  "--- a/src/acr-wrap",
+                  "+++ b/src/acr-wrap",
+                  "@@ -49,18 +49,18 @@",
+                  " ",
+                  " ${WRAP_directory}_all:",
+                  " EOF",
+                  "+GIT_FLAGS=\"\"",
+                  "+if [ -n \"${WRAP_depth}\" ]; then",
+                  "+\tGIT_FLAGS=\"--depth=${WRAP_depth} \"",
+                  "+fi",
+                  " if [ -n \"$WRAP_revision\" ]; then",
+                  "-\techo \"\tgit clone --no-checkout ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"",
+                  "-\techo \"\tcd ${WRAP_directory} && git fetch ${GIT_FLAGS} origin ${WRAP_revision}\"",
+                  "+\techo \"\tgit clone --no-checkout ${GIT_FLAGS}${WRAP_url} ${WRAP_directory}\"",
+                  "+\techo \"\tcd ${WRAP_directory} && git fetch ${GIT_FLAGS}origin ${WRAP_revision}\"",
+                  " else",
+                  "-\techo \"\tgit clone ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"",
+                  "+\techo \"\tgit clone ${GIT_FLAGS}${WRAP_url} ${WRAP_directory}\"",
+                  " \techo \"\t${S}{MAKE} ${WRAP_directory}_all\"",
+                  " fi",
+                  " ",
+                  "-GIT_FLAGS=\"\"",
+                  "-if [ -n \"${WRAP_depth}\" ]; then",
+                  "-\tGIT_FLAGS=\"--depth=${WRAP_depth}\"",
+                  "-fi",
+                  " echo \"${NAME}\" | grep -q -- '_git'",
+                  " if [ $? != 0 ]; then",
+                  " \techo \"\techo Not supported && exit 1\""
+                ],
+                "path": "src/acr-wrap",
+                "truncated": false
+              }
+            ],
+            "error": false
+          }
+        ]
+      }
+    },
+    "closing": {
+      "binary_sha256": "24f83337a0d9187a8106b725c3742cf6d2da007755d77928bfe95dca06efe228",
+      "calls": [
+        {
+          "name": "files_read",
+          "call_id": "read-1",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "300c1954d39ddeb837e2caf5ac8473028ad86f3f9ea8a3eb72ddf3f244cbd0a3"
+        },
+        {
+          "name": "files_read",
+          "call_id": "read-2",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "300c1954d39ddeb837e2caf5ac8473028ad86f3f9ea8a3eb72ddf3f244cbd0a3"
+        },
+        {
+          "name": "files_patch",
+          "call_id": "patch",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          }
+        },
+        {
+          "name": "files_read",
+          "call_id": "read-3",
+          "error": false,
+          "files": {
+            "path": "src/acr-wrap"
+          },
+          "read_arguments": {
+            "path": "src/acr-wrap"
+          },
+          "result_sha256": "7946812537fb352d54cf60fda28534c84686cfd569892ac368c4a9fce9226a5e"
+        },
+        {
+          "name": "run_shell",
+          "call_id": "expected",
+          "error": false,
+          "files": {}
+        },
+        {
+          "name": "run_shell",
+          "call_id": "negative-control",
+          "error": true,
+          "files": {},
+          "detail": "[{'text': {'_0': '[exit code 1]'}}]"
+        }
+      ],
+      "initial_read_bytes": 2085,
+      "second_read_bytes": 2085,
+      "repeat_reference": null,
+      "final_sha256": "e092873afbf837c2bec470f2f133531c27f9fd9c3750bf7094446f28091ae7ba",
+      "command_outputs": {
+        "expected": "cd project && git fetch --depth=3 origin release",
+        "negative-control": "[exit code 1]"
+      },
+      "receipt": null
+    }
+  }
+}

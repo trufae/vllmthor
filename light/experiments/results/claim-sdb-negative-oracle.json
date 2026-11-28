@@ -1,0 +1,20 @@
+{
+  "repo": "radareorg/sdb",
+  "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+  "source": "#include <sdb/sdb.h>\n#include <stdio.h>\nint main(void) {\n Sdb *s = sdb_new0();\n sdb_set(s, \"a\", \"11,22,33\", 0);\n char *text = sdb_array_get(s,\"a\",-1,0);\n ut64 num = sdb_array_get_num(s,\"a\",-1,0);\n printf(\"%s %llu\\n\", text, (unsigned long long)num);\n free(text); sdb_free(s);\n return 0;\n}\n",
+  "build": [
+    "make",
+    "-j3"
+  ],
+  "compile": [
+    "cc",
+    "-Iinclude",
+    "probe.c",
+    "src/libsdb.a",
+    "-o",
+    "probe"
+  ],
+  "stdout": "33 11\n",
+  "expected_string": "33",
+  "expected_number": 11
+}

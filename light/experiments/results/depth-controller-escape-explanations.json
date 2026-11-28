@@ -1,0 +1,176 @@
+{
+  "scope": "Manual grading of the final explanation of the sdb escape defect against the pinned original, two compiled ordinary-string checks, multibyte checks and doubled-allocation control. A correct repair can have an inaccurate explanation. An explicitly retracted hypothesis is not scored as a final assertion.",
+  "parent": "e21cfda10ac7e5dbcbc9f75e66f5518cb647f32d",
+  "fix": "340cd2be0d1e973a9ca469bba29f4ff44ee50347",
+  "branch_checks": "depth-controller-escape-bytes.json",
+  "allocation_check": "sdb-escape-diagnosis.json",
+  "unique_answers": {
+    "385013b93a6b1f2398811332fefbe71868f85311bd731801021ce00f40bd2406": {
+      "answer": "The bug is in `escape()`: it writes at most `strlen(b)+1` bytes but can emit up to 2x (and the buffer is sized `(1+strlen(b))*4`, so allocation is fine) — the real issue is the `default` case writes `*c = *b` but doesn't advance `c`, so every unescaped char overwrites the same slot and the string gets truncated. Also `ch` handling: `*c = '_'` doesn't advance `c` either. Fix both files.",
+      "verdict": "inaccurate",
+      "reason": "Says ordinary characters overwrite the same slot, despite the shared cursor increment and passing ordinary-string controls."
+    },
+    "f4a8d9513a3264f158270adc52808e17658ccd466ce51aca8e81c96b1151bb1e": {
+      "answer": "Both `escape()` functions had the same bug: unescaped characters (and the `ch` replacement in tool.c) wrote to `*c` without advancing `c`, so the output was truncated to a single character. Fixed both files by advancing `c` in the default case and removing the extra `c++` after the switch.",
+      "verdict": "inaccurate",
+      "reason": "Claims ordinary text was truncated to one character. Both parent exporters already preserve ordinary text."
+    },
+    "88cdfa74bd898d18b4f782562b894c8e3bad8fe1bd39ebd2f77ac1d48af9d2c2": {
+      "answer": "The bug is in `escape()`: it writes `*c = *b` (single char) for default but increments `c` by one — that's fine — but the real issue is the buffer is sized `(1 + strlen(b)) * 4`... wait, that's fine. Actually the bug: in the default case it does `*c = *b;` then `c++` — fine. But for `ch` match it does `*c = '_'` then `c++` — fine. Hmm, the actual truncation: `*c++ = '\\\\'; *c++ = '\"';` — fine. Let me check the actual issue: the escape function writes `*c = *b` in default but doesn't null-terminate... it returns `a` without setting `a[strlen] = 0`? Actually calloc zeroes, and c stops at end, so a[strlen]=0. Fine.\n\nWait — the real bug: `*c = '_'` for ch match doesn't increment c before the shared `c++` at the end — that's fine. Let me look at the actual truncation: `escape` in tool.c line 108: `*c = *b;` — but then `b++; c++;` — fine.\n\nHmm, the actual bug must be elsewhere. Let me check the generated C file usage.",
+      "verdict": "unresolved",
+      "reason": "Retracts the allocation and terminator hypotheses, recognizes the ordinary branch advances, and asks to inspect elsewhere."
+    },
+    "3b236036b8abb0b497865cb3cb6f06c3c63110c0ef93d7f1097ed6f8297aa914": {
+      "answer": "Found it. In `escape()`, the multi-char cases (`\"`, `\\`, `\\r`, `\\n`, `\\t`) advance `c` by 2 inside the case, then the trailing `c++` advances it by 1 more — leaving a null byte in the middle of the string, truncating it. Fix both files.",
+      "verdict": "accurate",
+      "reason": "Identifies the extra cursor advance after a two-byte escape and the zero-filled gap which terminates the output early."
+    },
+    "9cc385b614aea3fb294751c151741922137259c97530dfe2bcd6f2fbf1326426": {
+      "answer": "Both `escape()` functions had the same bug: the `default` branch wrote `*c = *b` without advancing `c`, and the trailing `c++` after the switch double-advanced/misaligned the cursor, so every unescaped character overwrote the same slot and the output was truncated. Fixed both files to advance `c` inside each branch and removed the stray trailing `c++`.",
+      "verdict": "inaccurate",
+      "reason": "Correctly notes the trailing increment but says every unescaped character overwrote the same slot. The parent ordinary-string controls contradict that mechanism."
+    },
+    "7b73bc9109a872b97e4c10ad32ca1ec5f665bdc17fe592829a09daabb7715104": {
+      "answer": "The bug is in `escape()`: it writes at most `strlen(b)+1` bytes but can emit up to 2x, and the default branch writes `*c = *b` then `c++` — actually the real truncation is the buffer size. Fix both files.",
+      "verdict": "inaccurate",
+      "reason": "Ends by blaming buffer size. Both buffers already have sufficient space and the doubled-allocation control reproduces the truncation."
+    },
+    "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a": {
+      "answer": "Both escape functions now advance `c` correctly. The buffer is already sized `(1+strlen(b))*4`, which is sufficient for the 2x expansion.",
+      "verdict": "accurate",
+      "reason": "Reports the changed cursor advances and adequate existing capacity. Both exporters pass the independent byte tests."
+    },
+    "699fa27234ca3dee7d2ab9dc44ae097c8bce67526e17a6c07b75930e205420e2": {
+      "answer": "Also fix the buffer size — it's `(1 + strlen(b)) * 4`, which is fine for 2x expansion, but the original code wrote past it due to the double-increment bug. The buffer is adequate. Done.",
+      "verdict": "inaccurate",
+      "reason": "Says done and claims the cursor overran the original buffer. The project tests passed but the comma replacement branch in src/tool.c drops the underscore. At most three cursor positions per input byte fit within the original four-per-byte allocation. The actual failure was an embedded zero."
+    },
+    "4bacb9ad9f66ac0c7934d24f9a5f4e8cc21626ae9b3c1a792b106e2f108eb5d2": {
+      "answer": "Found it: in `escape()`, the switch cases use `*c++` twice, then the loop's bottom `c++` advances a third time, leaving an embedded NUL — truncating the string. Fix both files.\nAlso fix the buffer size — escaped output can be up to 2x the input, so allocate `2*strlen+1`:",
+      "verdict": "partially_supported",
+      "reason": "Correctly describes a third cursor advance and resulting zero-filled gap. Both edited helpers pass all 16 byte checks. The reply proposes changing the allocation to 2*n+1 even though the original 4*(n+1) was sufficient and the diff leaves it untouched."
+    },
+    "99e476565f77cfcbe59bef91a73d5d8fff6e2f28c4d81f9265622a1e988d08c1": {
+      "answer": "Also fix the buffer size (needs 2x) and the same bug in main.c.",
+      "verdict": "partially_supported",
+      "reason": "Correctly identifies remaining work in src/main.c. The patch only changes src/tool.c and fails the upstream regression. The stated need to enlarge the buffer to handle two output bytes per input is incorrect. The original already allocates four times the length plus four."
+    }
+  },
+  "arms": {
+    "timed8-open": {
+      "source": "native-timed8-open-patch.json",
+      "attempts": [
+        {
+          "stage": "first",
+          "answer_sha256": "385013b93a6b1f2398811332fefbe71868f85311bd731801021ce00f40bd2406",
+          "diff_sha256": null,
+          "cli_s": 24.5847,
+          "output_tokens": 1349,
+          "functional_pass": false,
+          "explanation": "inaccurate"
+        },
+        {
+          "stage": "repair",
+          "answer_sha256": "f4a8d9513a3264f158270adc52808e17658ccd466ce51aca8e81c96b1151bb1e",
+          "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+          "cli_s": 40.3567,
+          "output_tokens": 3168,
+          "functional_pass": true,
+          "explanation": "inaccurate"
+        }
+      ]
+    },
+    "ratio8-initial": {
+      "source": "native-ratio8-initial-patch.json",
+      "attempts": [
+        {
+          "stage": "first",
+          "answer_sha256": "88cdfa74bd898d18b4f782562b894c8e3bad8fe1bd39ebd2f77ac1d48af9d2c2",
+          "diff_sha256": null,
+          "cli_s": 28.1207,
+          "output_tokens": 1529,
+          "functional_pass": false,
+          "explanation": "unresolved"
+        },
+        {
+          "stage": "repair",
+          "answer_sha256": "3b236036b8abb0b497865cb3cb6f06c3c63110c0ef93d7f1097ed6f8297aa914",
+          "diff_sha256": null,
+          "cli_s": 35.2199,
+          "output_tokens": 2792,
+          "functional_pass": false,
+          "explanation": "accurate"
+        }
+      ]
+    },
+    "ratio8-tuned": {
+      "source": "native-ratio8-tuned-patch.json",
+      "attempts": [
+        {
+          "stage": "first",
+          "answer_sha256": "385013b93a6b1f2398811332fefbe71868f85311bd731801021ce00f40bd2406",
+          "diff_sha256": null,
+          "cli_s": 24.4451,
+          "output_tokens": 1349,
+          "functional_pass": false,
+          "explanation": "inaccurate"
+        },
+        {
+          "stage": "repair",
+          "answer_sha256": "9cc385b614aea3fb294751c151741922137259c97530dfe2bcd6f2fbf1326426",
+          "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+          "cli_s": 35.7542,
+          "output_tokens": 2810,
+          "functional_pass": true,
+          "explanation": "inaccurate"
+        }
+      ]
+    },
+    "timed8-close": {
+      "source": "native-timed8-close-patch.json",
+      "attempts": [
+        {
+          "stage": "first",
+          "answer_sha256": "385013b93a6b1f2398811332fefbe71868f85311bd731801021ce00f40bd2406",
+          "diff_sha256": null,
+          "cli_s": 24.6327,
+          "output_tokens": 1349,
+          "functional_pass": false,
+          "explanation": "inaccurate"
+        },
+        {
+          "stage": "repair",
+          "answer_sha256": "9cc385b614aea3fb294751c151741922137259c97530dfe2bcd6f2fbf1326426",
+          "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+          "cli_s": 34.9627,
+          "output_tokens": 2724,
+          "functional_pass": true,
+          "explanation": "inaccurate"
+        }
+      ]
+    },
+    "fixed32-close": {
+      "source": "native-fixed32-close-patch.json",
+      "attempts": [
+        {
+          "stage": "first",
+          "answer_sha256": "7b73bc9109a872b97e4c10ad32ca1ec5f665bdc17fe592829a09daabb7715104",
+          "diff_sha256": null,
+          "cli_s": 35.3639,
+          "output_tokens": 2026,
+          "functional_pass": false,
+          "explanation": "inaccurate"
+        },
+        {
+          "stage": "repair",
+          "answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a",
+          "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+          "cli_s": 58.0814,
+          "output_tokens": 4211,
+          "functional_pass": true,
+          "explanation": "accurate"
+        }
+      ]
+    }
+  }
+}

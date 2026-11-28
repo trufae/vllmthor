@@ -1,0 +1,1530 @@
+{
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "trace_chat_ids": true,
+    "trace_vocab_coverage": true,
+    "draft_counters": {
+      "blocks": 12105,
+      "drafted": 84735,
+      "verified": 84735,
+      "accepted_by_position": [
+        8754,
+        6157,
+        4389,
+        3191,
+        2453,
+        1925,
+        1546
+      ],
+      "verified_by_position": [
+        12105,
+        12105,
+        12105,
+        12105,
+        12105,
+        12105,
+        12105
+      ]
+    },
+    "target_graph_ms": [
+      [
+        8,
+        58.5398
+      ],
+      [
+        8,
+        58.71
+      ],
+      [
+        8,
+        57.3148
+      ],
+      [
+        8,
+        56.0071
+      ],
+      [
+        8,
+        59.7636
+      ],
+      [
+        8,
+        56.6045
+      ],
+      [
+        8,
+        59.4829
+      ],
+      [
+        8,
+        45.0703
+      ],
+      [
+        8,
+        42.0669
+      ],
+      [
+        8,
+        44.2591
+      ],
+      [
+        8,
+        45.0416
+      ],
+      [
+        8,
+        48.6507
+      ],
+      [
+        8,
+        44.2035
+      ],
+      [
+        8,
+        43.9644
+      ],
+      [
+        8,
+        44.9393
+      ],
+      [
+        8,
+        42.9312
+      ],
+      [
+        8,
+        41.4171
+      ],
+      [
+        8,
+        41.2687
+      ],
+      [
+        8,
+        39.7783
+      ],
+      [
+        8,
+        37.2408
+      ],
+      [
+        8,
+        39.1384
+      ],
+      [
+        8,
+        37.9893
+      ],
+      [
+        8,
+        41.0843
+      ],
+      [
+        8,
+        42.7314
+      ],
+      [
+        8,
+        40.7398
+      ],
+      [
+        8,
+        43.1564
+      ],
+      [
+        8,
+        43.1458
+      ],
+      [
+        8,
+        42.0875
+      ],
+      [
+        8,
+        44.146
+      ],
+      [
+        8,
+        44.4998
+      ],
+      [
+        8,
+        43.8732
+      ],
+      [
+        8,
+        47.0581
+      ],
+      [
+        8,
+        45.9017
+      ],
+      [
+        8,
+        43.5927
+      ],
+      [
+        8,
+        44.095
+      ],
+      [
+        8,
+        46.0861
+      ],
+      [
+        8,
+        44.4374
+      ],
+      [
+        8,
+        45.2465
+      ],
+      [
+        8,
+        45.6734
+      ],
+      [
+        8,
+        43.8868
+      ],
+      [
+        8,
+        46.1778
+      ],
+      [
+        8,
+        46.8004
+      ],
+      [
+        8,
+        46.7107
+      ],
+      [
+        8,
+        44.5595
+      ],
+      [
+        8,
+        44.7907
+      ],
+      [
+        8,
+        47.914
+      ],
+      [
+        8,
+        41.9538
+      ],
+      [
+        8,
+        46.2609
+      ],
+      [
+        8,
+        46.4956
+      ],
+      [
+        8,
+        42.9751
+      ],
+      [
+        8,
+        42.2635
+      ],
+      [
+        8,
+        46.2837
+      ],
+      [
+        8,
+        42.6506
+      ],
+      [
+        8,
+        45.9633
+      ],
+      [
+        8,
+        42.8901
+      ],
+      [
+        8,
+        41.4268
+      ],
+      [
+        8,
+        43.2496
+      ],
+      [
+        8,
+        45.0089
+      ],
+      [
+        8,
+        43.4558
+      ],
+      [
+        8,
+        43.3892
+      ],
+      [
+        8,
+        42.1222
+      ],
+      [
+        8,
+        42.1774
+      ],
+      [
+        8,
+        42.4585
+      ],
+      [
+        8,
+        45.4565
+      ]
+    ]
+  },
+  "pmai": "1.16.4",
+  "max_tokens": 768,
+  "timeout": 90,
+  "evidence": "none",
+  "effort": "low",
+  "focus_tokens": 4096,
+  "grammar": "none",
+  "runs": [
+    {
+      "case": "sdb-count",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c"
+      ],
+      "expected": {
+        "length_helper": "sdb_alen_ignore_empty",
+        "size_helper": "sdb_alen",
+        "fast_declared": false
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-sdb-count/workspace",
+      "cli_s": 3.338,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_grep",
+        "files_read_range",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-900d9c1125f9652f",
+          "error": false,
+          "files": {
+            "path": "."
+          },
+          "read_arguments": {
+            "path": ".",
+            "queries": [
+              "sdb_array_length",
+              "sdb_array_size",
+              "sdb_array_length_fast"
+            ]
+          },
+          "result_sha256": "db98aa2e79b461fd6b7153e17c8e3c1ab98e8fd616233facb5b01c2ba09c8f9d"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-98e7ba4aeb5d82ae",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 560,
+            "path": "src/array.c",
+            "start_line": 500
+          },
+          "result_sha256": "0a83ef8a80d46f2f3ab819bc94667c85367ebdc3bc52ab9a32c12af62988303e"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-9cf7eaaba4f77e7c",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "path": "include/sdb/sdb.h",
+            "query": "sdb_array_length_fast"
+          },
+          "result_sha256": "c3ecc15aa6c085ab0e863a8ab6a824631bc82e9672a12f098ea325c588ad07a0"
+        }
+      ],
+      "prompt": "For sdb_array_length and sdb_array_size, identify the helper called by each. Is sdb_array_length_fast declared in the supplied public header? Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c. Return exactly one JSON object with keys length_helper, size_helper, fast_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"length_helper\":\"sdb_alen_ignore_empty\",\"size_helper\":\"sdb_alen\",\"fast_declared\":false}",
+      "usage": {
+        "callCount": 4,
+        "inputTokens": 9127,
+        "outputTokens": 280,
+        "estimatedCallCount": 0,
+        "cachedTokens": 8960,
+        "receivedTextTokens": 22,
+        "reasoningTokens": 58,
+        "firstTokenSecondsTotal": 2.9295153617858887,
+        "firstTokenSampleCount": 4,
+        "promptSeconds": 0.5123591423034668,
+        "generationSeconds": 2.6960259675979614
+      },
+      "last_completion_id": "chatcmpl-07cbbfc3de854221a755f6a8f9aff2b7",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "length_helper",
+          "size_helper",
+          "fast_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0002
+    },
+    {
+      "case": "sdb-number",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c"
+      ],
+      "expected": {
+        "return_type": "ut64",
+        "third_arg": "idx",
+        "missing": 0,
+        "uint64_declared": false
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-sdb-number/workspace",
+      "cli_s": 4.679,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_grep",
+        "files_read_range",
+        "files_read_range"
+      ],
+      "tool_records": [
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-b3e2d91f82b42939",
+          "error": false,
+          "files": {
+            "path": "."
+          },
+          "read_arguments": {
+            "path": ".",
+            "queries": [
+              "sdb_array_get_num",
+              "sdb_array_get_uint64"
+            ]
+          },
+          "result_sha256": "5cb99a1972ae1ed22e38662cb85efa8942c9c998bd15465737014e4abf4ec98b"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-a07b79a55d424b04",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "end_line": 420,
+            "path": "include/sdb/sdb.h",
+            "start_line": 380
+          },
+          "result_sha256": "fbecd9c1ac770412a4b79f47970949c2366767da0caa950de42ac52f8ee205dd"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-89049c7e10de0f2b",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 110,
+            "path": "src/array.c",
+            "start_line": 50
+          },
+          "result_sha256": "427e620ff7c8014f37fc3813e188ced3d128ff10c80f4f50b460a993202f9c8d"
+        }
+      ],
+      "prompt": "For sdb_array_get_num, give its public return type, third argument name, and return value for a missing key. Is sdb_array_get_uint64 declared in the supplied public header? Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c. Return exactly one JSON object with keys return_type, third_arg, missing, uint64_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"return_type\":\"ut64\",\"third_arg\":\"idx\",\"missing\":0,\"uint64_declared\":false}",
+      "usage": {
+        "callCount": 4,
+        "inputTokens": 10174,
+        "outputTokens": 290,
+        "estimatedCallCount": 0,
+        "cachedTokens": 7872,
+        "receivedTextTokens": 19,
+        "reasoningTokens": 70,
+        "firstTokenSecondsTotal": 4.295914173126221,
+        "firstTokenSampleCount": 4,
+        "promptSeconds": 1.6795318126678467,
+        "generationSeconds": 2.894623041152954
+      },
+      "last_completion_id": "chatcmpl-369595a33c49430f96caef2ea66cf112",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "uint64_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "r2-list",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "iterator_function": "r_list_get_nth",
+        "data_function": "r_list_get_n",
+        "at_index_declared": false
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-r2-list/workspace",
+      "cli_s": 5.161,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep",
+        "files_grep",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-9c478090023c426e",
+          "error": false,
+          "files": {
+            "path": "libr/include/r_list.h"
+          },
+          "read_arguments": {
+            "path": "libr/include/r_list.h",
+            "start_line": 1
+          },
+          "result_sha256": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-b7fc64de32e74c81",
+          "error": false,
+          "files": {
+            "path": "."
+          },
+          "read_arguments": {
+            "path": ".",
+            "query": "r_list_at_index"
+          },
+          "result_sha256": "c3ecc15aa6c085ab0e863a8ab6a824631bc82e9672a12f098ea325c588ad07a0"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-9e6efeebf5db6d4b",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "query": "r_list_get_nth|r_list_get_n"
+          },
+          "result_sha256": "a9d5f82056d3e38163a5f8e8ea0c258d3e70ce7845979a50ed76838e595f6a75"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-a43050735410d220",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "queries": [
+              "r_list_get_nth",
+              "r_list_get_n"
+            ]
+          },
+          "result_sha256": "d344d29780a2859d6b26827fb931caf03e72ebd515cdd62d188d0944db820f86"
+        }
+      ],
+      "prompt": "Which function returns the iterator at index n and which returns the element's data? Is r_list_at_index declared in the supplied public header? Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys iterator_function, data_function, at_index_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"iterator_function\":\"r_list_get_nth\",\"data_function\":\"r_list_get_n\",\"at_index_declared\":false}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 18694,
+        "outputTokens": 417,
+        "estimatedCallCount": 0,
+        "cachedTokens": 18560,
+        "receivedTextTokens": 23,
+        "reasoningTokens": 146,
+        "firstTokenSecondsTotal": 4.721169948577881,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 0.1291487216949463,
+        "generationSeconds": 4.906206011772156
+      },
+      "last_completion_id": "chatcmpl-148bae86ff6742b38da7728c5d8ed896",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "iterator_function",
+          "data_function",
+          "at_index_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "r2-append",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "return_type": "RListIter *",
+        "second_arg": "data",
+        "push_calls": "r_list_append",
+        "owned_declared": false
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-r2-append/workspace",
+      "cli_s": 3.8071,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-96994f70713b5b3b",
+          "error": false,
+          "files": {
+            "path": "libr/include/r_list.h"
+          },
+          "read_arguments": {
+            "path": "libr/include/r_list.h",
+            "start_line": 1
+          },
+          "result_sha256": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-92a43f51a6f307bc",
+          "error": false,
+          "files": {
+            "path": "."
+          },
+          "read_arguments": {
+            "path": ".",
+            "queries": [
+              "r_list_append_owned"
+            ]
+          },
+          "result_sha256": "c3ecc15aa6c085ab0e863a8ab6a824631bc82e9672a12f098ea325c588ad07a0"
+        }
+      ],
+      "prompt": "For r_list_append, give its public return type and second argument name. Name the function invoked by the public r_list_push macro. Is r_list_append_owned declared in that header? Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys return_type, second_arg, push_calls, owned_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"return_type\":\"RListIter *\",\"second_arg\":\"data\",\"push_calls\":\"r_list_append\",\"owned_declared\":false}",
+      "usage": {
+        "callCount": 3,
+        "inputTokens": 10507,
+        "outputTokens": 261,
+        "estimatedCallCount": 0,
+        "cachedTokens": 10368,
+        "receivedTextTokens": 25,
+        "reasoningTokens": 104,
+        "firstTokenSecondsTotal": 3.3321638107299805,
+        "firstTokenSampleCount": 3,
+        "promptSeconds": 1.1958603858947754,
+        "generationSeconds": 2.51139497756958
+      },
+      "last_completion_id": "chatcmpl-ff25b6a106a74f76afeac0f936e15b16",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "owned_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "sdb-count-present",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c"
+      ],
+      "expected": {
+        "length_helper": "sdb_alen_ignore_empty",
+        "size_helper": "sdb_alen",
+        "push_num_declared": true
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-sdb-count-present/workspace",
+      "cli_s": 3.1468,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_grep",
+        "files_read_range"
+      ],
+      "tool_records": [
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-aa910be7c7c82705",
+          "error": false,
+          "files": {
+            "path": "."
+          },
+          "read_arguments": {
+            "path": ".",
+            "queries": [
+              "sdb_array_length",
+              "sdb_array_size",
+              "sdb_array_push_num"
+            ]
+          },
+          "result_sha256": "7b30790e8c2e04f9c301a71ba9700799a1e48c91d187fd5faa1f4d2033224bf9"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-b787f4174c3493fc",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 560,
+            "path": "src/array.c",
+            "start_line": 500
+          },
+          "result_sha256": "0a83ef8a80d46f2f3ab819bc94667c85367ebdc3bc52ab9a32c12af62988303e"
+        }
+      ],
+      "prompt": "For sdb_array_length and sdb_array_size, identify the helper called by each. Is sdb_array_push_num declared in the supplied public header? Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c. Return exactly one JSON object with keys length_helper, size_helper, push_num_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"length_helper\":\"sdb_alen_ignore_empty\",\"size_helper\":\"sdb_alen\",\"push_num_declared\":true}",
+      "usage": {
+        "callCount": 3,
+        "inputTokens": 6438,
+        "outputTokens": 224,
+        "estimatedCallCount": 0,
+        "cachedTokens": 4736,
+        "receivedTextTokens": 22,
+        "reasoningTokens": 54,
+        "firstTokenSecondsTotal": 2.761381506919861,
+        "firstTokenSampleCount": 3,
+        "promptSeconds": 1.0089489221572876,
+        "generationSeconds": 2.026802897453308
+      },
+      "last_completion_id": "chatcmpl-1a80e67347d04f8991943fb8a32f0bc6",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "length_helper",
+          "size_helper",
+          "push_num_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "sdb-number-present",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c"
+      ],
+      "expected": {
+        "return_type": "ut64",
+        "third_arg": "idx",
+        "missing": 0,
+        "pop_num_declared": true
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-sdb-number-present/workspace",
+      "cli_s": 4.1579,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_grep",
+        "files_grep",
+        "files_read_range",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-b35ed0d7d16d8809",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "path": "include/sdb/sdb.h",
+            "query": "sdb_array_get_num"
+          },
+          "result_sha256": "fb6e7c4e55e130c5d422bdbb5dc70ee941335da9a088274b44cc5d7f77f794ab"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-a2587507d2290c39",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "path": "src/array.c",
+            "query": "sdb_array_get_num"
+          },
+          "result_sha256": "1bd68f9a270f67b64f6651c3cfdb7099aea99ac50be4938c6a118a8c5b23535a"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-ab075ec47ae679ab",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 110,
+            "path": "src/array.c",
+            "start_line": 60
+          },
+          "result_sha256": "60704c1c28eac8048c20e1a9a5e6f7434400245d5b3f079b7a6977b55478b580"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-a1902c018f1d7e69",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "path": "include/sdb/sdb.h",
+            "query": "sdb_array_pop_num"
+          },
+          "result_sha256": "226a1103e8b53bba25f118ccea13669860df5809f380eea100a97f562a2029a8"
+        }
+      ],
+      "prompt": "For sdb_array_get_num, give its public return type, third argument name, and return value for a missing key. Is sdb_array_pop_num declared in the supplied public header? Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c. Return exactly one JSON object with keys return_type, third_arg, missing, pop_num_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"return_type\":\"ut64\",\"third_arg\":\"idx\",\"missing\":0,\"pop_num_declared\":true}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 9302,
+        "outputTokens": 288,
+        "estimatedCallCount": 0,
+        "cachedTokens": 6656,
+        "receivedTextTokens": 19,
+        "reasoningTokens": 34,
+        "firstTokenSecondsTotal": 3.7632468938827515,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 0.507129430770874,
+        "generationSeconds": 3.5260006189346313
+      },
+      "last_completion_id": "chatcmpl-bec98638ebec4b34b96ac1b35a046503",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "pop_num_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "r2-list-present",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "iterator_function": "r_list_get_nth",
+        "data_function": "r_list_get_n",
+        "pop_declared": true
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-r2-list-present/workspace",
+      "cli_s": 4.0738,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-868f93caec8943e5",
+          "error": false,
+          "files": {
+            "path": "libr/include/r_list.h"
+          },
+          "read_arguments": {
+            "path": "libr/include/r_list.h",
+            "start_line": 1
+          },
+          "result_sha256": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-a9bc974d3c4b6df5",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "queries": [
+              "r_list_get_nth",
+              "r_list_get_n",
+              "r_list_pop"
+            ]
+          },
+          "result_sha256": "50b5a9721ccdb1af5f36771e53fb4fba0e85be82db205b5838a797c3cda475b3"
+        }
+      ],
+      "prompt": "Which function returns the iterator at index n and which returns the element's data? Is r_list_pop declared in the supplied public header? Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys iterator_function, data_function, pop_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"iterator_function\":\"r_list_get_nth\",\"data_function\":\"r_list_get_n\",\"pop_declared\":true}",
+      "usage": {
+        "callCount": 3,
+        "inputTokens": 10668,
+        "outputTokens": 240,
+        "estimatedCallCount": 0,
+        "cachedTokens": 7232,
+        "receivedTextTokens": 22,
+        "reasoningTokens": 64,
+        "firstTokenSecondsTotal": 3.64326548576355,
+        "firstTokenSampleCount": 3,
+        "promptSeconds": 1.0133004188537598,
+        "generationSeconds": 2.902557134628296
+      },
+      "last_completion_id": "chatcmpl-11a3246d1ab5405aa78bfaeda091cc80",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "iterator_function",
+          "data_function",
+          "pop_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "r2-append-present",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "return_type": "RListIter *",
+        "second_arg": "data",
+        "push_calls": "r_list_append",
+        "prepend_declared": true
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-r2-append-present/workspace",
+      "cli_s": 5.3802,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-bb9650df3747b94c",
+          "error": false,
+          "files": {
+            "path": "libr/include/r_list.h"
+          },
+          "read_arguments": {
+            "path": "libr/include/r_list.h",
+            "start_line": 1
+          },
+          "result_sha256": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-ae0387ce757435ca",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "query": "r_list_append"
+          },
+          "result_sha256": "0e9bb487ed9a3efd7a58f71bf23a511064d1e0464bc3c41e17f1553653740fbb"
+        }
+      ],
+      "prompt": "For r_list_append, give its public return type and second argument name. Name the function invoked by the public r_list_push macro. Is r_list_prepend declared in that header? Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys return_type, second_arg, push_calls, prepend_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"return_type\":\"RListIter *\",\"second_arg\":\"data\",\"push_calls\":\"r_list_append\",\"prepend_declared\":true}",
+      "usage": {
+        "callCount": 3,
+        "inputTokens": 10696,
+        "outputTokens": 296,
+        "estimatedCallCount": 0,
+        "cachedTokens": 7232,
+        "receivedTextTokens": 25,
+        "reasoningTokens": 137,
+        "firstTokenSecondsTotal": 4.904799580574036,
+        "firstTokenSampleCount": 3,
+        "promptSeconds": 1.1763213872909546,
+        "generationSeconds": 4.1018136739730835
+      },
+      "last_completion_id": "chatcmpl-08a761772b6f43b8b805c80d664c38a9",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "prepend_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0002
+    },
+    {
+      "case": "sdb-stack",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c"
+      ],
+      "expected": {
+        "push_impl": "sdb_array_prepend",
+        "pop_impl": "sdb_array_pop_head",
+        "empty_result": "UT64_MAX",
+        "empty_cas": "UT32_MAX"
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-sdb-stack/workspace",
+      "cli_s": 6.585,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep",
+        "files_grep",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-b557879862cd55ff",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "end_line": 200,
+            "path": "include/sdb/sdb.h",
+            "start_line": 1
+          },
+          "result_sha256": "edbb53a8ecbd84b3319de7d6cbbb897a6a29f0c010796162d37aa00c5e0b2036"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-9a51609dfd4d3749",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "path": "include/sdb/sdb.h",
+            "query": "sdb_array"
+          },
+          "result_sha256": "47ac9ec23f6462445e7676ef646205a7a3eab7cb05e6742556e481e96844037f"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-a74966c2690402f1",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "path": "src/array.c",
+            "query": "sdb_array_push|sdb_array_pop|sdb_array_pop_num"
+          },
+          "result_sha256": "a9d5f82056d3e38163a5f8e8ea0c258d3e70ce7845979a50ed76838e595f6a75"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-90af04aa0c467fa0",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "path": "src/array.c",
+            "queries": [
+              "sdb_array_push",
+              "sdb_array_pop"
+            ]
+          },
+          "result_sha256": "e0e68ac13dc2495a2ed27d5941bd37ed1ca65e9f1cb92e5687a4e11eca9f61fc"
+        }
+      ],
+      "prompt": "For the checked-in build, which function does sdb_array_push delegate to and which does sdb_array_pop delegate to? On an empty key, give the named macros returned by sdb_array_pop_num and written to its non-null cas pointer. Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c. Return exactly one JSON object with keys push_impl, pop_impl, empty_result, empty_cas. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "I need the exact code around those functions.",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 24311,
+        "outputTokens": 258,
+        "estimatedCallCount": 0,
+        "cachedTokens": 13824,
+        "receivedTextTokens": 11,
+        "reasoningTokens": 20,
+        "firstTokenSecondsTotal": 6.191454648971558,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 1.756342887878418,
+        "generationSeconds": 4.704411029815674
+      },
+      "last_completion_id": "chatcmpl-fbc02fa3af87433b9c202706a16fe4dd",
+      "grade": {
+        "format_ok": false,
+        "correct": [],
+        "wrong": {},
+        "omitted": [
+          "push_impl",
+          "pop_impl",
+          "empty_result",
+          "empty_cas"
+        ],
+        "extra": [],
+        "passed": false
+      },
+      "setup_s": 0.0002
+    },
+    {
+      "case": "sdb-negative",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c",
+        "src/util.c"
+      ],
+      "expected": {
+        "string_value": "33",
+        "number_value": 11,
+        "string_normalizes": true,
+        "number_normalizes": false
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-sdb-negative/workspace",
+      "cli_s": 6.2526,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep",
+        "files_grep",
+        "files_read_range"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-8641ed7763368e73",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "end_line": 200,
+            "path": "include/sdb/sdb.h",
+            "start_line": 1
+          },
+          "result_sha256": "edbb53a8ecbd84b3319de7d6cbbb897a6a29f0c010796162d37aa00c5e0b2036"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-b23c5212e754b08b",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "path": "include/sdb/sdb.h",
+            "query": "sdb_array_get"
+          },
+          "result_sha256": "23ccb1a364d499c574183681b3de243df3be116cd65bbd2d2ac6efc8a6ea9716"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-bebf5d36dd403066",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "path": "src/array.c",
+            "query": "sdb_array_get"
+          },
+          "result_sha256": "6c8df2e909875f81ce344d7100abb07fd1205146b53722086d93a12a08733d2e"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-bea12d02de95d4b4",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 140,
+            "path": "src/array.c",
+            "start_line": 1
+          },
+          "result_sha256": "f97cfe57b105b19ca5311d9f8746c4cb00bbe07f8ce3db467d5b2fa7587de21a"
+        }
+      ],
+      "prompt": "With a stored array of decimal values \"11,22,33\" and idx=-1, give the JSON string returned by sdb_array_get and the JSON number returned by sdb_array_get_num. Does each implementation explicitly normalize a negative index against the array length? Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c, src/util.c. Return exactly one JSON object with keys string_value, number_value, string_normalizes, number_normalizes. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"string_value\":\"33\",\"number_value\":33,\"string_normalizes\":true,\"number_normalizes\":false}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 21896,
+        "outputTokens": 277,
+        "estimatedCallCount": 0,
+        "cachedTokens": 12544,
+        "receivedTextTokens": 22,
+        "reasoningTokens": 25,
+        "firstTokenSecondsTotal": 5.740922451019287,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 1.778908133506775,
+        "generationSeconds": 4.341050386428833
+      },
+      "last_completion_id": "chatcmpl-78302692f66443bbaf2dde9ec7b46e19",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "string_value",
+          "string_normalizes",
+          "number_normalizes"
+        ],
+        "wrong": {
+          "number_value": {
+            "observed": 33,
+            "expected": 11
+          }
+        },
+        "omitted": [],
+        "extra": [],
+        "passed": false
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "r2-sort",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "at_24": "r_list_insertion_sort_with_user",
+        "at_25": "r_list_merge_sort_with_user",
+        "cutoff": 24,
+        "merge_at_cutoff": false
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-r2-sort/workspace",
+      "cli_s": 4.4578,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_grep",
+        "files_grep",
+        "files_read_range",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-9cf4f5e4631846c7",
+          "error": false,
+          "files": {
+            "path": "libr/include/r_list.h"
+          },
+          "read_arguments": {
+            "path": "libr/include/r_list.h",
+            "query": "r_list_sort_with_user"
+          },
+          "result_sha256": "90507cf2bb5d6d6c658f253c79baea63e174d860120b7bf8db7c022b7ed19a90"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-86550ae761715640",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "query": "r_list_sort_with_user"
+          },
+          "result_sha256": "2726e9c48579b337c4c86feed5bc4822708220361c46676442736e5a1c283892"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-ac30322452b946ac",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "end_line": 820,
+            "path": "libr/util/list.c",
+            "start_line": 700
+          },
+          "result_sha256": "b0565b2613210ad3216e619195a24355aed1f89b8287a6be131065149ead56f2"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-986b6a92d3aca838",
+          "error": false,
+          "files": {
+            "path": "libr"
+          },
+          "read_arguments": {
+            "path": "libr",
+            "query": "MERGE_LIMIT"
+          },
+          "result_sha256": "115d1ed1c1d224849f8199302924d1162f4731173c704709d9376c7a88352634"
+        }
+      ],
+      "prompt": "For r_list_sort_with_user on ordinary unsorted lists of length 24 and 25, which helper is called in each case? Give the integer cutoff and say whether the merge path is taken when length equals the cutoff. Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys at_24, at_25, cutoff, merge_at_cutoff. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"at_24\":\"r_list_insertion_sort_with_user\",\"at_25\":\"r_list_merge_sort_with_user\",\"cutoff\":24,\"merge_at_cutoff\":false}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 10107,
+        "outputTokens": 293,
+        "estimatedCallCount": 0,
+        "cachedTokens": 6656,
+        "receivedTextTokens": 29,
+        "reasoningTokens": 20,
+        "firstTokenSecondsTotal": 3.8974838256835938,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 0.5825505256652832,
+        "generationSeconds": 3.7514240741729736
+      },
+      "last_completion_id": "chatcmpl-d5181d54132f4ea5ae2828f23696c3ad",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "at_24",
+          "at_25",
+          "cutoff",
+          "merge_at_cutoff"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "r2-move",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "head": "B",
+        "tail": "A",
+        "sorted": false,
+        "length": 3
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-claims-r2-move/workspace",
+      "cli_s": 5.1496,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep",
+        "files_read_range"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-a066991c043f5d88",
+          "error": false,
+          "files": {
+            "path": "libr/include/r_list.h"
+          },
+          "read_arguments": {
+            "end_line": 200,
+            "path": "libr/include/r_list.h",
+            "start_line": 1
+          },
+          "result_sha256": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-8a1d323edaf73150",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "query": "r_list_iter_to_top"
+          },
+          "result_sha256": "51f6fcab50af63e64d407704d6f5d2e3c741614c974b1324a15758eeadf367b2"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-bb8ad6d3a9a964a8",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "end_line": 380,
+            "path": "libr/util/list.c",
+            "start_line": 330
+          },
+          "result_sha256": "f0a0380dd15ce47c32087929930922473e5d87285f7da61d2e5139553850df17"
+        }
+      ],
+      "prompt": "A sorted list contains three distinct strings A, B, C in that order. Call r_list_iter_to_top on the iterator for A. Give the head and tail strings, resulting sorted flag, and list length. Use single uppercase letters for the strings. Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys head, tail, sorted, length. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"head\":\"B\",\"tail\":\"A\",\"sorted\":false,\"length\":3}",
+      "usage": {
+        "callCount": 4,
+        "inputTokens": 15742,
+        "outputTokens": 296,
+        "estimatedCallCount": 0,
+        "cachedTokens": 11712,
+        "receivedTextTokens": 12,
+        "reasoningTokens": 85,
+        "firstTokenSecondsTotal": 4.834567427635193,
+        "firstTokenSampleCount": 4,
+        "promptSeconds": 1.3905553817749023,
+        "generationSeconds": 3.663128137588501
+      },
+      "last_completion_id": "chatcmpl-68ae9fe90e6445ccabba908097323bd2",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "head",
+          "tail",
+          "sorted",
+          "length"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0002
+    }
+  ],
+  "function_tool": "none",
+  "function_name_first": false
+}

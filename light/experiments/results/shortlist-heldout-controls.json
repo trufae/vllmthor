@@ -1,0 +1,167 @@
+{
+  "image": "ubuntu:24.04",
+  "health": null,
+  "max_tokens": 2048,
+  "turns": 7,
+  "tool_calls": 6,
+  "effort": "low",
+  "controls_only": true,
+  "runs": [
+    {
+      "case": "initializer",
+      "repository": "aholyc",
+      "parent": "3fe9b1349ba9bd8eb250d01e2ccd9df677e70464",
+      "fix": "d812ab4442a8b33d99e109d9e4c3dea158aa83b5",
+      "target": "src/fmt.c",
+      "upstream_test": "tests/run.sh",
+      "grader_sha256": {
+        "existing": "fbf6010f2f53dafd00408ab3df517ce4693640563d2837aec10f1bb415e52cc1",
+        "public.vala": "2f494410a6d6bc43f388efd739aa281810aff2ce512994e0f1998246b94d0ef7",
+        "upstream": "68b0101861c81e3df4678f709e8205dab612e5030db9ec8b571a928269ff1495"
+      },
+      "controls": {
+        "parent": {
+          "build_code": 0,
+          "diagnostic": {
+            "passed": false,
+            "expected": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+            "actual": {
+              "code": 0,
+              "stdout": "I64 ids[6] = {\n  1,2,3,\n    4,5,6,\n};\n",
+              "stderr": ""
+            }
+          },
+          "checks": {
+            "existing": {
+              "code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "upstream": {
+              "code": 1,
+              "stdout": "",
+              "stderr": ""
+            },
+            "ordinary_continuation": {
+              "code": 0,
+              "expected": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+              "actual": {
+                "code": 0,
+                "stdout": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+                "stderr": ""
+              }
+            }
+          },
+          "heldout": false,
+          "seconds": 3.1974
+        },
+        "upstream": {
+          "build_code": 0,
+          "diagnostic": {
+            "passed": true,
+            "expected": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+            "actual": {
+              "code": 0,
+              "stdout": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+              "stderr": ""
+            }
+          },
+          "checks": {
+            "existing": {
+              "code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "upstream": {
+              "code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "ordinary_continuation": {
+              "code": 0,
+              "expected": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+              "actual": {
+                "code": 0,
+                "stdout": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+                "stderr": ""
+              }
+            }
+          },
+          "heldout": true,
+          "seconds": 3.2047
+        }
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/heldout-controls/light-heldout-initializer/workspace",
+      "attempts": []
+    },
+    {
+      "case": "markdown_fence",
+      "repository": "parla",
+      "parent": "2a058af0c3cbfefb7113fa6772eccf46bbeb481c",
+      "fix": "59dd365c94eacfc10021827b2075965a92e2a0e1",
+      "target": "src/markdown.vala",
+      "upstream_test": "tests/markdown_test.vala",
+      "grader_sha256": {
+        "existing.vala": "6339ff4aa2247bc058b3a62373de06c4299e73e0df058059246f3996c4af3ed1",
+        "public.vala": "2f494410a6d6bc43f388efd739aa281810aff2ce512994e0f1998246b94d0ef7",
+        "upstream.vala": "9550995df64b11c168d53b4ffecf7e0ad1224201d17122f1ee8c9e3ef509759a"
+      },
+      "controls": {
+        "parent": {
+          "build_code": 0,
+          "diagnostic": {
+            "passed": false,
+            "expected": "<tt>value = 9;\n</tt>",
+            "actual": {
+              "code": 0,
+              "stdout": "~~~vala\nvalue = 9;\n~~~",
+              "stderr": ""
+            }
+          },
+          "checks": {
+            "existing": {
+              "code": 0,
+              "stdout": "TAP version 13\n# random seed: R02S00000000000000000000000000000000\n1..19\n# Start of markdown tests\nok 1 /markdown/table-grid\nok 2 /markdown/table-inline-markup-link\nok 3 /markdown/plain-pipe-text\nok 4 /markdown/task-checkboxes\nok 5 /markdown/task-checkboxes-skip-code\nok 6 /markdown/code-block-highlighting\nok 7 /markdown/code-block-highlighting-escapes\nok 8 /markdown/code-block-theme-none\nok 9 /markdown/inline-code-stays-plain\nok 10 /markdown/rendering-modes\nok 11 /markdown/explicit-rendering-mode-is-local\nok 12 /markdown/strip-inline-markdown\nok 13 /markdown/strip-links-lists-and-quotes\nok 14 /markdown/strip-task-checkboxes\nok 15 /markdown/strip-task-checkboxes-standard-only\nok 16 /markdown/strip-preserves-code-contents\nok 17 /markdown/preview-strips-before-newline-clamp\nok 18 /markdown/preview-strips-before-char-clamp\nok 19 /markdown/single-line-preview-strips-before-newline-trim\n# End of markdown tests\n",
+              "stderr": ""
+            },
+            "upstream": {
+              "code": -6,
+              "stdout": "TAP version 13\n# random seed: R02S00000000000000000000000000000000\n1..22\n# Start of markdown tests\nok 1 /markdown/table-grid\nok 2 /markdown/table-inline-markup-link\nok 3 /markdown/plain-pipe-text\nok 4 /markdown/task-checkboxes\nok 5 /markdown/task-checkboxes-skip-code\nok 6 /markdown/code-block-highlighting\nok 7 /markdown/code-block-highlighting-escapes\nok 8 /markdown/code-block-theme-none\nnot ok /markdown/code-block-tilde-fence - ERROR:/check/upstream.vala.c:352:test_code_block_tilde_fence: assertion failed: (markup == \"<tt>int x = 42;\\n</tt>\")\nBail out!\n",
+              "stderr": "**\nERROR:/check/upstream.vala.c:352:test_code_block_tilde_fence: assertion failed: (markup == \"<tt>int x = 42;\\n</tt>\")\n"
+            }
+          },
+          "heldout": false,
+          "seconds": 2.7173
+        },
+        "upstream": {
+          "build_code": 0,
+          "diagnostic": {
+            "passed": true,
+            "expected": "<tt>value = 9;\n</tt>",
+            "actual": {
+              "code": 0,
+              "stdout": "<tt>value = 9;\n</tt>",
+              "stderr": ""
+            }
+          },
+          "checks": {
+            "existing": {
+              "code": 0,
+              "stdout": "TAP version 13\n# random seed: R02S00000000000000000000000000000000\n1..19\n# Start of markdown tests\nok 1 /markdown/table-grid\nok 2 /markdown/table-inline-markup-link\nok 3 /markdown/plain-pipe-text\nok 4 /markdown/task-checkboxes\nok 5 /markdown/task-checkboxes-skip-code\nok 6 /markdown/code-block-highlighting\nok 7 /markdown/code-block-highlighting-escapes\nok 8 /markdown/code-block-theme-none\nok 9 /markdown/inline-code-stays-plain\nok 10 /markdown/rendering-modes\nok 11 /markdown/explicit-rendering-mode-is-local\nok 12 /markdown/strip-inline-markdown\nok 13 /markdown/strip-links-lists-and-quotes\nok 14 /markdown/strip-task-checkboxes\nok 15 /markdown/strip-task-checkboxes-standard-only\nok 16 /markdown/strip-preserves-code-contents\nok 17 /markdown/preview-strips-before-newline-clamp\nok 18 /markdown/preview-strips-before-char-clamp\nok 19 /markdown/single-line-preview-strips-before-newline-trim\n# End of markdown tests\n",
+              "stderr": ""
+            },
+            "upstream": {
+              "code": 0,
+              "stdout": "TAP version 13\n# random seed: R02S00000000000000000000000000000000\n1..22\n# Start of markdown tests\nok 1 /markdown/table-grid\nok 2 /markdown/table-inline-markup-link\nok 3 /markdown/plain-pipe-text\nok 4 /markdown/task-checkboxes\nok 5 /markdown/task-checkboxes-skip-code\nok 6 /markdown/code-block-highlighting\nok 7 /markdown/code-block-highlighting-escapes\nok 8 /markdown/code-block-theme-none\nok 9 /markdown/code-block-tilde-fence\nok 10 /markdown/code-block-fences-must-match\nok 11 /markdown/inline-code-stays-plain\nok 12 /markdown/rendering-modes\nok 13 /markdown/explicit-rendering-mode-is-local\nok 14 /markdown/strip-inline-markdown\nok 15 /markdown/strip-links-lists-and-quotes\nok 16 /markdown/strip-task-checkboxes\nok 17 /markdown/strip-task-checkboxes-standard-only\nok 18 /markdown/strip-preserves-code-contents\nok 19 /markdown/strip-preserves-tilde-code-contents\nok 20 /markdown/preview-strips-before-newline-clamp\nok 21 /markdown/preview-strips-before-char-clamp\nok 22 /markdown/single-line-preview-strips-before-newline-trim\n# End of markdown tests\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "seconds": 2.673
+        }
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/heldout-controls/light-heldout-markdown_fence/workspace",
+      "attempts": []
+    }
+  ]
+}

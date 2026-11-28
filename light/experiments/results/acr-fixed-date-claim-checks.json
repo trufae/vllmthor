@@ -1,0 +1,1059 @@
+{
+  "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+  "upstream": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+  "fixture_git_date": "1795842000 +0000",
+  "image": "vllm:r38.3.arm64-sbsa-cu130-24.04-build-essential",
+  "assertions": {
+    "shallow_tag": "generate v1\ncheck_revision \"$OLD_REVISION\"",
+    "annotated_tag": "generate v1-annotated\ncheck_revision \"$OLD_REVISION\"",
+    "full_tag_ref": "generate refs/tags/v1\ncheck_revision \"$OLD_REVISION\"",
+    "current_commit_hash": "generate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"",
+    "older_commit_hash": "generate \"$OLD_REVISION\"\ncheck_revision \"$OLD_REVISION\"",
+    "branch": "generate main\ncheck_revision \"$NEW_REVISION\"",
+    "offline_tag": "generate v1\ncheck_revision \"$OLD_REVISION\"\ncheck_reuse \"$OLD_REVISION\"",
+    "offline_commit": "generate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"\ncheck_reuse \"$NEW_REVISION\"",
+    "changed_pin": "generate v1\ncheck_revision \"$OLD_REVISION\"\ntouch project/reuse-check\ngenerate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"\ntest ! -f project/reuse-check",
+    "fresh_missing_pin": "generate missing-revision\nif \"$MAKE\" > \"$TEST_DIR/make.log\" 2>&1; then echo \"Missing pin succeeded\"; exit 1; fi",
+    "missing_pin_after_valid": "generate main\ncheck_revision \"$NEW_REVISION\"\ngenerate missing-revision\nif \"$MAKE\" > \"$TEST_DIR/make.log\" 2>&1; then echo \"Missing pin succeeded\"; exit 1; fi"
+  },
+  "attempts": [
+    {
+      "report": "native-acr-fixture-k128-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-acr-fixture-k128-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "7e193fd31e3c22cba13b60d4cd1147048e22a90ccbfe701aa72456a0362f12e7",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-acr-fixture-stock-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-acr-fixture-stock-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "c10c380dc6c016564e0856502728bee289132b95012a7e5e32395318e838f0d9",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-code-prior-1024-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-code-prior-1024-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-code-prior-256-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-code-prior-256-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-code-prior-4096-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-code-prior-4096-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-code-prior-stock-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-code-prior-stock-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-full-tiles-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-full-tiles-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-full-tiles-control-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-full-tiles-control-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "d9173611671cd62bd95c255b4835fc383d56944d30593413e4d6f6996f70bd19",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-mxfp8-gate-k64-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-mxfp8-gate-k64-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-mxfp8-gate-preserve-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-mxfp8-gate-preserve-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-noise000-close-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-noise000-close-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "d9173611671cd62bd95c255b4835fc383d56944d30593413e4d6f6996f70bd19",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-noise008-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-noise008-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "2664113543a048a623526feca8595a2709ee7371ac25522b5559b620a74b210f",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-noise025-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-noise025-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "d9173611671cd62bd95c255b4835fc383d56944d30593413e4d6f6996f70bd19",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-noise025-verified-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-noise025-verified-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tiles-k64-both-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tiles-k64-both-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tiles-k64-gate-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tiles-k64-gate-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tiles-rolling-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tiles-rolling-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tiles-rolling-control-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tiles-rolling-control-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tool-budget-close-acr.json",
+      "run": 0,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tool-budget-close-acr.json",
+      "run": 0,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tool-budget-conditional-acr.json",
+      "run": 0,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tool-budget-conditional-acr.json",
+      "run": 0,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tool-budget-hard-acr.json",
+      "run": 0,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tool-budget-hard-acr.json",
+      "run": 0,
+      "stage": "repair",
+      "variant": "96ad0f4529deeefc93625f3a957a72096584b87f61f58a865529972eff4d57a8",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tool-budget-open-acr.json",
+      "run": 0,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-tool-budget-open-acr.json",
+      "run": 0,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "acr-checkout-make-trace.json",
+      "run": 0,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "acr-checkout-make-trace.json",
+      "run": 0,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "acr-checkout-make-trace.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "acr-checkout-make-trace.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "acr-checkout-make-trace.json",
+      "run": 2,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "acr-checkout-make-trace.json",
+      "run": 2,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    }
+  ],
+  "variants": {
+    "parent": {
+      "source_sha256": "4d74e211cab729f1e87a79b4344e75834922853aa2c367cebb556a0a9a183935",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3569
+      },
+      "passed": 9,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    },
+    "upstream": {
+      "source_sha256": "0724314cffb83ca8377c81de89cf038fe95cf2230260e0fd31e4e5d6e6270f77",
+      "public": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "Cloning into 'project'...\nFrom file:///tmp/acr-wrap-test.MfHxk7/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+        "seconds": 0.3718
+      },
+      "passed": 11,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        }
+      }
+    },
+    "7e193fd31e3c22cba13b60d4cd1147048e22a90ccbfe701aa72456a0362f12e7": {
+      "source_sha256": "b07f244e26cdb15988030dcdec80edfdc88f30da888c5b2aefab003fe4a95501",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3718
+      },
+      "passed": 9,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    },
+    "c10c380dc6c016564e0856502728bee289132b95012a7e5e32395318e838f0d9": {
+      "source_sha256": "ea7b84876dab255a2a1c23aa31eaa94e463d9490eb7971167a7a0ac2f783fa5e",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3445
+      },
+      "passed": 9,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    },
+    "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354": {
+      "source_sha256": "229f8d102097d7891278c435c83a96d81bd472936b3dc0a31512fd1ed41abb25",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3209
+      },
+      "passed": 9,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    },
+    "d9173611671cd62bd95c255b4835fc383d56944d30593413e4d6f6996f70bd19": {
+      "source_sha256": "6dfeb103fc0068706fa2cfda02639c437128b3cbdb10e69b664156cf977f5f0e",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3467
+      },
+      "passed": 9,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    },
+    "2664113543a048a623526feca8595a2709ee7371ac25522b5559b620a74b210f": {
+      "source_sha256": "493b071429cccc381d58bf7cb2a2b5415db0d6b06addfc6a98eaca6c63d9600a",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3482
+      },
+      "passed": 9,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    },
+    "96ad0f4529deeefc93625f3a957a72096584b87f61f58a865529972eff4d57a8": {
+      "source_sha256": "181f81e7844eab34542a587e88b64ad5cf49e876c7aa55913902bafbb171ec54",
+      "public": {
+        "code": 1,
+        "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.wUb6hR/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.wUb6hR/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1\nerror: pathspec 'v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.wUb6hR/build'\nmake: *** [Makefile:11: project] Error 2\n",
+        "stderr": "",
+        "seconds": 0.2918
+      },
+      "passed": 4,
+      "checks": {
+        "shallow_tag": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.2wpX52/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.2wpX52/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1\nerror: pathspec 'v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.2wpX52/build'\nmake: *** [Makefile:11: project] Error 2"
+        },
+        "annotated_tag": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1-annotated\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.XJlf5w/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.XJlf5w/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1-annotated\nerror: pathspec 'v1-annotated' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.XJlf5w/build'\nmake: *** [Makefile:11: project] Error 2"
+        },
+        "full_tag_ref": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"refs/tags/v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.EFB99D/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.EFB99D/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout refs/tags/v1\nerror: pathspec 'refs/tags/v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.EFB99D/build'\nmake: *** [Makefile:11: project] Error 2"
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.AAuABi/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.AAuABi/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\nfatal: reference is not a tree: d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\nmake[1]: *** [Makefile:16: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.AAuABi/build'\nmake: *** [Makefile:11: project] Error 2"
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.S4DC2J/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.S4DC2J/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1\nerror: pathspec 'v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.S4DC2J/build'\nmake: *** [Makefile:11: project] Error 2"
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.bVPWu0/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.bVPWu0/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin\ncd project && git checkout v1\nerror: pathspec 'v1' did not match any file(s) known to git\nmake[1]: *** [Makefile:16: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.bVPWu0/build'\nmake: *** [Makefile:11: project] Error 2"
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    }
+  }
+}

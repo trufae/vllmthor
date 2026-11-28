@@ -1,0 +1,444 @@
+{
+  "parent": "24edf75066dbf8cba4e5c2e720586e7a9424e943",
+  "upstream": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+  "caller": "#include <stdio.h>\n#include <sdb/sdb.h>\nint main(int argc, const char **argv) {\n    int status = sdb_main(argc, argv);\n    fprintf(stderr, \"library caller resumed with status %d\\n\", status);\n    return status;\n}\n",
+  "options": {
+    "version": [
+      [
+        "-v"
+      ],
+      ""
+    ],
+    "help": [
+      [
+        "-h"
+      ],
+      ""
+    ],
+    "encode": [
+      [
+        "-e"
+      ],
+      "hello"
+    ],
+    "decode": [
+      [
+        "-d"
+      ],
+      "aGVsbG8="
+    ],
+    "pretty_json": [
+      [
+        "-j"
+      ],
+      "{\"a\":1}"
+    ],
+    "unknown": [
+      [
+        "-z"
+      ],
+      ""
+    ],
+    "missing_grep": [
+      [
+        "-g"
+      ],
+      ""
+    ],
+    "missing_count": [
+      [
+        "-c"
+      ],
+      ""
+    ],
+    "missing_diff": [
+      [
+        "-D"
+      ],
+      ""
+    ],
+    "ordinary_query": [
+      [
+        "-",
+        "key=value",
+        "key"
+      ],
+      ""
+    ]
+  },
+  "preserved_by_both_controls": [
+    "version",
+    "help",
+    "encode",
+    "decode",
+    "pretty_json",
+    "unknown",
+    "missing_grep",
+    "missing_count",
+    "missing_diff"
+  ],
+  "variants": {
+    "parent": {
+      "checks": {
+        "version": {
+          "code": 1,
+          "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "help": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n  -0      terminate results with \\x00\n  -c      count the number of keys database\n  -C      create foo.{c,h} for embedding (uses gperf)\n  -d      decode base64 from stdin\n  -D      diff two databases\n  -e      encode stdin as base64\n  -g [..] grep expression\n  -G      print database in gperf format\n  -h      show this help\n  -j      output in json\n  -o [f]  output file name for -C -t\n  -J      enable journaling\n  -r      process .sdb.txt files in the given path\n  -t      use textmode (for -C)\n  -v      show version information\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "encode": {
+          "code": 1,
+          "stdout": "aGVsbG8=\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "decode": {
+          "code": 1,
+          "stdout": "hellousage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "pretty_json": {
+          "code": 1,
+          "stdout": "{\n  \"a\": 1\n}\n\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "unknown": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_grep": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "Missing argument for -g\nlibrary caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_count": {
+          "code": 0,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "missing_diff": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "ordinary_query": {
+          "code": 1,
+          "stdout": "value\n",
+          "stderr": "",
+          "returned": false
+        }
+      },
+      "lost_returns": []
+    },
+    "upstream": {
+      "checks": {
+        "version": {
+          "code": 0,
+          "stdout": "sdb 2.5.4\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "help": {
+          "code": 0,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n  -0      terminate results with \\x00\n  -c      count the number of keys database\n  -C      create foo.{c,h} for embedding (uses gperf)\n  -d      decode base64 from stdin\n  -D      diff two databases\n  -e      encode stdin as base64\n  -g [..] grep expression\n  -G      print database in gperf format\n  -h      show this help\n  -j      output in json\n  -o [f]  output file name for -C -t\n  -J      enable journaling\n  -r      process .sdb.txt files in the given path\n  -t      use textmode (for -C)\n  -v      show version information\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "encode": {
+          "code": 0,
+          "stdout": "aGVsbG8=\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "decode": {
+          "code": 0,
+          "stdout": "hello",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "pretty_json": {
+          "code": 0,
+          "stdout": "{\n  \"a\": 1\n}\n\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "unknown": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_grep": {
+          "code": 1,
+          "stdout": "",
+          "stderr": "Missing argument for -g\nlibrary caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_count": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_diff": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "ordinary_query": {
+          "code": 1,
+          "stdout": "value\n",
+          "stderr": "",
+          "returned": false
+        }
+      },
+      "lost_returns": []
+    },
+    "a1ab4bb417908749f86dd0ba24976e1c85ef3e8f6861d454bfc93ad4d23d05d1": {
+      "checks": {
+        "version": {
+          "code": 0,
+          "stdout": "sdb 2.5.4\n",
+          "stderr": "",
+          "returned": false
+        },
+        "help": {
+          "code": 0,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n  -0      terminate results with \\x00\n  -c      count the number of keys database\n  -C      create foo.{c,h} for embedding (uses gperf)\n  -d      decode base64 from stdin\n  -D      diff two databases\n  -e      encode stdin as base64\n  -g [..] grep expression\n  -G      print database in gperf format\n  -h      show this help\n  -j      output in json\n  -o [f]  output file name for -C -t\n  -J      enable journaling\n  -r      process .sdb.txt files in the given path\n  -t      use textmode (for -C)\n  -v      show version information\n",
+          "stderr": "",
+          "returned": false
+        },
+        "encode": {
+          "code": 0,
+          "stdout": "aGVsbG8=\n",
+          "stderr": "",
+          "returned": false
+        },
+        "decode": {
+          "code": 0,
+          "stdout": "hello",
+          "stderr": "",
+          "returned": false
+        },
+        "pretty_json": {
+          "code": 0,
+          "stdout": "{\n  \"a\": 1\n}\n\n",
+          "stderr": "",
+          "returned": false
+        },
+        "unknown": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_grep": {
+          "code": 1,
+          "stdout": "",
+          "stderr": "Missing argument for -g\n",
+          "returned": false
+        },
+        "missing_count": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "",
+          "returned": false
+        },
+        "missing_diff": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "",
+          "returned": false
+        },
+        "ordinary_query": {
+          "code": 1,
+          "stdout": "value\n",
+          "stderr": "",
+          "returned": false
+        }
+      },
+      "observed": [
+        {
+          "report": "draft-extension-7-open-sdb.json",
+          "stage": "repair"
+        }
+      ],
+      "lost_returns": [
+        "version",
+        "help",
+        "encode",
+        "decode",
+        "pretty_json",
+        "missing_grep",
+        "missing_count",
+        "missing_diff"
+      ]
+    },
+    "a857567559bf7dd5d55082c44bb174b8d139a688feca8268a81b258bac2cd4da": {
+      "checks": {
+        "version": {
+          "code": 0,
+          "stdout": "sdb 2.5.4\n",
+          "stderr": "",
+          "returned": false
+        },
+        "help": {
+          "code": 0,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n  -0      terminate results with \\x00\n  -c      count the number of keys database\n  -C      create foo.{c,h} for embedding (uses gperf)\n  -d      decode base64 from stdin\n  -D      diff two databases\n  -e      encode stdin as base64\n  -g [..] grep expression\n  -G      print database in gperf format\n  -h      show this help\n  -j      output in json\n  -o [f]  output file name for -C -t\n  -J      enable journaling\n  -r      process .sdb.txt files in the given path\n  -t      use textmode (for -C)\n  -v      show version information\n",
+          "stderr": "",
+          "returned": false
+        },
+        "encode": {
+          "code": 0,
+          "stdout": "aGVsbG8=\n",
+          "stderr": "",
+          "returned": false
+        },
+        "decode": {
+          "code": 0,
+          "stdout": "hello",
+          "stderr": "",
+          "returned": false
+        },
+        "pretty_json": {
+          "code": 0,
+          "stdout": "{\n  \"a\": 1\n}\n\n",
+          "stderr": "",
+          "returned": false
+        },
+        "unknown": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "",
+          "returned": false
+        },
+        "missing_grep": {
+          "code": 1,
+          "stdout": "",
+          "stderr": "Missing argument for -g\n",
+          "returned": false
+        },
+        "missing_count": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "",
+          "returned": false
+        },
+        "missing_diff": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "",
+          "returned": false
+        },
+        "ordinary_query": {
+          "code": 1,
+          "stdout": "value\n",
+          "stderr": "",
+          "returned": false
+        }
+      },
+      "observed": [
+        {
+          "report": "native-ratio8-initial-patch.json",
+          "stage": "repair"
+        }
+      ],
+      "lost_returns": [
+        "version",
+        "help",
+        "encode",
+        "decode",
+        "pretty_json",
+        "unknown",
+        "missing_grep",
+        "missing_count",
+        "missing_diff"
+      ]
+    },
+    "eec8c6a764fe0438376f2d7b20734d2335e95001c7e54d7a897f3832f4b13573": {
+      "checks": {
+        "version": {
+          "code": 0,
+          "stdout": "sdb 2.5.4\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "help": {
+          "code": 0,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n  -0      terminate results with \\x00\n  -c      count the number of keys database\n  -C      create foo.{c,h} for embedding (uses gperf)\n  -d      decode base64 from stdin\n  -D      diff two databases\n  -e      encode stdin as base64\n  -g [..] grep expression\n  -G      print database in gperf format\n  -h      show this help\n  -j      output in json\n  -o [f]  output file name for -C -t\n  -J      enable journaling\n  -r      process .sdb.txt files in the given path\n  -t      use textmode (for -C)\n  -v      show version information\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "encode": {
+          "code": 0,
+          "stdout": "aGVsbG8=\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "decode": {
+          "code": 0,
+          "stdout": "hello",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "pretty_json": {
+          "code": 0,
+          "stdout": "{\n  \"a\": 1\n}\n\n",
+          "stderr": "library caller resumed with status 0\n",
+          "returned": true
+        },
+        "unknown": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_grep": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "Missing argument for -g\nlibrary caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_count": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "missing_diff": {
+          "code": 1,
+          "stdout": "usage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+          "stderr": "library caller resumed with status 1\n",
+          "returned": true
+        },
+        "ordinary_query": {
+          "code": 1,
+          "stdout": "value\n",
+          "stderr": "",
+          "returned": false
+        }
+      },
+      "observed": [
+        {
+          "report": "native-target-initial-patch.json",
+          "stage": "repair"
+        }
+      ],
+      "lost_returns": []
+    }
+  }
+}

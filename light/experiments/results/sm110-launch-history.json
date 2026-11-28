@@ -1,0 +1,464 @@
+{
+  "decode": {
+    "kernel_launches": 12753,
+    "device_activities": 13143,
+    "api_threads": 2,
+    "elapsed_ms": 538.28371,
+    "kernel_busy_ms": 531.71971,
+    "copy_or_set_only_ms": 0.46953,
+    "idle_ms": 6.09447,
+    "idle_gaps": 6301,
+    "idle_during_any_cuda_api_ms": 3.10872,
+    "idle_outside_cuda_apis_ms": 2.98575,
+    "idle_by_next_enqueue_ms": {
+      "before_next_api": 1.99193,
+      "inside_next_api": 1.9009,
+      "after_next_api": 2.20164
+    },
+    "kernel_enqueues": {
+      "cudaLaunchKernel_v7000": 160,
+      "cuLaunchKernelEx": 213,
+      "cudaGraphLaunch_v10000": 12380
+    },
+    "distinct_kernel_enqueues": 393,
+    "idle_overlaps_by_api": {
+      "cudaGraphLaunch_v10000": {
+        "calls": 20,
+        "overlapping_idle_ms": 1.77756
+      },
+      "cudaEventSynchronize_v3020": {
+        "calls": 10,
+        "overlapping_idle_ms": 0.80248
+      },
+      "cudaDeviceSynchronize_v3020": {
+        "calls": 1,
+        "overlapping_idle_ms": 0.16603
+      },
+      "cuLaunchKernelEx": {
+        "calls": 213,
+        "overlapping_idle_ms": 0.16566
+      },
+      "cudaEventRecordWithFlags_v11010": {
+        "calls": 90,
+        "overlapping_idle_ms": 0.07936
+      },
+      "cudaMemcpyAsync_v3020": {
+        "calls": 90,
+        "overlapping_idle_ms": 0.05948
+      },
+      "cudaEventQuery_v3020": {
+        "calls": 131,
+        "overlapping_idle_ms": 0.03447
+      },
+      "cudaEventCreateWithFlags_v3020": {
+        "calls": 42,
+        "overlapping_idle_ms": 0.01374
+      },
+      "cudaStreamIsCapturing_v10000": {
+        "calls": 160,
+        "overlapping_idle_ms": 0.00832
+      },
+      "cudaHostAlloc_v3020": {
+        "calls": 2,
+        "overlapping_idle_ms": 0.0009
+      },
+      "cudaLaunchKernel_v7000": {
+        "calls": 160,
+        "overlapping_idle_ms": 0.0007
+      },
+      "cuKernelGetName": {
+        "calls": 160,
+        "overlapping_idle_ms": 1e-05
+      },
+      "cuProfilerStart": {
+        "calls": 1,
+        "overlapping_idle_ms": 0.0
+      },
+      "cuKernelGetAttribute": {
+        "calls": 20,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaEventRecord_v3020": {
+        "calls": 20,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaStreamWaitEvent_v3020": {
+        "calls": 10,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaEventDestroy_v3020": {
+        "calls": 20,
+        "overlapping_idle_ms": 0.0
+      },
+      "cuLaunchKernel": {
+        "calls": 1,
+        "overlapping_idle_ms": 0.0
+      }
+    },
+    "gaps_at_least_one_ms": [
+      {
+        "duration_ms": 2.43686,
+        "next_activity": "unrolled_elementwise_kernel",
+        "api": "cudaGraphLaunch_v10000",
+        "correlation": 389,
+        "before_api_ms": 0.49153,
+        "inside_api_ms": 1.74979,
+        "after_api_ms": 0.19554
+      }
+    ],
+    "launch_history": {
+      "first_in_capture": {
+        "device_activities": 123,
+        "idle_gaps": 88,
+        "idle_ms": 3.37968,
+        "before_next_api_ms": 1.29693,
+        "gaps_at_least_one_ms": 1
+      },
+      "repeat_in_range": {
+        "device_activities": 12630,
+        "idle_gaps": 5851,
+        "idle_ms": 2.08742,
+        "before_next_api_ms": 0.24079,
+        "gaps_at_least_one_ms": 0
+      },
+      "copy_or_memset": {
+        "device_activities": 390,
+        "idle_gaps": 362,
+        "idle_ms": 0.62737,
+        "before_next_api_ms": 0.45421,
+        "gaps_at_least_one_ms": 0
+      }
+    }
+  },
+  "copy": {
+    "kernel_launches": 1281,
+    "device_activities": 1300,
+    "api_threads": 1,
+    "elapsed_ms": 199.50374,
+    "kernel_busy_ms": 137.31812,
+    "copy_or_set_only_ms": 0.05405,
+    "idle_ms": 62.13158,
+    "idle_gaps": 731,
+    "idle_during_any_cuda_api_ms": 7.4071,
+    "idle_outside_cuda_apis_ms": 54.72448,
+    "idle_by_next_enqueue_ms": {
+      "before_next_api": 55.30068,
+      "inside_next_api": 3.16194,
+      "after_next_api": 3.66896
+    },
+    "kernel_enqueues": {
+      "cudaLaunchKernel_v7000": 44,
+      "cuLaunchKernelEx": 1194,
+      "cudaLaunchKernelExC_v11060": 43
+    },
+    "distinct_kernel_enqueues": 1281,
+    "idle_overlaps_by_api": {
+      "cuModuleLoadData": {
+        "calls": 22,
+        "overlapping_idle_ms": 3.47554
+      },
+      "cuLaunchKernelEx": {
+        "calls": 1194,
+        "overlapping_idle_ms": 3.19337
+      },
+      "cuLibraryLoadData": {
+        "calls": 9,
+        "overlapping_idle_ms": 0.33079
+      },
+      "cudaEventSynchronize_v3020": {
+        "calls": 1,
+        "overlapping_idle_ms": 0.11258
+      },
+      "cudaMemcpyAsync_v3020": {
+        "calls": 17,
+        "overlapping_idle_ms": 0.10653
+      },
+      "cudaLaunchKernel_v7000": {
+        "calls": 44,
+        "overlapping_idle_ms": 0.07629
+      },
+      "cudaLaunchKernelExC_v11060": {
+        "calls": 43,
+        "overlapping_idle_ms": 0.02942
+      },
+      "cudaEventQuery_v3020": {
+        "calls": 11,
+        "overlapping_idle_ms": 0.02759
+      },
+      "cuKernelGetAttribute": {
+        "calls": 538,
+        "overlapping_idle_ms": 0.01704
+      },
+      "cuKernelSetAttribute": {
+        "calls": 18,
+        "overlapping_idle_ms": 0.0151
+      },
+      "cudaEventRecordWithFlags_v11010": {
+        "calls": 7,
+        "overlapping_idle_ms": 0.00945
+      },
+      "cudaMalloc_v3020": {
+        "calls": 1,
+        "overlapping_idle_ms": 0.00429
+      },
+      "cudaStreamIsCapturing_v10000": {
+        "calls": 15,
+        "overlapping_idle_ms": 0.00387
+      },
+      "cuKernelGetName": {
+        "calls": 47,
+        "overlapping_idle_ms": 0.00263
+      },
+      "cuLibraryGetKernel": {
+        "calls": 9,
+        "overlapping_idle_ms": 0.0026
+      },
+      "cuProfilerStart": {
+        "calls": 1,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaMemsetAsync_v3020": {
+        "calls": 2,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaEventCreateWithFlags_v3020": {
+        "calls": 2,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaEventRecord_v3020": {
+        "calls": 2,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaStreamWaitEvent_v3020": {
+        "calls": 1,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaEventDestroy_v3020": {
+        "calls": 2,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaHostAlloc_v3020": {
+        "calls": 3,
+        "overlapping_idle_ms": 0.0
+      },
+      "cudaDeviceSynchronize_v3020": {
+        "calls": 1,
+        "overlapping_idle_ms": 0.0
+      }
+    },
+    "gaps_at_least_one_ms": [
+      {
+        "duration_ms": 5.24509,
+        "next_activity": "nvjet_sm110_tss_384x112_64x3_2x1_2cta_v_bz_TNT",
+        "api": "cuLaunchKernelEx",
+        "correlation": 9049,
+        "before_api_ms": 5.14843,
+        "inside_api_ms": 0.09358,
+        "after_api_ms": 0.00307
+      },
+      {
+        "duration_ms": 2.8336,
+        "next_activity": "_sconv_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 1128,
+        "before_api_ms": 2.80755,
+        "inside_api_ms": 0.02519,
+        "after_api_ms": 0.00086
+      },
+      {
+        "duration_ms": 2.76752,
+        "next_activity": "nvjet_sm110_tss_256x112_64x5_2x1_2cta_v_bz_TNT",
+        "api": "cuLaunchKernelEx",
+        "correlation": 9386,
+        "before_api_ms": 2.67889,
+        "inside_api_ms": 0.08863,
+        "after_api_ms": 0.0
+      },
+      {
+        "duration_ms": 2.41315,
+        "next_activity": "_attn_res_row_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 1355,
+        "before_api_ms": 2.39689,
+        "inside_api_ms": 0.01627,
+        "after_api_ms": 0.0
+      },
+      {
+        "duration_ms": 2.38333,
+        "next_activity": "nvjet_sm110_tst_216x128_64x5_2x1_v_bz_TNN",
+        "api": "cuLaunchKernelEx",
+        "correlation": 642,
+        "before_api_ms": 2.21591,
+        "inside_api_ms": 0.14869,
+        "after_api_ms": 0.01874
+      },
+      {
+        "duration_ms": 2.20182,
+        "next_activity": "_attn_res_row_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 25460,
+        "before_api_ms": 1.04582,
+        "inside_api_ms": 0.01822,
+        "after_api_ms": 1.13778
+      },
+      {
+        "duration_ms": 2.16122,
+        "next_activity": "_sconv_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 824,
+        "before_api_ms": 2.14214,
+        "inside_api_ms": 0.01757,
+        "after_api_ms": 0.0015
+      },
+      {
+        "duration_ms": 2.01277,
+        "next_activity": "nvjet_sm110_tst_64x112_64x14_2x1_2cta_v_bz_TNT",
+        "api": "cuLaunchKernelEx",
+        "correlation": 2976,
+        "before_api_ms": 1.93417,
+        "inside_api_ms": 0.07855,
+        "after_api_ms": 5e-05
+      },
+      {
+        "duration_ms": 1.97309,
+        "next_activity": "_select_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 919,
+        "before_api_ms": 1.95527,
+        "inside_api_ms": 0.01677,
+        "after_api_ms": 0.00105
+      },
+      {
+        "duration_ms": 1.94179,
+        "next_activity": "nvjet_sm110_tst_32x64_64x16_2x2_2cta_h_bz_splitK_TNN",
+        "api": "cuLaunchKernelEx",
+        "correlation": 9356,
+        "before_api_ms": 1.45632,
+        "inside_api_ms": 0.48371,
+        "after_api_ms": 0.00176
+      },
+      {
+        "duration_ms": 1.92211,
+        "next_activity": "_attn_res_row_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 848,
+        "before_api_ms": 1.90406,
+        "inside_api_ms": 0.01693,
+        "after_api_ms": 0.00111
+      },
+      {
+        "duration_ms": 1.7879,
+        "next_activity": "nvjet_sm110_tst_64x16_64x16_1x4_h_bz_splitK_TNT",
+        "api": "cuLaunchKernelEx",
+        "correlation": 3021,
+        "before_api_ms": 1.69724,
+        "inside_api_ms": 0.09039,
+        "after_api_ms": 0.00027
+      },
+      {
+        "duration_ms": 1.73994,
+        "next_activity": "nvjet_sm110_tst_24x64_64x16_1x2_h_bz_TNN",
+        "api": "cuLaunchKernelEx",
+        "correlation": 9022,
+        "before_api_ms": 1.61991,
+        "inside_api_ms": 0.10484,
+        "after_api_ms": 0.01518
+      },
+      {
+        "duration_ms": 1.72234,
+        "next_activity": "nvjet_sm110_tst_128x112_64x9_2x1_2cta_v_bz_TNT",
+        "api": "cuLaunchKernelEx",
+        "correlation": 791,
+        "before_api_ms": 1.59978,
+        "inside_api_ms": 0.10362,
+        "after_api_ms": 0.01894
+      },
+      {
+        "duration_ms": 1.6912,
+        "next_activity": "_attn_res_row_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 8958,
+        "before_api_ms": 1.67193,
+        "inside_api_ms": 0.01678,
+        "after_api_ms": 0.00249
+      },
+      {
+        "duration_ms": 1.6057,
+        "next_activity": "_k_group_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 879,
+        "before_api_ms": 1.5879,
+        "inside_api_ms": 0.01717,
+        "after_api_ms": 0.00063
+      },
+      {
+        "duration_ms": 1.54314,
+        "next_activity": "_attn_res_row_kernel",
+        "api": "cuLaunchKernelEx",
+        "correlation": 9319,
+        "before_api_ms": 1.52663,
+        "inside_api_ms": 0.01649,
+        "after_api_ms": 1e-05
+      },
+      {
+        "duration_ms": 1.34624,
+        "next_activity": "humming",
+        "api": "cuLaunchKernelEx",
+        "correlation": 9544,
+        "before_api_ms": 0.12182,
+        "inside_api_ms": 0.00877,
+        "after_api_ms": 1.21565
+      },
+      {
+        "duration_ms": 1.33898,
+        "next_activity": "_count_routes",
+        "api": "cuLaunchKernelEx",
+        "correlation": 972,
+        "before_api_ms": 1.32239,
+        "inside_api_ms": 0.0153,
+        "after_api_ms": 0.00129
+      },
+      {
+        "duration_ms": 1.14426,
+        "next_activity": "_prefix_chunks",
+        "api": "cuLaunchKernelEx",
+        "correlation": 994,
+        "before_api_ms": 1.12674,
+        "inside_api_ms": 0.01743,
+        "after_api_ms": 9e-05
+      },
+      {
+        "duration_ms": 1.09072,
+        "next_activity": "_scatter_routes",
+        "api": "cuLaunchKernelEx",
+        "correlation": 1011,
+        "before_api_ms": 1.07134,
+        "inside_api_ms": 0.01631,
+        "after_api_ms": 0.00307
+      }
+    ],
+    "launch_history": {
+      "first_in_capture": {
+        "device_activities": 103,
+        "idle_gaps": 96,
+        "idle_ms": 49.08221,
+        "before_next_api_ms": 45.56171,
+        "gaps_at_least_one_ms": 20
+      },
+      "repeat_in_range": {
+        "device_activities": 1178,
+        "idle_gaps": 619,
+        "idle_ms": 12.48051,
+        "before_next_api_ms": 9.30673,
+        "gaps_at_least_one_ms": 1
+      },
+      "copy_or_memset": {
+        "device_activities": 19,
+        "idle_gaps": 16,
+        "idle_ms": 0.56886,
+        "before_next_api_ms": 0.43224,
+        "gaps_at_least_one_ms": 0
+      }
+    }
+  }
+}

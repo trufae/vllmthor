@@ -1,0 +1,715 @@
+{
+  "repository": "https://github.com/radareorg/acr",
+  "edit": "patch",
+  "feedback": true,
+  "evidence": "none",
+  "focus_tokens": 4096,
+  "copy_policy": null,
+  "sampler": null,
+  "effort": "low",
+  "constrain_tools": false,
+  "tokens": 4096,
+  "timeout": 180,
+  "max_turns": 6,
+  "max_tool_calls": 5,
+  "fixture_git_date": "1795842000 +0000",
+  "runs": [
+    {
+      "case": "reuse_pin",
+      "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+      "fix": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+      "target": "src/acr-wrap",
+      "controls": {
+        "parent": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "",
+            "seconds": 0.3478
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.4427
+          }
+        },
+        "upstream": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "Cloning into 'project'...\nFrom file:///tmp/acr-wrap-test.GLqcGB/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3455
+          },
+          "hidden": {
+            "code": 0,
+            "stdout": "acr-wrap: tags, hashes, branches, updates, reuse and fetch failures passed\n",
+            "stderr": "",
+            "seconds": 0.7498
+          }
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 61.4919,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read",
+            "files_grep",
+            "files_grep",
+            "files_grep",
+            "files_patch"
+          ],
+          "tool_records": [
+            {
+              "name": "files_read",
+              "call_id": "chatcmpl-tool-b9eab1c6bba7facb",
+              "error": false,
+              "files": {
+                "path": "src/acr-wrap"
+              },
+              "read_arguments": {
+                "path": "src/acr-wrap"
+              },
+              "result_sha256": "5b958daac3c89e5530d834b6e4bed5c1627315c25566e14bdbd683e4866f34d7"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-9b115d5b031a386c",
+              "error": false,
+              "files": {
+                "path": "."
+              },
+              "read_arguments": {
+                "path": ".",
+                "queries": [
+                  "acr-wrap",
+                  "Changed pin"
+                ]
+              },
+              "result_sha256": "9e93165e66b9c81df9a7b31641084859218e0fb50e09679a67a473a829a2c8c0"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-828e976ca68ff899",
+              "error": false,
+              "files": {
+                "path": "."
+              },
+              "read_arguments": {
+                "path": ".",
+                "queries": [
+                  "acr-wrap",
+                  "pin"
+                ]
+              },
+              "result_sha256": "7b6133708094ae81c4fd7f68cdb64cead99b908d1f512d13a8edbebf9b0c5624"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-9167427fb768a225",
+              "error": false,
+              "files": {
+                "path": "."
+              },
+              "read_arguments": {
+                "path": ".",
+                "queries": [
+                  "acr-wrap",
+                  "pin"
+                ]
+              },
+              "result_sha256": "7b6133708094ae81c4fd7f68cdb64cead99b908d1f512d13a8edbebf9b0c5624"
+            },
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-bff5d1abf60722eb",
+              "error": false,
+              "files": {},
+              "edit_paths": [
+                "src/acr-wrap"
+              ]
+            }
+          ],
+          "prompt": "Fix pinned git subprojects. A second make with the same revision must reuse the existing checkout even with the remote offline. Handle tags, full refs, hashes and branches, replace a checkout on a changed pin, and propagate failure for missing revisions. The file is src/acr-wrap. Apply exact unique text replacements with files_patch. The runner executes the shell tests.\nThe runner reproduced this failure:\nChanged pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+          "answer": "Done. The generated makefile now records the exact pin in `.acr-revision` and reuses the checkout only when that file matches the current pin; otherwise it removes and rebuilds. This avoids requiring the remote for a second make and handles tags, refs, hashes, and branches as opaque pin strings. Missing revisions still fail during the fetch/checkout path.",
+          "usage": {
+            "callCount": 6,
+            "inputTokens": 30055,
+            "outputTokens": 3702,
+            "estimatedCallCount": 0,
+            "cachedTokens": 22528,
+            "receivedTextTokens": 89,
+            "reasoningTokens": 2880,
+            "firstTokenSecondsTotal": 59.371442675590515,
+            "firstTokenSampleCount": 6,
+            "promptSeconds": 1.4240262508392334,
+            "generationSeconds": 59.79719007015228
+          },
+          "last_completion_id": "chatcmpl-9f7ad8e9ce8d4511afd72237d5a8673c",
+          "tests": {
+            "public": {
+              "code": 1,
+              "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+              "stderr": "",
+              "seconds": 0.3164
+            },
+            "hidden": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.4495
+            }
+          },
+          "passed": false,
+          "intact": true,
+          "reply_applied": null,
+          "diff": "--- \n+++ \n@@ -40,7 +40,7 @@\n ${WRAP_directory}:\n EOF\n if [ -n \"$WRAP_revision\" ]; then\n-\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" ] || ! (cd \\\"${WRAP_directory}\\\" 2>/dev/null && test \\\"\\$\\$(git rev-parse HEAD 2>/dev/null)\\\" = \\\"\\$\\$(git rev-parse '${WRAP_revision}^{commit}' 2>/dev/null)\\\"); then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\n+\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" ] || [ \\\"\\$\\$(cat \\\"${WRAP_directory}/.acr-revision\\\" 2>/dev/null)\\\" != \\\"${WRAP_revision}\\\" ]; then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\n else\n \techo \"\t${S}{MAKE} ${S}{MAKE_FLAGS} ${WRAP_directory}_all\"\n fi\n@@ -73,6 +73,9 @@\n \t\techo \"\techo Not supported && exit 1\"\n \tfi\n \techo \"\tcd ${WRAP_directory} && git checkout FETCH_HEAD\"\n+\tif [ -n \"${WRAP_revision}\" ]; then\n+\t\techo \"\techo '${WRAP_revision}' > ${WRAP_directory}/.acr-revision\"\n+\tfi\n fi\n \n if [ -n \"$WRAP_patch_directory\" ]; then\n",
+          "graded_wall_s": 62.2773
+        },
+        {
+          "stage": "repair",
+          "cli_s": 70.1119,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read",
+            "files_patch"
+          ],
+          "tool_records": [
+            {
+              "name": "files_read",
+              "call_id": "chatcmpl-tool-a8b3c43c00ec60b1",
+              "error": false,
+              "files": {
+                "path": "src/acr-wrap"
+              },
+              "read_arguments": {
+                "path": "src/acr-wrap"
+              },
+              "result_sha256": "bbfb24190edc5b0426e447be490207fb7afe5374d89befce7d4fd6512f26c0ce"
+            },
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-8f951e4f0020c8e1",
+              "error": false,
+              "files": {},
+              "edit_paths": [
+                "src/acr-wrap"
+              ]
+            }
+          ],
+          "prompt": "The previous attempt failed the public test. Apply exact unique text replacements with files_patch.\nThe runner got this diagnostic:\n{\"code\": 1, \"stdout\": \"Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\\n\", \"stderr\": \"\"}",
+          "answer": "The key fix was making the directory target `.PHONY`; otherwise make sees the existing directory and skips the pin check entirely, so a changed pin is ignored. The generated makefile now always runs the check, compares the recorded pin in `.acr-revision`, and rebuilds when it differs.",
+          "usage": {
+            "callCount": 4,
+            "inputTokens": 34170,
+            "outputTokens": 5615,
+            "estimatedCallCount": 0,
+            "cachedTokens": 31296,
+            "receivedTextTokens": 71,
+            "reasoningTokens": 5390,
+            "firstTokenSecondsTotal": 25.88737177848816,
+            "firstTokenSampleCount": 3,
+            "promptSeconds": 4.210142374038696,
+            "generationSeconds": 65.68384218215942
+          },
+          "last_completion_id": "chatcmpl-8b1fc864f7724872b6660340ad86aa02",
+          "tests": {
+            "public": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "Cloning into 'project'...\nFrom file:///tmp/acr-wrap-test.hcVnvY/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+              "seconds": 0.3475
+            },
+            "hidden": {
+              "code": 1,
+              "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.9syGUF/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.9syGUF/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.9syGUF/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.9syGUF/build'\nmake: *** [Makefile:11: project] Error 2\n",
+              "stderr": "",
+              "seconds": 0.4932
+            }
+          },
+          "passed": false,
+          "intact": true,
+          "reply_applied": null,
+          "diff": "--- \n+++ \n@@ -35,12 +35,12 @@\n \n cat <<EOF\n \n-.PHONY: ${WRAP_directory}_clean ${WRAP_directory}_all\n+.PHONY: ${WRAP_directory} ${WRAP_directory}_clean ${WRAP_directory}_all\n \n ${WRAP_directory}:\n EOF\n if [ -n \"$WRAP_revision\" ]; then\n-\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" ] || ! (cd \\\"${WRAP_directory}\\\" 2>/dev/null && test \\\"\\$\\$(git rev-parse HEAD 2>/dev/null)\\\" = \\\"\\$\\$(git rev-parse '${WRAP_revision}^{commit}' 2>/dev/null)\\\"); then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\n+\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" ] || [ \\\"\\$\\$(cat \\\"${WRAP_directory}/.acr-revision\\\" 2>/dev/null)\\\" != \\\"${WRAP_revision}\\\" ]; then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\n else\n \techo \"\t${S}{MAKE} ${S}{MAKE_FLAGS} ${WRAP_directory}_all\"\n fi\n@@ -73,6 +73,9 @@\n \t\techo \"\techo Not supported && exit 1\"\n \tfi\n \techo \"\tcd ${WRAP_directory} && git checkout FETCH_HEAD\"\n+\tif [ -n \"${WRAP_revision}\" ]; then\n+\t\techo \"\techo '${WRAP_revision}' > ${WRAP_directory}/.acr-revision\"\n+\tfi\n fi\n \n if [ -n \"$WRAP_patch_directory\" ]; then\n",
+          "graded_wall_s": 70.9733
+        }
+      ],
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-acr-reuse_pin/workspace"
+    }
+  ],
+  "tool_proxy": "off",
+  "patch_review": "none",
+  "stop_blank_repair": false,
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "in_request",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "in_request",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "draft_code_rows": 4096,
+    "source_verify_width": 64,
+    "trace_chat_ids": true,
+    "trace_prompt_ids": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+    "trace_extra_prompt_ids": [
+      "7ac89e0af6866e4486f0530dff072ee7a8025366bdce9e31263392f3a88cdb53",
+      "9db201d823ab782ec5f2c8a1b4b8ad643cbb2e516184ec37c6e763498348d3b8",
+      "f947b4976a437e183520193bd723ceff7d1c217c1387b4a907ba4f46d17f95d4",
+      "239e9132e2e785f899531957f3bf4e199ff861affecceb9539f13005e9089f64",
+      "c532ac683a8715479289f1e3d8b65d6a336fcc1cd40cb65dfbb41d9048c9de2f"
+    ],
+    "cache_probe": true,
+    "draft_counters": {
+      "blocks": 3521,
+      "drafted": 24875,
+      "verified": 24875,
+      "accepted_by_position": [
+        2700,
+        2043,
+        1544,
+        1172,
+        940,
+        754,
+        626,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_by_position": [
+        3521,
+        3521,
+        3521,
+        3521,
+        3521,
+        3521,
+        3521,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "source_offers": 4,
+      "source_proposed": 256,
+      "source_matched": 22,
+      "source_fallbacks": 3518,
+      "source_partial": 4,
+      "source_index_s": 0.07029701807186939,
+      "source_write_s": 0.008954486998845823
+    },
+    "target_graph_ms": [
+      [
+        8,
+        51.7972
+      ],
+      [
+        8,
+        48.1322
+      ],
+      [
+        8,
+        40.8475
+      ],
+      [
+        8,
+        48.0268
+      ],
+      [
+        8,
+        48.2823
+      ],
+      [
+        8,
+        43.3092
+      ],
+      [
+        8,
+        44.4387
+      ],
+      [
+        8,
+        46.4251
+      ],
+      [
+        8,
+        47.785
+      ],
+      [
+        8,
+        45.4875
+      ],
+      [
+        8,
+        47.588
+      ],
+      [
+        8,
+        46.2969
+      ],
+      [
+        8,
+        45.4363
+      ],
+      [
+        8,
+        41.8724
+      ],
+      [
+        8,
+        42.1455
+      ],
+      [
+        8,
+        44.128
+      ],
+      [
+        8,
+        43.6735
+      ],
+      [
+        8,
+        43.431
+      ],
+      [
+        8,
+        48.1068
+      ],
+      [
+        8,
+        46.9055
+      ],
+      [
+        8,
+        44.2089
+      ],
+      [
+        8,
+        45.8919
+      ],
+      [
+        8,
+        44.5266
+      ],
+      [
+        8,
+        45.5685
+      ],
+      [
+        8,
+        45.9602
+      ],
+      [
+        8,
+        45.0611
+      ],
+      [
+        8,
+        44.9363
+      ],
+      [
+        8,
+        44.9268
+      ],
+      [
+        8,
+        45.4919
+      ],
+      [
+        8,
+        44.4082
+      ],
+      [
+        8,
+        42.5003
+      ],
+      [
+        8,
+        46.9825
+      ],
+      [
+        8,
+        44.3844
+      ],
+      [
+        8,
+        45.2302
+      ],
+      [
+        8,
+        46.7188
+      ],
+      [
+        8,
+        44.3147
+      ],
+      [
+        8,
+        47.2004
+      ],
+      [
+        8,
+        42.6824
+      ],
+      [
+        8,
+        42.8535
+      ],
+      [
+        8,
+        42.2047
+      ],
+      [
+        8,
+        44.201
+      ],
+      [
+        8,
+        44.2471
+      ],
+      [
+        8,
+        47.2229
+      ],
+      [
+        8,
+        43.5569
+      ],
+      [
+        8,
+        49.3222
+      ],
+      [
+        8,
+        44.5032
+      ],
+      [
+        8,
+        46.6792
+      ],
+      [
+        8,
+        43.0276
+      ],
+      [
+        8,
+        44.1396
+      ],
+      [
+        8,
+        46.3228
+      ],
+      [
+        8,
+        46.0743
+      ],
+      [
+        8,
+        47.0671
+      ],
+      [
+        8,
+        46.8851
+      ],
+      [
+        8,
+        48.051
+      ],
+      [
+        8,
+        51.6608
+      ],
+      [
+        8,
+        49.2239
+      ],
+      [
+        8,
+        44.9896
+      ],
+      [
+        8,
+        46.0019
+      ],
+      [
+        8,
+        43.7722
+      ],
+      [
+        8,
+        43.307
+      ],
+      [
+        8,
+        42.4562
+      ],
+      [
+        8,
+        47.8972
+      ],
+      [
+        8,
+        44.8851
+      ],
+      [
+        8,
+        46.7835
+      ],
+      [
+        65,
+        100.1215
+      ],
+      [
+        65,
+        100.5963
+      ],
+      [
+        65,
+        102.7353
+      ],
+      [
+        65,
+        98.8984
+      ]
+    ]
+  },
+  "pmai": "1.16.4"
+}

@@ -1,0 +1,93 @@
+{
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "cases": [
+    {
+      "case": "visible integer",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "wrong but valid value",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "wrong type",
+      "accepts": false,
+      "expected": false
+    },
+    {
+      "case": "valid tool",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "unknown tool",
+      "accepts": false,
+      "expected": false
+    },
+    {
+      "case": "missing argument",
+      "accepts": false,
+      "expected": false
+    }
+  ],
+  "recorded_tools": {
+    "schema_source": "pmai-proxy-dispatch.json",
+    "schemas": [
+      "call_tool",
+      "files_grep",
+      "files_patch",
+      "files_read",
+      "files_read_range",
+      "list_tools"
+    ],
+    "traces": [
+      {
+        "source": "repair-history-4096-budget4096-shared.json",
+        "output_sha256": "45e2c87915e4f732a30c330f4fffa4aad64cb9109f9d0f8a9bd77c251aa795f8",
+        "output_tokens": 2785,
+        "tool_start": 2007,
+        "closed_in_output": true,
+        "first_rejected": null,
+        "accepts_message_end_at_cutoff": null
+      },
+      {
+        "source": "repair-history-4096-budget2048-close-shared.json",
+        "output_sha256": "e1f9e08d86b4cb76d681042cb053356da2103e26840ded451f286c2bac2a0d73",
+        "output_tokens": 2048,
+        "tool_start": 2007,
+        "closed_in_output": false,
+        "first_rejected": null,
+        "accepts_message_end_at_cutoff": false
+      },
+      {
+        "source": "repair-history-4096-repeat-cold.json",
+        "output_sha256": "22c378e45814418c7d3d95bffbec9cccdc4a7106fe8af29c6add879149b4a591",
+        "output_tokens": 1089,
+        "tool_start": 396,
+        "closed_in_output": true,
+        "first_rejected": null,
+        "accepts_message_end_at_cutoff": null
+      },
+      {
+        "source": "repair-history-1024-shared.json",
+        "output_sha256": "55c07f05c2bdd00d0b52bd9020442533cd2dfb604632c49cb4d3ac420e54c12e",
+        "output_tokens": 2048,
+        "tool_start": null,
+        "closed_in_output": false,
+        "first_rejected": null,
+        "accepts_message_end_at_cutoff": null
+      },
+      {
+        "source": "repair-history-1024-cold.json",
+        "output_sha256": "22c378e45814418c7d3d95bffbec9cccdc4a7106fe8af29c6add879149b4a591",
+        "output_tokens": 1089,
+        "tool_start": 396,
+        "closed_in_output": true,
+        "first_rejected": null,
+        "accepts_message_end_at_cutoff": null
+      }
+    ]
+  }
+}

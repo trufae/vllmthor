@@ -1,0 +1,359 @@
+{
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "cases": [
+    {
+      "case": "visible integer",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "wrong but valid value",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "wrong type",
+      "accepts": false,
+      "expected": false
+    },
+    {
+      "case": "valid tool",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "unknown tool",
+      "accepts": false,
+      "expected": false
+    },
+    {
+      "case": "missing argument",
+      "accepts": false,
+      "expected": false
+    }
+  ],
+  "recorded_answers": {
+    "source": "grammar-none.json",
+    "cases": [
+      {
+        "case": "sdb-count",
+        "passed": true,
+        "requested_keys": [
+          "length_helper",
+          "size_helper",
+          "fast_declared"
+        ],
+        "returned_keys": [
+          "length_helper",
+          "size_helper",
+          "fast_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "sdb-number",
+        "passed": true,
+        "requested_keys": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "uint64_declared"
+        ],
+        "returned_keys": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "uint64_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-list",
+        "passed": true,
+        "requested_keys": [
+          "iterator_function",
+          "data_function",
+          "at_index_declared"
+        ],
+        "returned_keys": [
+          "iterator_function",
+          "data_function",
+          "at_index_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-append",
+        "passed": true,
+        "requested_keys": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "owned_declared"
+        ],
+        "returned_keys": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "owned_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "sdb-count-present",
+        "passed": true,
+        "requested_keys": [
+          "length_helper",
+          "size_helper",
+          "push_num_declared"
+        ],
+        "returned_keys": [
+          "length_helper",
+          "size_helper",
+          "push_num_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "sdb-number-present",
+        "passed": true,
+        "requested_keys": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "pop_num_declared"
+        ],
+        "returned_keys": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "pop_num_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-list-present",
+        "passed": true,
+        "requested_keys": [
+          "iterator_function",
+          "data_function",
+          "pop_declared"
+        ],
+        "returned_keys": [
+          "iterator_function",
+          "data_function",
+          "pop_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-append-present",
+        "passed": true,
+        "requested_keys": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "prepend_declared"
+        ],
+        "returned_keys": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "prepend_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "sdb-stack",
+        "passed": false,
+        "requested_keys": [
+          "push_impl",
+          "pop_impl",
+          "empty_result",
+          "empty_cas"
+        ],
+        "returned_keys": null,
+        "accepts": {
+          "stock": {
+            "returned": false
+          },
+          "required_order": {
+            "returned": false
+          }
+        }
+      },
+      {
+        "case": "sdb-negative",
+        "passed": false,
+        "requested_keys": [
+          "string_value",
+          "number_value",
+          "string_normalizes",
+          "number_normalizes"
+        ],
+        "returned_keys": [
+          "string_value",
+          "number_value",
+          "string_normalizes",
+          "number_normalizes"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-sort",
+        "passed": true,
+        "requested_keys": [
+          "at_24",
+          "at_25",
+          "cutoff",
+          "merge_at_cutoff"
+        ],
+        "returned_keys": [
+          "at_24",
+          "at_25",
+          "cutoff",
+          "merge_at_cutoff"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": true
+          }
+        }
+      },
+      {
+        "case": "r2-move",
+        "passed": true,
+        "requested_keys": [
+          "head",
+          "tail",
+          "sorted",
+          "length"
+        ],
+        "returned_keys": [
+          "head",
+          "tail",
+          "sorted",
+          "length"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      }
+    ]
+  }
+}

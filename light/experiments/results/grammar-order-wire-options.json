@@ -1,0 +1,135 @@
+{
+  "case": "r2-append-present",
+  "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+  "path": "libr/include/r_list.h",
+  "line": 78,
+  "declaration": "R_API RListIter *r_list_prepend(RList *list, void *data);",
+  "wire_properties": [
+    "prepend_declared",
+    "push_calls",
+    "return_type",
+    "second_arg"
+  ],
+  "wire_required": [
+    "return_type",
+    "second_arg",
+    "push_calls",
+    "prepend_declared"
+  ],
+  "tool_schemas": {
+    "files_grep": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "query": "text"
+        }
+      ],
+      "properties": {
+        "glob": {
+          "description": "Optional file filter, e.g. *.swift.",
+          "type": "string"
+        },
+        "path": {
+          "description": "File or folder. Default: current directory.",
+          "type": "string"
+        },
+        "queries": {
+          "description": "Match any of these literal strings. Use instead of query; do not set regex=true.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "query": {
+          "description": "Text to find. When regex is true, write the regular expression here; backslashes must be double-escaped in the JSON string so one survives to the regex engine (e.g. '\\\\*' for a literal *, '\\\\(' for a literal parenthesis, '\\\\b' for a word boundary).",
+          "type": "string"
+        },
+        "regex": {
+          "description": "true for regex, false for literal text (default). Never put the pattern here.",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "files_read_range": {
+      "properties": {
+        "end_line": {
+          "description": "Absolute last line number, inclusive; must be >= start_line. For N lines, use start_line + N - 1. Omit to read up to 200 lines from start_line.",
+          "type": "integer"
+        },
+        "path": {
+          "description": "Exact file or folder path, relative to the working folder or absolute inside it. Wildcards are not expanded.",
+          "type": "string"
+        },
+        "start_line": {
+          "description": "Absolute first line number, at least 1. Default: 1.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "list_tools": {
+      "properties": {
+        "keywords": {
+          "description": "Tool names or capabilities. Omit to browse.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "call_tool": {
+      "properties": {
+        "arguments": {
+          "description": "Tool parameters, or {}.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Exact tool name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "type": "object"
+    }
+  },
+  "runs": {
+    "answers": {
+      "answer": "{\"prepend_declared\":null,\"push_calls\":\"r_list_append\",\"return_type\":\"RListIter *\",\"second_arg\":\"data\"}",
+      "result_hash": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358",
+      "first_output": "309b4edf8996e8a99227c91e1bab9d804c7931df918e62047ec3088f01a612af",
+      "final_prompt": "7ceff46f034d1cbe6bbe197c7adf85e39a16310c5f219c07084c61214ad02208",
+      "final_output": "2d0db2bbb5e6bffab3104c5041548d8e0bf0ac2683fd6c2259b5aae5d4199bd7",
+      "final_cached": 4352
+    },
+    "both": {
+      "answer": "{\"prepend_declared\":null,\"push_calls\":\"r_list_append\",\"return_type\":\"RListIter *\",\"second_arg\":\"data\"}",
+      "result_hash": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358",
+      "first_output": "309b4edf8996e8a99227c91e1bab9d804c7931df918e62047ec3088f01a612af",
+      "final_prompt": "7ceff46f034d1cbe6bbe197c7adf85e39a16310c5f219c07084c61214ad02208",
+      "final_output": "2d0db2bbb5e6bffab3104c5041548d8e0bf0ac2683fd6c2259b5aae5d4199bd7",
+      "final_cached": 4352
+    },
+    "none-close": {
+      "answer": "{\"return_type\":\"RListIter *\",\"second_arg\":\"data\",\"push_calls\":\"r_list_append\",\"prepend_declared\":true}",
+      "result_hash": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358",
+      "first_output": "309b4edf8996e8a99227c91e1bab9d804c7931df918e62047ec3088f01a612af",
+      "final_prompt": "7ceff46f034d1cbe6bbe197c7adf85e39a16310c5f219c07084c61214ad02208",
+      "final_output": "4fe628c74f4fe8dcd7824d14a26fa53fe91aee098d55eaf5cb25d32cd0852d65",
+      "final_cached": 4352
+    }
+  },
+  "forwarded_options": {
+    "answer_required_order": true,
+    "trace_grammar_timing": true
+  }
+}

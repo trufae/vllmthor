@@ -1,0 +1,263 @@
+{
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "layer": 0,
+  "weight_format": "nvfp4",
+  "device": "NVIDIA Thor",
+  "seed": 1701,
+  "warm_seconds": 1.0,
+  "rotate_offset": 0,
+  "timing": "median of nine rotated batches of twelve CUDA graph replays, microseconds per projection",
+  "synthetic_routes": true,
+  "results": [
+    {
+      "projection": "w13",
+      "expert_pool": 16,
+      "unique_experts": 16,
+      "rows": 800,
+      "variants": {
+        "stock": {
+          "block": [
+            8,
+            256,
+            64
+          ],
+          "warp": [
+            8,
+            64,
+            64
+          ],
+          "finite": true,
+          "unequal": 0,
+          "elements": 1843200,
+          "max_abs": 0.0,
+          "samples_us": [
+            719.205,
+            715.723,
+            715.757,
+            715.541,
+            715.488,
+            715.837,
+            715.571,
+            715.453,
+            715.36
+          ],
+          "median_us": 715.571,
+          "paired_ratio_to_stock": 1.0
+        },
+        "n128k128": {
+          "block": [
+            8,
+            128,
+            128
+          ],
+          "warp": [
+            8,
+            64,
+            64
+          ],
+          "finite": true,
+          "unequal": 334,
+          "elements": 1843200,
+          "max_abs": 0.015625,
+          "samples_us": [
+            723.891,
+            722.781,
+            723.925,
+            721.712,
+            721.504,
+            723.096,
+            722.368,
+            721.808,
+            721.835
+          ],
+          "median_us": 722.368,
+          "paired_ratio_to_stock": 1.0090513867143815
+        },
+        "n128k64": {
+          "block": [
+            8,
+            128,
+            64
+          ],
+          "warp": [
+            8,
+            32,
+            64
+          ],
+          "finite": true,
+          "unequal": 0,
+          "elements": 1843200,
+          "max_abs": 0.0,
+          "samples_us": [
+            766.963,
+            767.483,
+            767.011,
+            766.485,
+            766.565,
+            766.667,
+            766.275,
+            766.349,
+            767.163
+          ],
+          "median_us": 766.667,
+          "paired_ratio_to_stock": 1.0711964793072652
+        },
+        "n64k128": {
+          "block": [
+            8,
+            64,
+            128
+          ],
+          "warp": [
+            8,
+            32,
+            64
+          ],
+          "finite": true,
+          "unequal": 334,
+          "elements": 1843200,
+          "max_abs": 0.015625,
+          "samples_us": [
+            778.373,
+            778.312,
+            778.029,
+            777.755,
+            777.333,
+            777.907,
+            778.48,
+            778.064,
+            777.643
+          ],
+          "median_us": 778.029,
+          "paired_ratio_to_stock": 1.087001594116439
+        }
+      }
+    },
+    {
+      "projection": "w13",
+      "expert_pool": 128,
+      "unique_experts": 128,
+      "rows": 800,
+      "variants": {
+        "stock": {
+          "block": [
+            8,
+            256,
+            64
+          ],
+          "warp": [
+            8,
+            64,
+            64
+          ],
+          "finite": true,
+          "unequal": 0,
+          "elements": 1843200,
+          "max_abs": 0.0,
+          "samples_us": [
+            1558.928,
+            1564.013,
+            1534.885,
+            1543.989,
+            1542.76,
+            1675.696,
+            1555.2,
+            1559.768,
+            1532.336
+          ],
+          "median_us": 1555.2,
+          "paired_ratio_to_stock": 1.0
+        },
+        "n128k128": {
+          "block": [
+            8,
+            128,
+            128
+          ],
+          "warp": [
+            8,
+            64,
+            64
+          ],
+          "finite": true,
+          "unequal": 303,
+          "elements": 1843200,
+          "max_abs": 0.015625,
+          "samples_us": [
+            1559.869,
+            1622.72,
+            1593.429,
+            1704.928,
+            1574.659,
+            1557.277,
+            1568.389,
+            1561.805,
+            1556.475
+          ],
+          "median_us": 1568.389,
+          "paired_ratio_to_stock": 1.0157530724332
+        },
+        "n128k64": {
+          "block": [
+            8,
+            128,
+            64
+          ],
+          "warp": [
+            8,
+            32,
+            64
+          ],
+          "finite": true,
+          "unequal": 0,
+          "elements": 1843200,
+          "max_abs": 0.0,
+          "samples_us": [
+            1525.115,
+            1524.328,
+            1527.496,
+            1524.912,
+            1671.877,
+            1670.165,
+            1532.291,
+            1525.165,
+            1515.005
+          ],
+          "median_us": 1525.165,
+          "paired_ratio_to_stock": 0.9876443420257528
+        },
+        "n64k128": {
+          "block": [
+            8,
+            64,
+            128
+          ],
+          "warp": [
+            8,
+            32,
+            64
+          ],
+          "finite": true,
+          "unequal": 303,
+          "elements": 1843200,
+          "max_abs": 0.015625,
+          "samples_us": [
+            1527.171,
+            1532.267,
+            1684.875,
+            1534.6,
+            1543.923,
+            1536.917,
+            1543.683,
+            1536.76,
+            1539.152
+          ],
+          "median_us": 1536.917,
+          "paired_ratio_to_stock": 0.9925945216049382
+        }
+      }
+    }
+  ],
+  "input_tokens": 100,
+  "routed_rows": 800
+}

@@ -1,0 +1,845 @@
+{
+  "repository": "https://github.com/radareorg/sdb",
+  "diagnose_first": true,
+  "client": "1.16.4",
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "trace_chat_ids": true,
+    "draft_counters": {
+      "blocks": 6064,
+      "drafted": 42448,
+      "verified": 42448,
+      "accepted_by_position": [
+        5204,
+        4339,
+        3719,
+        3335,
+        2850,
+        2408,
+        1981
+      ],
+      "verified_by_position": [
+        6064,
+        6064,
+        6064,
+        6064,
+        6064,
+        6064,
+        6064
+      ]
+    },
+    "target_graph_ms": [
+      [
+        8,
+        47.5954
+      ],
+      [
+        8,
+        48.1622
+      ],
+      [
+        8,
+        47.2525
+      ],
+      [
+        8,
+        48.0124
+      ],
+      [
+        8,
+        45.6422
+      ],
+      [
+        8,
+        46.3343
+      ],
+      [
+        8,
+        48.938
+      ],
+      [
+        8,
+        46.296
+      ],
+      [
+        8,
+        45.9449
+      ],
+      [
+        8,
+        43.7145
+      ],
+      [
+        8,
+        45.9715
+      ],
+      [
+        8,
+        48.4966
+      ],
+      [
+        8,
+        47.0273
+      ],
+      [
+        8,
+        45.0468
+      ],
+      [
+        8,
+        44.1672
+      ],
+      [
+        8,
+        47.4357
+      ],
+      [
+        8,
+        49.0054
+      ],
+      [
+        8,
+        48.8155
+      ],
+      [
+        8,
+        47.7225
+      ],
+      [
+        8,
+        47.2954
+      ],
+      [
+        8,
+        44.1006
+      ],
+      [
+        8,
+        47.9326
+      ],
+      [
+        8,
+        49.0503
+      ],
+      [
+        8,
+        50.1264
+      ],
+      [
+        8,
+        48.937
+      ],
+      [
+        8,
+        45.5564
+      ],
+      [
+        8,
+        46.4952
+      ],
+      [
+        8,
+        44.5725
+      ],
+      [
+        8,
+        48.4842
+      ],
+      [
+        8,
+        50.481
+      ],
+      [
+        8,
+        48.2472
+      ],
+      [
+        8,
+        46.977
+      ],
+      [
+        8,
+        50.266
+      ],
+      [
+        8,
+        47.3097
+      ],
+      [
+        8,
+        49.783
+      ],
+      [
+        8,
+        48.4545
+      ],
+      [
+        8,
+        48.3674
+      ],
+      [
+        8,
+        47.2426
+      ],
+      [
+        8,
+        48.0235
+      ],
+      [
+        8,
+        49.8011
+      ],
+      [
+        8,
+        49.4861
+      ],
+      [
+        8,
+        47.045
+      ],
+      [
+        8,
+        45.9995
+      ],
+      [
+        8,
+        42.2543
+      ],
+      [
+        8,
+        45.0538
+      ],
+      [
+        8,
+        47.9449
+      ],
+      [
+        8,
+        48.7184
+      ],
+      [
+        8,
+        45.6308
+      ],
+      [
+        8,
+        47.4909
+      ],
+      [
+        8,
+        52.3187
+      ],
+      [
+        8,
+        47.2965
+      ],
+      [
+        8,
+        44.5768
+      ],
+      [
+        8,
+        50.2602
+      ],
+      [
+        8,
+        49.8186
+      ],
+      [
+        8,
+        49.3114
+      ],
+      [
+        8,
+        45.1123
+      ],
+      [
+        8,
+        44.9985
+      ],
+      [
+        8,
+        46.5977
+      ],
+      [
+        8,
+        46.5567
+      ],
+      [
+        8,
+        46.3645
+      ],
+      [
+        8,
+        46.8788
+      ],
+      [
+        8,
+        45.3316
+      ],
+      [
+        8,
+        48.0963
+      ],
+      [
+        8,
+        44.8778
+      ]
+    ]
+  },
+  "max_tokens": 2048,
+  "effort": "low",
+  "timeout": 180,
+  "turns": 7,
+  "tool_calls": 6,
+  "runs": [
+    {
+      "task": "generated_escapes",
+      "parent": "e21cfda10ac7e5dbcbc9f75e66f5518cb647f32d",
+      "fix": "340cd2be0d1e973a9ca469bba29f4ff44ee50347",
+      "target": "src/tool.c and src/main.c",
+      "upstream_test": "test/recursive.sh",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/protocol-workspaces/light-sdb-generated_escapes/workspace",
+      "upfront_diagnostic_s": 1.4178,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.yOfEY8FL9A/in to=/tmp/tmp.yOfEY8FL9A/in\nFAIL: generated lookup for quote\"key\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.4178
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"blue\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.FkyW9IOtZi/in to=/tmp/tmp.FkyW9IOtZi/in\nSDBTOOL (mirror=1) from=/tmp/tmp.FkyW9IOtZi/in to=/tmp/tmp.FkyW9IOtZi/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.5714
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 60.5334,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_read_range",
+            "files_read_range",
+            "files_read_range",
+            "files_patch"
+          ],
+          "tool_records": [
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-affc05626a53255b",
+              "error": false,
+              "files": {
+                "path": "src"
+              },
+              "read_arguments": {
+                "path": "src",
+                "queries": [
+                  "generate",
+                  "escape",
+                  "quote"
+                ]
+              },
+              "result_sha256": "238c31a27b9f81e36fef9ccad8cf95d89248a6baed2af92191c5e76f7e9f0387"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-984301e7d59f6ada",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 120,
+                "path": "src/tool.c",
+                "start_line": 1
+              },
+              "result_sha256": "d802af71fd24197ca5ac1c2f8bfbcd531b300f356a8c0c2439f442182f2f2110"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-ba4ec134e9633f33",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 300,
+                "path": "src/main.c",
+                "start_line": 255
+              },
+              "result_sha256": "c37e29c3a6dff705989843c9bddc8a894a33a1677c43f46fad554f20187735ba"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-95f4aafabd70b09e",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 330,
+                "path": "src/main.c",
+                "start_line": 300
+              },
+              "result_sha256": "abf5b845d47fd972e7ab58c910e07ae7d1f69e410912aaecea5094a84c8e7f4c"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-a49bdba1e238b3cd",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 300,
+                "path": "src/tool.c",
+                "start_line": 150
+              },
+              "result_sha256": "d9e30d448e2b9d62fa5c54375246abb6cc1a636b7c7d630447f457a280bf9a8f"
+            },
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-951f67c7a12f699d",
+              "error": false,
+              "files": {},
+              "edit_paths": [
+                "src/tool.c"
+              ]
+            }
+          ],
+          "prompt": "Fix truncated keys and values in generated C database lookups. Both recursive C generation and the CLI C exporter must preserve quotes, backslashes and escaped whitespace through compilation. Edit src/tool.c and src/main.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named files, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"generate palette.c from foo=light\\\"blue, compile and query foo\", \"expected\": \"light\\\"blue\", \"actual\": {\"code\": 0, \"stdout\": \"light\\\"\\n\", \"stderr\": \"\"}}",
+          "answer": "",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 51796,
+            "outputTokens": 4557,
+            "estimatedCallCount": 0,
+            "cachedTokens": 41408,
+            "receivedTextTokens": 0,
+            "reasoningTokens": 3492,
+            "firstTokenSecondsTotal": 39.362208127975464,
+            "firstTokenSampleCount": 6,
+            "promptSeconds": 0,
+            "generationSeconds": 60.360156893730164
+          },
+          "last_completion_id": "chatcmpl-5640935153214558995ccf8377157884",
+          "diagnostic": {
+            "passed": true,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"blue\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.9Gj1Gf2ZKl/in to=/tmp/tmp.9Gj1Gf2ZKl/in\nFAIL: generated lookup for comma_key\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.5716,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "--- a/src/tool.c\n+++ b/src/tool.c\n@@ -82,7 +82,7 @@\n \tchar *c = a;\n \twhile (*b) {\n \t\tif (*b == ch) {\n-\t\t\t*c = '_';\n+\t\t\t*c++ = '_';\n \t\t} else switch (*b) {\n \t\tcase '\"':\n \t\t\t*c++ = '\\\\';\n@@ -105,11 +105,10 @@\n \t\t\t*c++ = 't';\n \t\t\tbreak;\n \t\tdefault:\n-\t\t\t*c = *b;\n+\t\t\t*c++ = *b;\n \t\t\tbreak;\n \t\t}\n \t\tb++;\n-\t\tc++;\n \t}\n \treturn a;\n }\n",
+          "wall_s": 61.1978,
+          "graded_wall_s": 61.3986
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 6064,
+        "drafted": 42448,
+        "verified": 42448,
+        "accepted_by_position": [
+          5204,
+          4339,
+          3719,
+          3335,
+          2850,
+          2408,
+          1981
+        ],
+        "verified_by_position": [
+          6064,
+          6064,
+          6064,
+          6064,
+          6064,
+          6064,
+          6064
+        ]
+      },
+      "draft_counters_after": {
+        "blocks": 7124,
+        "drafted": 49868,
+        "verified": 49868,
+        "accepted_by_position": [
+          6047,
+          5024,
+          4247,
+          3758,
+          3226,
+          2748,
+          2297
+        ],
+        "verified_by_position": [
+          7124,
+          7124,
+          7124,
+          7124,
+          7124,
+          7124,
+          7124
+        ]
+      }
+    }
+  ],
+  "patch_review": "none",
+  "stop_blank_repair": false,
+  "target_graph_ms": [
+    [
+      8,
+      47.5954
+    ],
+    [
+      8,
+      48.1622
+    ],
+    [
+      8,
+      47.2525
+    ],
+    [
+      8,
+      48.0124
+    ],
+    [
+      8,
+      45.6422
+    ],
+    [
+      8,
+      46.3343
+    ],
+    [
+      8,
+      48.938
+    ],
+    [
+      8,
+      46.296
+    ],
+    [
+      8,
+      45.9449
+    ],
+    [
+      8,
+      43.7145
+    ],
+    [
+      8,
+      45.9715
+    ],
+    [
+      8,
+      48.4966
+    ],
+    [
+      8,
+      47.0273
+    ],
+    [
+      8,
+      45.0468
+    ],
+    [
+      8,
+      44.1672
+    ],
+    [
+      8,
+      47.4357
+    ],
+    [
+      8,
+      49.0054
+    ],
+    [
+      8,
+      48.8155
+    ],
+    [
+      8,
+      47.7225
+    ],
+    [
+      8,
+      47.2954
+    ],
+    [
+      8,
+      44.1006
+    ],
+    [
+      8,
+      47.9326
+    ],
+    [
+      8,
+      49.0503
+    ],
+    [
+      8,
+      50.1264
+    ],
+    [
+      8,
+      48.937
+    ],
+    [
+      8,
+      45.5564
+    ],
+    [
+      8,
+      46.4952
+    ],
+    [
+      8,
+      44.5725
+    ],
+    [
+      8,
+      48.4842
+    ],
+    [
+      8,
+      50.481
+    ],
+    [
+      8,
+      48.2472
+    ],
+    [
+      8,
+      46.977
+    ],
+    [
+      8,
+      50.266
+    ],
+    [
+      8,
+      47.3097
+    ],
+    [
+      8,
+      49.783
+    ],
+    [
+      8,
+      48.4545
+    ],
+    [
+      8,
+      48.3674
+    ],
+    [
+      8,
+      47.2426
+    ],
+    [
+      8,
+      48.0235
+    ],
+    [
+      8,
+      49.8011
+    ],
+    [
+      8,
+      49.4861
+    ],
+    [
+      8,
+      47.045
+    ],
+    [
+      8,
+      45.9995
+    ],
+    [
+      8,
+      42.2543
+    ],
+    [
+      8,
+      45.0538
+    ],
+    [
+      8,
+      47.9449
+    ],
+    [
+      8,
+      48.7184
+    ],
+    [
+      8,
+      45.6308
+    ],
+    [
+      8,
+      47.4909
+    ],
+    [
+      8,
+      52.3187
+    ],
+    [
+      8,
+      47.2965
+    ],
+    [
+      8,
+      44.5768
+    ],
+    [
+      8,
+      50.2602
+    ],
+    [
+      8,
+      49.8186
+    ],
+    [
+      8,
+      49.3114
+    ],
+    [
+      8,
+      45.1123
+    ],
+    [
+      8,
+      44.9985
+    ],
+    [
+      8,
+      46.5977
+    ],
+    [
+      8,
+      46.5567
+    ],
+    [
+      8,
+      46.3645
+    ],
+    [
+      8,
+      46.8788
+    ],
+    [
+      8,
+      45.3316
+    ],
+    [
+      8,
+      48.0963
+    ],
+    [
+      8,
+      44.8778
+    ]
+  ]
+}

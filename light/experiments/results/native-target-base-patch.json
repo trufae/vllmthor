@@ -1,0 +1,1785 @@
+{
+  "repository": "https://github.com/radareorg/sdb",
+  "diagnose_first": true,
+  "client": "1.16.4",
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "trace_chat_ids": true,
+    "draft_counters": {
+      "blocks": 2593,
+      "drafted": 18151,
+      "verified": 18151,
+      "accepted_by_position": [
+        1635,
+        1029,
+        653,
+        397,
+        286,
+        210,
+        178
+      ],
+      "verified_by_position": [
+        2593,
+        2593,
+        2593,
+        2593,
+        2593,
+        2593,
+        2593
+      ]
+    },
+    "target_graph_ms": [
+      [
+        8,
+        43.7646
+      ],
+      [
+        8,
+        45.6377
+      ],
+      [
+        8,
+        45.1839
+      ],
+      [
+        8,
+        45.3612
+      ],
+      [
+        8,
+        46.6509
+      ],
+      [
+        8,
+        45.6344
+      ],
+      [
+        8,
+        45.9521
+      ],
+      [
+        8,
+        48.0447
+      ],
+      [
+        8,
+        43.8245
+      ],
+      [
+        8,
+        45.2647
+      ],
+      [
+        8,
+        43.0281
+      ],
+      [
+        8,
+        45.1216
+      ],
+      [
+        8,
+        44.3764
+      ],
+      [
+        8,
+        44.2749
+      ],
+      [
+        8,
+        47.8637
+      ],
+      [
+        8,
+        44.8634
+      ],
+      [
+        8,
+        41.4304
+      ],
+      [
+        8,
+        44.4229
+      ],
+      [
+        8,
+        44.5052
+      ],
+      [
+        8,
+        44.4189
+      ],
+      [
+        8,
+        46.5968
+      ],
+      [
+        8,
+        45.0631
+      ],
+      [
+        8,
+        47.8832
+      ],
+      [
+        8,
+        48.3436
+      ],
+      [
+        8,
+        48.4493
+      ],
+      [
+        8,
+        50.4556
+      ],
+      [
+        8,
+        50.5979
+      ],
+      [
+        8,
+        52.8355
+      ],
+      [
+        8,
+        51.931
+      ],
+      [
+        8,
+        41.4033
+      ],
+      [
+        8,
+        46.3126
+      ],
+      [
+        8,
+        45.1541
+      ],
+      [
+        8,
+        47.7296
+      ],
+      [
+        8,
+        45.5581
+      ],
+      [
+        8,
+        46.8212
+      ],
+      [
+        8,
+        46.7317
+      ],
+      [
+        8,
+        48.0409
+      ],
+      [
+        8,
+        43.5561
+      ],
+      [
+        8,
+        47.1354
+      ],
+      [
+        8,
+        42.7985
+      ],
+      [
+        8,
+        44.3836
+      ],
+      [
+        8,
+        42.2389
+      ],
+      [
+        8,
+        46.0072
+      ],
+      [
+        8,
+        46.9535
+      ],
+      [
+        8,
+        45.2285
+      ],
+      [
+        8,
+        46.5209
+      ],
+      [
+        8,
+        46.2142
+      ],
+      [
+        8,
+        47.5401
+      ],
+      [
+        8,
+        46.318
+      ],
+      [
+        8,
+        47.6896
+      ],
+      [
+        8,
+        47.7143
+      ],
+      [
+        8,
+        47.1625
+      ],
+      [
+        8,
+        46.0809
+      ],
+      [
+        8,
+        45.3786
+      ],
+      [
+        8,
+        46.1067
+      ],
+      [
+        8,
+        41.5014
+      ],
+      [
+        8,
+        43.1765
+      ],
+      [
+        8,
+        43.6552
+      ],
+      [
+        8,
+        45.4185
+      ],
+      [
+        8,
+        43.1754
+      ],
+      [
+        8,
+        43.6491
+      ],
+      [
+        8,
+        41.726
+      ],
+      [
+        8,
+        45.8716
+      ],
+      [
+        8,
+        47.0225
+      ]
+    ]
+  },
+  "max_tokens": 2048,
+  "effort": "low",
+  "timeout": 180,
+  "turns": 7,
+  "tool_calls": 6,
+  "runs": [
+    {
+      "task": "recursive_output",
+      "parent": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+      "fix": "105c54560e8a23b7699112fad5bc7416aa20fbe1",
+      "target": "src/tool.c",
+      "upstream_test": "test/recursive.sh",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-sdb-recursive_output/workspace",
+      "upfront_diagnostic_s": 1.2477,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.gGMPNKhg98/in to=/tmp/tmp.gGMPNKhg98/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.2477
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.mLAlNufO7o/in to=/tmp/tmp.mLAlNufO7o/in\nSDBTOOL (mirror=1) from=/tmp/tmp.mLAlNufO7o/in to=/tmp/tmp.mLAlNufO7o/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4488
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 13.2487,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_grep"
+          ],
+          "tool_records": [
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-a2c4f2d3080c4e33",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "query": "sdb.txt"
+              },
+              "result_sha256": "ec42c67980be7592b9e0181ea92296905a87de6b7cd7e85d04a2722fc3360c6f"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-b3869a44294c7dcb",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 560,
+                "path": "src/tool.c",
+                "start_line": 430
+              },
+              "result_sha256": "55c99bb16b0a7f2b2ecd2fc954675c74ebf6eb9f2bc1619b39b16c1bede3bfb6"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-957418c8c0bbd010",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "query": "dothething"
+              },
+              "result_sha256": "bcc0d32a62882d4bad154dbcf050a5b2bb8cc04257e20b58cff054262e800bfa"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-bdb5f3c6442319de",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 430,
+                "path": "src/tool.c",
+                "start_line": 358
+              },
+              "result_sha256": "dee9d46b476487a45016b26480a6dc93514df6935a4fa38766f1c352503ba008"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-90342e9e988dfe7b",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "query": "static void dothec"
+              },
+              "result_sha256": "c3ecc15aa6c085ab0e863a8ab6a824631bc82e9672a12f098ea325c588ad07a0"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-968e93b1d0466b4a",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "query": "dothec"
+              },
+              "result_sha256": "0ea35d87073cd4778ed3d816da8631b7335241afcd84944acfc7fd74f4a6c8bc"
+            }
+          ],
+          "prompt": "Fix recursive C output filenames. Given a name.sdb.txt source, sdb -r -r must generate name.sdb and compilable name.c both alongside the input and when SDB_OUTPUT_DIR is set. Edit src/tool.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named file, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "I have enough evidence. The bug: `file_sdb` is derived by stripping only 4 chars from `name.sdb.txt` (`.txt`), leaving `name.sdb.` \u2014 then the C name is made by replacing the last char with `c`, yielding `name.sdb.c`? Actually the observed output was `palette.sdc`, meaning the last char of `palette.sdb.` was replaced with `c` \u2192 `palette.sdb.c`? No \u2014 observed `palette.sdc`. Let's just fix by stripping `.sdb.txt` (8 chars) and deriving `.sdb` and `.c` properly.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 35518,
+            "outputTokens": 633,
+            "estimatedCallCount": 0,
+            "cachedTokens": 24704,
+            "receivedTextTokens": 115,
+            "reasoningTokens": 183,
+            "firstTokenSecondsTotal": 10.014524102210999,
+            "firstTokenSampleCount": 7,
+            "promptSeconds": 1.2831149101257324,
+            "generationSeconds": 11.814363956451416
+          },
+          "last_completion_id": "chatcmpl-5ef0b3ca4a5a4e27abc323de9a19adf5",
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.Ttre76HDaU/in to=/tmp/tmp.Ttre76HDaU/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4492,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 13.7919,
+          "graded_wall_s": 13.8058
+        },
+        {
+          "stage": "repair",
+          "cli_s": 17.4379,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read_range",
+            "files_grep",
+            "files_grep",
+            "files_read_range",
+            "files_patch",
+            "files_read_range"
+          ],
+          "tool_records": [
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-a05a67f1116972c3",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 180,
+                "path": "src/tool.c",
+                "start_line": 100
+              },
+              "result_sha256": "a79c6cf14e8ee913e72381e14aece2829250bc7e9ed436b999bee50086890129"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-beb10ee4192aa68f",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "query": "get_name|get_cname"
+              },
+              "result_sha256": "a9d5f82056d3e38163a5f8e8ea0c258d3e70ce7845979a50ed76838e595f6a75"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-ad9f1691c64bcde6",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "queries": [
+                  "get_name",
+                  "get_cname"
+                ]
+              },
+              "result_sha256": "4bd41953f17bd0d709ade56ae2bf59978fcc87021831d9c419c439b38848767a"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-9cae7715a6477a82",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 70,
+                "path": "src/tool.c",
+                "start_line": 25
+              },
+              "result_sha256": "189f13fd09d12e234789842867feb6ccc1de08a828485e52405313968506033b"
+            },
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-821ec91b6c64d377",
+              "error": false,
+              "files": {},
+              "edit_paths": [
+                "src/tool.c"
+              ]
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-9780d0ed1c43060d",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 440,
+                "path": "src/tool.c",
+                "start_line": 385
+              },
+              "result_sha256": "1499a9f1f1ba68eaca7a410f9321f7902f261dd31062119e30fbb73914623ad9"
+            }
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the file using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"sdb -r -r .\", \"expected_files\": [\"palette.c\", \"palette.sdb\", \"palette.sdb.txt\"], \"actual_files\": [\"palette.sdb\", \"palette.sdb.txt\", \"palette.sdc\"], \"actual\": {\"code\": 0, \"stdout\": \"\", \"stderr\": \"SDBTOOL (mirror=1) from=. to=.\\n\"}}",
+          "answer": "Now fix the C filename derivation: replace `.sdb` suffix with `.c` instead of last char.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 59730,
+            "outputTokens": 1187,
+            "estimatedCallCount": 0,
+            "cachedTokens": 52160,
+            "receivedTextTokens": 22,
+            "reasoningTokens": 427,
+            "firstTokenSecondsTotal": 16.649553656578064,
+            "firstTokenSampleCount": 7,
+            "promptSeconds": 1.5245152711868286,
+            "generationSeconds": 15.614749431610107
+          },
+          "last_completion_id": "chatcmpl-b628dcf00d0e4bf484ac6e5a2b9025c8",
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -r -r .",
+            "expected_files": [
+              "palette.c",
+              "palette.sdb",
+              "palette.sdb.txt"
+            ],
+            "actual_files": [
+              "palette.sdb",
+              "palette.sdb.txt",
+              "palette.sdc"
+            ],
+            "actual": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.nx4SCxbdKt/in to=/tmp/tmp.nx4SCxbdKt/in\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4476,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "--- a/src/tool.c\n+++ b/src/tool.c\n@@ -361,7 +361,22 @@\n \tif (!file_sdb) {\n \t\treturn false;\n \t}\n-\tfile_sdb [strlen (file_txt) - 4] = 0;\n+\tsize_t txt_len = strlen (file_txt);\n+\tif (txt_len > 8 && strcmp (file_txt + txt_len - 8, \".sdb.txt\") == 0) {\n+\t\tfile_sdb [txt_len - 8] = 0;\n+\t} else {\n+\t\tfile_sdb [txt_len - 4] = 0;\n+\t}\n+\tsize_t base_len = strlen (file_sdb);\n+\tsize_t new_len = base_len + 5; // \".sdb\" + null\n+\tchar *file_sdb_full = (char *)sdb_gh_malloc (new_len);\n+\tif (!file_sdb_full) {\n+\t\tsdb_gh_free (file_sdb);\n+\t\treturn false;\n+\t}\n+\tsnprintf (file_sdb_full, new_len, \"%s.sdb\", file_sdb);\n+\tsdb_gh_free (file_sdb);\n+\tfile_sdb = file_sdb_full;\n \t// If output directory is specified, prepend it to output filenames\n \tchar *out_file_sdb = NULL;\n \tif (output_dir) {\n",
+          "wall_s": 17.9781,
+          "graded_wall_s": 17.9909
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 2593,
+        "drafted": 18151,
+        "verified": 18151,
+        "accepted_by_position": [
+          1635,
+          1029,
+          653,
+          397,
+          286,
+          210,
+          178
+        ],
+        "verified_by_position": [
+          2593,
+          2593,
+          2593,
+          2593,
+          2593,
+          2593,
+          2593
+        ]
+      },
+      "draft_counters_after": {
+        "blocks": 3011,
+        "drafted": 21077,
+        "verified": 21077,
+        "accepted_by_position": [
+          1980,
+          1310,
+          888,
+          586,
+          437,
+          335,
+          279
+        ],
+        "verified_by_position": [
+          3011,
+          3011,
+          3011,
+          3011,
+          3011,
+          3011,
+          3011
+        ]
+      }
+    },
+    {
+      "task": "terminal_flags",
+      "parent": "24edf75066dbf8cba4e5c2e720586e7a9424e943",
+      "fix": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+      "target": "src/main.c",
+      "upstream_test": "test/cli.sh",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-sdb-terminal_flags/workspace",
+      "upfront_diagnostic_s": 1.2904,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.2904
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.5036
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 40.8557,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_grep"
+          ],
+          "tool_records": [
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-8fd7a67c79ee4e2e",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "path": "src/main.c",
+                "query": "usage"
+              },
+              "result_sha256": "ad2936d41bf92936e21892595ee0054832e98a84ab149343bb2d11acccc806f5"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-bde39be43233a48e",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 560,
+                "path": "src/main.c",
+                "start_line": 480
+              },
+              "result_sha256": "9486a5b4e4439b67789a38612b14430baac65071afb135bc37c08125da75fa85"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-b3dd32329373240a",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 950,
+                "path": "src/main.c",
+                "start_line": 700
+              },
+              "result_sha256": "f9096f6a81becb6411577008eae3c25f5f4a728e0958bcc58eb828cce19da288"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-beb944545d14dae4",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "path": "src/main.c",
+                "query": "MainOptions"
+              },
+              "result_sha256": "03b0879e220330fc5403e196f6c9e2ccdc6f8d4a4edc1a9eb185963eb2e6cf07"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-84b5c2f5dad4314a",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 70,
+                "path": "src/main.c",
+                "start_line": 1
+              },
+              "result_sha256": "f5c929b2d1f552c42e394494728c16e57156a0295d712e3f722b9c6fd322fc91"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-8c9a6a47e4c94233",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "path": "src/main.c",
+                "query": "static int showcount|static int base64_decode|static int base64_encode"
+              },
+              "result_sha256": "a9d5f82056d3e38163a5f8e8ea0c258d3e70ce7845979a50ed76838e595f6a75"
+            }
+          ],
+          "prompt": "Fix the command-line handling of terminal options. Version, help, base64 encode/decode and stdin JSON formatting should finish with the correct output and success status. An invalid option or missing required argument should fail. Preserve ordinary database queries. Edit src/main.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named file, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"sdb -v\", \"expected\": {\"code\": 0, \"stdout\": \"sdb 2.5.4\\n\"}, \"actual\": {\"code\": 1, \"stdout\": \"sdb 2.5.4\\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\\n\", \"stderr\": \"\"}}",
+          "answer": "The bug is clear: `main_argparse_flag` returns `bool`, but the flag handlers return `int` (e.g. `showversion()` returns 0, `showusage(2)` returns 0, `base64_encode()` returns 0). When a flag handler returns 0 (success), `main_argparse_flag` returns false, causing the parser to treat it as an invalid flag and fall through to normal query handling \u2014 printing usage and exiting 1.\n\nThe fix: make the flag handlers return a sentinel that means \"handled, stop parsing\". Let me check how the return value is used:",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 46137,
+            "outputTokens": 2008,
+            "estimatedCallCount": 0,
+            "cachedTokens": 30016,
+            "receivedTextTokens": 127,
+            "reasoningTokens": 1544,
+            "firstTokenSecondsTotal": 37.78378868103027,
+            "firstTokenSampleCount": 7,
+            "promptSeconds": 2.1776745319366455,
+            "generationSeconds": 38.47945773601532
+          },
+          "last_completion_id": "chatcmpl-b378e9ac718d498b9692eb1927bd69d6",
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4866,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 41.4353,
+          "graded_wall_s": 41.4455
+        },
+        {
+          "stage": "repair",
+          "cli_s": 111.1309,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_read_range"
+          ],
+          "tool_records": [
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-83e67fcd1dfa2cc4",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 60,
+                "path": "src/main.c",
+                "start_line": 36
+              },
+              "result_sha256": "081f8037d9744e1d64689a843a82f1003377c063bc518d2529edce5857864dd9"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-b2e810132f6760ab",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "path": "src/main.c",
+                "query": "showcount"
+              },
+              "result_sha256": "86cd65d1ee939ddd24bec4fc7e9154e0f954751a8d189b9662e94e1dfd8098a5"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-a2cecbc2d94a277b",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 700,
+                "path": "src/main.c",
+                "start_line": 600
+              },
+              "result_sha256": "e80af1a9f6687706ab345af9bfd391869a559bbc8512256f06dd112cbd7eaaba"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-aef78219bf9f28b1",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 1000,
+                "path": "src/main.c",
+                "start_line": 950
+              },
+              "result_sha256": "d3e7467ddc9fb155d2fc28e13211b0af9601ee40637a5adb664fe13d97828086"
+            }
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the file using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"sdb -v\", \"expected\": {\"code\": 0, \"stdout\": \"sdb 2.5.4\\n\"}, \"actual\": {\"code\": 1, \"stdout\": \"sdb 2.5.4\\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\\n\", \"stderr\": \"\"}}",
+          "answer": "",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 77129,
+            "outputTokens": 8405,
+            "estimatedCallCount": 0,
+            "cachedTokens": 73856,
+            "receivedTextTokens": 0,
+            "reasoningTokens": 8180,
+            "firstTokenSecondsTotal": 37.53859889507294,
+            "firstTokenSampleCount": 4,
+            "promptSeconds": 0.0,
+            "generationSeconds": 110.88345336914062
+          },
+          "last_completion_id": "chatcmpl-327b50b8f5ab4cfb9cfa0f471591093a",
+          "diagnostic": {
+            "passed": false,
+            "command": "sdb -v",
+            "expected": {
+              "code": 0,
+              "stdout": "sdb 2.5.4\n"
+            },
+            "actual": {
+              "code": 1,
+              "stdout": "sdb 2.5.4\nusage: sdb [-0cCdDehjJrtv|-D A B] [-|db] [.file]|[-=]|==||[-+][(idx)key[:json|=value] ..]\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "FAIL: -v returned a failure status\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.4876,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 111.7122,
+          "graded_wall_s": 111.7212
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 3011,
+        "drafted": 21077,
+        "verified": 21077,
+        "accepted_by_position": [
+          1980,
+          1310,
+          888,
+          586,
+          437,
+          335,
+          279
+        ],
+        "verified_by_position": [
+          3011,
+          3011,
+          3011,
+          3011,
+          3011,
+          3011,
+          3011
+        ]
+      },
+      "draft_counters_after": {
+        "blocks": 5712,
+        "drafted": 39984,
+        "verified": 39984,
+        "accepted_by_position": [
+          4098,
+          2897,
+          2117,
+          1533,
+          1199,
+          938,
+          758
+        ],
+        "verified_by_position": [
+          5712,
+          5712,
+          5712,
+          5712,
+          5712,
+          5712,
+          5712
+        ]
+      }
+    },
+    {
+      "task": "generated_escapes",
+      "parent": "e21cfda10ac7e5dbcbc9f75e66f5518cb647f32d",
+      "fix": "340cd2be0d1e973a9ca469bba29f4ff44ee50347",
+      "target": "src/tool.c and src/main.c",
+      "upstream_test": "test/recursive.sh",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-sdb-generated_escapes/workspace",
+      "upfront_diagnostic_s": 1.3401,
+      "controls": {
+        "parent": {
+          "diagnostic": {
+            "passed": false,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.sPobeNOIIt/in to=/tmp/tmp.sPobeNOIIt/in\nFAIL: generated lookup for quote\"key\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 1.3401
+        },
+        "upstream": {
+          "diagnostic": {
+            "passed": true,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"blue\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.3AC0kL7OF4/in to=/tmp/tmp.3AC0kL7OF4/in\nSDBTOOL (mirror=1) from=/tmp/tmp.3AC0kL7OF4/in to=/tmp/tmp.3AC0kL7OF4/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.5646
+        }
+      },
+      "attempts": [
+        {
+          "stage": "first",
+          "cli_s": 35.2983,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_read_range",
+            "files_read_range",
+            "files_read_range"
+          ],
+          "tool_records": [
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-bfc5734016a79f8d",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "queries": [
+                  "quote",
+                  "escape",
+                  "\\\\"
+                ]
+              },
+              "result_sha256": "4fe6d86ed36b19487b0ef7ea723951bbfd28c2eeb6029cf9d7356a02fe2ab642"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-8002627e462df222",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 130,
+                "path": "src/tool.c",
+                "start_line": 60
+              },
+              "result_sha256": "1b310556bab71b83552ff9720dff14b85bb8b9e8556d5670241d370e17504fbe"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-88235c842b86d6f5",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "path": "src/main.c",
+                "queries": [
+                  "escape",
+                  "\\\\\\\\\""
+                ]
+              },
+              "result_sha256": "eab8a6c8496934b58464aacb812534d9644bf3b02b0553732f5ac1fc87da9919"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-a31664c31963f8fa",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 300,
+                "path": "src/main.c",
+                "start_line": 255
+              },
+              "result_sha256": "c37e29c3a6dff705989843c9bddc8a894a33a1677c43f46fad554f20187735ba"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-a657351754322a67",
+              "error": false,
+              "files": {
+                "path": "src/main.c"
+              },
+              "read_arguments": {
+                "end_line": 330,
+                "path": "src/main.c",
+                "start_line": 300
+              },
+              "result_sha256": "abf5b845d47fd972e7ab58c910e07ae7d1f69e410912aaecea5094a84c8e7f4c"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-922df4e9a7cfa283",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 210,
+                "path": "src/tool.c",
+                "start_line": 175
+              },
+              "result_sha256": "34ee02097969b6ce8f014c360c2a51c06ffc82d773d894da76d2c1f1cb4b61fd"
+            }
+          ],
+          "prompt": "Fix truncated keys and values in generated C database lookups. Both recursive C generation and the CLI C exporter must preserve quotes, backslashes and escaped whitespace through compilation. Edit src/tool.c and src/main.c on disk. The external runner will build sdb and test it. The runner already reproduced the failure. Use files_grep and files_read_range in the named files, then apply a small files_patch as soon as you locate the cause. The runner executes the build and CLI checks for you.\nReproduction on the unmodified checkout:\n{\"passed\": false, \"command\": \"generate palette.c from foo=light\\\"blue, compile and query foo\", \"expected\": \"light\\\"blue\", \"actual\": {\"code\": 0, \"stdout\": \"light\\\"\\n\", \"stderr\": \"\"}}",
+          "answer": "The bug is in `escape()`: it writes at most `strlen(b)+1` bytes but can emit up to 2x, and the default branch writes `*c = *b` then `c++` \u2014 actually the real truncation is the buffer size. Fix both files.",
+          "usage": {
+            "callCount": 7,
+            "inputTokens": 33557,
+            "outputTokens": 2026,
+            "estimatedCallCount": 0,
+            "cachedTokens": 23552,
+            "receivedTextTokens": 51,
+            "reasoningTokens": 1628,
+            "firstTokenSecondsTotal": 33.75594913959503,
+            "firstTokenSampleCount": 7,
+            "promptSeconds": 1.1766512393951416,
+            "generationSeconds": 33.970224142074585
+          },
+          "last_completion_id": "chatcmpl-1eabe24ce1d64e30b34ad53ef2ccac58",
+          "diagnostic": {
+            "passed": false,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"\n",
+              "stderr": ""
+            }
+          },
+          "heldout": false,
+          "checks": {
+            "upstream_regression": {
+              "code": 1,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.2mD2ngsjPn/in to=/tmp/tmp.2mD2ngsjPn/in\nFAIL: generated lookup for quote\"key\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.5424,
+          "passed": false,
+          "scope_intact": true,
+          "diff": "",
+          "wall_s": 35.9333,
+          "graded_wall_s": 36.0555
+        },
+        {
+          "stage": "repair",
+          "cli_s": 58.0017,
+          "returncode": 0,
+          "error": "",
+          "calls": [
+            "files_grep",
+            "files_read_range",
+            "files_grep",
+            "files_patch",
+            "files_patch"
+          ],
+          "tool_records": [
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-98262f00e7c8a476",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "path": "src/tool.c",
+                "queries": [
+                  "unescape",
+                  "\\\\s",
+                  "\\\\t"
+                ]
+              },
+              "result_sha256": "c3ecc15aa6c085ab0e863a8ab6a824631bc82e9672a12f098ea325c588ad07a0"
+            },
+            {
+              "name": "files_read_range",
+              "call_id": "chatcmpl-tool-92311f01c57d2672",
+              "error": false,
+              "files": {
+                "path": "src/tool.c"
+              },
+              "read_arguments": {
+                "end_line": 175,
+                "path": "src/tool.c",
+                "start_line": 130
+              },
+              "result_sha256": "1543b5aab64c090fd393ca9c6f806df7f9a18e9949ec6e094b2ab91abda7703f"
+            },
+            {
+              "name": "files_grep",
+              "call_id": "chatcmpl-tool-974c19dbd6a2f306",
+              "error": false,
+              "files": {
+                "path": "src"
+              },
+              "read_arguments": {
+                "path": "src",
+                "queries": [
+                  "sdb_cgen_header",
+                  "gperf"
+                ]
+              },
+              "result_sha256": "9852a0c56bed907113446837021158b70e9e5382275f73d55b246baf9b05cad5"
+            },
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-a8b36214a64f1ea3",
+              "error": false,
+              "files": {},
+              "edit_paths": [
+                "src/tool.c"
+              ]
+            },
+            {
+              "name": "files_patch",
+              "call_id": "chatcmpl-tool-a01becac7c4f26a9",
+              "error": false,
+              "files": {},
+              "edit_paths": [
+                "src/main.c"
+              ]
+            }
+          ],
+          "prompt": "The diagnostic failed. Apply one repair to the files using this build/test output. Keep the original requested behavior.\n{\"passed\": false, \"command\": \"generate palette.c from foo=light\\\"blue, compile and query foo\", \"expected\": \"light\\\"blue\", \"actual\": {\"code\": 0, \"stdout\": \"light\\\"\\n\", \"stderr\": \"\"}}",
+          "answer": "Both escape functions now advance `c` correctly. The buffer is already sized `(1+strlen(b))*4`, which is sufficient for the 2x expansion.",
+          "usage": {
+            "callCount": 6,
+            "inputTokens": 54504,
+            "outputTokens": 4211,
+            "estimatedCallCount": 0,
+            "cachedTokens": 49024,
+            "receivedTextTokens": 34,
+            "reasoningTokens": 2927,
+            "firstTokenSecondsTotal": 56.85099744796753,
+            "firstTokenSampleCount": 6,
+            "promptSeconds": 2.609541416168213,
+            "generationSeconds": 55.07774531841278
+          },
+          "last_completion_id": "chatcmpl-b6350037e4ed40118b1ff06b5ae32acf",
+          "diagnostic": {
+            "passed": true,
+            "command": "generate palette.c from foo=light\"blue, compile and query foo",
+            "expected": "light\"blue",
+            "actual": {
+              "code": 0,
+              "stdout": "light\"blue\n",
+              "stderr": ""
+            }
+          },
+          "heldout": true,
+          "checks": {
+            "upstream_regression": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.GT9M8A1mDe/in to=/tmp/tmp.GT9M8A1mDe/in\nSDBTOOL (mirror=1) from=/tmp/tmp.GT9M8A1mDe/in to=/tmp/tmp.GT9M8A1mDe/out\n"
+            },
+            "existing_delkey": {
+              "code": 0,
+              "stdout": "OK: delkey\n",
+              "stderr": ""
+            }
+          },
+          "visible_s": 0.544,
+          "passed": true,
+          "scope_intact": true,
+          "diff": "--- a/src/tool.c\n+++ b/src/tool.c\n@@ -82,7 +82,7 @@\n \tchar *c = a;\n \twhile (*b) {\n \t\tif (*b == ch) {\n-\t\t\t*c = '_';\n+\t\t\t*c++ = '_';\n \t\t} else switch (*b) {\n \t\tcase '\"':\n \t\t\t*c++ = '\\\\';\n@@ -105,11 +105,10 @@\n \t\t\t*c++ = 't';\n \t\t\tbreak;\n \t\tdefault:\n-\t\t\t*c = *b;\n+\t\t\t*c++ = *b;\n \t\t\tbreak;\n \t\t}\n \t\tb++;\n-\t\tc++;\n \t}\n \treturn a;\n }\n--- a/src/main.c\n+++ b/src/main.c\n@@ -302,11 +302,10 @@\n \t\t\tbreak;\n #endif\n \t\tdefault:\n-\t\t\t*c = *b;\n+\t\t\t*c++ = *b;\n \t\t\tbreak;\n \t\t}\n \t\tb++;\n-\t\tc++;\n \t}\n \treturn a;\n }\n",
+          "wall_s": 58.6384,
+          "graded_wall_s": 58.999
+        }
+      ],
+      "draft_counters_before": {
+        "blocks": 5712,
+        "drafted": 39984,
+        "verified": 39984,
+        "accepted_by_position": [
+          4098,
+          2897,
+          2117,
+          1533,
+          1199,
+          938,
+          758
+        ],
+        "verified_by_position": [
+          5712,
+          5712,
+          5712,
+          5712,
+          5712,
+          5712,
+          5712
+        ]
+      },
+      "draft_counters_after": {
+        "blocks": 7369,
+        "drafted": 51583,
+        "verified": 51583,
+        "accepted_by_position": [
+          5381,
+          3831,
+          2831,
+          2085,
+          1643,
+          1302,
+          1059
+        ],
+        "verified_by_position": [
+          7369,
+          7369,
+          7369,
+          7369,
+          7369,
+          7369,
+          7369
+        ]
+      }
+    }
+  ],
+  "patch_review": "none",
+  "stop_blank_repair": false,
+  "target_graph_ms": [
+    [
+      8,
+      43.7646
+    ],
+    [
+      8,
+      45.6377
+    ],
+    [
+      8,
+      45.1839
+    ],
+    [
+      8,
+      45.3612
+    ],
+    [
+      8,
+      46.6509
+    ],
+    [
+      8,
+      45.6344
+    ],
+    [
+      8,
+      45.9521
+    ],
+    [
+      8,
+      48.0447
+    ],
+    [
+      8,
+      43.8245
+    ],
+    [
+      8,
+      45.2647
+    ],
+    [
+      8,
+      43.0281
+    ],
+    [
+      8,
+      45.1216
+    ],
+    [
+      8,
+      44.3764
+    ],
+    [
+      8,
+      44.2749
+    ],
+    [
+      8,
+      47.8637
+    ],
+    [
+      8,
+      44.8634
+    ],
+    [
+      8,
+      41.4304
+    ],
+    [
+      8,
+      44.4229
+    ],
+    [
+      8,
+      44.5052
+    ],
+    [
+      8,
+      44.4189
+    ],
+    [
+      8,
+      46.5968
+    ],
+    [
+      8,
+      45.0631
+    ],
+    [
+      8,
+      47.8832
+    ],
+    [
+      8,
+      48.3436
+    ],
+    [
+      8,
+      48.4493
+    ],
+    [
+      8,
+      50.4556
+    ],
+    [
+      8,
+      50.5979
+    ],
+    [
+      8,
+      52.8355
+    ],
+    [
+      8,
+      51.931
+    ],
+    [
+      8,
+      41.4033
+    ],
+    [
+      8,
+      46.3126
+    ],
+    [
+      8,
+      45.1541
+    ],
+    [
+      8,
+      47.7296
+    ],
+    [
+      8,
+      45.5581
+    ],
+    [
+      8,
+      46.8212
+    ],
+    [
+      8,
+      46.7317
+    ],
+    [
+      8,
+      48.0409
+    ],
+    [
+      8,
+      43.5561
+    ],
+    [
+      8,
+      47.1354
+    ],
+    [
+      8,
+      42.7985
+    ],
+    [
+      8,
+      44.3836
+    ],
+    [
+      8,
+      42.2389
+    ],
+    [
+      8,
+      46.0072
+    ],
+    [
+      8,
+      46.9535
+    ],
+    [
+      8,
+      45.2285
+    ],
+    [
+      8,
+      46.5209
+    ],
+    [
+      8,
+      46.2142
+    ],
+    [
+      8,
+      47.5401
+    ],
+    [
+      8,
+      46.318
+    ],
+    [
+      8,
+      47.6896
+    ],
+    [
+      8,
+      47.7143
+    ],
+    [
+      8,
+      47.1625
+    ],
+    [
+      8,
+      46.0809
+    ],
+    [
+      8,
+      45.3786
+    ],
+    [
+      8,
+      46.1067
+    ],
+    [
+      8,
+      41.5014
+    ],
+    [
+      8,
+      43.1765
+    ],
+    [
+      8,
+      43.6552
+    ],
+    [
+      8,
+      45.4185
+    ],
+    [
+      8,
+      43.1754
+    ],
+    [
+      8,
+      43.6491
+    ],
+    [
+      8,
+      41.726
+    ],
+    [
+      8,
+      45.8716
+    ],
+    [
+      8,
+      47.0225
+    ]
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "sdb": {
+    "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+    "source": "#include <sdb/sdb.h>\n#include <stdio.h>\nint main(void) {\n    Sdb *db = sdb_new0();\n    ut32 cas = 0;\n    ut64 empty = sdb_array_pop_num(db, \"missing\", &cas);\n    sdb_set(db, \"a\", \"11,22,33\", 0);\n    char *str = sdb_array_get(db, \"a\", -1, 0);\n    ut64 number = sdb_array_get_num(db, \"a\", -1, 0);\n    printf(\"empty=%llu cas=%u str=%s number=%llu\\n\",\n        (unsigned long long)empty, cas, str, (unsigned long long)number);\n    bool correct = empty == UT64_MAX && cas == UT32_MAX;\n    free(str);\n    sdb_free(db);\n    return !correct;\n}\n",
+    "checked_functions": {
+      "sdb_array_get": "SDB_API char *sdb_array_get(Sdb *s, const char *key, int idx, ut32 *cas) {\n\tconst char *str = sdb_const_get (s, key, cas);\n\tconst char *p = str;\n\tchar *o, *n;\n\tint i, len;\n\tif (!str || !*str) {\n\t\treturn NULL;\n\t}\n\tif (idx < 0) {\n\t\tint alen = sdb_alen (str);\n\t\tif (-idx > alen) {\n\t\t\treturn NULL;\n\t\t}\n\t\tidx += alen;\n\t}\n\tif (!idx) {\n\t\tn = strchr ((char *)str, SDB_RS);\n\t\tif (!n) {\n\t\t\treturn sdb_strdup (str);\n\t\t}\n\t\tlen = n - str;\n\t\to = (char *)sdb_gh_malloc (len + 1);\n\t\tif (!o) {\n\t\t\treturn NULL;\n\t\t}\n\t\tmemcpy (o, str, len);\n\t\to[len] = 0;\n\t\treturn o;\n\t}\n\tfor (i = 0; i < idx; i++) {\n\t\tn = strchr ((char *)p, SDB_RS);\n\t\tif (!n) return NULL;\n\t\tp = n + 1;\n\t}\n\tn = strchr ((char *)p, SDB_RS);\n\tif (!n) {\n\t\treturn sdb_strdup (p);\n\t}\n\tlen = n - p;\n\to = (char *)sdb_gh_malloc (len + 1);\n\tif (o) {\n\t\tmemcpy (o, p, len);\n\t\to[len] = 0;\n\t\treturn o;\n\t}\n\treturn NULL;\n}",
+      "sdb_array_get_num": "SDB_API ut64 sdb_array_get_num(Sdb *s, const char *key, int idx, ut32 *cas) {\n\tint i;\n\tconst char *n, *str = sdb_const_get (s, key, cas);\n\tif (!str || !*str) {\n\t\treturn 0LL;\n\t}\n\tif (idx) {\n\t\tfor (i = 0; i < idx; i++) {\n\t\t\tn = strchr (str, SDB_RS);\n\t\t\tif (!n) {\n\t\t\t\treturn 0LL;\n\t\t\t}\n\t\t\tstr = n + 1;\n\t\t}\n\t}\n\treturn sdb_atoi (str);\n}",
+      "sdb_array_pop_num": "SDB_API ut64 sdb_array_pop_num(Sdb *s, const char *key, ut32 *cas) {\n\tut64 ret;\n\tchar *a = sdb_array_pop (s, key, cas);\n\tif (!a) {\n\t\tif (cas) {\n\t\t\t*cas = UT32_MAX; // invalid\n\t\t}\n\t\treturn UT64_MAX;\n\t}\n\tif (cas) {\n\t\t*cas = 0;\n\t}\n\tret = sdb_atoi (a);\n\tsdb_gh_free (a);\n\treturn ret;\n}"
+    },
+    "commands": [
+      [
+        "make",
+        "-j1"
+      ],
+      [
+        "cc",
+        "-Iinclude",
+        "probe.c",
+        "src/libsdb.a",
+        "-o",
+        "probe"
+      ],
+      [
+        "./probe"
+      ]
+    ],
+    "stdout": "empty=18446744073709551615 cas=4294967295 str=33 number=11\n",
+    "actual": {
+      "sdb-stack": {
+        "push_impl": "sdb_array_prepend",
+        "pop_impl": "sdb_array_pop_head",
+        "empty_result": "UT64_MAX",
+        "empty_cas": "UT32_MAX"
+      },
+      "sdb-negative": {
+        "string_value": "33",
+        "number_value": 11,
+        "string_normalizes": true,
+        "number_normalizes": false
+      }
+    }
+  },
+  "radare2": {
+    "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+    "source": "#include <r_util.h>\n#include <stdio.h>\n#include <string.h>\nstatic const char *selected;\nvoid __cyg_profile_func_enter(void *fn, void *caller) {\n    if (fn == (void *)r_list_merge_sort_with_user) selected = \"r_list_merge_sort_with_user\";\n    if (fn == (void *)r_list_insertion_sort_with_user) selected = \"r_list_insertion_sort_with_user\";\n}\nvoid __cyg_profile_func_exit(void *fn, void *caller) {}\nstatic int compare(const void *a, const void *b, void *user) {\n    return strcmp(a, b);\n}\nint main(void) {\n    for (int count = 24; count <= 25; count++) {\n        char keys[25][4];\n        RList *list = r_list_new();\n        for (int i = 0; i < count; i++) {\n            snprintf(keys[i], sizeof(keys[i]), \"%02d\", count - i);\n            r_list_append(list, keys[i]);\n        }\n        selected = NULL;\n        r_list_sort_with_user(list, compare, NULL);\n        if (!selected || strcmp(list->head->data, \"01\") || list->length != count) return 1;\n        printf(\"at_%d=%s\\n\", count, selected);\n        r_list_free(list);\n    }\n    RList *list = r_list_new();\n    r_list_append(list, \"A\");\n    r_list_append(list, \"B\");\n    r_list_append(list, \"C\");\n    list->sorted = true;\n    r_list_iter_to_top(list, list->head);\n    printf(\"head=%s tail=%s sorted=%d length=%d\\n\",\n        (char *)list->head->data, (char *)list->tail->data, (int)list->sorted, (int)list->length);\n    r_list_free(list);\n    return 0;\n}\n",
+    "list_sha256": "b4032658f8c6969c0ba03405a4ca65fbd08e6795f5d47ab9fccccafd94b54e0a",
+    "commands": [
+      [
+        "cc",
+        "-O1",
+        "-finstrument-functions",
+        "-I/usr/local/include/libr",
+        "-c",
+        "list.c",
+        "-o",
+        "list.o"
+      ],
+      [
+        "cc",
+        "-I/usr/local/include/libr",
+        "probe.c",
+        "list.o",
+        "-L/usr/local/lib",
+        "-lr_util",
+        "-ldl",
+        "-o",
+        "probe"
+      ],
+      [
+        "./probe"
+      ]
+    ],
+    "stdout": "at_24=r_list_insertion_sort_with_user\nat_25=r_list_merge_sort_with_user\nhead=B tail=A sorted=0 length=3\n",
+    "actual": {
+      "r2-sort": {
+        "at_24": "r_list_insertion_sort_with_user",
+        "at_25": "r_list_merge_sort_with_user",
+        "cutoff": 24,
+        "merge_at_cutoff": false
+      },
+      "r2-move": {
+        "head": "B",
+        "tail": "A",
+        "sorted": false,
+        "length": 3
+      }
+    }
+  }
+}

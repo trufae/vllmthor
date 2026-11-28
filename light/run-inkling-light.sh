@@ -14,6 +14,17 @@ if [[ -z "$cache" ]]; then
 fi
 image=${LIGHT_IMAGE:-vllm/vllm-openai:inkling-2-mini}
 port=${LIGHT_PORT:-8001}
+profile_mounts=()
+server=(python3 /work/light/server.py)
+if [[ -n ${LIGHT_PROFILE_DIR:-} ]]; then
+    nsys_root=${LIGHT_NSYS_ROOT:-/opt/nvidia/nsight-systems/2025.3.2}
+    mkdir -p -- "$LIGHT_PROFILE_DIR"
+    profile_mounts=(-v "$nsys_root:/opt/light-nsys:ro" -v "$(realpath "$LIGHT_PROFILE_DIR"):/trace"
+                    -e "LIGHT_PROFILE_PATH=${LIGHT_PROFILE_PATH:-decode}")
+    server=(/opt/light-nsys/bin/nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none
+            --cuda-graph-trace=node --capture-range=cudaProfilerApi --capture-range-end=stop
+            -o /trace/light python3 /work/light/experiments/profile_native.py)
+fi
 # A cached snapshot is mounted read-only. All source patches are container-local.
 exec docker run --rm --label vllmqwen.profile=light --name "${LIGHT_CONTAINER:-inkling-light}" --runtime nvidia \
     -p "127.0.0.1:$port:8001" --shm-size 2g \
@@ -28,5 +39,5 @@ exec docker run --rm --label vllmqwen.profile=light --name "${LIGHT_CONTAINER:-i
     -e VLLM_ENABLE_CUDA_COMPATIBILITY=0 -e INKLING_MOE_ALIGNMENT=triton \
     -e INKLING2_DRAFT_QUANT="${INKLING2_DRAFT_QUANT:-int8}" -e INKLING2_DRAFT_QUANT_LAYERS="${INKLING2_DRAFT_QUANT_LAYERS:-1}" \
     -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONUNBUFFERED=1 \
-    --entrypoint bash "$image" -ec \
-    'python3 /work/inkling-thor.py --check-only && exec python3 /work/light/server.py "$@"' light "$@"
+    "${profile_mounts[@]}" --entrypoint bash "$image" -ec \
+    'python3 /work/inkling-thor.py --check-only && exec "$@"' light "${server[@]}" "$@"

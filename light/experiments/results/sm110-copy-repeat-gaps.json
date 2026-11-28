@@ -1,0 +1,409 @@
+{
+  "copy": {
+    "light_score_original": {
+      "kernel_launches": 1281,
+      "device_activities": 1300,
+      "api_threads": 1,
+      "elapsed_ms": 151.49088,
+      "kernel_busy_ms": 129.8833,
+      "copy_or_set_only_ms": 0.0513,
+      "idle_ms": 21.55629,
+      "idle_gaps": 706,
+      "idle_during_any_cuda_api_ms": 2.58443,
+      "idle_outside_cuda_apis_ms": 18.97186,
+      "idle_by_next_enqueue_ms": {
+        "before_next_api": 18.39799,
+        "inside_next_api": 1.91687,
+        "after_next_api": 1.24143
+      },
+      "kernel_enqueues": {
+        "cudaLaunchKernel_v7000": 44,
+        "cuLaunchKernelEx": 1194,
+        "cudaLaunchKernelExC_v11060": 43
+      },
+      "distinct_kernel_enqueues": 1281,
+      "idle_overlaps_by_api": {
+        "cuLaunchKernelEx": {
+          "calls": 1194,
+          "overlapping_idle_ms": 1.87701
+        },
+        "cuModuleLoadData": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.17025
+        },
+        "cudaEventSynchronize_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.13328
+        },
+        "cuLibraryLoadData": {
+          "calls": 5,
+          "overlapping_idle_ms": 0.12929
+        },
+        "cudaLaunchKernel_v7000": {
+          "calls": 44,
+          "overlapping_idle_ms": 0.07063
+        },
+        "cudaMemcpyAsync_v3020": {
+          "calls": 17,
+          "overlapping_idle_ms": 0.06051
+        },
+        "cudaHostAlloc_v3020": {
+          "calls": 4,
+          "overlapping_idle_ms": 0.04998
+        },
+        "cudaLaunchKernelExC_v11060": {
+          "calls": 43,
+          "overlapping_idle_ms": 0.03397
+        },
+        "cudaEventQuery_v3020": {
+          "calls": 11,
+          "overlapping_idle_ms": 0.02565
+        },
+        "cudaEventRecordWithFlags_v11010": {
+          "calls": 7,
+          "overlapping_idle_ms": 0.01085
+        },
+        "cuKernelGetAttribute": {
+          "calls": 538,
+          "overlapping_idle_ms": 0.00918
+        },
+        "cuKernelSetAttribute": {
+          "calls": 10,
+          "overlapping_idle_ms": 0.00676
+        },
+        "cuKernelGetName": {
+          "calls": 47,
+          "overlapping_idle_ms": 0.00305
+        },
+        "cudaStreamIsCapturing_v10000": {
+          "calls": 14,
+          "overlapping_idle_ms": 0.00305
+        },
+        "cuLibraryGetKernel": {
+          "calls": 5,
+          "overlapping_idle_ms": 0.00098
+        },
+        "cudaMemsetAsync_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventCreateWithFlags_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventRecord_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaStreamWaitEvent_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventDestroy_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaDeviceSynchronize_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.0
+        }
+      },
+      "gaps_at_least_one_ms": [
+        {
+          "duration_ms": 2.75741,
+          "next_activity": "nvjet_sm110_tss_256x104_64x4_2x1_v_bz_TNT",
+          "api": "cuLaunchKernelEx",
+          "correlation": 9248,
+          "before_api_ms": 2.67996,
+          "inside_api_ms": 0.07745,
+          "after_api_ms": 0.0
+        },
+        {
+          "duration_ms": 2.13171,
+          "next_activity": "nvjet_sm110_tst_64x24_64x16_1x1_h_bz_splitK_TNT",
+          "api": "cuLaunchKernelEx",
+          "correlation": 9218,
+          "before_api_ms": 1.9865,
+          "inside_api_ms": 0.1212,
+          "after_api_ms": 0.02401
+        },
+        {
+          "duration_ms": 1.71376,
+          "next_activity": "nvjet_sm110_tst_128x104_64x7_2x1_v_bz_TNT",
+          "api": "cuLaunchKernelEx",
+          "correlation": 809,
+          "before_api_ms": 1.57667,
+          "inside_api_ms": 0.11021,
+          "after_api_ms": 0.02687
+        },
+        {
+          "duration_ms": 1.67907,
+          "next_activity": "_count_routes",
+          "api": "cuLaunchKernelEx",
+          "correlation": 954,
+          "before_api_ms": 1.66143,
+          "inside_api_ms": 0.01624,
+          "after_api_ms": 0.0014
+        },
+        {
+          "duration_ms": 1.24566,
+          "next_activity": "_scatter_routes",
+          "api": "cuLaunchKernelEx",
+          "correlation": 984,
+          "before_api_ms": 1.22973,
+          "inside_api_ms": 0.0149,
+          "after_api_ms": 0.00104
+        }
+      ],
+      "launch_history": {
+        "first_in_capture": {
+          "device_activities": 103,
+          "idle_gaps": 87,
+          "idle_ms": 16.19831,
+          "before_next_api_ms": 14.57485,
+          "gaps_at_least_one_ms": 5
+        },
+        "repeat_in_range": {
+          "device_activities": 1178,
+          "idle_gaps": 602,
+          "idle_ms": 5.00956,
+          "before_next_api_ms": 3.57207,
+          "gaps_at_least_one_ms": 0
+        },
+        "copy_or_memset": {
+          "device_activities": 19,
+          "idle_gaps": 17,
+          "idle_ms": 0.34842,
+          "before_next_api_ms": 0.25108,
+          "gaps_at_least_one_ms": 0
+        }
+      }
+    },
+    "light_score_repeat_1": {
+      "kernel_launches": 1281,
+      "device_activities": 1300,
+      "api_threads": 1,
+      "elapsed_ms": 140.61894,
+      "kernel_busy_ms": 135.58615,
+      "copy_or_set_only_ms": 0.04691,
+      "idle_ms": 4.98588,
+      "idle_gaps": 679,
+      "idle_during_any_cuda_api_ms": 0.83634,
+      "idle_outside_cuda_apis_ms": 4.14955,
+      "idle_by_next_enqueue_ms": {
+        "before_next_api": 3.12442,
+        "inside_next_api": 0.3439,
+        "after_next_api": 1.51756
+      },
+      "kernel_enqueues": {
+        "cudaLaunchKernel_v7000": 44,
+        "cuLaunchKernelEx": 1194,
+        "cudaLaunchKernelExC_v11060": 43
+      },
+      "distinct_kernel_enqueues": 1281,
+      "idle_overlaps_by_api": {
+        "cudaEventSynchronize_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.35271
+        },
+        "cuLaunchKernelEx": {
+          "calls": 1194,
+          "overlapping_idle_ms": 0.33225
+        },
+        "cudaLaunchKernel_v7000": {
+          "calls": 44,
+          "overlapping_idle_ms": 0.07278
+        },
+        "cudaMemcpyAsync_v3020": {
+          "calls": 17,
+          "overlapping_idle_ms": 0.04469
+        },
+        "cudaEventQuery_v3020": {
+          "calls": 6,
+          "overlapping_idle_ms": 0.01593
+        },
+        "cudaEventRecordWithFlags_v11010": {
+          "calls": 7,
+          "overlapping_idle_ms": 0.00674
+        },
+        "cudaLaunchKernelExC_v11060": {
+          "calls": 43,
+          "overlapping_idle_ms": 0.00356
+        },
+        "cuKernelGetName": {
+          "calls": 47,
+          "overlapping_idle_ms": 0.00291
+        },
+        "cuKernelGetAttribute": {
+          "calls": 538,
+          "overlapping_idle_ms": 0.0024
+        },
+        "cudaStreamIsCapturing_v10000": {
+          "calls": 14,
+          "overlapping_idle_ms": 0.00236
+        },
+        "cudaMemsetAsync_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventCreateWithFlags_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventRecord_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaStreamWaitEvent_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventDestroy_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaDeviceSynchronize_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.0
+        }
+      },
+      "gaps_at_least_one_ms": [],
+      "launch_history": {
+        "seen_before_range": {
+          "device_activities": 103,
+          "idle_gaps": 78,
+          "idle_ms": 3.00918,
+          "before_next_api_ms": 2.58285,
+          "gaps_at_least_one_ms": 0
+        },
+        "repeat_in_range": {
+          "device_activities": 1178,
+          "idle_gaps": 584,
+          "idle_ms": 1.65446,
+          "before_next_api_ms": 0.30196,
+          "gaps_at_least_one_ms": 0
+        },
+        "copy_or_memset": {
+          "device_activities": 19,
+          "idle_gaps": 17,
+          "idle_ms": 0.32224,
+          "before_next_api_ms": 0.23961,
+          "gaps_at_least_one_ms": 0
+        }
+      }
+    },
+    "light_score_repeat_2": {
+      "kernel_launches": 1281,
+      "device_activities": 1300,
+      "api_threads": 1,
+      "elapsed_ms": 140.51834,
+      "kernel_busy_ms": 136.0273,
+      "copy_or_set_only_ms": 0.04797,
+      "idle_ms": 4.44307,
+      "idle_gaps": 695,
+      "idle_during_any_cuda_api_ms": 0.79358,
+      "idle_outside_cuda_apis_ms": 3.64949,
+      "idle_by_next_enqueue_ms": {
+        "before_next_api": 2.91461,
+        "inside_next_api": 0.33133,
+        "after_next_api": 1.19714
+      },
+      "kernel_enqueues": {
+        "cudaLaunchKernel_v7000": 44,
+        "cuLaunchKernelEx": 1194,
+        "cudaLaunchKernelExC_v11060": 43
+      },
+      "distinct_kernel_enqueues": 1281,
+      "idle_overlaps_by_api": {
+        "cudaEventSynchronize_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.37988
+        },
+        "cuLaunchKernelEx": {
+          "calls": 1194,
+          "overlapping_idle_ms": 0.28994
+        },
+        "cudaLaunchKernel_v7000": {
+          "calls": 44,
+          "overlapping_idle_ms": 0.05872
+        },
+        "cudaMemcpyAsync_v3020": {
+          "calls": 17,
+          "overlapping_idle_ms": 0.04014
+        },
+        "cudaEventQuery_v3020": {
+          "calls": 6,
+          "overlapping_idle_ms": 0.0104
+        },
+        "cudaEventRecordWithFlags_v11010": {
+          "calls": 7,
+          "overlapping_idle_ms": 0.00588
+        },
+        "cudaLaunchKernelExC_v11060": {
+          "calls": 43,
+          "overlapping_idle_ms": 0.00238
+        },
+        "cuKernelGetName": {
+          "calls": 47,
+          "overlapping_idle_ms": 0.00222
+        },
+        "cudaStreamIsCapturing_v10000": {
+          "calls": 14,
+          "overlapping_idle_ms": 0.00218
+        },
+        "cuKernelGetAttribute": {
+          "calls": 538,
+          "overlapping_idle_ms": 0.00183
+        },
+        "cudaMemsetAsync_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventCreateWithFlags_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventRecord_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaStreamWaitEvent_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaEventDestroy_v3020": {
+          "calls": 2,
+          "overlapping_idle_ms": 0.0
+        },
+        "cudaDeviceSynchronize_v3020": {
+          "calls": 1,
+          "overlapping_idle_ms": 0.0
+        }
+      },
+      "gaps_at_least_one_ms": [],
+      "launch_history": {
+        "seen_before_range": {
+          "device_activities": 103,
+          "idle_gaps": 77,
+          "idle_ms": 2.84577,
+          "before_next_api_ms": 2.42435,
+          "gaps_at_least_one_ms": 0
+        },
+        "repeat_in_range": {
+          "device_activities": 1178,
+          "idle_gaps": 601,
+          "idle_ms": 1.3174,
+          "before_next_api_ms": 0.28648,
+          "gaps_at_least_one_ms": 0
+        },
+        "copy_or_memset": {
+          "device_activities": 19,
+          "idle_gaps": 17,
+          "idle_ms": 0.2799,
+          "before_next_api_ms": 0.20378,
+          "gaps_at_least_one_ms": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,806 @@
+{
+  "clients": 2,
+  "rounds": 1,
+  "tasks": [
+    "r2-sort",
+    "sdb-negative"
+  ],
+  "health_before": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 0,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 0,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 0,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "batch_shortlist": "full",
+    "batch": {
+      "capacity": 2,
+      "wait_ms": 0.0,
+      "peak_admitted": 5,
+      "aborted": 1,
+      "outputs_per_step": {
+        "0": 2,
+        "1": 11,
+        "2": 9
+      },
+      "first_output": [
+        [
+          1,
+          2.766937
+        ],
+        [
+          2,
+          2.654213
+        ],
+        [
+          3,
+          0.403446
+        ],
+        [
+          4,
+          0.606957
+        ],
+        [
+          5,
+          0.675572
+        ],
+        [
+          6,
+          0.211489
+        ],
+        [
+          7,
+          0.098127
+        ],
+        [
+          8,
+          0.244513
+        ],
+        [
+          9,
+          0.311277
+        ]
+      ],
+      "first_output_count": 9,
+      "peak_cuda_allocated_bytes": 38402710528,
+      "error": null
+    },
+    "draft_counters": {
+      "blocks": 20,
+      "drafted": 140,
+      "verified": 140,
+      "accepted_by_position": [
+        16,
+        15,
+        10,
+        6,
+        6,
+        6,
+        6
+      ],
+      "verified_by_position": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "target_graph_ms": [
+      [
+        16,
+        71.5157
+      ],
+      [
+        16,
+        66.5883
+      ],
+      [
+        16,
+        72.2414
+      ],
+      [
+        16,
+        68.9172
+      ],
+      [
+        16,
+        58.4338
+      ],
+      [
+        16,
+        53.8858
+      ],
+      [
+        16,
+        44.1877
+      ],
+      [
+        8,
+        33.8783
+      ],
+      [
+        16,
+        48.6256
+      ],
+      [
+        16,
+        47.4132
+      ],
+      [
+        8,
+        39.7483
+      ],
+      [
+        8,
+        37.1332
+      ],
+      [
+        8,
+        34.0596
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "case": "r2-sort",
+      "checkout": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "wall_s": 12.985300365005969,
+      "cli_s": 12.8517,
+      "completed": true,
+      "first_pass": true,
+      "passed": true,
+      "output_tokens": 294,
+      "model_calls": 5,
+      "record": {
+        "case": "r2-sort",
+        "repo": "radare2",
+        "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+        "paths": [
+          "libr/include/r_list.h",
+          "libr/util/list.c",
+          "test/unit/test_list.c"
+        ],
+        "expected": {
+          "at_24": "r_list_insertion_sort_with_user",
+          "at_25": "r_list_merge_sort_with_user",
+          "cutoff": 24,
+          "merge_at_cutoff": false
+        },
+        "cli_s": 12.8517,
+        "returncode": 0,
+        "error": "",
+        "calls": [
+          "files_read_range",
+          "files_grep",
+          "files_read_range",
+          "files_grep"
+        ],
+        "tool_records": [
+          {
+            "name": "files_read_range",
+            "call_id": "chatcmpl-tool-ba720220920d4f81",
+            "error": false,
+            "files": {
+              "path": "libr/include/r_list.h"
+            }
+          },
+          {
+            "name": "files_grep",
+            "call_id": "chatcmpl-tool-9eea40b037e981bf",
+            "error": false,
+            "files": {
+              "path": "libr/util/list.c"
+            }
+          },
+          {
+            "name": "files_read_range",
+            "call_id": "chatcmpl-tool-9c1948481e935281",
+            "error": false,
+            "files": {
+              "path": "libr/util/list.c"
+            }
+          },
+          {
+            "name": "files_grep",
+            "call_id": "chatcmpl-tool-a6a3f9a15de5f3f6",
+            "error": false,
+            "files": {
+              "path": "libr/util/list.c"
+            }
+          }
+        ],
+        "prompt": "For r_list_sort_with_user on ordinary unsorted lists of length 24 and 25, which helper is called in each case? Give the integer cutoff and say whether the merge path is taken when length equals the cutoff. Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys at_24, at_25, cutoff, merge_at_cutoff. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+        "answer": "{\"at_24\":\"r_list_insertion_sort_with_user\",\"at_25\":\"r_list_merge_sort_with_user\",\"cutoff\":24,\"merge_at_cutoff\":false}",
+        "usage": {
+          "callCount": 5,
+          "inputTokens": 22068,
+          "outputTokens": 294
+        },
+        "grade": {
+          "format_ok": true,
+          "correct": [
+            "at_24",
+            "at_25",
+            "cutoff",
+            "merge_at_cutoff"
+          ],
+          "wrong": {},
+          "omitted": [],
+          "extra": [],
+          "passed": true
+        },
+        "setup_s": 0.0002
+      },
+      "error": ""
+    },
+    {
+      "case": "sdb-negative",
+      "checkout": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "wall_s": 12.985555110004498,
+      "cli_s": 12.8525,
+      "completed": true,
+      "first_pass": false,
+      "passed": false,
+      "output_tokens": 277,
+      "model_calls": 5,
+      "record": {
+        "case": "sdb-negative",
+        "repo": "sdb",
+        "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+        "paths": [
+          "include/sdb/sdb.h",
+          "src/array.c",
+          "test/unit/test_array.c",
+          "src/util.c"
+        ],
+        "expected": {
+          "string_value": "33",
+          "number_value": 11,
+          "string_normalizes": true,
+          "number_normalizes": false
+        },
+        "cli_s": 12.8525,
+        "returncode": 0,
+        "error": "",
+        "calls": [
+          "files_read_range",
+          "files_grep",
+          "files_grep",
+          "files_read_range"
+        ],
+        "tool_records": [
+          {
+            "name": "files_read_range",
+            "call_id": "chatcmpl-tool-bb63d7a8f0885379",
+            "error": false,
+            "files": {
+              "path": "include/sdb/sdb.h"
+            }
+          },
+          {
+            "name": "files_grep",
+            "call_id": "chatcmpl-tool-9f996e2c501562ea",
+            "error": false,
+            "files": {
+              "path": "include/sdb/sdb.h"
+            }
+          },
+          {
+            "name": "files_grep",
+            "call_id": "chatcmpl-tool-b46f239ff1c7553b",
+            "error": false,
+            "files": {
+              "path": "src/array.c"
+            }
+          },
+          {
+            "name": "files_read_range",
+            "call_id": "chatcmpl-tool-995de7f66062255d",
+            "error": false,
+            "files": {
+              "path": "src/array.c"
+            }
+          }
+        ],
+        "prompt": "With a stored array of decimal values \"11,22,33\" and idx=-1, give the JSON string returned by sdb_array_get and the JSON number returned by sdb_array_get_num. Does each implementation explicitly normalize a negative index against the array length? Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c, src/util.c. Return exactly one JSON object with keys string_value, number_value, string_normalizes, number_normalizes. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+        "answer": "{\"string_value\":\"33\",\"number_value\":0,\"string_normalizes\":true,\"number_normalizes\":false}",
+        "usage": {
+          "callCount": 5,
+          "inputTokens": 21806,
+          "outputTokens": 277
+        },
+        "grade": {
+          "format_ok": true,
+          "correct": [
+            "string_value",
+            "string_normalizes",
+            "number_normalizes"
+          ],
+          "wrong": {
+            "number_value": {
+              "observed": 0,
+              "expected": 11
+            }
+          },
+          "omitted": [],
+          "extra": [],
+          "passed": false
+        },
+        "setup_s": 0.0002
+      },
+      "error": ""
+    }
+  ],
+  "health_after": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 0,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 0,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 0,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "batch_shortlist": "full",
+    "batch": {
+      "capacity": 2,
+      "wait_ms": 0.0,
+      "peak_admitted": 5,
+      "aborted": 1,
+      "outputs_per_step": {
+        "0": 10,
+        "1": 40,
+        "2": 46
+      },
+      "first_output": [
+        [
+          1,
+          2.766937
+        ],
+        [
+          2,
+          2.654213
+        ],
+        [
+          3,
+          0.403446
+        ],
+        [
+          4,
+          0.606957
+        ],
+        [
+          5,
+          0.675572
+        ],
+        [
+          6,
+          0.211489
+        ],
+        [
+          7,
+          0.098127
+        ],
+        [
+          8,
+          0.244513
+        ],
+        [
+          9,
+          0.311277
+        ],
+        [
+          10,
+          1.356091
+        ],
+        [
+          11,
+          1.377062
+        ],
+        [
+          12,
+          1.385094
+        ],
+        [
+          13,
+          1.340765
+        ],
+        [
+          14,
+          0.237905
+        ],
+        [
+          15,
+          0.259307
+        ],
+        [
+          16,
+          0.771727
+        ],
+        [
+          17,
+          0.223833
+        ],
+        [
+          18,
+          2.078003
+        ],
+        [
+          19,
+          2.933793
+        ]
+      ],
+      "first_output_count": 19,
+      "peak_cuda_allocated_bytes": 38484044800,
+      "error": null
+    },
+    "draft_counters": {
+      "blocks": 113,
+      "drafted": 791,
+      "verified": 791,
+      "accepted_by_position": [
+        107,
+        98,
+        84,
+        77,
+        69,
+        63,
+        52
+      ],
+      "verified_by_position": [
+        113,
+        113,
+        113,
+        113,
+        113,
+        113,
+        113
+      ]
+    },
+    "target_graph_ms": [
+      [
+        16,
+        71.5157
+      ],
+      [
+        16,
+        66.5883
+      ],
+      [
+        16,
+        72.2414
+      ],
+      [
+        16,
+        68.9172
+      ],
+      [
+        16,
+        58.4338
+      ],
+      [
+        16,
+        53.8858
+      ],
+      [
+        16,
+        44.1877
+      ],
+      [
+        8,
+        33.8783
+      ],
+      [
+        16,
+        48.6256
+      ],
+      [
+        16,
+        47.4132
+      ],
+      [
+        8,
+        39.7483
+      ],
+      [
+        8,
+        37.1332
+      ],
+      [
+        8,
+        34.0596
+      ],
+      [
+        16,
+        54.3871
+      ],
+      [
+        16,
+        51.1958
+      ],
+      [
+        16,
+        56.1325
+      ],
+      [
+        16,
+        56.7991
+      ],
+      [
+        16,
+        59.8916
+      ],
+      [
+        16,
+        58.8298
+      ],
+      [
+        16,
+        60.7785
+      ],
+      [
+        16,
+        57.5596
+      ],
+      [
+        16,
+        58.0291
+      ],
+      [
+        16,
+        63.5073
+      ],
+      [
+        16,
+        60.1056
+      ],
+      [
+        16,
+        62.7107
+      ],
+      [
+        16,
+        62.7739
+      ],
+      [
+        8,
+        51.5632
+      ],
+      [
+        16,
+        67.7264
+      ],
+      [
+        16,
+        64.7477
+      ],
+      [
+        16,
+        64.706
+      ],
+      [
+        16,
+        63.0058
+      ],
+      [
+        16,
+        61.0026
+      ],
+      [
+        16,
+        64.3317
+      ],
+      [
+        16,
+        67.131
+      ],
+      [
+        16,
+        65.8274
+      ],
+      [
+        8,
+        47.9447
+      ],
+      [
+        8,
+        43.702
+      ],
+      [
+        8,
+        48.4839
+      ],
+      [
+        8,
+        45.2116
+      ],
+      [
+        8,
+        47.161
+      ],
+      [
+        8,
+        45.689
+      ],
+      [
+        8,
+        47.7285
+      ],
+      [
+        8,
+        50.8857
+      ],
+      [
+        8,
+        43.5342
+      ],
+      [
+        16,
+        63.1705
+      ],
+      [
+        16,
+        67.8235
+      ],
+      [
+        16,
+        66.5611
+      ],
+      [
+        16,
+        68.3345
+      ],
+      [
+        16,
+        63.5114
+      ],
+      [
+        8,
+        45.2348
+      ],
+      [
+        8,
+        50.7524
+      ],
+      [
+        8,
+        44.548
+      ],
+      [
+        8,
+        47.7728
+      ],
+      [
+        16,
+        59.3492
+      ],
+      [
+        16,
+        65.186
+      ],
+      [
+        16,
+        64.0761
+      ],
+      [
+        16,
+        65.5005
+      ],
+      [
+        16,
+        64.8456
+      ],
+      [
+        16,
+        67.4897
+      ],
+      [
+        16,
+        68.4158
+      ],
+      [
+        8,
+        48.7996
+      ],
+      [
+        8,
+        47.449
+      ],
+      [
+        16,
+        64.5172
+      ],
+      [
+        16,
+        64.5517
+      ]
+    ]
+  },
+  "elapsed_s": 13.032535733000259,
+  "host_min_mem_available_bytes": 80225411072,
+  "completed": 2,
+  "first_pass": 1,
+  "passed": 1,
+  "solved_per_hour": 276.23173830126404,
+  "output_tokens": 571,
+  "aggregate_tok_per_s": 43.813422936117156,
+  "case_seconds": {
+    "n": 2,
+    "p50": 12.985427737505233,
+    "p95": 12.985555110004498
+  },
+  "cli_seconds": {
+    "n": 2,
+    "p50": 12.8521,
+    "p95": 12.8525
+  },
+  "steps_by_number_of_output_sessions": {
+    "0": 8,
+    "1": 29,
+    "2": 37
+  },
+  "backend_first_output_seconds": {
+    "n": 10,
+    "p50": 1.348428,
+    "p95": 2.933793
+  },
+  "backend_latency_samples_dropped": 0
+}

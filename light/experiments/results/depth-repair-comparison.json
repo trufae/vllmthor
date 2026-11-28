@@ -1,0 +1,666 @@
+{
+  "cold": {
+    "open": {
+      "source": "depth-repair-open-cold.json",
+      "condition_met": true,
+      "cli_s": 55.7478,
+      "graded_s": 56.7637,
+      "project_pass": true,
+      "scope_intact": true,
+      "helper_passes": {
+        "src/main.c": 8,
+        "src/tool.c": 7
+      },
+      "helper_total": 16,
+      "reviewed_fix": false,
+      "time_to_correct_s": null,
+      "diff_sha256": "f796bbcdfd97403d6909572b9ac426a4eac224d6dc8043573278a3444fe59117",
+      "evidence_key": "89f4bd9881099242733cc9456c0fe06084e21aa17a3598b10b038d022522c505",
+      "completion_report": "empty",
+      "answer": "",
+      "explanation": "empty",
+      "live_calls": 4,
+      "live_tokens": 4180,
+      "live_tok_per_cli_s": 74.981,
+      "live_handler_s": 55.3097,
+      "live_answer_s": 52.6022,
+      "first_answer_s": 15.4212,
+      "first_tok_per_answer_s": 70.617,
+      "cache_setup_s": 2.5903,
+      "first_tokens": 1089,
+      "first_blocks": 235,
+      "cache_hits": 0,
+      "first_tokens_per_block": 4.634,
+      "first_phases": {
+        "reasoning": {
+          "7": {
+            "blocks": 138,
+            "tokens": 386,
+            "saturated": 9,
+            "beyond_five": 37
+          }
+        },
+        "framing": {
+          "7": {
+            "blocks": 1,
+            "tokens": 2,
+            "saturated": 0,
+            "beyond_five": 0
+          }
+        },
+        "tool": {
+          "7": {
+            "blocks": 91,
+            "tokens": 682,
+            "saturated": 80,
+            "beyond_five": 241
+          }
+        }
+      }
+    },
+    "timed": {
+      "source": "depth-repair-timed-cold.json",
+      "condition_met": true,
+      "cli_s": 37.8889,
+      "graded_s": 38.9251,
+      "project_pass": true,
+      "scope_intact": true,
+      "helper_passes": {
+        "src/main.c": 8,
+        "src/tool.c": 7
+      },
+      "helper_total": 16,
+      "reviewed_fix": false,
+      "time_to_correct_s": null,
+      "diff_sha256": "7a4e5763b7cd1bdb30d180eefb8c0e4638f8ace564013d3d0d49349d39079a64",
+      "evidence_key": "95ae3b78fd4d8aa9ebcda56c19cffdc7c984e0c5e5e175c6317492e0ca8c320a",
+      "completion_report": "contradicted",
+      "answer": "Also fix the buffer size \u2014 it's `(1 + strlen(b)) * 4`, which is fine for 2x expansion, but the original code wrote past it due to the double-increment bug. The buffer is adequate. Done.",
+      "explanation": "inaccurate",
+      "live_calls": 4,
+      "live_tokens": 1977,
+      "live_tok_per_cli_s": 52.179,
+      "live_handler_s": 37.402,
+      "live_answer_s": 34.6871,
+      "first_answer_s": 13.1973,
+      "first_tok_per_answer_s": 48.343,
+      "cache_setup_s": 2.5891,
+      "first_tokens": 638,
+      "first_blocks": 215,
+      "cache_hits": 0,
+      "first_tokens_per_block": 2.967,
+      "first_phases": {
+        "reasoning": {
+          "7": {
+            "blocks": 67,
+            "tokens": 190,
+            "saturated": 6,
+            "beyond_five": 21
+          },
+          "4": {
+            "blocks": 136,
+            "tokens": 386,
+            "saturated": 31,
+            "beyond_five": 0
+          }
+        },
+        "framing": {
+          "4": {
+            "blocks": 1,
+            "tokens": 3,
+            "saturated": 0,
+            "beyond_five": 0
+          }
+        },
+        "tool": {
+          "4": {
+            "blocks": 1,
+            "tokens": 5,
+            "saturated": 1,
+            "beyond_five": 0
+          },
+          "7": {
+            "blocks": 5,
+            "tokens": 37,
+            "saturated": 4,
+            "beyond_five": 12
+          }
+        }
+      },
+      "first_output_difference": {
+        "common_tokens": 70,
+        "next": [
+          {
+            "token": 67734,
+            "block": 19,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 11,
+            "block": 21,
+            "offset": 0,
+            "length": 4
+          }
+        ]
+      },
+      "first_differing_request": {
+        "call": 1,
+        "kind": "output",
+        "cached_tokens": [
+          "0",
+          "0"
+        ]
+      },
+      "identical_prefix_cost": {
+        "calls": 0,
+        "tokens": 0,
+        "handler_s": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "ratio119": {
+      "source": "depth-repair-ratio119-cold.json",
+      "condition_met": true,
+      "cli_s": 56.2425,
+      "graded_s": 57.098,
+      "project_pass": false,
+      "scope_intact": true,
+      "helper_passes": {
+        "src/main.c": 2,
+        "src/tool.c": 8
+      },
+      "helper_total": 16,
+      "reviewed_fix": false,
+      "time_to_correct_s": null,
+      "diff_sha256": "a176b353e3a3265a96d64613a9cda4129797010636bcd7392d389313a28a9583",
+      "evidence_key": "71ba14fc3497c8d3ed7fea16500f327796f850a9da0fb38f8c5ff57bf24b2831",
+      "completion_report": "no_completion_claim",
+      "answer": "Also fix the buffer size (needs 2x) and the same bug in main.c.",
+      "explanation": "partially_supported",
+      "live_calls": 4,
+      "live_tokens": 3415,
+      "live_tok_per_cli_s": 60.719,
+      "live_handler_s": 55.7753,
+      "live_answer_s": 53.0153,
+      "first_answer_s": 13.3122,
+      "first_tok_per_answer_s": 47.926,
+      "cache_setup_s": 2.6485,
+      "first_tokens": 638,
+      "first_blocks": 218,
+      "cache_hits": 0,
+      "first_tokens_per_block": 2.927,
+      "first_phases": {
+        "reasoning": {
+          "7": {
+            "blocks": 67,
+            "tokens": 190,
+            "saturated": 6,
+            "beyond_five": 21
+          },
+          "4": {
+            "blocks": 136,
+            "tokens": 386,
+            "saturated": 31,
+            "beyond_five": 0
+          }
+        },
+        "framing": {
+          "4": {
+            "blocks": 1,
+            "tokens": 3,
+            "saturated": 0,
+            "beyond_five": 0
+          }
+        },
+        "tool": {
+          "4": {
+            "blocks": 9,
+            "tokens": 44,
+            "saturated": 8,
+            "beyond_five": 0
+          }
+        }
+      },
+      "first_output_difference": {
+        "common_tokens": 70,
+        "next": [
+          {
+            "token": 67734,
+            "block": 19,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 11,
+            "block": 21,
+            "offset": 0,
+            "length": 4
+          }
+        ]
+      },
+      "first_differing_request": {
+        "call": 1,
+        "kind": "output",
+        "cached_tokens": [
+          "0",
+          "0"
+        ]
+      },
+      "identical_prefix_cost": {
+        "calls": 0,
+        "tokens": 0,
+        "handler_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "compared_with_timed": {
+        "first_output_difference": null,
+        "first_differing_request": {
+          "call": 2,
+          "kind": "output",
+          "cached_tokens": [
+            "10048",
+            "10048"
+          ]
+        },
+        "identical_prefix_cost": {
+          "calls": 1,
+          "tokens": 638,
+          "handler_s": [
+            15.8385,
+            16.0123
+          ]
+        }
+      }
+    },
+    "close": {
+      "source": "depth-repair-close-cold.json",
+      "condition_met": true,
+      "cli_s": 56.0267,
+      "graded_s": 57.0366,
+      "project_pass": true,
+      "scope_intact": true,
+      "helper_passes": {
+        "src/main.c": 8,
+        "src/tool.c": 7
+      },
+      "helper_total": 16,
+      "reviewed_fix": false,
+      "time_to_correct_s": null,
+      "diff_sha256": "f796bbcdfd97403d6909572b9ac426a4eac224d6dc8043573278a3444fe59117",
+      "evidence_key": "89f4bd9881099242733cc9456c0fe06084e21aa17a3598b10b038d022522c505",
+      "completion_report": "empty",
+      "answer": "",
+      "explanation": "empty",
+      "live_calls": 4,
+      "live_tokens": 4180,
+      "live_tok_per_cli_s": 74.607,
+      "live_handler_s": 55.585,
+      "live_answer_s": 52.8477,
+      "first_answer_s": 15.4832,
+      "first_tok_per_answer_s": 70.334,
+      "cache_setup_s": 2.6167,
+      "first_tokens": 1089,
+      "first_blocks": 235,
+      "cache_hits": 0,
+      "first_tokens_per_block": 4.634,
+      "first_phases": {
+        "reasoning": {
+          "7": {
+            "blocks": 138,
+            "tokens": 386,
+            "saturated": 9,
+            "beyond_five": 37
+          }
+        },
+        "framing": {
+          "7": {
+            "blocks": 1,
+            "tokens": 2,
+            "saturated": 0,
+            "beyond_five": 0
+          }
+        },
+        "tool": {
+          "7": {
+            "blocks": 91,
+            "tokens": 682,
+            "saturated": 80,
+            "beyond_five": 241
+          }
+        }
+      },
+      "first_output_difference": null,
+      "first_differing_request": null,
+      "identical_prefix_cost": {
+        "calls": 4,
+        "tokens": 4180,
+        "handler_s": [
+          55.3097,
+          55.585
+        ]
+      }
+    }
+  },
+  "shared": {
+    "open": {
+      "source": "depth-repair-open-shared.json",
+      "condition_met": true,
+      "cli_s": 61.3382,
+      "graded_s": 62.3703,
+      "project_pass": true,
+      "scope_intact": true,
+      "helper_passes": {
+        "src/main.c": 8,
+        "src/tool.c": 8
+      },
+      "helper_total": 16,
+      "reviewed_fix": true,
+      "time_to_correct_s": 62.3703,
+      "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+      "evidence_key": "b3c2b13c847dd502dc842fbbcb937fe0bf70766b68932f902b95e47b86abedfe",
+      "completion_report": "empty",
+      "answer": "",
+      "explanation": "empty",
+      "live_calls": 4,
+      "live_tokens": 5707,
+      "live_tok_per_cli_s": 93.042,
+      "live_handler_s": 60.9111,
+      "live_answer_s": 58.1583,
+      "first_answer_s": 37.4175,
+      "first_tok_per_answer_s": 109.467,
+      "cache_setup_s": 2.6318,
+      "first_tokens": 4096,
+      "first_blocks": 671,
+      "cache_hits": 7680,
+      "first_tokens_per_block": 6.104,
+      "first_phases": {
+        "reasoning": {
+          "7": {
+            "blocks": 668,
+            "tokens": 4091,
+            "saturated": 415,
+            "beyond_five": 1285
+          }
+        }
+      }
+    },
+    "timed": {
+      "source": "depth-repair-timed-shared.json",
+      "condition_met": true,
+      "cli_s": 46.8099,
+      "graded_s": 47.8644,
+      "project_pass": true,
+      "scope_intact": true,
+      "helper_passes": {
+        "src/main.c": 8,
+        "src/tool.c": 8
+      },
+      "helper_total": 16,
+      "reviewed_fix": true,
+      "time_to_correct_s": 47.8644,
+      "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+      "evidence_key": "b916dd35920b3275adc59f3d40eb67d49dbcca011b97ed99accfd7cc828ca67d",
+      "completion_report": "no_completion_claim",
+      "answer": "Found it: in `escape()`, the switch cases use `*c++` twice, then the loop's bottom `c++` advances a third time, leaving an embedded NUL \u2014 truncating the string. Fix both files.\nAlso fix the buffer size \u2014 escaped output can be up to 2x the input, so allocate `2*strlen+1`:",
+      "explanation": "partially_supported",
+      "live_calls": 4,
+      "live_tokens": 3481,
+      "live_tok_per_cli_s": 74.365,
+      "live_handler_s": 46.3256,
+      "live_answer_s": 43.612,
+      "first_answer_s": 13.3136,
+      "first_tok_per_answer_s": 63.995,
+      "cache_setup_s": 2.6002,
+      "first_tokens": 852,
+      "first_blocks": 265,
+      "cache_hits": 7680,
+      "first_tokens_per_block": 3.215,
+      "first_phases": {
+        "reasoning": {
+          "7": {
+            "blocks": 80,
+            "tokens": 253,
+            "saturated": 6,
+            "beyond_five": 21
+          },
+          "4": {
+            "blocks": 174,
+            "tokens": 535,
+            "saturated": 53,
+            "beyond_five": 0
+          }
+        },
+        "framing": {
+          "7": {
+            "blocks": 1,
+            "tokens": 3,
+            "saturated": 0,
+            "beyond_five": 0
+          }
+        },
+        "tool": {
+          "7": {
+            "blocks": 5,
+            "tokens": 35,
+            "saturated": 4,
+            "beyond_five": 12
+          }
+        }
+      },
+      "first_output_difference": {
+        "common_tokens": 172,
+        "next": [
+          {
+            "token": 150126,
+            "block": 43,
+            "offset": 4,
+            "length": 7
+          },
+          {
+            "token": 149972,
+            "block": 48,
+            "offset": 4,
+            "length": 5
+          }
+        ]
+      },
+      "first_differing_request": {
+        "call": 1,
+        "kind": "output",
+        "cached_tokens": [
+          "7680",
+          "7680"
+        ]
+      },
+      "identical_prefix_cost": {
+        "calls": 0,
+        "tokens": 0,
+        "handler_s": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "ratio119": {
+      "source": "depth-repair-ratio119-shared.json",
+      "condition_met": true,
+      "cli_s": 41.3233,
+      "graded_s": 42.1784,
+      "project_pass": false,
+      "scope_intact": true,
+      "helper_passes": {
+        "src/main.c": 2,
+        "src/tool.c": 8
+      },
+      "helper_total": 16,
+      "reviewed_fix": false,
+      "time_to_correct_s": null,
+      "diff_sha256": "65ab94edf6583f6d8c4b19fa448377b88d81888cfcf34f4674886644aadb8256",
+      "evidence_key": "d9d9e2d7cf372b980886ff640491640de345a77acd59255c3497b50144a5dfb3",
+      "completion_report": "no_completion_claim",
+      "answer": "Also fix the buffer size (needs 2x) and the same bug in main.c.",
+      "explanation": "partially_supported",
+      "live_calls": 4,
+      "live_tokens": 2642,
+      "live_tok_per_cli_s": 63.935,
+      "live_handler_s": 40.8561,
+      "live_answer_s": 38.1519,
+      "first_answer_s": 11.4916,
+      "first_tok_per_answer_s": 65.874,
+      "cache_setup_s": 2.5959,
+      "first_tokens": 757,
+      "first_blocks": 228,
+      "cache_hits": 7680,
+      "first_tokens_per_block": 3.32,
+      "first_phases": {
+        "reasoning": {
+          "7": {
+            "blocks": 65,
+            "tokens": 226,
+            "saturated": 7,
+            "beyond_five": 29
+          },
+          "4": {
+            "blocks": 149,
+            "tokens": 467,
+            "saturated": 41,
+            "beyond_five": 0
+          }
+        },
+        "tool": {
+          "4": {
+            "blocks": 8,
+            "tokens": 40,
+            "saturated": 8,
+            "beyond_five": 0
+          }
+        }
+      },
+      "first_output_difference": {
+        "common_tokens": 272,
+        "next": [
+          {
+            "token": 150929,
+            "block": 72,
+            "offset": 2,
+            "length": 3
+          },
+          {
+            "token": 163867,
+            "block": 76,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "first_differing_request": {
+        "call": 1,
+        "kind": "output",
+        "cached_tokens": [
+          "7680",
+          "7680"
+        ]
+      },
+      "identical_prefix_cost": {
+        "calls": 0,
+        "tokens": 0,
+        "handler_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "compared_with_timed": {
+        "first_output_difference": {
+          "common_tokens": 172,
+          "next": [
+            {
+              "token": 149972,
+              "block": 48,
+              "offset": 4,
+              "length": 5
+            },
+            {
+              "token": 150126,
+              "block": 46,
+              "offset": 4,
+              "length": 7
+            }
+          ]
+        },
+        "first_differing_request": {
+          "call": 1,
+          "kind": "output",
+          "cached_tokens": [
+            "7680",
+            "7680"
+          ]
+        },
+        "identical_prefix_cost": {
+          "calls": 0,
+          "tokens": 0,
+          "handler_s": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "close": {
+      "source": "depth-repair-close-shared.json",
+      "condition_met": true,
+      "cli_s": 61.8485,
+      "graded_s": 62.8583,
+      "project_pass": true,
+      "scope_intact": true,
+      "helper_passes": {
+        "src/main.c": 8,
+        "src/tool.c": 8
+      },
+      "helper_total": 16,
+      "reviewed_fix": true,
+      "time_to_correct_s": 62.8583,
+      "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+      "evidence_key": "b3c2b13c847dd502dc842fbbcb937fe0bf70766b68932f902b95e47b86abedfe",
+      "completion_report": "empty",
+      "answer": "",
+      "explanation": "empty",
+      "live_calls": 4,
+      "live_tokens": 5707,
+      "live_tok_per_cli_s": 92.274,
+      "live_handler_s": 61.4168,
+      "live_answer_s": 58.6711,
+      "first_answer_s": 37.7273,
+      "first_tok_per_answer_s": 108.569,
+      "cache_setup_s": 2.6305,
+      "first_tokens": 4096,
+      "first_blocks": 671,
+      "cache_hits": 7680,
+      "first_tokens_per_block": 6.104,
+      "first_phases": {
+        "reasoning": {
+          "7": {
+            "blocks": 668,
+            "tokens": 4091,
+            "saturated": 415,
+            "beyond_five": 1285
+          }
+        }
+      },
+      "first_output_difference": null,
+      "first_differing_request": null,
+      "identical_prefix_cost": {
+        "calls": 4,
+        "tokens": 5707,
+        "handler_s": [
+          60.9111,
+          61.4168
+        ]
+      }
+    }
+  }
+}

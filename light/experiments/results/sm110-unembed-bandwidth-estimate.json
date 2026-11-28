@@ -1,0 +1,27 @@
+{
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "device": "NVIDIA Jetson AGX Thor Developer Kit",
+  "peak_gb_s": 273,
+  "peak_source": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/",
+  "weight": {
+    "tensor": "model.llm.unembed.weight",
+    "shape": [
+      201024,
+      2304
+    ],
+    "dtype": "BF16",
+    "bytes": 926318592
+  },
+  "profile": "sm110-decode-kernel-profile.json",
+  "kernel": "nvjet_sm110_tss_512x8_64x3_2x1_v_bz_TNT",
+  "launches": 10,
+  "average_kernel_ms": 3.85129,
+  "first_to_last_ms": 538.2837,
+  "apparent_weight_read_gb_s": 240.522,
+  "one_external_read_per_launch_at_peak_ms": 3.393108,
+  "conditional_trace_speedup_percent": 0.858,
+  "assumptions": [
+    "Read all BF16 weight bytes from external memory once on each launch.",
+    "Hold all other work and output IDs fixed and give all saved time to the critical path."
+  ]
+}

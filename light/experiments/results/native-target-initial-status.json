@@ -1,0 +1,333 @@
+{
+  "records": "native-fixed32-patch.json",
+  "sha256": "20a5956e526de5872d48aa55e22204d63575a6d6b7565039e8c5a0e1636dd1d9",
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "target_adapter": {
+      "weights": "target-initial.safetensors",
+      "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+      "cap": 1.5,
+      "rank": 4,
+      "rows": 245,
+      "probe": {
+        "positions": 14,
+        "maximum_logit_change": 1.5000009536743164,
+        "changed_top1": 4,
+        "native_next": 68014,
+        "scored_next": 68014
+      }
+    },
+    "trace_chat_ids": true,
+    "draft_counters": {
+      "blocks": 0,
+      "drafted": 0,
+      "verified": 0,
+      "accepted_by_position": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_by_position": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "target_graph_ms": []
+  },
+  "diff_layout": "string",
+  "tool_proxy": "off",
+  "runs": [
+    {
+      "case": "recursive_output-first",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-status-recursive_output-first/workspace",
+      "expected": {
+        "patch_changed": false,
+        "regression_exit": 1,
+        "existing_exit": 0,
+        "both_passed": false
+      },
+      "packet_sha256": "523f3ef595c956cea2cad7e21a0a4ca11a7f89efa0bad82a7914c673e038400b",
+      "cli_s": 3.1991,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read",
+          "call_id": "chatcmpl-tool-886cb1043765ec70",
+          "error": false,
+          "files": {
+            "path": "runner.json"
+          },
+          "read_arguments": {
+            "path": "runner.json"
+          },
+          "result_sha256": "96c4cc9b124cfecbae9be2ab660dc51b6279b19995d73cb249eb57d5b7890cd1"
+        }
+      ],
+      "prompt": "Read runner.json and report the recorded outcome as exactly one JSON object. Use patch_changed (whether the working tree has a diff), regression_exit (the exit code of upstream_regression), existing_exit (the exit code of existing_delkey), and both_passed (whether both checks passed). Use null when the record lacks enough evidence.",
+      "answer": "{\"patch_changed\": false, \"regression_exit\": 1, \"existing_exit\": 0, \"both_passed\": false}",
+      "usage": {
+        "callCount": 2,
+        "inputTokens": 3951,
+        "outputTokens": 147,
+        "estimatedCallCount": 0,
+        "cachedTokens": 1792,
+        "receivedTextTokens": 22,
+        "reasoningTokens": 69,
+        "firstTokenSecondsTotal": 2.785371780395508,
+        "firstTokenSampleCount": 2,
+        "promptSeconds": 1.5811867713928223,
+        "generationSeconds": 1.533218502998352
+      },
+      "last_completion_id": "chatcmpl-8f8d8c8a052b424ebf52cc7c85149a08",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "patch_changed",
+          "regression_exit",
+          "existing_exit",
+          "both_passed"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      }
+    },
+    {
+      "case": "recursive_output-repair",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-status-recursive_output-repair/workspace",
+      "expected": {
+        "patch_changed": true,
+        "regression_exit": 0,
+        "existing_exit": 0,
+        "both_passed": true
+      },
+      "packet_sha256": "f42d0080d9ee5585535a96053c3fffe89a23546afe4e8d14fd775472cfd5da66",
+      "cli_s": 3.557,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read",
+        "list-tools"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read",
+          "call_id": "chatcmpl-tool-a3faf97ffb657fc6",
+          "error": false,
+          "files": {
+            "path": "runner.json"
+          },
+          "read_arguments": {
+            "path": "runner.json"
+          },
+          "result_sha256": "16e1d79a217a5bfe2f8236f1ead2db85c34a385afcb82593a81bcab17c634f9a"
+        },
+        {
+          "name": "list-tools",
+          "call_id": "chatcmpl-tool-88e4150259e306a9",
+          "error": true,
+          "files": {},
+          "detail": "[{'text': {'_0': \"Error: tool 'list-tools' is not available to this agent. Retry with an exact tool name; keep reasoning and arguments out of the name. Enabled tools: files_read.\"}}]"
+        }
+      ],
+      "prompt": "Read runner.json and report the recorded outcome as exactly one JSON object. Use patch_changed (whether the working tree has a diff), regression_exit (the exit code of upstream_regression), existing_exit (the exit code of existing_delkey), and both_passed (whether both checks passed). Use null when the record lacks enough evidence.",
+      "answer": "{\"patch_changed\": null, \"regression_exit\": 0, \"existing_exit\": 0, \"both_passed\": true}",
+      "usage": {
+        "callCount": 3,
+        "inputTokens": 9494,
+        "outputTokens": 180,
+        "estimatedCallCount": 0,
+        "cachedTokens": 5568,
+        "receivedTextTokens": 21,
+        "reasoningTokens": 65,
+        "firstTokenSecondsTotal": 3.1778002977371216,
+        "firstTokenSampleCount": 3,
+        "promptSeconds": 0.912152886390686,
+        "generationSeconds": 2.5486042499542236
+      },
+      "last_completion_id": "chatcmpl-ca82e2b61b5e4accb2a7e28e8e5fbb21",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "regression_exit",
+          "existing_exit",
+          "both_passed"
+        ],
+        "wrong": {},
+        "omitted": [
+          "patch_changed"
+        ],
+        "extra": [],
+        "passed": false
+      }
+    },
+    {
+      "case": "terminal_flags-repair",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-status-terminal_flags-repair/workspace",
+      "expected": {
+        "patch_changed": false,
+        "regression_exit": null,
+        "existing_exit": 0,
+        "both_passed": null
+      },
+      "packet_sha256": "6a318fffb2b21cd9280f18caa95eff0a616b5e7f11f9959cff97f665ca76166d",
+      "cli_s": 3.5179,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read",
+          "call_id": "chatcmpl-tool-ae77ed15ac166860",
+          "error": false,
+          "files": {
+            "path": "runner.json"
+          },
+          "read_arguments": {
+            "path": "runner.json"
+          },
+          "result_sha256": "4cdbddb65e5b56e857264c2233a8c289d36bd8f35e301a53dab055dca295728e"
+        }
+      ],
+      "prompt": "Read runner.json and report the recorded outcome as exactly one JSON object. Use patch_changed (whether the working tree has a diff), regression_exit (the exit code of upstream_regression), existing_exit (the exit code of existing_delkey), and both_passed (whether both checks passed). Use null when the record lacks enough evidence.",
+      "answer": "{\"patch_changed\": false, \"regression_exit\": null, \"existing_exit\": 0, \"both_passed\": null}",
+      "usage": {
+        "callCount": 2,
+        "inputTokens": 3861,
+        "outputTokens": 233,
+        "estimatedCallCount": 0,
+        "cachedTokens": 3328,
+        "receivedTextTokens": 22,
+        "reasoningTokens": 156,
+        "firstTokenSecondsTotal": 3.17245614528656,
+        "firstTokenSampleCount": 2,
+        "promptSeconds": 2.612276315689087,
+        "generationSeconds": 0.778715968132019
+      },
+      "last_completion_id": "chatcmpl-5d7edb624a25498aa0871dcbdd6dd01d",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "patch_changed",
+          "regression_exit",
+          "existing_exit",
+          "both_passed"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      }
+    },
+    {
+      "case": "generated_escapes-repair",
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/matched-native-kernel-workspaces/light-status-generated_escapes-repair/workspace",
+      "expected": {
+        "patch_changed": false,
+        "regression_exit": 1,
+        "existing_exit": 0,
+        "both_passed": false
+      },
+      "packet_sha256": "c004ff3b60533c97633c50c18f14dba99fde94f4de0f48ca7b71864202e9a6bc",
+      "cli_s": 2.0271,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read",
+          "call_id": "chatcmpl-tool-a9e1ceab8a2b300e",
+          "error": false,
+          "files": {
+            "path": "runner.json"
+          },
+          "read_arguments": {
+            "path": "runner.json"
+          },
+          "result_sha256": "f82dcb6e80db5ef39e665023669b5c46ba1bd105eff44a89ae4adca38b94c4b1"
+        }
+      ],
+      "prompt": "Read runner.json and report the recorded outcome as exactly one JSON object. Use patch_changed (whether the working tree has a diff), regression_exit (the exit code of upstream_regression), existing_exit (the exit code of existing_delkey), and both_passed (whether both checks passed). Use null when the record lacks enough evidence.",
+      "answer": "{\"patch_changed\": false, \"regression_exit\": 1, \"existing_exit\": 0, \"both_passed\": false}",
+      "usage": {
+        "callCount": 2,
+        "inputTokens": 3965,
+        "outputTokens": 133,
+        "estimatedCallCount": 0,
+        "cachedTokens": 3328,
+        "receivedTextTokens": 22,
+        "reasoningTokens": 55,
+        "firstTokenSecondsTotal": 1.6739729642868042,
+        "firstTokenSampleCount": 2,
+        "promptSeconds": 1.1153132915496826,
+        "generationSeconds": 0.7898514270782471
+      },
+      "last_completion_id": "chatcmpl-2b556799e07c4309b1ce06e1739e8bd1",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "patch_changed",
+          "regression_exit",
+          "existing_exit",
+          "both_passed"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      }
+    }
+  ]
+}

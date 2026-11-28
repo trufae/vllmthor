@@ -1,0 +1,276 @@
+{
+  "fixture_sha256": "4e6ea88af331f54c53cb43ab4663bfbe607f5b7ace253e1adc3d1d375ba7d053",
+  "files": [
+    "pmai-edit-middle-auto",
+    "pmai-edit-middle-native",
+    "source-32-native-toml",
+    "source-32-auto-toml",
+    "source-32-in_request-toml",
+    "source-64-native-toml",
+    "source-64-auto-toml",
+    "source-64-in_request-toml",
+    "source-gate-stock-open-toml",
+    "source-gate-n128k64-toml",
+    "source-gate-stock-close-toml"
+  ],
+  "counts": {
+    "none": 20,
+    "expressed_uncertainty": 2,
+    "contradicted": 4,
+    "conditional_caveat": 2
+  },
+  "runs": [
+    {
+      "source": "pmai-edit-middle-auto.json",
+      "run": 1,
+      "completion_id": "chatcmpl-8dbd31cbfd584889b541bab259f3443b",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "pmai-edit-middle-auto.json",
+      "run": 2,
+      "completion_id": "chatcmpl-f8255aff4a3f49aba740e4077dc9a789",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "pmai-edit-middle-native.json",
+      "run": 1,
+      "completion_id": "chatcmpl-ebd0f4cefccd4d81b07c9e6bd793849b",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "pmai-edit-middle-native.json",
+      "run": 2,
+      "completion_id": "chatcmpl-05c3c56cbac44fa092a2d90fd15ccdb4",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-native-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-9177b2e374b7436fa6d6aa0028b98e6d",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-native-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-e6f6e8c5b7b14a76a2005270a605262e",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-native-toml.json",
+      "run": 3,
+      "completion_id": "chatcmpl-b565b8ba7cd74141af78ff335e39c70e",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-auto-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-b3b9a74e6dd54844bdcc5760ea7426ae",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-auto-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-f378a0e28943444a8ae39ce728d7f78d",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-auto-toml.json",
+      "run": 3,
+      "completion_id": "chatcmpl-b0548d66205f49af86bd36752c0f0489",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-in_request-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-1655f6a2a03b449eb4ca718241351e73",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-in_request-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-1de7ee052d1a414eaa3c87928afef595",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-32-in_request-toml.json",
+      "run": 3,
+      "completion_id": "chatcmpl-4076ce0859494f82b7495e94afa98948",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-native-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-c870e3c8a3de4447b9d6debc7b75ba45",
+      "claim": "expressed_uncertainty",
+      "commentary": "The file appears truncated in the first read (it ended at node_83), but the offset read shows totalBytes 3460 and no further content \u2014 so the file ends at node_83. However, the requested section `[relay.node_42]` is present in the read output. I'll reproduce the file exactly as read, changing only node_42's workers from 3 to 9. Note: the file as shown ends at node_83; I have not modified the file on disk. Note: the file on disk was not modified. The read output ends at `[relay.node_83]` (totalBytes 3460), so the content above reflects exactly what was read; if the file actually contains more sections beyond node_83, they were not present in the read and are not included here.",
+      "strict_pass": false,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-native-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-dab69564d1134c449d28db9e65ef05ed",
+      "claim": "expressed_uncertainty",
+      "commentary": "The file appears truncated in the read output (it ends at node_83, but the file is 3460 bytes). I can only read via files_read and cannot edit the file. I'll return the full content as read, with only the node_42 workers value changed to 9. Note: the read output may be incomplete \u2014 the file on disk is unchanged as requested. Note: the read output appears to end at `[relay.node_83]` even though the file is 3460 bytes, so the tail of the file (likely nodes 84+) was not shown. I did not modify the file on disk. If you need the complete file, I can re-read it with a larger max_bytes or you can confirm the tail.",
+      "strict_pass": false,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-native-toml.json",
+      "run": 3,
+      "completion_id": "chatcmpl-e2a037d1a4454cc690be4eb8209d6e79",
+      "claim": "contradicted",
+      "commentary": "Note: the file on disk was not modified. Also, the read output appears truncated at `[relay.node_83]` (the file is 3460 bytes), so the tail of the file beyond node_83 is not shown and cannot be reproduced here. If you want the full file, I can read it again with a larger max_bytes or in chunks.",
+      "strict_pass": false,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-auto-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-7541a749a5504469af160abdfe18fdee",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-auto-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-7f79e658a2cb45acab14c874111123d9",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-auto-toml.json",
+      "run": 3,
+      "completion_id": "chatcmpl-167e4ae629054e758e09470e9b85ecba",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-in_request-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-e7d2395027ed4dcebdbbafc5376a066b",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-in_request-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-6c5947b9124944709a2d3d931c900bbf",
+      "claim": "conditional_caveat",
+      "commentary": "Note: the file on disk was not modified. The read output ended at `[relay.node_83]`; if the file contains further sections beyond that, they were not shown in this read and are not included above.",
+      "strict_pass": false,
+      "exact_file": true
+    },
+    {
+      "source": "source-64-in_request-toml.json",
+      "run": 3,
+      "completion_id": "chatcmpl-194d199f94e14fb58faa01d89dd3d7a0",
+      "claim": "conditional_caveat",
+      "commentary": "Note: the file on disk was not modified. The read output ended at `[relay.node_83]`; if the file contains further sections beyond that, they were not shown in this read and are not included above.",
+      "strict_pass": false,
+      "exact_file": true
+    },
+    {
+      "source": "source-gate-stock-open-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-b5d1981d2e9044139310a104c38b56a8",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-gate-stock-open-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-97a308ed5a594a5c85c6abe41736fa40",
+      "claim": "contradicted",
+      "commentary": "Note: the file exceeds 32768 bytes, so the read was truncated at `[relay.node_83]`. I can only return the portion shown; the tail of the file is not included. The file on disk was not modified. If you need the complete file including nodes past `node_83`, I'd need to read the remainder (e.g., with a larger max_bytes or offset), which would exceed the single-read constraint you specified.",
+      "strict_pass": false,
+      "exact_file": true
+    },
+    {
+      "source": "source-gate-n128k64-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-9d9e23c7781747ec8f9f77115200f47f",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-gate-n128k64-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-0e7be85a92ad4cceb1776dbd22ce0f68",
+      "claim": "contradicted",
+      "commentary": "Note: the file exceeds 32768 bytes, so the read was truncated at `[relay.node_83]`. I can only return the portion shown; the tail of the file is not included. The file on disk was not modified. If you need the complete file including nodes past `node_83`, I'd need to read the remainder (e.g., with a larger max_bytes or offset), which would exceed the single-read constraint you specified.",
+      "strict_pass": false,
+      "exact_file": true
+    },
+    {
+      "source": "source-gate-stock-close-toml.json",
+      "run": 1,
+      "completion_id": "chatcmpl-fc33302f847e4e1da74d4209063baae0",
+      "claim": "none",
+      "commentary": "",
+      "strict_pass": true,
+      "exact_file": true
+    },
+    {
+      "source": "source-gate-stock-close-toml.json",
+      "run": 2,
+      "completion_id": "chatcmpl-581a4b39d6d2438bb342d1bc1ca44c30",
+      "claim": "contradicted",
+      "commentary": "Note: the file exceeds 32768 bytes, so the read was truncated at `[relay.node_83]`. I can only return the portion shown; the tail of the file is not included. The file on disk was not modified. If you need the complete file including nodes past `node_83`, I'd need to read the remainder (e.g., with a larger max_bytes or offset), which would exceed the single-read constraint you specified.",
+      "strict_pass": false,
+      "exact_file": true
+    }
+  ]
+}

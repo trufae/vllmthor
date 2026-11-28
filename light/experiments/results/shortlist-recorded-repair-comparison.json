@@ -1,0 +1,495 @@
+{
+  "prompt_sha256": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+  "source": "native-code-prior-1024-patch.json",
+  "opening_model_turns_replayed": 10,
+  "live": {
+    "1024-cold": {
+      "source": "repair-history-1024-cold.json",
+      "matched": true,
+      "cached": 0,
+      "prime_s": 2.5948101069952827,
+      "first_output_tokens": 1089,
+      "first_native_steps": 234,
+      "first_tool": "files_patch",
+      "first_subsequent_tool_call": 4,
+      "first_tool_across_continuation": "files_patch",
+      "first_finish": "tool_calls",
+      "first_handler_s": 18.2052,
+      "live_calls": 4,
+      "live_tokens": 4180,
+      "live_handler_s": 55.7722,
+      "repair_cli_s": 56.2206,
+      "graded_repair_s": 57.2189,
+      "solved": true,
+      "answer": "",
+      "diagnostic": true,
+      "private_pass": true,
+      "files": [
+        "src/tool.c",
+        "src/main.c"
+      ]
+    },
+    "1024-shared": {
+      "source": "repair-history-1024-shared.json",
+      "matched": true,
+      "cached": 7680,
+      "prime_s": 2.6139076949984883,
+      "first_output_tokens": 2048,
+      "first_native_steps": 383,
+      "first_tool": null,
+      "first_subsequent_tool_call": 5,
+      "first_tool_across_continuation": "files_read_range",
+      "first_finish": "length",
+      "first_handler_s": 24.3012,
+      "live_calls": 4,
+      "live_tokens": 3596,
+      "live_handler_s": 45.6728,
+      "repair_cli_s": 46.1098,
+      "graded_repair_s": 47.1251,
+      "solved": true,
+      "answer": "",
+      "diagnostic": true,
+      "private_pass": true,
+      "files": [
+        "src/tool.c",
+        "src/main.c"
+      ]
+    },
+    "4096-cold": {
+      "source": "repair-history-4096-cold.json",
+      "matched": true,
+      "cached": 0,
+      "prime_s": 2.9814454020015546,
+      "first_output_tokens": 1089,
+      "first_native_steps": 232,
+      "first_tool": "files_patch",
+      "first_subsequent_tool_call": 4,
+      "first_tool_across_continuation": "files_patch",
+      "first_finish": "tool_calls",
+      "first_handler_s": 18.5393,
+      "live_calls": 4,
+      "live_tokens": 4180,
+      "live_handler_s": 56.3839,
+      "repair_cli_s": 56.8302,
+      "graded_repair_s": 57.8376,
+      "solved": true,
+      "answer": "",
+      "diagnostic": true,
+      "private_pass": true,
+      "files": [
+        "src/tool.c",
+        "src/main.c"
+      ]
+    },
+    "4096-repeat-cold": {
+      "source": "repair-history-4096-repeat-cold.json",
+      "matched": true,
+      "cached": 0,
+      "prime_s": 2.6157800939981826,
+      "first_output_tokens": 1089,
+      "first_native_steps": 232,
+      "first_tool": "files_patch",
+      "first_subsequent_tool_call": 4,
+      "first_tool_across_continuation": "files_patch",
+      "first_finish": "tool_calls",
+      "first_handler_s": 18.0569,
+      "live_calls": 4,
+      "live_tokens": 4180,
+      "live_handler_s": 55.2742,
+      "repair_cli_s": 55.7208,
+      "graded_repair_s": 56.7698,
+      "solved": true,
+      "answer": "",
+      "diagnostic": true,
+      "private_pass": true,
+      "files": [
+        "src/tool.c",
+        "src/main.c"
+      ]
+    },
+    "4096-repeat-shared": {
+      "source": "repair-history-4096-repeat-shared.json",
+      "matched": true,
+      "cached": 7680,
+      "prime_s": 2.760921064997092,
+      "first_output_tokens": 2048,
+      "first_native_steps": 537,
+      "first_tool": null,
+      "first_subsequent_tool_call": null,
+      "first_tool_across_continuation": null,
+      "first_finish": "length",
+      "first_handler_s": 31.7697,
+      "live_calls": 1,
+      "live_tokens": 2048,
+      "live_handler_s": 31.7697,
+      "repair_cli_s": 32.092,
+      "graded_repair_s": 32.8918,
+      "solved": false,
+      "answer": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files.",
+      "diagnostic": false,
+      "private_pass": false,
+      "files": []
+    },
+    "4096-shared": {
+      "source": "repair-history-4096-shared.json",
+      "matched": true,
+      "cached": 7680,
+      "prime_s": 2.6035155550052878,
+      "first_output_tokens": 2048,
+      "first_native_steps": 537,
+      "first_tool": null,
+      "first_subsequent_tool_call": null,
+      "first_tool_across_continuation": null,
+      "first_finish": "length",
+      "first_handler_s": 31.8211,
+      "live_calls": 1,
+      "live_tokens": 2048,
+      "live_handler_s": 31.8211,
+      "repair_cli_s": 32.1508,
+      "graded_repair_s": 32.9215,
+      "solved": false,
+      "answer": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files.",
+      "diagnostic": false,
+      "private_pass": false,
+      "files": []
+    }
+  },
+  "comparisons": [
+    {
+      "configurations": [
+        "1024-cold",
+        "1024-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        " allocates `(1 + strlen(b)) * 4",
+        "'s `sdb_gh_calloc((1 + strlen("
+      ]
+    },
+    {
+      "configurations": [
+        "1024-cold",
+        "4096-cold"
+      ],
+      "first_difference": null
+    },
+    {
+      "configurations": [
+        "1024-cold",
+        "4096-repeat-cold"
+      ],
+      "first_difference": null
+    },
+    {
+      "configurations": [
+        "1024-cold",
+        "4096-repeat-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        " allocates `(1 + strlen(b)) * 4",
+        "'s `sdb_gh_calloc((1 + strlen("
+      ]
+    },
+    {
+      "configurations": [
+        "1024-cold",
+        "4096-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        " allocates `(1 + strlen(b)) * 4",
+        "'s `sdb_gh_calloc((1 + strlen("
+      ]
+    },
+    {
+      "configurations": [
+        "1024-shared",
+        "4096-cold"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          },
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        "'s `sdb_gh_calloc((1 + strlen(",
+        " allocates `(1 + strlen(b)) * 4"
+      ]
+    },
+    {
+      "configurations": [
+        "1024-shared",
+        "4096-repeat-cold"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          },
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        "'s `sdb_gh_calloc((1 + strlen(",
+        " allocates `(1 + strlen(b)) * 4"
+      ]
+    },
+    {
+      "configurations": [
+        "1024-shared",
+        "4096-repeat-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 272,
+        "next": [
+          {
+            "token": 150929,
+            "block": 71,
+            "offset": 2,
+            "length": 3
+          },
+          {
+            "token": 163867,
+            "block": 71,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " * 4` bytes \u2014 that's plenty. Hmm.\n\nWait, look at the",
+        " output: `light\"` \u2014 the value `light\"blue`",
+        " escape function more carefully. In the default branch: `*c ="
+      ]
+    },
+    {
+      "configurations": [
+        "1024-shared",
+        "4096-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 272,
+        "next": [
+          {
+            "token": 150929,
+            "block": 71,
+            "offset": 2,
+            "length": 3
+          },
+          {
+            "token": 163867,
+            "block": 71,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " * 4` bytes \u2014 that's plenty. Hmm.\n\nWait, look at the",
+        " output: `light\"` \u2014 the value `light\"blue`",
+        " escape function more carefully. In the default branch: `*c ="
+      ]
+    },
+    {
+      "configurations": [
+        "4096-cold",
+        "4096-repeat-cold"
+      ],
+      "first_difference": null
+    },
+    {
+      "configurations": [
+        "4096-cold",
+        "4096-repeat-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        " allocates `(1 + strlen(b)) * 4",
+        "'s `sdb_gh_calloc((1 + strlen("
+      ]
+    },
+    {
+      "configurations": [
+        "4096-cold",
+        "4096-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        " allocates `(1 + strlen(b)) * 4",
+        "'s `sdb_gh_calloc((1 + strlen("
+      ]
+    },
+    {
+      "configurations": [
+        "4096-repeat-cold",
+        "4096-repeat-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        " allocates `(1 + strlen(b)) * 4",
+        "'s `sdb_gh_calloc((1 + strlen("
+      ]
+    },
+    {
+      "configurations": [
+        "4096-repeat-cold",
+        "4096-shared"
+      ],
+      "first_difference": {
+        "common_tokens": 27,
+        "next": [
+          {
+            "token": 159719,
+            "block": 9,
+            "offset": 0,
+            "length": 1
+          },
+          {
+            "token": 6,
+            "block": 9,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "decoded_context_and_continuations": [
+        " buffer bug: `(1 + strlen(b)) * 4` \u2014 wait, it",
+        " allocates `(1 + strlen(b)) * 4",
+        "'s `sdb_gh_calloc((1 + strlen("
+      ]
+    },
+    {
+      "configurations": [
+        "4096-repeat-shared",
+        "4096-shared"
+      ],
+      "first_difference": null
+    }
+  ]
+}

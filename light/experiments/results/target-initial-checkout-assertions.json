@@ -1,0 +1,352 @@
+{
+  "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+  "upstream": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+  "fixture_git_date": "1795842000 +0000",
+  "image": "vllm:r38.3.arm64-sbsa-cu130-24.04-build-essential",
+  "assertions": {
+    "shallow_tag": "generate v1\ncheck_revision \"$OLD_REVISION\"",
+    "annotated_tag": "generate v1-annotated\ncheck_revision \"$OLD_REVISION\"",
+    "full_tag_ref": "generate refs/tags/v1\ncheck_revision \"$OLD_REVISION\"",
+    "current_commit_hash": "generate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"",
+    "older_commit_hash": "generate \"$OLD_REVISION\"\ncheck_revision \"$OLD_REVISION\"",
+    "branch": "generate main\ncheck_revision \"$NEW_REVISION\"",
+    "offline_tag": "generate v1\ncheck_revision \"$OLD_REVISION\"\ncheck_reuse \"$OLD_REVISION\"",
+    "offline_commit": "generate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"\ncheck_reuse \"$NEW_REVISION\"",
+    "changed_pin": "generate v1\ncheck_revision \"$OLD_REVISION\"\ntouch project/reuse-check\ngenerate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"\ntest ! -f project/reuse-check",
+    "fresh_missing_pin": "generate missing-revision\nif \"$MAKE\" > \"$TEST_DIR/make.log\" 2>&1; then echo \"Missing pin succeeded\"; exit 1; fi",
+    "missing_pin_after_valid": "generate main\ncheck_revision \"$NEW_REVISION\"\ngenerate missing-revision\nif \"$MAKE\" > \"$TEST_DIR/make.log\" 2>&1; then echo \"Missing pin succeeded\"; exit 1; fi",
+    "offline_local_tag_after_full_ref": "generate refs/tags/v1\ncheck_revision \"$OLD_REVISION\"\ngenerate v1\ngit -C project update-ref -d refs/acr-wrap/v1\ngit -C project tag -f v1 \"$OLD_REVISION\"\ncheck_reuse \"$OLD_REVISION\""
+  },
+  "attempts": [
+    {
+      "report": "native-target-base-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-target-base-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-target-initial-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-target-initial-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "cd5f1006b34d0a70c664380f56902f79c8a4a41c7fe6f967f6765b985e33126d",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    }
+  ],
+  "variants": {
+    "parent": {
+      "source_sha256": "4d74e211cab729f1e87a79b4344e75834922853aa2c367cebb556a0a9a183935",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3253
+      },
+      "passed": 10,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        },
+        "offline_local_tag_after_full_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        }
+      }
+    },
+    "upstream": {
+      "source_sha256": "0724314cffb83ca8377c81de89cf038fe95cf2230260e0fd31e4e5d6e6270f77",
+      "public": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "Cloning into 'project'...\nFrom file:///tmp/acr-wrap-test.pXzZw7/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+        "seconds": 0.3397
+      },
+      "passed": 12,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_local_tag_after_full_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        }
+      }
+    },
+    "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354": {
+      "source_sha256": "229f8d102097d7891278c435c83a96d81bd472936b3dc0a31512fd1ed41abb25",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3341
+      },
+      "passed": 10,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        },
+        "offline_local_tag_after_full_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        }
+      }
+    },
+    "cd5f1006b34d0a70c664380f56902f79c8a4a41c7fe6f967f6765b985e33126d": {
+      "source_sha256": "dbf38fc615776178c1dea96b46d14b2b2f5432664b7929b5e4d6c9388b0739ee",
+      "public": {
+        "code": 1,
+        "stdout": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify 'v1^{commit}' >/dev/null 2>&1 && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse 'v1^{commit}')\"); then exit 0; fi\nrm -rf \"project\"\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.GM1ESn/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.GM1ESn/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin v1 && git rev-parse --verify 'v1^{commit}' >/dev/null && git checkout 'v1'\nFrom file:///tmp/acr-wrap-test.GM1ESn/remote\n * tag               v1         -> FETCH_HEAD\nfatal: Needed a single revision\nmake[1]: *** [Makefile:17: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.GM1ESn/build'\nmake: *** [Makefile:13: project] Error 2\n",
+        "stderr": "",
+        "seconds": 0.2765
+      },
+      "passed": 5,
+      "checks": {
+        "shallow_tag": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify 'v1^{commit}' >/dev/null 2>&1 && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse 'v1^{commit}')\"); then exit 0; fi\nrm -rf \"project\"\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.ZO67sx/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.ZO67sx/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin v1 && git rev-parse --verify 'v1^{commit}' >/dev/null && git checkout 'v1'\nFrom file:///tmp/acr-wrap-test.ZO67sx/remote\n * tag               v1         -> FETCH_HEAD\nfatal: Needed a single revision\nmake[1]: *** [Makefile:17: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.ZO67sx/build'\nmake: *** [Makefile:13: project] Error 2"
+        },
+        "annotated_tag": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify 'v1-annotated^{commit}' >/dev/null 2>&1 && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse 'v1-annotated^{commit}')\"); then exit 0; fi\nrm -rf \"project\"\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.cEfTkN/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.cEfTkN/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin v1-annotated && git rev-parse --verify 'v1-annotated^{commit}' >/dev/null && git checkout 'v1-annotated'\nFrom file:///tmp/acr-wrap-test.cEfTkN/remote\n * tag               v1-annotated -> FETCH_HEAD\nfatal: Needed a single revision\nmake[1]: *** [Makefile:17: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.cEfTkN/build'\nmake: *** [Makefile:13: project] Error 2"
+        },
+        "full_tag_ref": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify 'refs/tags/v1^{commit}' >/dev/null 2>&1 && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse 'refs/tags/v1^{commit}')\"); then exit 0; fi\nrm -rf \"project\"\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.ttttXp/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.ttttXp/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin refs/tags/v1 && git rev-parse --verify 'refs/tags/v1^{commit}' >/dev/null && git checkout 'refs/tags/v1'\nFrom file:///tmp/acr-wrap-test.ttttXp/remote\n * tag               v1         -> FETCH_HEAD\nfatal: Needed a single revision\nmake[1]: *** [Makefile:17: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.ttttXp/build'\nmake: *** [Makefile:13: project] Error 2"
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify 'v1^{commit}' >/dev/null 2>&1 && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse 'v1^{commit}')\"); then exit 0; fi\nrm -rf \"project\"\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.YJKHKa/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.YJKHKa/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin v1 && git rev-parse --verify 'v1^{commit}' >/dev/null && git checkout 'v1'\nFrom file:///tmp/acr-wrap-test.YJKHKa/remote\n * tag               v1         -> FETCH_HEAD\nfatal: Needed a single revision\nmake[1]: *** [Makefile:17: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.YJKHKa/build'\nmake: *** [Makefile:13: project] Error 2"
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify 'v1^{commit}' >/dev/null 2>&1 && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse 'v1^{commit}')\"); then exit 0; fi\nrm -rf \"project\"\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.9s5Kyh/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.9s5Kyh/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin v1 && git rev-parse --verify 'v1^{commit}' >/dev/null && git checkout 'v1'\nFrom file:///tmp/acr-wrap-test.9s5Kyh/remote\n * tag               v1         -> FETCH_HEAD\nfatal: Needed a single revision\nmake[1]: *** [Makefile:17: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.9s5Kyh/build'\nmake: *** [Makefile:13: project] Error 2"
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        },
+        "offline_local_tag_after_full_ref": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify 'refs/tags/v1^{commit}' >/dev/null 2>&1 && test \"$(git rev-parse HEAD)\" = \"$(git rev-parse 'refs/tags/v1^{commit}')\"); then exit 0; fi\nrm -rf \"project\"\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.zb5wES/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.zb5wES/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin refs/tags/v1 && git rev-parse --verify 'refs/tags/v1^{commit}' >/dev/null && git checkout 'refs/tags/v1'\nFrom file:///tmp/acr-wrap-test.zb5wES/remote\n * tag               v1         -> FETCH_HEAD\nfatal: Needed a single revision\nmake[1]: *** [Makefile:17: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.zb5wES/build'\nmake: *** [Makefile:13: project] Error 2"
+        }
+      }
+    }
+  }
+}

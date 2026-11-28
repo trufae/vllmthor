@@ -1,0 +1,139 @@
+{
+  "builds": {
+    "sdb": {
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "program": "#include <sdb/sdb.h>\n#include <stdio.h>\n#include <string.h>\nint main(int argc, char **argv) {\n    if (argc != 2) return 1;\n    Sdb *db = sdb_new0();\n    if (!strcmp(argv[1], \"negative\")) {\n        sdb_set(db, \"items\", \"41,52,63\", 0);\n        char *item = sdb_array_get(db, \"items\", -1, NULL);\n        if (!item) return 1;\n        printf(\"stored=41,52,63 idx=-1 sdb_array_get=%s sdb_array_get_num=%llu\\n\",\n            item, (unsigned long long)sdb_array_get_num(db, \"items\", -1, NULL));\n        free(item);\n    } else if (!strcmp(argv[1], \"transfer\")) {\n        sdb_set(db, \"items\", \"17,28,39,50\", 0);\n        char *two = sdb_array_get(db, \"items\", -2, NULL);\n        char *five = sdb_array_get(db, \"items\", -5, NULL);\n        if (!two) return 1;\n        printf(\"{\\\"string_minus_two\\\":\\\"%s\\\",\\\"number_minus_two\\\":%llu,\", two,\n            (unsigned long long)sdb_array_get_num(db, \"items\", -2, NULL));\n        printf(\"\\\"null_at_minus_five\\\":%s,\", five ? \"false\" : \"true\");\n        printf(\"\\\"number_minus_five\\\":%llu}\\n\", (unsigned long long)sdb_array_get_num(db, \"items\", -5, NULL));\n        free(two);\n        free(five);\n    } else if (!strcmp(argv[1], \"stack\")) {\n        ut32 cas = 0;\n        sdb_array_push(db, \"stack\", \"pear\", 0);\n        sdb_array_push(db, \"stack\", \"plum\", 0);\n        printf(\"push pear, push plum: stored=%s\\n\", sdb_const_get(db, \"stack\", NULL));\n        char *item = sdb_array_pop(db, \"stack\", NULL);\n        if (!item) return 1;\n        printf(\"sdb_array_pop=%s remaining=%s\\n\", item, sdb_const_get(db, \"stack\", NULL));\n        free(item);\n        ut64 result = sdb_array_pop_num(db, \"absent-example\", &cas);\n        printf(\"sdb_array_pop_num on absent-example=%llu cas_after=%u\\n\", (unsigned long long)result, cas);\n    } else return 1;\n    sdb_free(db);\n    return 0;\n}\n",
+      "commands": [
+        [
+          "make",
+          "-j1"
+        ],
+        [
+          "cc",
+          "-Iinclude",
+          "probe.c",
+          "src/libsdb.a",
+          "-o",
+          "probe"
+        ]
+      ],
+      "seconds": 4.481845685004373
+    },
+    "radare2": {
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "program": "#include <r_util.h>\n#include <stdio.h>\n#include <string.h>\nstatic const char *selected;\nvoid __cyg_profile_func_enter(void *fn, void *caller) {\n    if (fn == (void *)r_list_merge_sort_with_user) selected = \"r_list_merge_sort_with_user\";\n    if (fn == (void *)r_list_insertion_sort_with_user) selected = \"r_list_insertion_sort_with_user\";\n}\nvoid __cyg_profile_func_exit(void *fn, void *caller) {}\nstatic int compare(const void *a, const void *b, void *user) {\n    return strcmp(a, b);\n}\nint main(int argc, char **argv) {\n    if (argc != 2) return 1;\n    if (!strcmp(argv[1], \"sort\")) {\n        const int sizes[] = {23, 26};\n        for (int i = 0; i < 2; i++) {\n            char keys[26][4];\n            RList *list = r_list_new();\n            for (int j = 0; j < sizes[i]; j++) {\n                snprintf(keys[j], sizeof(keys[j]), \"%02d\", sizes[i] - j);\n                r_list_append(list, keys[j]);\n            }\n            selected = NULL;\n            r_list_sort_with_user(list, compare, NULL);\n            if (!selected) return 1;\n            printf(\"r_list_sort_with_user length=%d entered=%s\\n\", sizes[i], selected);\n            r_list_free(list);\n        }\n    } else if (!strcmp(argv[1], \"transfer\")) {\n        RList *list = r_list_new();\n        r_list_append(list, \"P\");\n        RListIter *q = r_list_append(list, \"Q\");\n        r_list_append(list, \"R\");\n        r_list_append(list, \"S\");\n        list->sorted = true;\n        r_list_iter_to_top(list, list->tail);\n        bool after_tail = list->sorted;\n        r_list_iter_to_top(list, q);\n        printf(\"{\\\"sorted_after_tail\\\":%s,\\\"order_after_middle\\\":\\\"\", after_tail ? \"true\" : \"false\");\n        for (RListIter *i = list->head; i; i = i->n) printf(\"%s\", (char *)i->data);\n        printf(\"\\\",\\\"sorted_after_middle\\\":%s,\\\"length\\\":%d}\\n\", list->sorted ? \"true\" : \"false\", list->length);\n        r_list_free(list);\n    } else if (!strcmp(argv[1], \"move\")) {\n        RList *list = r_list_new();\n        r_list_append(list, \"K\");\n        r_list_append(list, \"L\");\n        r_list_append(list, \"M\");\n        r_list_append(list, \"N\");\n        list->sorted = true;\n        r_list_iter_to_top(list, list->head);\n        printf(\"sorted K,L,M,N after r_list_iter_to_top(K): head=%s tail=%s sorted=%d length=%d\\n\",\n            (char *)list->head->data, (char *)list->tail->data, (int)list->sorted, (int)list->length);\n        r_list_free(list);\n    } else return 1;\n    return 0;\n}\n",
+      "commands": [
+        [
+          "cc",
+          "-O1",
+          "-finstrument-functions",
+          "-I/usr/local/include/libr",
+          "-c",
+          "list.c",
+          "-o",
+          "list.o"
+        ],
+        [
+          "cc",
+          "-I/usr/local/include/libr",
+          "probe.c",
+          "list.o",
+          "-L/usr/local/lib",
+          "-lr_util",
+          "-ldl",
+          "-o",
+          "probe"
+        ]
+      ],
+      "seconds": 0.32995621299778577
+    }
+  },
+  "cases": {
+    "sdb-stack": {
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "command": [
+        "./probe",
+        "stack"
+      ],
+      "stdout": "push pear, push plum: stored=plum,pear\nsdb_array_pop=plum remaining=pear\nsdb_array_pop_num on absent-example=18446744073709551615 cas_after=4294967295\n",
+      "seconds": 0.0009878300043055788
+    },
+    "sdb-negative": {
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "command": [
+        "./probe",
+        "negative"
+      ],
+      "stdout": "stored=41,52,63 idx=-1 sdb_array_get=63 sdb_array_get_num=41\n",
+      "seconds": 0.0011234539997531101
+    },
+    "sdb-offset": {
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "command": [
+        "./probe",
+        "negative"
+      ],
+      "stdout": "stored=41,52,63 idx=-1 sdb_array_get=63 sdb_array_get_num=41\n",
+      "seconds": 0.0011234539997531101
+    },
+    "r2-sort": {
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "command": [
+        "./probe",
+        "sort"
+      ],
+      "stdout": "r_list_sort_with_user length=23 entered=r_list_insertion_sort_with_user\nr_list_sort_with_user length=26 entered=r_list_merge_sort_with_user\n",
+      "seconds": 0.001187241003208328
+    },
+    "r2-move": {
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "command": [
+        "./probe",
+        "move"
+      ],
+      "stdout": "sorted K,L,M,N after r_list_iter_to_top(K): head=L tail=K sorted=0 length=4\n",
+      "seconds": 0.0013609480010927655
+    },
+    "r2-middle": {
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "command": [
+        "./probe",
+        "move"
+      ],
+      "stdout": "sorted K,L,M,N after r_list_iter_to_top(K): head=L tail=K sorted=0 length=4\n",
+      "seconds": 0.0013609480010927655
+    }
+  },
+  "transfer_validation": {
+    "sdb-offset": {
+      "command": [
+        "./probe",
+        "transfer"
+      ],
+      "actual": {
+        "string_minus_two": "39",
+        "number_minus_two": 17,
+        "null_at_minus_five": true,
+        "number_minus_five": 17
+      }
+    },
+    "r2-middle": {
+      "command": [
+        "./probe",
+        "transfer"
+      ],
+      "actual": {
+        "sorted_after_tail": true,
+        "order_after_middle": "PRSQ",
+        "sorted_after_middle": false,
+        "length": 4
+      }
+    }
+  }
+}

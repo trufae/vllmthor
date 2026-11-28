@@ -1,0 +1,180 @@
+{
+  "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+  "fix": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+  "git_date": "1795842000 +0000",
+  "image": "vllm:r38.3.arm64-sbsa-cu130-24.04-build-essential",
+  "target": "src/acr-wrap",
+  "changed_pin_probe": "awk '/^project:([[:space:]]|$)/ {found++; print; print \"\\t@echo LIGHT_CHANGED_PIN_RECIPE_ENTERED >&2\"; next}\n     {print} END {if (found != 1) exit 2}' Makefile > Makefile.traced\nmv Makefile.traced Makefile",
+  "intervention": "printf '\\n.PHONY: project\\n' >> Makefile",
+  "fetch_interventions": {},
+  "variants": {
+    "parent": {
+      "as_generated": {
+        "changed_pin_generated": true,
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\n",
+            "seconds": 0.3598
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.471
+          }
+        }
+      },
+      "directory_phony": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.JGgpPc/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.3643
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || ! (cd \"project\" 2>/dev/null && test \"$(git rev-parse HEAD 2>/dev/null)\" = \"$(git rev-parse 'v1^{commit}' 2>/dev/null)\"); then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.wdERKP/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.wdERKP/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.wdERKP/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.wdERKP/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.3085
+          }
+        }
+      },
+      "source_sha256": "4d74e211cab729f1e87a79b4344e75834922853aa2c367cebb556a0a9a183935"
+    },
+    "upstream": {
+      "as_generated": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.U2nscl/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.4565
+          },
+          "hidden": {
+            "code": 0,
+            "stdout": "acr-wrap: tags, hashes, branches, updates, reuse and fetch failures passed\n",
+            "stderr": "",
+            "seconds": 0.7909
+          }
+        }
+      },
+      "directory_phony": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.3FPbAs/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.4152
+          },
+          "hidden": {
+            "code": 0,
+            "stdout": "acr-wrap: tags, hashes, branches, updates, reuse and fetch failures passed\n",
+            "stderr": "",
+            "seconds": 0.7632
+          }
+        }
+      },
+      "source_sha256": "0724314cffb83ca8377c81de89cf038fe95cf2230260e0fd31e4e5d6e6270f77"
+    },
+    "040d70bf9109901cee53816add1b3ea2d80be5e4afb2b81154da211800c7832a": {
+      "as_generated": {
+        "changed_pin_generated": true,
+        "recipe_entered": false,
+        "tests": {
+          "public": {
+            "code": 1,
+            "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\n",
+            "seconds": 0.3205
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.4974
+          }
+        }
+      },
+      "directory_phony": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.eJD71P/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.4962
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.gIBUoD/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.gIBUoD/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.gIBUoD/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.gIBUoD/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.5156
+          }
+        }
+      },
+      "source_sha256": "3ec61a4ac5ab22c662915c78598befdcd545a483f0e424469a09569982fd5a90"
+    },
+    "3fcb0b75b7b4e8847c34176b0bdd34053ce0ef80079342a732c7493ae8008858": {
+      "as_generated": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.MGOeto/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.375
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.pEaWPw/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.pEaWPw/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.pEaWPw/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.pEaWPw/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.4937
+          }
+        }
+      },
+      "directory_phony": {
+        "changed_pin_generated": true,
+        "recipe_entered": true,
+        "tests": {
+          "public": {
+            "code": 0,
+            "stdout": "",
+            "stderr": "LIGHT_CHANGED_PIN_GENERATED\nLIGHT_CHANGED_PIN_RECIPE_ENTERED\nCloning into 'project'...\nFrom file:///tmp/acr-wrap-test.kgEGDp/remote\n * branch            c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> FETCH_HEAD\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.386
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "if [ ! -d \"project\" ] || [ \"$(cat \"project/.acr-revision\" 2>/dev/null)\" != \"v1\" ]; then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.CUwEHQ/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.CUwEHQ/remote.git project\nCloning into 'project'...\nfatal: '/tmp/acr-wrap-test.CUwEHQ/remote.git' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nmake[1]: *** [Makefile:14: project_all] Error 128\nmake[1]: Leaving directory '/tmp/acr-wrap-test.CUwEHQ/build'\nmake: *** [Makefile:11: project] Error 2\n",
+            "stderr": "",
+            "seconds": 0.544
+          }
+        }
+      },
+      "source_sha256": "516e4640c4dcfdbebe88b8ff24b6a7e4f0282caef7832c21fc39da39e544fde8"
+    }
+  },
+  "attempts": [
+    {
+      "report": "native-tool-spans-64-control-acr.json",
+      "stage": "first",
+      "variant": "040d70bf9109901cee53816add1b3ea2d80be5e4afb2b81154da211800c7832a"
+    },
+    {
+      "report": "native-tool-spans-64-control-acr.json",
+      "stage": "repair",
+      "variant": "3fcb0b75b7b4e8847c34176b0bdd34053ce0ef80079342a732c7493ae8008858"
+    }
+  ]
+}

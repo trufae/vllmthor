@@ -1,0 +1,566 @@
+{
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "trace_chat_ids": true,
+    "draft_counters": {
+      "blocks": 3980,
+      "drafted": 27860,
+      "verified": 27860,
+      "accepted_by_position": [
+        3460,
+        2944,
+        2538,
+        2308,
+        1967,
+        1653,
+        1370
+      ],
+      "verified_by_position": [
+        3980,
+        3980,
+        3980,
+        3980,
+        3980,
+        3980,
+        3980
+      ]
+    },
+    "target_graph_ms": [
+      [
+        8,
+        47.5954
+      ],
+      [
+        8,
+        48.1622
+      ],
+      [
+        8,
+        47.2525
+      ],
+      [
+        8,
+        48.0124
+      ],
+      [
+        8,
+        45.6422
+      ],
+      [
+        8,
+        46.3343
+      ],
+      [
+        8,
+        48.938
+      ],
+      [
+        8,
+        46.296
+      ],
+      [
+        8,
+        45.9449
+      ],
+      [
+        8,
+        43.7145
+      ],
+      [
+        8,
+        45.9715
+      ],
+      [
+        8,
+        48.4966
+      ],
+      [
+        8,
+        47.0273
+      ],
+      [
+        8,
+        45.0468
+      ],
+      [
+        8,
+        44.1672
+      ],
+      [
+        8,
+        47.4357
+      ],
+      [
+        8,
+        49.0054
+      ],
+      [
+        8,
+        48.8155
+      ],
+      [
+        8,
+        47.7225
+      ],
+      [
+        8,
+        47.2954
+      ],
+      [
+        8,
+        44.1006
+      ],
+      [
+        8,
+        47.9326
+      ],
+      [
+        8,
+        49.0503
+      ],
+      [
+        8,
+        50.1264
+      ],
+      [
+        8,
+        48.937
+      ],
+      [
+        8,
+        45.5564
+      ],
+      [
+        8,
+        46.4952
+      ],
+      [
+        8,
+        44.5725
+      ],
+      [
+        8,
+        48.4842
+      ],
+      [
+        8,
+        50.481
+      ],
+      [
+        8,
+        48.2472
+      ],
+      [
+        8,
+        46.977
+      ],
+      [
+        8,
+        50.266
+      ],
+      [
+        8,
+        47.3097
+      ],
+      [
+        8,
+        49.783
+      ],
+      [
+        8,
+        48.4545
+      ],
+      [
+        8,
+        48.3674
+      ],
+      [
+        8,
+        47.2426
+      ],
+      [
+        8,
+        48.0235
+      ],
+      [
+        8,
+        49.8011
+      ],
+      [
+        8,
+        49.4861
+      ],
+      [
+        8,
+        47.045
+      ],
+      [
+        8,
+        45.9995
+      ],
+      [
+        8,
+        42.2543
+      ],
+      [
+        8,
+        45.0538
+      ],
+      [
+        8,
+        47.9449
+      ],
+      [
+        8,
+        48.7184
+      ],
+      [
+        8,
+        45.6308
+      ],
+      [
+        8,
+        47.4909
+      ],
+      [
+        8,
+        52.3187
+      ],
+      [
+        8,
+        47.2965
+      ],
+      [
+        8,
+        44.5768
+      ],
+      [
+        8,
+        50.2602
+      ],
+      [
+        8,
+        49.8186
+      ],
+      [
+        8,
+        49.3114
+      ],
+      [
+        8,
+        45.1123
+      ],
+      [
+        8,
+        44.9985
+      ],
+      [
+        8,
+        46.5977
+      ],
+      [
+        8,
+        46.5567
+      ],
+      [
+        8,
+        46.3645
+      ],
+      [
+        8,
+        46.8788
+      ],
+      [
+        8,
+        45.3316
+      ],
+      [
+        8,
+        48.0963
+      ],
+      [
+        8,
+        44.8778
+      ]
+    ]
+  },
+  "pmai": "1.16.4",
+  "max_tokens": 768,
+  "timeout": 90,
+  "evidence": "none",
+  "effort": "low",
+  "focus_tokens": 4096,
+  "grammar": "none",
+  "runs": [
+    {
+      "case": "sdb-empty-slots",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c",
+        "src/util.c"
+      ],
+      "expected": {
+        "after_set": "oak,ash,,,elm",
+        "after_unset": "oak,,,,elm",
+        "size": 5,
+        "length": 2
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/protocol-workspaces/light-claims-sdb-empty-slots/workspace",
+      "cli_s": 3.6696,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep",
+        "files_read_range",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-8a7660c4e2929c83",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "end_line": 200,
+            "path": "include/sdb/sdb.h",
+            "start_line": 1
+          },
+          "result_sha256": "edbb53a8ecbd84b3319de7d6cbbb897a6a29f0c010796162d37aa00c5e0b2036"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-a06fba29555796f0",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "path": "include/sdb/sdb.h",
+            "query": "sdb_array"
+          },
+          "result_sha256": "47ac9ec23f6462445e7676ef646205a7a3eab7cb05e6742556e481e96844037f"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-954a3cdb4170bfab",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "end_line": 120,
+            "path": "src/array.c",
+            "start_line": 1
+          },
+          "result_sha256": "0a52d289d824589daebf035d8a6d7d91630da26e477725bff6209009fd74df10"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-a930d73347a40cde",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "path": "src/array.c",
+            "query": "sdb_array_set\\b|sdb_array_unset\\b|sdb_array_size\\b|sdb_array_length\\b"
+          },
+          "result_sha256": "a9d5f82056d3e38163a5f8e8ea0c258d3e70ce7845979a50ed76838e595f6a75"
+        }
+      ],
+      "prompt": "A key stores \"oak,ash\". Call sdb_array_set at index 4 with value \"elm\" and CAS zero. Record the stored string. Then call sdb_array_unset at index 1 with CAS zero. Give the new stored string and the integer results of sdb_array_size and sdb_array_length. Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c, src/util.c. Return exactly one JSON object with keys after_set, after_unset, size, length. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "I'll search for the relevant functions.",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 26916,
+        "outputTokens": 268,
+        "estimatedCallCount": 0,
+        "cachedTokens": 26752,
+        "receivedTextTokens": 9,
+        "reasoningTokens": 20,
+        "firstTokenSecondsTotal": 3.275906205177307,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 0.12468612194061279,
+        "generationSeconds": 3.358567476272583
+      },
+      "last_completion_id": "chatcmpl-f0b53caad56c43579108b2137b9f8888",
+      "grade": {
+        "format_ok": false,
+        "correct": [],
+        "wrong": {},
+        "omitted": [
+          "after_set",
+          "after_unset",
+          "size",
+          "length"
+        ],
+        "extra": [],
+        "passed": false
+      },
+      "setup_s": 0.0002
+    },
+    {
+      "case": "r2-join-reverse",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "sorted_after_join": true,
+        "order_after_reverse": "FDB",
+        "sorted_after_reverse": true,
+        "second_join": 0
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/protocol-workspaces/light-claims-r2-join-reverse/workspace",
+      "cli_s": 3.909,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep",
+        "files_read_range",
+        "files_read_range"
+      ],
+      "tool_records": [
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-843d34a7f60bd727",
+          "error": false,
+          "files": {
+            "path": "libr/include/r_list.h"
+          },
+          "read_arguments": {
+            "end_line": 200,
+            "path": "libr/include/r_list.h",
+            "start_line": 1
+          },
+          "result_sha256": "3d4eea3aefd1214533c26d932115a30f285b080f0d5d01de8351afd320a74358"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-9eaa9e41844ac5b8",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "queries": [
+              "r_list_join",
+              "r_list_reverse"
+            ]
+          },
+          "result_sha256": "088b6f5dc7f804109cf6c3523dacd6a1a06b7d00ea1e212037c5a6da9361122e"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-ae1b86f2c586afe8",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "end_line": 220,
+            "path": "libr/util/list.c",
+            "start_line": 150
+          },
+          "result_sha256": "03c0bf6352aa13a68a67818960fd61079393f0b8f4176cece5a625da51a03edf"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-8e918a2bfd8bc8aa",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "end_line": 400,
+            "path": "libr/util/list.c",
+            "start_line": 350
+          },
+          "result_sha256": "5b334bc250ae5c221b25e495b0b1c6c0241354d4917b980efc2ea1178ae0ec1c"
+        }
+      ],
+      "prompt": "An empty destination RList has its sorted flag set true. A second list contains B,D,F in that order. Call r_list_join(destination, second), then r_list_reverse(destination), then r_list_join(destination, second) again. Give the destination sorted flag just after the first join, the order as three letters and sorted flag just after reversal, and the integer return of the second join. Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys sorted_after_join, order_after_reverse, sorted_after_reverse, second_join. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"sorted_after_join\":true,\"order_after_reverse\":\"FDB\",\"sorted_after_reverse\":true,\"second_join\":1}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 21403,
+        "outputTokens": 301,
+        "estimatedCallCount": 0,
+        "cachedTokens": 21248,
+        "receivedTextTokens": 24,
+        "reasoningTokens": 20,
+        "firstTokenSecondsTotal": 3.291894555091858,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 0.11568653583526611,
+        "generationSeconds": 3.663692593574524
+      },
+      "last_completion_id": "chatcmpl-738d5f96c7374b0694f2ac8408f9fce3",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "sorted_after_join",
+          "order_after_reverse",
+          "sorted_after_reverse"
+        ],
+        "wrong": {
+          "second_join": {
+            "observed": 1,
+            "expected": 0
+          }
+        },
+        "omitted": [],
+        "extra": [],
+        "passed": false
+      },
+      "setup_s": 0.0003
+    }
+  ],
+  "trace_grammar_timing": true,
+  "function_tool": "none",
+  "function_name_first": false
+}

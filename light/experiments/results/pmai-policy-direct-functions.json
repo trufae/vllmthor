@@ -1,0 +1,99 @@
+{
+  "pmai": "1.16.4",
+  "executable_sha256": "19bef0bd419b55c78a9f2e7ee3d4de47768a6cadfef41fe8909642054ab5d3fa",
+  "prescribed_tool_calls": true,
+  "runs": [
+    {
+      "source": "function-read-behavior-available.json",
+      "case": "sdb-negative",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "call": "chatcmpl-tool-80a22708ab6b451d",
+      "arguments": {
+        "line": 1184,
+        "name": "sdb_array_get_num",
+        "path": "src/array.c"
+      },
+      "reproduced_error": null,
+      "resolved_on_first_call": true,
+      "retry_arguments": {
+        "name": "sdb_array_get_num",
+        "path": "src/array.c"
+      },
+      "declaration_line": 65,
+      "end_line": 81,
+      "start_byte": 1184,
+      "end_byte": 1514,
+      "body_sha256": "12fb16e19dc1f6bfaa3e3dfb3043e06b233e8d2a41dc07a59c60642e78cf0569"
+    },
+    {
+      "source": "function-read-behavior-guided.json",
+      "case": "sdb-negative",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "call": "chatcmpl-tool-8f17e0d217c5f7d3",
+      "arguments": {
+        "line": 1516,
+        "name": "sdb_array_get",
+        "path": "src/array.c"
+      },
+      "reproduced_error": null,
+      "resolved_on_first_call": true,
+      "retry_arguments": {
+        "name": "sdb_array_get",
+        "path": "src/array.c"
+      },
+      "declaration_line": 83,
+      "end_line": 129,
+      "start_byte": 1516,
+      "end_byte": 2368,
+      "body_sha256": "f6a0154afdfaea3f337bb35795dd4e6c5844e423246c8f1ba1aa7ab542aa1aee"
+    },
+    {
+      "source": "function-read-behavior-guided.json",
+      "case": "r2-sort",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "call": "chatcmpl-tool-8e6ee02cd4a0ee48",
+      "arguments": {
+        "line": 14452,
+        "name": "r_list_sort_with_user",
+        "path": "libr/util/list.c"
+      },
+      "reproduced_error": null,
+      "resolved_on_first_call": true,
+      "retry_arguments": {
+        "name": "r_list_sort_with_user",
+        "path": "libr/util/list.c"
+      },
+      "declaration_line": 715,
+      "end_line": 722,
+      "start_byte": 14452,
+      "end_byte": 14718,
+      "body_sha256": "8bf2b71b1973d03228162fbc13cad619ff064c7c384f17dac7753eef463552fe"
+    },
+    {
+      "source": "function-read-boundary-guided.json",
+      "case": "sdb-offset",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "call": "chatcmpl-tool-bb38a659774f2ea7",
+      "arguments": {
+        "line": 1516,
+        "name": "sdb_array_get",
+        "path": "src/array.c"
+      },
+      "reproduced_error": null,
+      "resolved_on_first_call": true,
+      "retry_arguments": {
+        "name": "sdb_array_get",
+        "path": "src/array.c"
+      },
+      "declaration_line": 83,
+      "end_line": 129,
+      "start_byte": 1516,
+      "end_byte": 2368,
+      "body_sha256": "f6a0154afdfaea3f337bb35795dd4e6c5844e423246c8f1ba1aa7ab542aa1aee"
+    }
+  ]
+}

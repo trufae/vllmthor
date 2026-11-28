@@ -1,0 +1,46 @@
+{
+  "repo": "sdb",
+  "old": "1a6fe8e5a7973b5c3492c7751bea27a3ff185a33",
+  "new": "0245bf42cffb8229bd1ef1a2814b26138c53dcd0",
+  "pmai": "1.16.4",
+  "strategy": "adaptive",
+  "window": 8192,
+  "setup": "Prescribed earlier reads, validated against the old revision",
+  "earlier_reads": [
+    {
+      "path": "meson.build",
+      "first": 1,
+      "last": 164,
+      "sha256": "44bc98bd20eb9a5c07e145ddbe966fb005d8ccf4a969f06f7dedff7c1e805244"
+    },
+    {
+      "path": "test/bench/meson.build",
+      "first": 1,
+      "last": 17,
+      "sha256": "4d11f76a7d014bbe43a5886cfa6ffda6be36ae85d7c13c4cb6825f5bb70cfa25"
+    },
+    {
+      "path": "src/array.c",
+      "first": 1,
+      "last": 350,
+      "sha256": "759f0473112e61d76ae77d8b5fa2b11240e9e444111615f5d2eebdc331b38803"
+    },
+    {
+      "path": "src/main.c",
+      "first": 1,
+      "last": 350,
+      "sha256": "86f80b545b5e1096a015341af8dc90d7dd40edcf2e1cf63e40db7fc44d6f03a8"
+    }
+  ],
+  "expected": {
+    "review_scope": "static-sdk",
+    "constructor": "static_library",
+    "bench_link": "libsdb_static_link",
+    "bench_count": 6
+  },
+  "old_values": {
+    "constructor": "both_libraries",
+    "bench_link": "libsdb.get_static_lib()"
+  },
+  "history_messages": 15
+}

@@ -1,0 +1,601 @@
+{
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "draft_counters": {
+      "blocks": 16520,
+      "drafted": 115640,
+      "verified": 115640,
+      "accepted_by_position": [
+        11839,
+        8306,
+        5872,
+        4299,
+        3320,
+        2586,
+        2087
+      ],
+      "verified_by_position": [
+        16520,
+        16520,
+        16520,
+        16520,
+        16520,
+        16520,
+        16520
+      ]
+    },
+    "target_graph_ms": [
+      [
+        8,
+        57.7044
+      ],
+      [
+        8,
+        55.9268
+      ],
+      [
+        8,
+        56.7448
+      ],
+      [
+        8,
+        56.3181
+      ],
+      [
+        8,
+        58.5084
+      ],
+      [
+        8,
+        56.8033
+      ],
+      [
+        8,
+        53.3583
+      ],
+      [
+        8,
+        45.7955
+      ],
+      [
+        8,
+        42.7939
+      ],
+      [
+        8,
+        43.2896
+      ],
+      [
+        8,
+        47.0004
+      ],
+      [
+        8,
+        49.2964
+      ],
+      [
+        8,
+        45.5578
+      ],
+      [
+        8,
+        44.4887
+      ],
+      [
+        8,
+        46.3748
+      ],
+      [
+        8,
+        42.6203
+      ],
+      [
+        8,
+        41.1484
+      ],
+      [
+        8,
+        41.8971
+      ],
+      [
+        8,
+        39.2151
+      ],
+      [
+        8,
+        36.2947
+      ],
+      [
+        8,
+        38.4944
+      ],
+      [
+        8,
+        39.382
+      ],
+      [
+        8,
+        39.9679
+      ],
+      [
+        8,
+        43.3688
+      ],
+      [
+        8,
+        40.6836
+      ],
+      [
+        8,
+        43.4892
+      ],
+      [
+        8,
+        42.6639
+      ],
+      [
+        8,
+        41.7474
+      ],
+      [
+        8,
+        43.7165
+      ],
+      [
+        8,
+        44.1477
+      ],
+      [
+        8,
+        42.5661
+      ],
+      [
+        8,
+        46.6704
+      ],
+      [
+        8,
+        43.5461
+      ],
+      [
+        8,
+        43.3725
+      ],
+      [
+        8,
+        42.5666
+      ],
+      [
+        8,
+        45.526
+      ],
+      [
+        8,
+        42.363
+      ],
+      [
+        8,
+        45.3918
+      ],
+      [
+        8,
+        44.2215
+      ],
+      [
+        8,
+        43.7733
+      ],
+      [
+        8,
+        43.8158
+      ],
+      [
+        8,
+        45.183
+      ],
+      [
+        8,
+        46.5237
+      ],
+      [
+        8,
+        43.5199
+      ],
+      [
+        8,
+        43.0711
+      ],
+      [
+        8,
+        46.2161
+      ],
+      [
+        8,
+        41.5817
+      ],
+      [
+        8,
+        44.4531
+      ],
+      [
+        8,
+        46.875
+      ],
+      [
+        8,
+        41.6256
+      ],
+      [
+        8,
+        42.8451
+      ],
+      [
+        8,
+        44.5133
+      ],
+      [
+        8,
+        43.4016
+      ],
+      [
+        8,
+        47.1346
+      ],
+      [
+        8,
+        42.2762
+      ],
+      [
+        8,
+        42.5532
+      ],
+      [
+        8,
+        42.5465
+      ],
+      [
+        8,
+        46.2003
+      ],
+      [
+        8,
+        43.1492
+      ],
+      [
+        8,
+        42.8354
+      ],
+      [
+        8,
+        43.3591
+      ],
+      [
+        8,
+        43.0315
+      ],
+      [
+        8,
+        43.4084
+      ],
+      [
+        8,
+        44.4077
+      ]
+    ]
+  },
+  "pmai": "1.16.4",
+  "max_tokens": 768,
+  "timeout": 90,
+  "evidence": "symbols",
+  "effort": "low",
+  "focus_tokens": 4096,
+  "grammar": "none",
+  "runs": [
+    {
+      "case": "sdb-offset",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c",
+        "src/util.c"
+      ],
+      "expected": {
+        "string_minus_two": "39",
+        "number_minus_two": 17,
+        "null_at_minus_five": true,
+        "number_minus_five": 17
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/retained-function-workspaces/light-claims-sdb-offset/workspace",
+      "cli_s": 7.2104,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_get_function",
+        "files_get_function",
+        "files_grep",
+        "files_grep"
+      ],
+      "tool_records": [
+        {
+          "name": "files_get_function",
+          "call_id": "chatcmpl-tool-a214d45b05dc1486",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "name": "sdb_array_get",
+            "path": "src/array.c"
+          },
+          "result_sha256": "3546ed0a092d93b8f339e8350d5f1868df3abb025137ea5cd96e240cc3dcad19",
+          "function_result": [
+            {
+              "text": {
+                "_0": "Function sdb_array_get in src/array.c\nLines: 83-129; UTF-8 bytes: 1516-2368 (852 bytes)\nBody lines: 83-129; UTF-8 bytes: 1590-2367 (777 bytes)\nRevision: fnv1a64:8d9a4d68ae286ba2:777\n\nSDB_API char *sdb_array_get(Sdb *s, const char *key, int idx, ut32 *cas) {\n\tconst char *str = sdb_const_get (s, key, cas);\n\tconst char *p = str;\n\tchar *o, *n;\n\tint i, len;\n\tif (!str || !*str) {\n\t\treturn NULL;\n\t}\n\tif (idx < 0) {\n\t\tint alen = sdb_alen (str);\n\t\tif (-idx > alen) {\n\t\t\treturn NULL;\n\t\t}\n\t\tidx += alen;\n\t}\n\tif (!idx) {\n\t\tn = strchr ((char *)str, SDB_RS);\n\t\tif (!n) {\n\t\t\treturn sdb_strdup (str);\n\t\t}\n\t\tlen = n - str;\n\t\to = (char *)sdb_gh_malloc (len + 1);\n\t\tif (!o) {\n\t\t\treturn NULL;\n\t\t}\n\t\tmemcpy (o, str, len);\n\t\to[len] = 0;\n\t\treturn o;\n\t}\n\tfor (i = 0; i < idx; i++) {\n\t\tn = strchr ((char *)p, SDB_RS);\n\t\tif (!n) return NULL;\n\t\tp = n + 1;\n\t}\n\tn = strchr ((char *)p, SDB_RS);\n\tif (!n) {\n\t\treturn sdb_strdup (p);\n\t}\n\tlen = n - p;\n\to = (char *)sdb_gh_malloc (len + 1);\n\tif (o) {\n\t\tmemcpy (o, p, len);\n\t\to[len] = 0;\n\t\treturn o;\n\t}\n\treturn NULL;\n}"
+              }
+            }
+          ],
+          "result_message_index": 3,
+          "latest_result": false
+        },
+        {
+          "name": "files_get_function",
+          "call_id": "chatcmpl-tool-8ecd93ea216f990d",
+          "error": false,
+          "files": {
+            "path": "src/array.c"
+          },
+          "read_arguments": {
+            "name": "sdb_array_get_num",
+            "path": "src/array.c"
+          },
+          "result_sha256": "c83a329add40c3e6c15f4830b7a13d7b40c8c54006abb0e787178c1b7790165e",
+          "function_result": [
+            {
+              "text": {
+                "_0": "Function sdb_array_get_num in src/array.c\nLines: 65-81; UTF-8 bytes: 1184-1514 (330 bytes)\nBody lines: 65-81; UTF-8 bytes: 1261-1513 (252 bytes)\nRevision: fnv1a64:6c912af3919716a0:252\n\nSDB_API ut64 sdb_array_get_num(Sdb *s, const char *key, int idx, ut32 *cas) {\n\tint i;\n\tconst char *n, *str = sdb_const_get (s, key, cas);\n\tif (!str || !*str) {\n\t\treturn 0LL;\n\t}\n\tif (idx) {\n\t\tfor (i = 0; i < idx; i++) {\n\t\t\tn = strchr (str, SDB_RS);\n\t\t\tif (!n) {\n\t\t\t\treturn 0LL;\n\t\t\t}\n\t\t\tstr = n + 1;\n\t\t}\n\t}\n\treturn sdb_atoi (str);\n}"
+              }
+            }
+          ],
+          "result_message_index": 5,
+          "latest_result": false
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-b6840ade40100006",
+          "error": false,
+          "files": {
+            "path": "src"
+          },
+          "read_arguments": {
+            "path": "src",
+            "queries": [
+              "sdb_alen",
+              "SDB_RS"
+            ]
+          },
+          "result_sha256": "6022d64e5cbb4f43344abdb319afb2dd49f86e1a8d2ba6a4fede6d3063e321d9"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-9dd73b571918b6c1",
+          "error": false,
+          "files": {
+            "path": "include/sdb/sdb.h"
+          },
+          "read_arguments": {
+            "path": "include/sdb/sdb.h",
+            "query": "SDB_RS"
+          },
+          "result_sha256": "ae04145150745cbd9986aa2c8e0a8d174449db5385e02aa82ff7cc4682709bc0"
+        }
+      ],
+      "prompt": "A stored array contains \"17,28,39,50\". At idx=-2 give the string returned by sdb_array_get and the integer returned by sdb_array_get_num. At idx=-5 say whether the string accessor returns a null pointer and give the integer returned by the numeric accessor. Use files_get_function to read the complete implementations named in the question and any called helper you need to determine the result. Give the tool the path and function name first. Only add a declaration line if the name is ambiguous. Use a one-based source line number in that field. Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c, src/util.c. Return exactly one JSON object with keys string_minus_two, number_minus_two, null_at_minus_five, number_minus_five. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"string_minus_two\":\"28\",\"number_minus_two\":28,\"null_at_minus_five\":true,\"number_minus_five\":0}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 20156,
+        "outputTokens": 357,
+        "estimatedCallCount": 0,
+        "cachedTokens": 12416,
+        "receivedTextTokens": 23,
+        "reasoningTokens": 97,
+        "firstTokenSecondsTotal": 6.560792326927185,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 1.294861912727356,
+        "generationSeconds": 5.7139928340911865
+      },
+      "last_completion_id": "chatcmpl-db4527ff9cd14c26827bdfa17820ca4a",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "null_at_minus_five"
+        ],
+        "wrong": {
+          "string_minus_two": {
+            "observed": "28",
+            "expected": "39"
+          },
+          "number_minus_two": {
+            "observed": 28,
+            "expected": 17
+          },
+          "number_minus_five": {
+            "observed": 0,
+            "expected": 17
+          }
+        },
+        "omitted": [],
+        "extra": [],
+        "passed": false
+      },
+      "setup_s": 0.0005
+    },
+    {
+      "case": "r2-middle",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "sorted_after_tail": true,
+        "order_after_middle": "PRSQ",
+        "sorted_after_middle": false,
+        "length": 4
+      },
+      "working_directory": "/tmp/light-inference-trials-AApgvtKG/retained-function-workspaces/light-claims-r2-middle/workspace",
+      "cli_s": 7.7706,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_get_function",
+        "files_read_range",
+        "files_grep",
+        "files_read_range"
+      ],
+      "tool_records": [
+        {
+          "name": "files_get_function",
+          "call_id": "chatcmpl-tool-8905987422f5fff9",
+          "error": true,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "line": 6569,
+            "name": "r_list_iter_to_top",
+            "path": "libr/util/list.c"
+          },
+          "result_sha256": "08d3c335d9fda63a8ad75ac6d8d3941d697e5ef3a762f756709e74252f17e295",
+          "function_result": [
+            {
+              "text": {
+                "_0": "Error: Could not find a complete function named 'r_list_iter_to_top' in 'libr/util/list.c'. Use files_read_index to inspect the available declarations."
+              }
+            }
+          ],
+          "detail": "[{'text': {'_0': \"Error: Could not find a complete function named 'r_list_iter_to_top' in 'libr/util/list.c'. Use files_read_index to inspect the available declarations.\"}}]",
+          "result_message_index": 3,
+          "latest_result": false
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-a042c70f04cdb621",
+          "error": true,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "end_line": 6660,
+            "path": "libr/util/list.c",
+            "start_line": 6560
+          },
+          "result_sha256": "a5c4efd71148488308674955b625c62fd1f49e0538c518b0ca463e4a144dfb83",
+          "detail": "[{'text': {'_0': \"Error: Line 6560 is outside this file's 773 lines.\"}}]"
+        },
+        {
+          "name": "files_grep",
+          "call_id": "chatcmpl-tool-8a3b0eb0c16dac24",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "path": "libr/util/list.c",
+            "query": "r_list_iter_to_top"
+          },
+          "result_sha256": "51f6fcab50af63e64d407704d6f5d2e3c741614c974b1324a15758eeadf367b2"
+        },
+        {
+          "name": "files_read_range",
+          "call_id": "chatcmpl-tool-a9604670e8e00909",
+          "error": false,
+          "files": {
+            "path": "libr/util/list.c"
+          },
+          "read_arguments": {
+            "end_line": 380,
+            "path": "libr/util/list.c",
+            "start_line": 330
+          },
+          "result_sha256": "f0a0380dd15ce47c32087929930922473e5d87285f7da61d2e5139553850df17"
+        }
+      ],
+      "prompt": "A sorted RList holds P,Q,R,S. Call r_list_iter_to_top on the current tail S. Record the sorted flag immediately afterward. Next call the same function on Q. Give the final order as four letters without separators, the final sorted flag and list length. Use files_get_function to read the complete implementations named in the question and any called helper you need to determine the result. Give the tool the path and function name first. Only add a declaration line if the name is ambiguous. Use a one-based source line number in that field. Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys sorted_after_tail, order_after_middle, sorted_after_middle, length. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"sorted_after_tail\":true,\"order_after_middle\":\"QPRS\",\"sorted_after_middle\":false,\"length\":4}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 20021,
+        "outputTokens": 340,
+        "estimatedCallCount": 0,
+        "cachedTokens": 9792,
+        "receivedTextTokens": 23,
+        "reasoningTokens": 56,
+        "firstTokenSecondsTotal": 7.1501288414001465,
+        "firstTokenSampleCount": 5,
+        "promptSeconds": 1.3685120344161987,
+        "generationSeconds": 6.232026219367981
+      },
+      "last_completion_id": "chatcmpl-eb9ffc57d587401ab0926dc0de61ca7c",
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "sorted_after_tail",
+          "sorted_after_middle",
+          "length"
+        ],
+        "wrong": {
+          "order_after_middle": {
+            "observed": "QPRS",
+            "expected": "PRSQ"
+          }
+        },
+        "omitted": [],
+        "extra": [],
+        "passed": false
+      },
+      "setup_s": 0.0004
+    }
+  ],
+  "function_tool": "retained",
+  "function_name_first": true
+}

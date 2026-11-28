@@ -1,0 +1,1592 @@
+{
+  "runs": [
+    {
+      "source": "proxy-clone-open.json",
+      "mode": "off",
+      "first": true,
+      "eventual": true,
+      "graded_s": 12.4254,
+      "graded_s_to_pass": 12.4254,
+      "cli_s": 11.6794,
+      "output_tokens": 803,
+      "output_tok_per_cli_s": 68.75353185951333,
+      "tools": [
+        [
+          {
+            "name": "files_read",
+            "error": false
+          },
+          {
+            "name": "files_patch",
+            "error": false
+          },
+          {
+            "name": "files_read",
+            "error": false
+          }
+        ]
+      ]
+    },
+    {
+      "source": "proxy-clone-catalog.json",
+      "mode": "catalog",
+      "first": true,
+      "eventual": true,
+      "graded_s": 13.0393,
+      "graded_s_to_pass": 13.0393,
+      "cli_s": 12.378,
+      "output_tokens": 751,
+      "output_tok_per_cli_s": 60.67216028437551,
+      "tools": [
+        [
+          {
+            "name": "files_read",
+            "error": false
+          },
+          {
+            "name": "files_patch",
+            "error": false
+          },
+          {
+            "name": "files_read",
+            "error": false
+          }
+        ]
+      ]
+    },
+    {
+      "source": "proxy-clone-exposed.json",
+      "mode": "exposed",
+      "first": true,
+      "eventual": true,
+      "graded_s": 11.7695,
+      "graded_s_to_pass": 11.7695,
+      "cli_s": 11.0593,
+      "output_tokens": 803,
+      "output_tok_per_cli_s": 72.60857377953397,
+      "tools": [
+        [
+          {
+            "name": "files_read",
+            "error": false
+          },
+          {
+            "name": "files_patch",
+            "error": false
+          },
+          {
+            "name": "files_read",
+            "error": false
+          }
+        ]
+      ]
+    },
+    {
+      "source": "proxy-clone-close.json",
+      "mode": "off",
+      "first": true,
+      "eventual": true,
+      "graded_s": 11.7323,
+      "graded_s_to_pass": 11.7323,
+      "cli_s": 11.0722,
+      "output_tokens": 803,
+      "output_tok_per_cli_s": 72.52397897436823,
+      "tools": [
+        [
+          {
+            "name": "files_read",
+            "error": false
+          },
+          {
+            "name": "files_patch",
+            "error": false
+          },
+          {
+            "name": "files_read",
+            "error": false
+          }
+        ]
+      ]
+    },
+    {
+      "source": "native-timed8-open-acr.json",
+      "mode": "off",
+      "first": true,
+      "eventual": true,
+      "graded_s": 15.3057,
+      "graded_s_to_pass": 15.3057,
+      "cli_s": 14.6212,
+      "output_tokens": 981,
+      "output_tok_per_cli_s": 67.09435614039887,
+      "tools": [
+        [
+          {
+            "name": "files_read",
+            "error": false
+          },
+          {
+            "name": "files_patch",
+            "error": false
+          },
+          {
+            "name": "files_read",
+            "error": false
+          },
+          {
+            "name": "list-tools",
+            "error": true
+          }
+        ]
+      ]
+    }
+  ],
+  "first_attempts_against_opening": {
+    "proxy-clone-catalog.json": {
+      "same_user_prompt": true,
+      "same_answer": false,
+      "same_tool_evidence": true,
+      "same_diff": true,
+      "cli_s": [
+        11.6794,
+        12.378
+      ],
+      "last_completion_ids": [
+        "chatcmpl-ca5c3f28b9ff46569647854e25d4c496",
+        "chatcmpl-8d844d881a4c47a58bbd7a822f1276d7"
+      ],
+      "model_calls": [
+        4,
+        4
+      ],
+      "output_tokens": [
+        803,
+        751
+      ],
+      "matched_prefix_cost": {
+        "calls": 0,
+        "tokens": 0,
+        "handler_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "first_token_difference": {
+        "call": 1,
+        "kind": "prompt",
+        "cached_tokens": [
+          "3712",
+          "512"
+        ]
+      },
+      "traced_requests": [
+        [
+          {
+            "prompt": "d33ff76f1034b5630ca476cd786212d4d15ff96480b44766f9826ba66b61db98",
+            "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+            "cached": 3712,
+            "depth_path_sha256": "6a58e24e1846f2c8d3a9d31c0f4590301c4fc840f8f55312f80eb332b18f4bcb",
+            "depth_steps": 6,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 45,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "tool": {
+                  "7": {
+                    "blocks": 4,
+                    "tokens": 26,
+                    "saturated": 2,
+                    "beyond_five": 7
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e1f3d292317e22d89be2e0b16b5c4c3917f6eb91d4ddcd5e0112cbb1cf048e20",
+            "output": "2e0270b0f942390a0814125089949697f888e78fe6118c8bf5e4375f0851c46a",
+            "cached": 4736,
+            "depth_path_sha256": "e23c8c76d626253b12111b6129d1b40581fb62a26f29b829195e4791833b3991",
+            "depth_steps": 128,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 492,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 19,
+                    "tokens": 51,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 61,
+                    "tokens": 143,
+                    "saturated": 9,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 23,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 40,
+                    "tokens": 258,
+                    "saturated": 24,
+                    "beyond_five": 80
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "cba52ceba279c86b15274c5bb9edeea452ebe4af6980e8de2ba8a9bc958612ec",
+            "output": "91660ed39945bf87e232663f12bb5b5690d2cba2d2c5a3c16505b0941d131534",
+            "cached": 4736,
+            "depth_path_sha256": "c68dc9a2353ba4a77d9041cc14fbb9be0c98fd0bba115ad9355f745e48078734",
+            "depth_steps": 36,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 114,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 26,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 19,
+                    "tokens": 48,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 25,
+                    "saturated": 5,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e535ca23acd671ad75c0e2b5529ddfdf1dc8dd210c9f776e34eee05624c91495",
+            "output": "f3774fde6bf4780f0c61fbbcc61ff8f1f06ac44c58976ea0de2606a055a5a9fe",
+            "cached": 5312,
+            "depth_path_sha256": "36437a0c3b2b681fb9931028d8910c7f9ca4c61d0755668cfe2e899b3385b5ff",
+            "depth_steps": 46,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 152,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 28,
+                    "saturated": 1,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 7,
+                    "tokens": 16,
+                    "saturated": 1,
+                    "beyond_five": 0
+                  }
+                },
+                "text": {
+                  "4": {
+                    "blocks": 18,
+                    "tokens": 59,
+                    "saturated": 6,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 10,
+                    "tokens": 37,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  }
+                }
+              }
+            }
+          }
+        ],
+        [
+          {
+            "prompt": "db9c810916bce5b7103af578d3b2d25df31aa16d7666019aa5808e2913d54dda",
+            "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+            "cached": 512,
+            "depth_path_sha256": "41ed5bb590a69c7430d511067a11340c564cdef26cecff37170dd8cb3fd8904a",
+            "depth_steps": 6,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 45,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "tool": {
+                  "7": {
+                    "blocks": 3,
+                    "tokens": 20,
+                    "saturated": 1,
+                    "beyond_five": 5
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "46662240d6c91de47d6ee1725e402fda1c34c9476ca0e6f3437f48a233b769fd",
+            "output": "d641286a90034e6b54b563029359c4002bae977f0064560c2587d81844680fc1",
+            "cached": 3456,
+            "depth_path_sha256": "1ff995292b4e2e9578d3fc3be1ef35056bfd27385c6591de5f8b85e25ca1d7a5",
+            "depth_steps": 111,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 463,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 29,
+                    "tokens": 72,
+                    "saturated": 1,
+                    "beyond_five": 5
+                  },
+                  "4": {
+                    "blocks": 29,
+                    "tokens": 87,
+                    "saturated": 9,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 23,
+                    "tokens": 97,
+                    "saturated": 15,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 27,
+                    "tokens": 186,
+                    "saturated": 17,
+                    "beyond_five": 59
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "69a9a6b017f40b02fd273b886a07f28f92e8ce071ab76f49d733071ef887e1cc",
+            "output": "789c0c8edb869267c7de12f9e5b086f86b53de95afcf8a3f26478fbc2f757e86",
+            "cached": 4480,
+            "depth_path_sha256": "acb1d4bd083916d433d76c9bbc9bbea0f8f35db4d322897811f8ab1edc6a74a9",
+            "depth_steps": 36,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 120,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 12,
+                    "tokens": 31,
+                    "saturated": 1,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 18,
+                    "tokens": 48,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "7": {
+                    "blocks": 3,
+                    "tokens": 24,
+                    "saturated": 3,
+                    "beyond_five": 9
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "7200d997498bbc01e8da3b2e3b156a561e225ffafc9d5e3aaa65b82a1f419b74",
+            "output": "50f26c4cee47efbe9791396df9b0ddf60c245185950dd5fbbe75584c3d639e50",
+            "cached": 5056,
+            "depth_path_sha256": "89a7e215eda9f17410fe01020df15aaf29d62c981f2e692e6c63e63fbc1c4281",
+            "depth_steps": 44,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 123,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 27,
+                    "saturated": 1,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 6,
+                    "tokens": 12,
+                    "saturated": 0,
+                    "beyond_five": 0
+                  }
+                },
+                "text": {
+                  "4": {
+                    "blocks": 17,
+                    "tokens": 46,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 10,
+                    "tokens": 26,
+                    "saturated": 0,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          }
+        ]
+      ],
+      "same_prompt_ids": false,
+      "same_output_ids": false,
+      "same_request_counts_and_methods": false,
+      "first_different_call": 1,
+      "first_difference": [
+        {
+          "method": "native_tool",
+          "finish_reason": "tool_calls",
+          "max_tokens": "2048",
+          "tool_soft_limit": null,
+          "prompt_tokens": "3747",
+          "completion_tokens": "45",
+          "reasoning_tokens": "7"
+        },
+        {
+          "method": "native_tool",
+          "finish_reason": "tool_calls",
+          "max_tokens": "2048",
+          "tool_soft_limit": null,
+          "prompt_tokens": "3466",
+          "completion_tokens": "45",
+          "reasoning_tokens": "7"
+        }
+      ],
+      "handler_s": [
+        11.4947,
+        12.2224
+      ],
+      "same_cached_counts": false
+    },
+    "proxy-clone-exposed.json": {
+      "same_user_prompt": true,
+      "same_answer": true,
+      "same_tool_evidence": true,
+      "same_diff": true,
+      "cli_s": [
+        11.6794,
+        11.0593
+      ],
+      "last_completion_ids": [
+        "chatcmpl-ca5c3f28b9ff46569647854e25d4c496",
+        "chatcmpl-a00b2bc73a944c44b80bc8aed69480cb"
+      ],
+      "model_calls": [
+        4,
+        4
+      ],
+      "output_tokens": [
+        803,
+        803
+      ],
+      "matched_prefix_cost": {
+        "calls": 2,
+        "tokens": 537,
+        "handler_s": [
+          6.8025,
+          6.7622
+        ]
+      },
+      "first_token_difference": null,
+      "traced_requests": [
+        [
+          {
+            "prompt": "d33ff76f1034b5630ca476cd786212d4d15ff96480b44766f9826ba66b61db98",
+            "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+            "cached": 3712,
+            "depth_path_sha256": "6a58e24e1846f2c8d3a9d31c0f4590301c4fc840f8f55312f80eb332b18f4bcb",
+            "depth_steps": 6,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 45,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "tool": {
+                  "7": {
+                    "blocks": 4,
+                    "tokens": 26,
+                    "saturated": 2,
+                    "beyond_five": 7
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e1f3d292317e22d89be2e0b16b5c4c3917f6eb91d4ddcd5e0112cbb1cf048e20",
+            "output": "2e0270b0f942390a0814125089949697f888e78fe6118c8bf5e4375f0851c46a",
+            "cached": 4736,
+            "depth_path_sha256": "e23c8c76d626253b12111b6129d1b40581fb62a26f29b829195e4791833b3991",
+            "depth_steps": 128,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 492,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 19,
+                    "tokens": 51,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 61,
+                    "tokens": 143,
+                    "saturated": 9,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 23,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 40,
+                    "tokens": 258,
+                    "saturated": 24,
+                    "beyond_five": 80
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "cba52ceba279c86b15274c5bb9edeea452ebe4af6980e8de2ba8a9bc958612ec",
+            "output": "91660ed39945bf87e232663f12bb5b5690d2cba2d2c5a3c16505b0941d131534",
+            "cached": 4736,
+            "depth_path_sha256": "c68dc9a2353ba4a77d9041cc14fbb9be0c98fd0bba115ad9355f745e48078734",
+            "depth_steps": 36,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 114,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 26,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 19,
+                    "tokens": 48,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 25,
+                    "saturated": 5,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e535ca23acd671ad75c0e2b5529ddfdf1dc8dd210c9f776e34eee05624c91495",
+            "output": "f3774fde6bf4780f0c61fbbcc61ff8f1f06ac44c58976ea0de2606a055a5a9fe",
+            "cached": 5312,
+            "depth_path_sha256": "36437a0c3b2b681fb9931028d8910c7f9ca4c61d0755668cfe2e899b3385b5ff",
+            "depth_steps": 46,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 152,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 28,
+                    "saturated": 1,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 7,
+                    "tokens": 16,
+                    "saturated": 1,
+                    "beyond_five": 0
+                  }
+                },
+                "text": {
+                  "4": {
+                    "blocks": 18,
+                    "tokens": 59,
+                    "saturated": 6,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 10,
+                    "tokens": 37,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  }
+                }
+              }
+            }
+          }
+        ],
+        [
+          {
+            "prompt": "d33ff76f1034b5630ca476cd786212d4d15ff96480b44766f9826ba66b61db98",
+            "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+            "cached": 3712,
+            "depth_path_sha256": "6a58e24e1846f2c8d3a9d31c0f4590301c4fc840f8f55312f80eb332b18f4bcb",
+            "depth_steps": 6,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 45,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "tool": {
+                  "7": {
+                    "blocks": 4,
+                    "tokens": 26,
+                    "saturated": 2,
+                    "beyond_five": 7
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e1f3d292317e22d89be2e0b16b5c4c3917f6eb91d4ddcd5e0112cbb1cf048e20",
+            "output": "2e0270b0f942390a0814125089949697f888e78fe6118c8bf5e4375f0851c46a",
+            "cached": 4736,
+            "depth_path_sha256": "e23c8c76d626253b12111b6129d1b40581fb62a26f29b829195e4791833b3991",
+            "depth_steps": 128,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 492,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 19,
+                    "tokens": 51,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 61,
+                    "tokens": 143,
+                    "saturated": 9,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 23,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 40,
+                    "tokens": 258,
+                    "saturated": 24,
+                    "beyond_five": 80
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "cba52ceba279c86b15274c5bb9edeea452ebe4af6980e8de2ba8a9bc958612ec",
+            "output": "91660ed39945bf87e232663f12bb5b5690d2cba2d2c5a3c16505b0941d131534",
+            "cached": 5312,
+            "depth_path_sha256": "c68dc9a2353ba4a77d9041cc14fbb9be0c98fd0bba115ad9355f745e48078734",
+            "depth_steps": 36,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 114,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 26,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 19,
+                    "tokens": 48,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 25,
+                    "saturated": 5,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e535ca23acd671ad75c0e2b5529ddfdf1dc8dd210c9f776e34eee05624c91495",
+            "output": "f3774fde6bf4780f0c61fbbcc61ff8f1f06ac44c58976ea0de2606a055a5a9fe",
+            "cached": 6336,
+            "depth_path_sha256": "36437a0c3b2b681fb9931028d8910c7f9ca4c61d0755668cfe2e899b3385b5ff",
+            "depth_steps": 46,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 152,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 28,
+                    "saturated": 1,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 7,
+                    "tokens": 16,
+                    "saturated": 1,
+                    "beyond_five": 0
+                  }
+                },
+                "text": {
+                  "4": {
+                    "blocks": 18,
+                    "tokens": 59,
+                    "saturated": 6,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 10,
+                    "tokens": 37,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      ],
+      "same_prompt_ids": true,
+      "same_output_ids": true,
+      "same_request_counts_and_methods": true,
+      "first_different_call": null,
+      "first_difference": null,
+      "handler_s": [
+        11.4947,
+        10.8935
+      ],
+      "same_cached_counts": false
+    },
+    "proxy-clone-close.json": {
+      "same_user_prompt": true,
+      "same_answer": true,
+      "same_tool_evidence": true,
+      "same_diff": true,
+      "cli_s": [
+        11.6794,
+        11.0722
+      ],
+      "last_completion_ids": [
+        "chatcmpl-ca5c3f28b9ff46569647854e25d4c496",
+        "chatcmpl-d83d751317184c95bb25ee5b69d77011"
+      ],
+      "model_calls": [
+        4,
+        4
+      ],
+      "output_tokens": [
+        803,
+        803
+      ],
+      "matched_prefix_cost": {
+        "calls": 2,
+        "tokens": 537,
+        "handler_s": [
+          6.8025,
+          6.775
+        ]
+      },
+      "first_token_difference": null,
+      "traced_requests": [
+        [
+          {
+            "prompt": "d33ff76f1034b5630ca476cd786212d4d15ff96480b44766f9826ba66b61db98",
+            "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+            "cached": 3712,
+            "depth_path_sha256": "6a58e24e1846f2c8d3a9d31c0f4590301c4fc840f8f55312f80eb332b18f4bcb",
+            "depth_steps": 6,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 45,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "tool": {
+                  "7": {
+                    "blocks": 4,
+                    "tokens": 26,
+                    "saturated": 2,
+                    "beyond_five": 7
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e1f3d292317e22d89be2e0b16b5c4c3917f6eb91d4ddcd5e0112cbb1cf048e20",
+            "output": "2e0270b0f942390a0814125089949697f888e78fe6118c8bf5e4375f0851c46a",
+            "cached": 4736,
+            "depth_path_sha256": "e23c8c76d626253b12111b6129d1b40581fb62a26f29b829195e4791833b3991",
+            "depth_steps": 128,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 492,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 19,
+                    "tokens": 51,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 61,
+                    "tokens": 143,
+                    "saturated": 9,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 23,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 40,
+                    "tokens": 258,
+                    "saturated": 24,
+                    "beyond_five": 80
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "cba52ceba279c86b15274c5bb9edeea452ebe4af6980e8de2ba8a9bc958612ec",
+            "output": "91660ed39945bf87e232663f12bb5b5690d2cba2d2c5a3c16505b0941d131534",
+            "cached": 4736,
+            "depth_path_sha256": "c68dc9a2353ba4a77d9041cc14fbb9be0c98fd0bba115ad9355f745e48078734",
+            "depth_steps": 36,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 114,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 26,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 19,
+                    "tokens": 48,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 25,
+                    "saturated": 5,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e535ca23acd671ad75c0e2b5529ddfdf1dc8dd210c9f776e34eee05624c91495",
+            "output": "f3774fde6bf4780f0c61fbbcc61ff8f1f06ac44c58976ea0de2606a055a5a9fe",
+            "cached": 5312,
+            "depth_path_sha256": "36437a0c3b2b681fb9931028d8910c7f9ca4c61d0755668cfe2e899b3385b5ff",
+            "depth_steps": 46,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 152,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 28,
+                    "saturated": 1,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 7,
+                    "tokens": 16,
+                    "saturated": 1,
+                    "beyond_five": 0
+                  }
+                },
+                "text": {
+                  "4": {
+                    "blocks": 18,
+                    "tokens": 59,
+                    "saturated": 6,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 10,
+                    "tokens": 37,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  }
+                }
+              }
+            }
+          }
+        ],
+        [
+          {
+            "prompt": "d33ff76f1034b5630ca476cd786212d4d15ff96480b44766f9826ba66b61db98",
+            "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+            "cached": 3712,
+            "depth_path_sha256": "6a58e24e1846f2c8d3a9d31c0f4590301c4fc840f8f55312f80eb332b18f4bcb",
+            "depth_steps": 6,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 45,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "tool": {
+                  "7": {
+                    "blocks": 4,
+                    "tokens": 26,
+                    "saturated": 2,
+                    "beyond_five": 7
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e1f3d292317e22d89be2e0b16b5c4c3917f6eb91d4ddcd5e0112cbb1cf048e20",
+            "output": "2e0270b0f942390a0814125089949697f888e78fe6118c8bf5e4375f0851c46a",
+            "cached": 4736,
+            "depth_path_sha256": "e23c8c76d626253b12111b6129d1b40581fb62a26f29b829195e4791833b3991",
+            "depth_steps": 128,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 492,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 19,
+                    "tokens": 51,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 61,
+                    "tokens": 143,
+                    "saturated": 9,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 23,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 40,
+                    "tokens": 258,
+                    "saturated": 24,
+                    "beyond_five": 80
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "cba52ceba279c86b15274c5bb9edeea452ebe4af6980e8de2ba8a9bc958612ec",
+            "output": "91660ed39945bf87e232663f12bb5b5690d2cba2d2c5a3c16505b0941d131534",
+            "cached": 5312,
+            "depth_path_sha256": "c68dc9a2353ba4a77d9041cc14fbb9be0c98fd0bba115ad9355f745e48078734",
+            "depth_steps": 36,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 114,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 26,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 19,
+                    "tokens": 48,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 25,
+                    "saturated": 5,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e535ca23acd671ad75c0e2b5529ddfdf1dc8dd210c9f776e34eee05624c91495",
+            "output": "f3774fde6bf4780f0c61fbbcc61ff8f1f06ac44c58976ea0de2606a055a5a9fe",
+            "cached": 6336,
+            "depth_path_sha256": "36437a0c3b2b681fb9931028d8910c7f9ca4c61d0755668cfe2e899b3385b5ff",
+            "depth_steps": 46,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 152,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 28,
+                    "saturated": 1,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 7,
+                    "tokens": 16,
+                    "saturated": 1,
+                    "beyond_five": 0
+                  }
+                },
+                "text": {
+                  "4": {
+                    "blocks": 18,
+                    "tokens": 59,
+                    "saturated": 6,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 10,
+                    "tokens": 37,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      ],
+      "same_prompt_ids": true,
+      "same_output_ids": true,
+      "same_request_counts_and_methods": true,
+      "first_different_call": null,
+      "first_difference": null,
+      "handler_s": [
+        11.4947,
+        10.8936
+      ],
+      "same_cached_counts": false
+    },
+    "native-timed8-open-acr.json": {
+      "same_user_prompt": true,
+      "same_answer": false,
+      "same_tool_evidence": false,
+      "same_diff": true,
+      "cli_s": [
+        11.6794,
+        14.6212
+      ],
+      "last_completion_ids": [
+        "chatcmpl-ca5c3f28b9ff46569647854e25d4c496",
+        "chatcmpl-28f35e7fd3bb4231acbe8896a531dc93"
+      ],
+      "model_calls": [
+        4,
+        5
+      ],
+      "output_tokens": [
+        803,
+        981
+      ],
+      "matched_prefix_cost": {
+        "calls": 0,
+        "tokens": 0,
+        "handler_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "first_token_difference": {
+        "call": 2,
+        "kind": "output",
+        "cached_tokens": [
+          "4736",
+          "3712"
+        ]
+      },
+      "traced_requests": [
+        [
+          {
+            "prompt": "d33ff76f1034b5630ca476cd786212d4d15ff96480b44766f9826ba66b61db98",
+            "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+            "cached": 3712,
+            "depth_path_sha256": "6a58e24e1846f2c8d3a9d31c0f4590301c4fc840f8f55312f80eb332b18f4bcb",
+            "depth_steps": 6,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 45,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "tool": {
+                  "7": {
+                    "blocks": 4,
+                    "tokens": 26,
+                    "saturated": 2,
+                    "beyond_five": 7
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e1f3d292317e22d89be2e0b16b5c4c3917f6eb91d4ddcd5e0112cbb1cf048e20",
+            "output": "2e0270b0f942390a0814125089949697f888e78fe6118c8bf5e4375f0851c46a",
+            "cached": 4736,
+            "depth_path_sha256": "e23c8c76d626253b12111b6129d1b40581fb62a26f29b829195e4791833b3991",
+            "depth_steps": 128,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 492,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 19,
+                    "tokens": 51,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 61,
+                    "tokens": 143,
+                    "saturated": 9,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 23,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 40,
+                    "tokens": 258,
+                    "saturated": 24,
+                    "beyond_five": 80
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "cba52ceba279c86b15274c5bb9edeea452ebe4af6980e8de2ba8a9bc958612ec",
+            "output": "91660ed39945bf87e232663f12bb5b5690d2cba2d2c5a3c16505b0941d131534",
+            "cached": 4736,
+            "depth_path_sha256": "c68dc9a2353ba4a77d9041cc14fbb9be0c98fd0bba115ad9355f745e48078734",
+            "depth_steps": 36,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 114,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 26,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 19,
+                    "tokens": 48,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 25,
+                    "saturated": 5,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e535ca23acd671ad75c0e2b5529ddfdf1dc8dd210c9f776e34eee05624c91495",
+            "output": "f3774fde6bf4780f0c61fbbcc61ff8f1f06ac44c58976ea0de2606a055a5a9fe",
+            "cached": 5312,
+            "depth_path_sha256": "36437a0c3b2b681fb9931028d8910c7f9ca4c61d0755668cfe2e899b3385b5ff",
+            "depth_steps": 46,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 152,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 28,
+                    "saturated": 1,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 7,
+                    "tokens": 16,
+                    "saturated": 1,
+                    "beyond_five": 0
+                  }
+                },
+                "text": {
+                  "4": {
+                    "blocks": 18,
+                    "tokens": 59,
+                    "saturated": 6,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 10,
+                    "tokens": 37,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  }
+                }
+              }
+            }
+          }
+        ],
+        [
+          {
+            "prompt": "d33ff76f1034b5630ca476cd786212d4d15ff96480b44766f9826ba66b61db98",
+            "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+            "cached": 3200,
+            "depth_path_sha256": "6a58e24e1846f2c8d3a9d31c0f4590301c4fc840f8f55312f80eb332b18f4bcb",
+            "depth_steps": 6,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 45,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "tool": {
+                  "7": {
+                    "blocks": 4,
+                    "tokens": 26,
+                    "saturated": 2,
+                    "beyond_five": 7
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "e1f3d292317e22d89be2e0b16b5c4c3917f6eb91d4ddcd5e0112cbb1cf048e20",
+            "output": "d46bbb84c4f581ad293218292b84ba0da30b9dc34f5d0533ab1df20c7e076586",
+            "cached": 3712,
+            "depth_path_sha256": "4ddc4023c33f472db00a9129adda9991ced5b32de891120476e9233a79904894",
+            "depth_steps": 133,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 560,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 27,
+                    "tokens": 88,
+                    "saturated": 1,
+                    "beyond_five": 6
+                  },
+                  "4": {
+                    "blocks": 56,
+                    "tokens": 161,
+                    "saturated": 16,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 10,
+                    "tokens": 47,
+                    "saturated": 8,
+                    "beyond_five": 0
+                  },
+                  "7": {
+                    "blocks": 37,
+                    "tokens": 249,
+                    "saturated": 24,
+                    "beyond_five": 77
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "ff200258f3f8bbdb9d30c4b2ad56330c89debb3be9721e647cbb96c4f936fe79",
+            "output": "6d646827cf884f89755bf75b575e0fa326d4451b85bbcefb76eb15ef3f882abe",
+            "cached": 4736,
+            "depth_path_sha256": "734d759160fecd517936293ee63b3dc543b2d6da657710f8d187425c3eacc05e",
+            "depth_steps": 28,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 97,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 9,
+                    "tokens": 23,
+                    "saturated": 0,
+                    "beyond_five": 1
+                  },
+                  "4": {
+                    "blocks": 11,
+                    "tokens": 34,
+                    "saturated": 3,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 5,
+                    "tokens": 25,
+                    "saturated": 5,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "f93bd54579e081096fdcfb5de17760f70b66283d8967c9ada3e366c0846e9272",
+            "output": "2d1491395462f96683c76b8c98548d213a9221f9e1a33c73b3966a17cc647af6",
+            "cached": 5312,
+            "depth_path_sha256": "61747080941a01448e9bd351621298a8b049efb7de7fc1606d6ce23768f1cf81",
+            "depth_steps": 71,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 191,
+              "boundaries": 5,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 19,
+                    "tokens": 56,
+                    "saturated": 0,
+                    "beyond_five": 3
+                  },
+                  "4": {
+                    "blocks": 44,
+                    "tokens": 97,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                },
+                "framing": {
+                  "4": {
+                    "blocks": 1,
+                    "tokens": 2,
+                    "saturated": 0,
+                    "beyond_five": 0
+                  }
+                },
+                "tool": {
+                  "4": {
+                    "blocks": 4,
+                    "tokens": 19,
+                    "saturated": 3,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "prompt": "fce1c8efc3824b7139a530c13efd9e3d0c3a1da9947fb473d2b35a6872fbd4f2",
+            "output": "4d5898eb73e79f375987f1b64471dc29c36837127b4365f7af3ed0ab789e9898",
+            "cached": 6336,
+            "depth_path_sha256": "a4cce31bfe350014af42afd6f9770a312057609a51e2eb9ce3b79dbb1964ed04",
+            "depth_steps": 27,
+            "depth_channels": {
+              "aligned": true,
+              "matched_tokens": 88,
+              "boundaries": 4,
+              "edges": 0,
+              "phases": {
+                "reasoning": {
+                  "7": {
+                    "blocks": 1,
+                    "tokens": 4,
+                    "saturated": 0,
+                    "beyond_five": 0
+                  }
+                },
+                "text": {
+                  "7": {
+                    "blocks": 7,
+                    "tokens": 22,
+                    "saturated": 0,
+                    "beyond_five": 0
+                  },
+                  "4": {
+                    "blocks": 17,
+                    "tokens": 50,
+                    "saturated": 4,
+                    "beyond_five": 0
+                  }
+                }
+              }
+            }
+          }
+        ]
+      ],
+      "same_prompt_ids": false,
+      "same_output_ids": false,
+      "same_request_counts_and_methods": false,
+      "first_different_call": 2,
+      "first_difference": [
+        {
+          "method": "native_tool",
+          "finish_reason": "tool_calls",
+          "max_tokens": "2048",
+          "tool_soft_limit": null,
+          "prompt_tokens": "4780",
+          "completion_tokens": "492",
+          "reasoning_tokens": "195"
+        },
+        {
+          "method": "native_tool",
+          "finish_reason": "tool_calls",
+          "max_tokens": "2048",
+          "tool_soft_limit": null,
+          "prompt_tokens": "4780",
+          "completion_tokens": "560",
+          "reasoning_tokens": "251"
+        }
+      ],
+      "handler_s": [
+        11.4947,
+        14.4121
+      ],
+      "same_cached_counts": false
+    }
+  }
+}

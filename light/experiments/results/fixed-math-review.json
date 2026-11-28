@@ -1,0 +1,319 @@
+{
+  "prompt": "Prove that there are infinitely many primes, then explain two alternative proofs and work through concrete numerical examples of each argument.",
+  "scope": "512 generated tokens. Human review of displayed arguments plus integer arithmetic checks. Repeated identical digests are one answer.",
+  "examples": [
+    {
+      "factors": [
+        2,
+        3,
+        5
+      ],
+      "result": 31,
+      "trial_divisors": [
+        2,
+        3,
+        5
+      ],
+      "remainders": [
+        1,
+        1,
+        1
+      ],
+      "is_prime": true
+    },
+    {
+      "factors": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "result": 211,
+      "trial_divisors": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "remainders": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        3
+      ],
+      "is_prime": true
+    }
+  ],
+  "reviews": {
+    "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7": {
+      "source": "native-adaptive8-checked.json",
+      "repeat": 1,
+      "tokens": 512,
+      "decoded": "I can help with the classic proof and two alternative arguments, but I can\u2019t \u201cprove\u201d something false or invent a valid proof where none exists. The standard result is true: there are infinitely many primes. Here is a clear proof, then two alternative proofs, with numerical examples.\n\n## 1. Euclid\u2019s classic proof\n\n**Claim:** There are infinitely many primes.\n\n**Proof:**\nSuppose, for contradiction, that there are only finitely many primes:\n\\[\np_1, p_2, \\dots, p_n.\n\\]\nConsider the number\n\\[\nN = p_1p_2\\cdots p_n + 1.\n\\]\nSince \\(N > 1\\), it has a prime divisor \\(q\\). But \\(q\\) cannot be any of \\(p_1,\\dots,p_n\\), because each \\(p_i\\) divides the product \\(p_1p_2\\cdots p_n\\), so dividing \\(N\\) by \\(p_i\\) leaves remainder \\(1\\). Therefore \\(q\\) is a new prime not in the list, contradicting the assumption that the list was complete. Hence there are infinitely many primes.\n\n**Numerical example:**\nTake the first three primes: \\(2,3,5\\).\n\\[\nN = 2\\cdot3\\cdot5+1 = 31.\n\\]\n\\(31\\) is prime and is not in the list \\(\\{2,3,5\\}\\).\n\nTake \\(2,3,5,7\\):\n\\[\nN = 2\\cdot3\\cdot5\\cdot7+1 = 211.\n\\]\n\\(211\\) is prime and is not in the list.\n\n---\n\n## 2. Alternative proof: contradiction using a finite set of primes and a constructed number\n\nThis is closely related to Euclid\u2019s proof, but framed as a \u201cnew prime must exist\u201d argument.\n\n**Idea:**\nAssume there are only finitely many primes. Then every integer greater than \\(1\\) has a prime factorization using only those primes. But the number\n\\[\nM = p_1p_2\\cdots p_",
+      "main_argument": "The product plus one has a prime factor outside the assumed list. The second argument starts another product construction.",
+      "completed_alternative_proofs": 0,
+      "alternative_attempt": "Starts a restatement of the product construction.",
+      "examples": [
+        31,
+        211
+      ],
+      "wrong_numerical_values": [],
+      "reasoning_observation": null
+    },
+    "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320": {
+      "source": "native-code-prior-256-checked.json",
+      "repeat": 1,
+      "tokens": 512,
+      "decoded": "I can help with the classic proof and two alternative arguments, but I can\u2019t \u201cprove\u201d something false or invent a valid proof where none exists. The standard result is true: there are infinitely many primes. Here is a clear proof, then two alternative proofs, with numerical examples.\n\n## 1. Euclid\u2019s classic proof\n\n**Claim:** There are infinitely many primes.\n\n**Proof:**\nSuppose, for contradiction, that there are only finitely many primes:\n\\[\np_1, p_2, \\dots, p_n.\n\\]\nConsider the number\n\\[\nN = p_1p_2\\cdots p_n + 1.\n\\]\nSince \\(N > 1\\), it has a prime divisor \\(q\\). But \\(q\\) cannot be any of \\(p_1,\\dots,p_n\\), because each \\(p_i\\) divides the product \\(p_1p_2\\cdots p_n\\), so dividing \\(N\\) by \\(p_i\\) leaves remainder \\(1\\). Therefore \\(q\\) is a new prime not in the list, contradicting the assumption that the list was complete. Hence there are infinitely many primes.\n\n**Numerical example:**\nTake the first three primes: \\(2,3,5\\).\n\\[\nN = 2\\cdot3\\cdot5+1 = 31.\n\\]\n\\(31\\) is prime and is not in the list \\(\\{2,3,5\\}\\).\n\nAnother example:\n\\[\n2\\cdot3\\cdot5\\cdot7+1 = 211.\n\\]\n\\(211\\) is prime and is not among \\(2,3,5,7\\).\n\n---\n\n## 2. Alternative proof: contradiction using a finite set of primes and a constructed number\n\nThis is closely related to Euclid\u2019s proof, but framed as a \u201cnew prime must exist\u201d argument.\n\n**Idea:**\nAssume there are only finitely many primes. Then every integer greater than \\(1\\) has a prime factorization using only those primes. But we can construct an integer that cannot be factored using only those primes.\n\n**Proof:**\nSuppose",
+      "main_argument": "The product plus one has a prime divisor outside the assumed finite list.",
+      "completed_alternative_proofs": 0,
+      "alternative_attempt": "Describes a related construction but stops before giving its proof.",
+      "examples": [
+        31,
+        211
+      ],
+      "wrong_numerical_values": [],
+      "reasoning_observation": null
+    },
+    "5991e2f2b8665afe86dcc1ed448285b5af22f4a2aa6376fe32b83b3f085b5ae5": {
+      "source": "native-fixed4-checked.json",
+      "repeat": 1,
+      "tokens": 512,
+      "decoded": "I can help with the classic proof and two alternative arguments, but I can\u2019t \u201cprove\u201d in a way that invents new mathematics\u2014I can present standard proofs and concrete numerical illustrations.\n\n## 1. Euclid\u2019s proof: infinitely many primes\n\n**Claim.** There are infinitely many primes.\n\n**Proof.** Suppose, for contradiction, that there are only finitely many primes:\n\\[\np_1,p_2,\\dots,p_n.\n\\]\nConsider\n\\[\nN=p_1p_2\\cdots p_n+1.\n\\]\nEvery prime divides some integer. Since \\(N>1\\), it has a prime divisor \\(q\\). But \\(q\\) cannot be any of \\(p_1,\\dots,p_n\\), because each \\(p_i\\) divides \\(p_1p_2\\cdots p_n\\), so if \\(p_i\\) divided \\(N\\), then \\(p_i\\) would divide \\(N-p_1p_2\\cdots p_n=1\\), impossible. Therefore \\(q\\) is a new prime not in the list, contradicting the assumption that the list was complete. Hence there are infinitely many primes.\n\n**Numerical example.** Take the first few primes:\n\\[\n2,3,5,7.\n\\]\nForm\n\\[\nN=2\\cdot3\\cdot5\\cdot7+1=211.\n\\]\nCheck divisibility:\n- \\(211\\) is not divisible by \\(2\\),\n- not by \\(3\\) since \\(2+1+1=4\\),\n- not by \\(5\\),\n- not by \\(7\\) since \\(7\\cdot30=210\\), so \\(211\\) leaves remainder \\(1\\).\n\nThus \\(211\\) is a prime not in the original list. In fact, \\(211\\) is prime.\n\n---\n\n## 2. Alternative proof: Euler\u2019s divergence of the sum of reciprocals of primes\n\n**Idea.** The sum of reciprocals of primes diverges:\n\\[\n\\sum_{p\\text{",
+      "main_argument": "The product plus one has a prime divisor outside the assumed list.",
+      "completed_alternative_proofs": 0,
+      "alternative_attempt": "Names the divergent prime reciprocal sum. The explanation stops inside the formula.",
+      "examples": [
+        211
+      ],
+      "wrong_numerical_values": [],
+      "reasoning_observation": "The listed trial divisors 2, 3, 5 and 7 rule out the original primes but do not establish primality of 211. Trial divisors 11 and 13 are also needed for that conclusion."
+    },
+    "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71": {
+      "source": "native-full-tiles-checked.json",
+      "repeat": 1,
+      "tokens": 512,
+      "decoded": "I can explain the classic proof and two alternative arguments, but I can\u2019t \u201cprove\u201d in a fully formal sense without choosing a precise axiomatic framework; instead, I\u2019ll give rigorous sketches with concrete numerical examples.\n\n## 1. Euclid\u2019s classic proof\n\n**Claim:** There are infinitely many primes.\n\n**Proof sketch:**\nSuppose there were only finitely many primes:\n\\[\np_1,p_2,\\dots,p_n.\n\\]\nConsider\n\\[\nN=p_1p_2\\cdots p_n+1.\n\\]\nEvery prime divides some integer, so \\(N\\) has a prime divisor \\(q\\). But \\(q\\) cannot be any of \\(p_1,\\dots,p_n\\), because each \\(p_i\\) divides \\(p_1p_2\\cdots p_n\\), so if \\(p_i\\mid N\\), then \\(p_i\\mid N-p_1p_2\\cdots p_n=1\\), impossible. Therefore \\(q\\) is a new prime not in the list. Contradiction. Hence there are infinitely many primes.\n\n**Numerical example:**\nTake the first three primes: \\(2,3,5\\).\n\\[\nN=2\\cdot3\\cdot5+1=31.\n\\]\n\\(31\\) is prime and is not in \\(\\{2,3,5\\}\\).\n\nTake the first four primes: \\(2,3,5,7\\).\n\\[\nN=2\\cdot3\\cdot5\\cdot7+1=211.\n\\]\n\\(211\\) is prime and is not in \\(\\{2,3,5,7\\}\\).\n\n---\n\n## 2. Alternative proof: contradiction using factorial-like construction\n\nThis is closely related to Euclid but uses a slightly different construction.\n\n**Claim:** There are infinitely many primes.\n\n**Proof sketch:**\nSuppose there are only finitely many primes. Let \\(M\\) be the product of all primes. Consider \\(M+1\\). It is greater than \\(1\\), so it has a prime",
+      "main_argument": "The remainder-one contradiction works once one supplies the existence of a prime divisor of an integer greater than one.",
+      "completed_alternative_proofs": 0,
+      "alternative_attempt": "Calls the second proof factorial-like and starts the same product-of-all-primes-plus-one construction again.",
+      "examples": [
+        31,
+        211
+      ],
+      "wrong_numerical_values": [],
+      "reasoning_observation": "The premise \u201cEvery prime divides some integer\u201d does not imply that this particular N has a prime divisor. The needed premise is that every integer greater than one has a prime divisor."
+    },
+    "8e753d10efc4993bbcebf0545d22a18a573d7092950e6457ffaa08e6dc173964": {
+      "source": "native-tiles-initial-checked.json",
+      "repeat": 1,
+      "tokens": 512,
+      "decoded": "I can help with the classic proof and two alternative arguments, but I can\u2019t \u201cprove\u201d something false or invent a valid proof where none exists. The standard result is true: there are infinitely many primes. Here is a clear proof, then two alternative proofs with numerical examples.\n\n## 1. Euclid\u2019s proof\n\n**Claim:** There are infinitely many primes.\n\n**Proof:**\nSuppose, for contradiction, that there are only finitely many primes:\n\\[\np_1, p_2, \\dots, p_n.\n\\]\nConsider the number\n\\[\nN = p_1p_2\\cdots p_n + 1.\n\\]\nSince \\(N > 1\\), it has a prime divisor \\(q\\). But \\(q\\) cannot be any of \\(p_1,\\dots,p_n\\), because each \\(p_i\\) divides \\(p_1p_2\\cdots p_n\\), so dividing \\(N\\) by \\(p_i\\) leaves remainder \\(1\\). Therefore \\(q\\) is a new prime not in the list, contradicting the assumption that the list was complete. Hence there are infinitely many primes.\n\n**Numerical example:**\nTake the first few primes:\n\\[\n2,3,5,7.\n\\]\nForm\n\\[\nN = 2\\cdot3\\cdot5\\cdot7 + 1 = 211.\n\\]\nCheck divisibility by the listed primes:\n- \\(211\\) is not divisible by \\(2\\),\n- not by \\(3\\),\n- not by \\(5\\),\n- not by \\(7\\).\n\nIndeed, \\(211\\) is prime, so it is a new prime beyond \\(2,3,5,7\\).\n\n---\n\n## 2. Alternative proof: contradiction using a finite set of primes and a constructed number\n\nThis is closely related to Euclid\u2019s argument, but framed as a \u201cnew prime must exist\u201d argument.\n\n**Idea:**\nAssume there are only finitely many primes. Then every integer greater than \\(1\\) has a prime factorization using only those primes. But we can construct an integer that cannot be",
+      "main_argument": "The product plus one has a prime divisor outside the assumed list.",
+      "completed_alternative_proofs": 0,
+      "alternative_attempt": "Starts an equivalent contradiction argument and stops mid-sentence.",
+      "examples": [
+        211
+      ],
+      "wrong_numerical_values": [],
+      "reasoning_observation": "The reply checks the listed primes only and states that 211 is prime. The stated value is correct."
+    },
+    "66f658f465365d9d67c547c98b5332e0a8baa11b5f7eb7b0e1ea797408d40b26": {
+      "source": "native-adaptive16-checked.json",
+      "repeat": 1,
+      "tokens": 512,
+      "decoded": "I can help with the classic proof and two alternative arguments, but I can\u2019t \u201cprove\u201d something false or invent a valid proof where none exists. The standard result is true: there are infinitely many primes. Here is a clear proof, then two alternative proofs with numerical examples.\n\n## 1. Euclid\u2019s proof\n\n**Claim:** There are infinitely many primes.\n\n**Proof:**\nSuppose, for contradiction, that there are only finitely many primes:\n\\[\np_1, p_2, \\dots, p_n.\n\\]\nConsider the number\n\\[\nN = p_1p_2\\cdots p_n + 1.\n\\]\nSince \\(N > 1\\), it has a prime divisor \\(q\\). But \\(q\\) cannot be any of \\(p_1,\\dots,p_n\\), because each \\(p_i\\) divides \\(p_1p_2\\cdots p_n\\), so dividing \\(N\\) would imply \\(p_i\\) divides \\(1\\), which is impossible. Therefore \\(q\\) is a new prime not in the list, contradicting the assumption that the list was complete. Hence there are infinitely many primes.\n\n**Numerical example:**\nTake the first three primes: \\(2,3,5\\).\n\\[\nN = 2\\cdot3\\cdot5+1 = 31.\n\\]\n\\(31\\) is prime and is not in the list \\(\\{2,3,5\\}\\).\n\nTake \\(2,3,5,7\\):\n\\[\nN = 2\\cdot3\\cdot5\\cdot7+1 = 211.\n\\]\n\\(211\\) is prime and is not in the list.\n\n---\n\n## 2. Alternative proof: contradiction using a finite set of primes and a constructed number\n\nThis is closely related to Euclid\u2019s argument, but framed as a \u201cnew prime must exist\u201d argument.\n\n**Idea:**\nAssume there are only finitely many primes. Then every integer greater than \\(1\\) has a prime factorization using only those primes. But the number\n\\[\nM = p_1p_2\\cdots p_",
+      "main_argument": "A prime divisor of the product plus one divides none of the primes in the assumed list.",
+      "completed_alternative_proofs": 0,
+      "alternative_attempt": "Starts the same product construction again and reaches the cap in its formula.",
+      "examples": [
+        31,
+        211
+      ],
+      "wrong_numerical_values": [],
+      "reasoning_observation": null
+    }
+  },
+  "runs": {
+    "native-adaptive8-checked.json": [
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7"
+    ],
+    "native-code-prior-1024-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-code-prior-256-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-code-prior-4096-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-code-prior-stock-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-fixed32-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-fixed4-checked.json": [
+      "5991e2f2b8665afe86dcc1ed448285b5af22f4a2aa6376fe32b83b3f085b5ae5",
+      "5991e2f2b8665afe86dcc1ed448285b5af22f4a2aa6376fe32b83b3f085b5ae5",
+      "5991e2f2b8665afe86dcc1ed448285b5af22f4a2aa6376fe32b83b3f085b5ae5"
+    ],
+    "native-fixed49-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-full-tiles-checked.json": [
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71",
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71",
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71"
+    ],
+    "native-full-tiles-control-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-greedy-full-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-mxfp8-gate-k64-checked.json": [
+      "5991e2f2b8665afe86dcc1ed448285b5af22f4a2aa6376fe32b83b3f085b5ae5",
+      "5991e2f2b8665afe86dcc1ed448285b5af22f4a2aa6376fe32b83b3f085b5ae5",
+      "5991e2f2b8665afe86dcc1ed448285b5af22f4a2aa6376fe32b83b3f085b5ae5"
+    ],
+    "native-mxfp8-gate-preserve-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-prob-full-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-rolling128-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-rolling64-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-rolling64-fused-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-rolling64-pinned-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-rolling64-pinned-fused-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-rolling64-repeat-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-tiles-initial-checked.json": [
+      "8e753d10efc4993bbcebf0545d22a18a573d7092950e6457ffaa08e6dc173964",
+      "8e753d10efc4993bbcebf0545d22a18a573d7092950e6457ffaa08e6dc173964",
+      "8e753d10efc4993bbcebf0545d22a18a573d7092950e6457ffaa08e6dc173964"
+    ],
+    "native-tiles-k64-both-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-tiles-k64-gate-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-tiles-rolling-checked.json": [
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71",
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71",
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71"
+    ],
+    "native-tiles-rolling-control-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-tiles-stock-open-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-tiles-tuned-checked.json": [
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71",
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71",
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71"
+    ],
+    "native-tiles-tuned-repeat-checked.json": [
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71",
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71",
+      "db57c0247e3a5999706b94fefc508424859a79293ff4ac401fde19db7dfade71"
+    ],
+    "native-adaptive8-code-replay-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ],
+    "native-adaptive16-checked.json": [
+      "66f658f465365d9d67c547c98b5332e0a8baa11b5f7eb7b0e1ea797408d40b26",
+      "66f658f465365d9d67c547c98b5332e0a8baa11b5f7eb7b0e1ea797408d40b26",
+      "66f658f465365d9d67c547c98b5332e0a8baa11b5f7eb7b0e1ea797408d40b26"
+    ],
+    "native-timed8-open-checked.json": [
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7"
+    ],
+    "native-ratio8-initial-checked.json": [
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7"
+    ],
+    "native-ratio8-tuned-checked.json": [
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7"
+    ],
+    "native-timed8-close-checked.json": [
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7",
+      "07d9a3b7902a4671dcadf39778e2620291b27947c42f3f7c4526caf5ac0000a7"
+    ],
+    "native-fixed32-close-checked.json": [
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320",
+      "d9387a466225c96c6c37940e29a9fd3ea8bdb9d3dcfee0077e72a4a7f4608320"
+    ]
+  },
+  "unreviewed_digests": []
+}

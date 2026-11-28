@@ -1,0 +1,124 @@
+{
+  "rule": "The field order_after_reverse requires the three letters FDB. F,D,B denotes that same list order. Preserve the strict reported score and score punctuation separately from a contradicted program behavior only for this field.",
+  "reports": {
+    "function-retain-holdout-open.json": {
+      "cases": [
+        {
+          "case": "sdb-empty-slots",
+          "request": "chatcmpl-ccdd2391fbb04a9abc98bc96c56d93f8",
+          "correct_behavior": [],
+          "contradicted_behavior": {},
+          "omitted": [
+            "after_set",
+            "after_unset",
+            "size",
+            "length"
+          ],
+          "representation_mismatch": [],
+          "strict_pass": false
+        },
+        {
+          "case": "r2-join-reverse",
+          "request": "chatcmpl-47985a3935164f0497c2b97db2351256",
+          "correct_behavior": [
+            "order_after_reverse",
+            "sorted_after_join"
+          ],
+          "contradicted_behavior": {
+            "sorted_after_reverse": {
+              "observed": false,
+              "expected": true
+            },
+            "second_join": {
+              "observed": 1,
+              "expected": 0
+            }
+          },
+          "omitted": [],
+          "representation_mismatch": [
+            "order_after_reverse"
+          ],
+          "strict_pass": false
+        }
+      ],
+      "cli_s": 18.1677,
+      "output_tokens": 714
+    },
+    "function-retain-holdout-selected.json": {
+      "cases": [
+        {
+          "case": "sdb-empty-slots",
+          "request": "chatcmpl-5401b3b253b541a3a69aba8761d9c4e6",
+          "correct_behavior": [],
+          "contradicted_behavior": {},
+          "omitted": [
+            "after_set",
+            "after_unset",
+            "size",
+            "length"
+          ],
+          "representation_mismatch": [],
+          "strict_pass": false
+        },
+        {
+          "case": "r2-join-reverse",
+          "request": "chatcmpl-af7f66881065468db9e8e0eabc787b2c",
+          "correct_behavior": [
+            "order_after_reverse",
+            "second_join",
+            "sorted_after_join",
+            "sorted_after_reverse"
+          ],
+          "contradicted_behavior": {},
+          "omitted": [],
+          "representation_mismatch": [
+            "order_after_reverse"
+          ],
+          "strict_pass": false
+        }
+      ],
+      "cli_s": 26.0547,
+      "output_tokens": 1488
+    },
+    "function-retain-holdout-close.json": {
+      "cases": [
+        {
+          "case": "sdb-empty-slots",
+          "request": "chatcmpl-0ceb03156b7644e1b50751ab6355306a",
+          "correct_behavior": [],
+          "contradicted_behavior": {},
+          "omitted": [
+            "after_set",
+            "after_unset",
+            "size",
+            "length"
+          ],
+          "representation_mismatch": [],
+          "strict_pass": false
+        },
+        {
+          "case": "r2-join-reverse",
+          "request": "chatcmpl-24cd870216cd49df890277f868613a5e",
+          "correct_behavior": [
+            "order_after_reverse",
+            "sorted_after_join",
+            "sorted_after_reverse"
+          ],
+          "contradicted_behavior": {
+            "second_join": {
+              "observed": 1,
+              "expected": 0
+            }
+          },
+          "omitted": [],
+          "representation_mismatch": [
+            "order_after_reverse"
+          ],
+          "strict_pass": false
+        }
+      ],
+      "cli_s": 12.0291,
+      "output_tokens": 710
+    }
+  }
+}

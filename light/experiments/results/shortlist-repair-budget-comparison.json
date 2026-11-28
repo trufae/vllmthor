@@ -1,0 +1,95 @@
+{
+  "prompt_sha256": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+  "cached_tokens": 7680,
+  "variants": {
+    "4096-repeat-shared": {
+      "source": "repair-history-4096-repeat-shared.json",
+      "first_call_cap": 2048,
+      "first_call_output_tokens": 2048,
+      "first_call_digest": "e1f9e08d86b4cb76d681042cb053356da2103e26840ded451f286c2bac2a0d73",
+      "first_call_finish": "length",
+      "reference_prefix_tokens": 2048,
+      "reference_tokens": 2048,
+      "first_difference": null,
+      "first_call_handler_s": 31.7697,
+      "live_calls": 1,
+      "live_output_tokens": 2048,
+      "live_handler_s": 31.7697,
+      "tools": [],
+      "repair_cli_s": 32.092,
+      "graded_repair_s": 32.8918,
+      "reviewed_public": false,
+      "upstream": 1,
+      "existing": 0,
+      "passed": false,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "answer": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files."
+    },
+    "4096-budget4096-shared": {
+      "source": "repair-history-4096-budget4096-shared.json",
+      "first_call_cap": 4096,
+      "first_call_output_tokens": 2785,
+      "first_call_digest": "45e2c87915e4f732a30c330f4fffa4aad64cb9109f9d0f8a9bd77c251aa795f8",
+      "first_call_finish": "tool_calls",
+      "reference_prefix_tokens": 2048,
+      "reference_tokens": 2048,
+      "first_difference": {
+        "common_tokens": 2048,
+        "next": [
+          null,
+          {
+            "token": 77,
+            "block": 538,
+            "offset": 0,
+            "length": 8
+          }
+        ]
+      },
+      "first_call_handler_s": 36.8184,
+      "live_calls": 3,
+      "live_output_tokens": 3214,
+      "live_handler_s": 41.9752,
+      "tools": [
+        {
+          "name": "files_patch",
+          "error": false
+        },
+        {
+          "name": "files_patch",
+          "error": false
+        }
+      ],
+      "repair_cli_s": 42.432,
+      "graded_repair_s": 43.4766,
+      "reviewed_public": true,
+      "upstream": 0,
+      "existing": 0,
+      "passed": true,
+      "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+      "answer": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files.\nBoth files patched. The buffer allocation `(1 + strlen(b)) * 4` is already sufficient for the 2x expansion."
+    },
+    "4096-budget2048-close-shared": {
+      "source": "repair-history-4096-budget2048-close-shared.json",
+      "first_call_cap": 2048,
+      "first_call_output_tokens": 2048,
+      "first_call_digest": "e1f9e08d86b4cb76d681042cb053356da2103e26840ded451f286c2bac2a0d73",
+      "first_call_finish": "length",
+      "reference_prefix_tokens": 2048,
+      "reference_tokens": 2048,
+      "first_difference": null,
+      "first_call_handler_s": 31.5172,
+      "live_calls": 1,
+      "live_output_tokens": 2048,
+      "live_handler_s": 31.5172,
+      "tools": [],
+      "repair_cli_s": 31.8258,
+      "graded_repair_s": 32.6195,
+      "reviewed_public": false,
+      "upstream": 1,
+      "existing": 0,
+      "passed": false,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "answer": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files."
+    }
+  }
+}

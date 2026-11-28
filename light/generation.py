@@ -14,8 +14,9 @@ class GenerationOptions(BaseModel):
     check_tokens: int | None = Field(default=None, ge=0)
     repair_passes: int = Field(default=0, ge=0, le=8)
     repair_gap: float = Field(default=2.0, ge=0, allow_inf_nan=False)
-    sampler: Literal["native", "adaptive", "auto"] = "native"
+    sampler: Literal["native", "adaptive", "auto", "in_request", "fitted"] = "native"
     copy_max_tokens: int = Field(default=512, ge=48, le=1024)
+    copy_policy: Literal["last", "suffix", "cost"] = "last"
 
 
 def with_defaults(request_type, overrides):

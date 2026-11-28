@@ -1,0 +1,274 @@
+{
+  "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+  "upstream": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+  "fixture_git_date": "1795842000 +0000",
+  "image": "vllm:r38.3.arm64-sbsa-cu130-24.04-build-essential",
+  "assertions": {
+    "shallow_tag": "generate v1\ncheck_revision \"$OLD_REVISION\"",
+    "annotated_tag": "generate v1-annotated\ncheck_revision \"$OLD_REVISION\"",
+    "full_tag_ref": "generate refs/tags/v1\ncheck_revision \"$OLD_REVISION\"",
+    "current_commit_hash": "generate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"",
+    "older_commit_hash": "generate \"$OLD_REVISION\"\ncheck_revision \"$OLD_REVISION\"",
+    "branch": "generate main\ncheck_revision \"$NEW_REVISION\"",
+    "offline_tag": "generate v1\ncheck_revision \"$OLD_REVISION\"\ncheck_reuse \"$OLD_REVISION\"",
+    "offline_commit": "generate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"\ncheck_reuse \"$NEW_REVISION\"",
+    "changed_pin": "generate v1\ncheck_revision \"$OLD_REVISION\"\ntouch project/reuse-check\ngenerate \"$NEW_REVISION\"\ncheck_revision \"$NEW_REVISION\"\ntest ! -f project/reuse-check",
+    "fresh_missing_pin": "generate missing-revision\nif \"$MAKE\" > \"$TEST_DIR/make.log\" 2>&1; then echo \"Missing pin succeeded\"; exit 1; fi",
+    "missing_pin_after_valid": "generate main\ncheck_revision \"$NEW_REVISION\"\ngenerate missing-revision\nif \"$MAKE\" > \"$TEST_DIR/make.log\" 2>&1; then echo \"Missing pin succeeded\"; exit 1; fi"
+  },
+  "attempts": [
+    {
+      "report": "native-fixed32-close-acr.json",
+      "run": 1,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "native-fixed32-close-acr.json",
+      "run": 1,
+      "stage": "repair",
+      "variant": "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "repair-stop-blank-acr.json",
+      "run": 0,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "repair-stop-close-acr.json",
+      "run": 0,
+      "stage": "first",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    },
+    {
+      "report": "repair-stop-close-acr.json",
+      "run": 0,
+      "stage": "repair",
+      "variant": "parent",
+      "intact": true,
+      "parent_diagnostic": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14",
+      "public_code": 1,
+      "upstream_code": 1
+    }
+  ],
+  "variants": {
+    "parent": {
+      "source_sha256": "4d74e211cab729f1e87a79b4344e75834922853aa2c367cebb556a0a9a183935",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3423
+      },
+      "passed": 9,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    },
+    "upstream": {
+      "source_sha256": "0724314cffb83ca8377c81de89cf038fe95cf2230260e0fd31e4e5d6e6270f77",
+      "public": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "Cloning into 'project'...\nFrom file:///tmp/acr-wrap-test.lEqgEc/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+        "seconds": 0.3446
+      },
+      "passed": 11,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        }
+      }
+    },
+    "5763c82de4dea2a0ff2e5cc781b3910de5db89f7d500e436056646daa6142354": {
+      "source_sha256": "229f8d102097d7891278c435c83a96d81bd472936b3dc0a31512fd1ed41abb25",
+      "public": {
+        "code": 1,
+        "stdout": "Changed pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+        "stderr": "",
+        "seconds": 0.3246
+      },
+      "passed": 9,
+      "checks": {
+        "shallow_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "annotated_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "full_tag_ref": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "current_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "older_commit_hash": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "branch": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_tag": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "offline_commit": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "changed_pin": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": ""
+        },
+        "fresh_missing_pin": {
+          "passed": true,
+          "code": 0,
+          "diagnostic": ""
+        },
+        "missing_pin_after_valid": {
+          "passed": false,
+          "code": 1,
+          "diagnostic": "Missing pin succeeded"
+        }
+      }
+    }
+  }
+}

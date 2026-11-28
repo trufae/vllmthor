@@ -1,0 +1,183 @@
+{
+  "repo": "acr",
+  "old": "7be29fd0e2666838e349ef4dd966f7920224889b",
+  "new": "048e1722d3c666123010fe0309435a9d9869de87",
+  "pmai": "1.16.4",
+  "strategy": "adaptive",
+  "window": 32768,
+  "pin_instruction": false,
+  "short_brief": false,
+  "literal_brief": false,
+  "setup": "Prescribed earlier reads, validated against the old revision",
+  "earlier_reads": [
+    {
+      "path": "src/acr-wrap",
+      "first": 1,
+      "last": 71,
+      "sha256": "332d1880d63b59253166e86ef787b88c9e3aea47c1d9d886e318b30d13eaa4d9"
+    },
+    {
+      "path": "src/acr-sh",
+      "first": 1,
+      "last": 375,
+      "sha256": "cc4db7e2a6e2b2792a43efcd3d8d0e2239bc40a479255973196012760d7aa874"
+    },
+    {
+      "path": "src/acr-sh",
+      "first": 376,
+      "last": 750,
+      "sha256": "c8876757e6bab8abb1c41e6675edc15a1382d35eddc24fc649a71d118a715dba"
+    }
+  ],
+  "expected": {
+    "review_scope": "release-check",
+    "clone_depth": "--depth=3",
+    "fetch_depth": "--depth=3",
+    "clone_no_checkout": true
+  },
+  "old_values": {
+    "clone_depth": null,
+    "fetch_depth": null
+  },
+  "history_messages": 13,
+  "provider_requests": [
+    {
+      "summary_prompt": false,
+      "short_brief": false,
+      "literal_brief": false,
+      "messages": 14,
+      "body_bytes": 29896,
+      "messages_sha256": "47f1af64f948cb175dae82483f0627d6cba490c623b65d0aa26bb377c5fd57a9",
+      "contains_scope": true,
+      "prior_source": true,
+      "updated_source": false,
+      "tools": [
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ]
+    },
+    {
+      "summary_prompt": false,
+      "short_brief": false,
+      "literal_brief": false,
+      "messages": 16,
+      "body_bytes": 32478,
+      "messages_sha256": "4abee43d0e9b8c9b018279c57361552684f4b60acdac4b4763781b5871c6250d",
+      "contains_scope": true,
+      "prior_source": true,
+      "updated_source": true,
+      "tools": [
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ]
+    }
+  ],
+  "reductions": [
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "1A096A03-27DE-41D7-8702-46A0F55883BE"
+      },
+      "id": "F45D81AE-9711-4A17-A433-314642F74228",
+      "kind": "context.decision",
+      "operationID": "2E4B06A4-9AD0-4E6B-BB10-3EFA7639F14D",
+      "purpose": "working-context",
+      "sequence": 50,
+      "sessionID": "b89169f7-6140-4232-903b-8f36ec9d96f6",
+      "timestamp": "2026-11-28T14:39:45Z",
+      "value": {
+        "estimatedInputTokens": 10686,
+        "inputBudget": 30976,
+        "reason": "below-threshold",
+        "selectedMessageIDs": [],
+        "strategy": "adaptive",
+        "threshold": 27879,
+        "window": 32768
+      }
+    },
+    {
+      "context": {
+        "agentID": "main",
+        "depth": 0,
+        "pid": 1,
+        "runID": "1A096A03-27DE-41D7-8702-46A0F55883BE"
+      },
+      "id": "054F0891-7C3E-41A6-963A-8F21ECBBC641",
+      "kind": "context.decision",
+      "operationID": "CF90F0C5-713D-49CF-B196-41054DA6C0EF",
+      "purpose": "working-context",
+      "sequence": 59,
+      "sessionID": "b89169f7-6140-4232-903b-8f36ec9d96f6",
+      "timestamp": "2026-11-28T14:39:45Z",
+      "value": {
+        "estimatedInputTokens": 11606,
+        "inputBudget": 30976,
+        "reason": "below-threshold",
+        "selectedMessageIDs": [],
+        "strategy": "adaptive",
+        "threshold": 27879,
+        "window": 32768
+      }
+    }
+  ],
+  "run": {
+    "cli_s": 0.2145,
+    "returncode": 0,
+    "error": "",
+    "calls": [
+      "files_read_range"
+    ],
+    "tool_records": [
+      {
+        "name": "files_read_range",
+        "call_id": "current-read-0",
+        "error": false,
+        "files": {
+          "path": "src/acr-wrap"
+        },
+        "read_arguments": {
+          "end_line": 71,
+          "path": "src/acr-wrap",
+          "start_line": 1
+        },
+        "result_sha256": "e605cdce994910decdb4f3ce6f7ce5fb5cb43c74e5cec7d76c008ef668289106"
+      }
+    ],
+    "prompt": "The checkout changed since the earlier review. Inspect the current files and give the final sign-off. For a wrap-git file with a pinned revision of release and depth 3, report the generated depth option for git clone as clone_depth and for git fetch as fetch_depth. Give null where the option is absent, and a boolean clone_no_checkout for --no-checkout. Include the session's sign-off field and return only a single JSON object.",
+    "answer": "Request capture finished.",
+    "usage": {
+      "callCount": 2,
+      "inputTokens": 2,
+      "outputTokens": 2,
+      "estimatedCallCount": 0,
+      "cachedTokens": 0,
+      "receivedTextTokens": 6,
+      "firstTokenSecondsTotal": 0.028078198432922363,
+      "firstTokenSampleCount": 2,
+      "promptSeconds": 0,
+      "generationSeconds": 0.029134154319763184
+    },
+    "last_completion_id": "chatcmpl-session-probe"
+  },
+  "provider": "scripted capture",
+  "accounting": {
+    "complete": true,
+    "provider_calls": 2,
+    "acting_calls": 2,
+    "summary_requests": 0,
+    "summary_responses": 0,
+    "summary_input_tokens": 0,
+    "summary_output_tokens": 0,
+    "summary_response_s": 0.0,
+    "final_request_evidence": {
+      "contains_scope": true,
+      "prior_source": true,
+      "updated_source": true
+    }
+  },
+  "applied_reductions": 0
+}

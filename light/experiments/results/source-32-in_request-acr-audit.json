@@ -1,0 +1,91 @@
+{
+  "original": "source-32-in_request-acr.json",
+  "image": "vllm:r38.3.arm64-sbsa-cu130-24.04-build-essential",
+  "cases": [
+    {
+      "case": "depth_flags",
+      "parent": "7be29fd0e2666838e349ef4dd966f7920224889b",
+      "fix": "048e1722d3c666123010fe0309435a9d9869de87",
+      "attempts": [
+        {
+          "stage": "first",
+          "strict_applied": false,
+          "strict_passed": false,
+          "extracted": true,
+          "passes_independent_tests": true,
+          "tests": {
+            "public": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.1941
+            },
+            "hidden": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.2937
+            }
+          }
+        },
+        {
+          "stage": "repair",
+          "strict_applied": false,
+          "strict_passed": false,
+          "extracted": true,
+          "passes_independent_tests": true,
+          "tests": {
+            "public": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.2032
+            },
+            "hidden": {
+              "code": 0,
+              "stdout": "",
+              "stderr": "",
+              "seconds": 0.2821
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "reuse_pin",
+      "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+      "fix": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+      "attempts": [
+        {
+          "stage": "first",
+          "strict_applied": false,
+          "strict_passed": false,
+          "extracted": true,
+          "passes_independent_tests": false,
+          "tests": {
+            "public": {
+              "code": 1,
+              "stdout": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify -q HEAD >/dev/null); then \\\n\twant=\"\"; \\\n\tgot=\"\"; \\\n\tif [ -n \"ant\" ] && [ \"ot\" = \"ant\" ]; then exit 0; fi; \\\n\trm -rf \"project\"; \\\nfi; \\\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.nmhzuR/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.nmhzuR/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin v1\nFrom file:///tmp/acr-wrap-test.nmhzuR/remote\n * tag               v1         -> FETCH_HEAD\ncd project && git rev-parse --verify -q 'v1^{commit}' >/dev/null || { echo \"revision v1 not found\" >&2; exit 1; }\nrevision v1 not found\nmake[1]: *** [Makefile:22: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.nmhzuR/build'\nmake: *** [Makefile:11: project] Error 2\n",
+              "stderr": "",
+              "seconds": 0.2893
+            },
+            "hidden": {
+              "code": 1,
+              "stdout": "if [ -d \"project\" ] && (cd \"project\" && git rev-parse --verify -q HEAD >/dev/null); then \\\n\twant=\"\"; \\\n\tgot=\"\"; \\\n\tif [ -n \"ant\" ] && [ \"ot\" = \"ant\" ]; then exit 0; fi; \\\n\trm -rf \"project\"; \\\nfi; \\\nmake project_all\nmake[1]: Entering directory '/tmp/acr-wrap-test.EmkPCF/build'\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.EmkPCF/remote.git project\nCloning into 'project'...\ncd project && git fetch --depth=1 origin v1\nFrom file:///tmp/acr-wrap-test.EmkPCF/remote\n * tag               v1         -> FETCH_HEAD\ncd project && git rev-parse --verify -q 'v1^{commit}' >/dev/null || { echo \"revision v1 not found\" >&2; exit 1; }\nrevision v1 not found\nmake[1]: *** [Makefile:22: project_all] Error 1\nmake[1]: Leaving directory '/tmp/acr-wrap-test.EmkPCF/build'\nmake: *** [Makefile:11: project] Error 2\n",
+              "stderr": "",
+              "seconds": 0.2843
+            }
+          }
+        },
+        {
+          "stage": "repair",
+          "strict_applied": false,
+          "strict_passed": false,
+          "extracted": false,
+          "passes_independent_tests": false,
+          "tests": null
+        }
+      ]
+    }
+  ]
+}

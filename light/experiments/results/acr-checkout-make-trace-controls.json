@@ -1,0 +1,58 @@
+{
+  "repository": "https://github.com/radareorg/acr",
+  "edit": "patch",
+  "feedback": true,
+  "evidence": "none",
+  "focus_tokens": 4096,
+  "copy_policy": null,
+  "sampler": null,
+  "effort": "low",
+  "constrain_tools": false,
+  "tokens": 2048,
+  "timeout": 180,
+  "max_turns": 6,
+  "max_tool_calls": 5,
+  "fixture_git_date": "1795842000 +0000",
+  "runs": [
+    {
+      "case": "reuse_pin",
+      "parent": "3130876ad1d357de819329a9ba72b7d02776586f",
+      "fix": "3898457e5ff818941a9ea03eb8477854128b3bf1",
+      "target": "src/acr-wrap",
+      "controls": {
+        "parent": {
+          "public": {
+            "code": 1,
+            "stdout": "make: 'project' is up to date.\nChanged pin was ignored: expected c4a5cd956ddbe13c7be68bc041727cbc58078a9d, found d6a0ccda5bb44955f3e7042ff343c9f1ae1a2b14\n",
+            "stderr": "",
+            "seconds": 0.3534
+          },
+          "hidden": {
+            "code": 1,
+            "stdout": "",
+            "stderr": "",
+            "seconds": 0.4914
+          }
+        },
+        "upstream": {
+          "public": {
+            "code": 0,
+            "stdout": "Makefile:11: target 'project' does not exist\nif [ ! -d \"project\" ] || ! (cd \"project\" 2>/dev/null && test \"$(git rev-parse HEAD 2>/dev/null)\" = \"$(git rev-parse --verify 'refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d^{commit}' 2>/dev/null || git rev-parse --verify 'c4a5cd956ddbe13c7be68bc041727cbc58078a9d^{commit}' 2>/dev/null)\"); then rm -rf \"project\"; make project_all; fi\nmake[1]: Entering directory '/tmp/acr-wrap-test.JAI4ce/build'\nMakefile:14: target 'project_all' does not exist\ngit clone --no-checkout --depth=1 file:///tmp/acr-wrap-test.JAI4ce/remote.git project\ncd project && git fetch --depth=1 origin c4a5cd956ddbe13c7be68bc041727cbc58078a9d:refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\ncd project && git checkout FETCH_HEAD\nmake[1]: Leaving directory '/tmp/acr-wrap-test.JAI4ce/build'\n",
+            "stderr": "Cloning into 'project'...\nFrom file:///tmp/acr-wrap-test.JAI4ce/remote\n * [new ref]         c4a5cd956ddbe13c7be68bc041727cbc58078a9d -> refs/acr-wrap/c4a5cd956ddbe13c7be68bc041727cbc58078a9d\nNote: switching to 'FETCH_HEAD'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at c4a5cd9 new\n",
+            "seconds": 0.4405
+          },
+          "hidden": {
+            "code": 0,
+            "stdout": "acr-wrap: tags, hashes, branches, updates, reuse and fetch failures passed\n",
+            "stderr": "",
+            "seconds": 0.8365
+          }
+        }
+      },
+      "attempts": []
+    }
+  ],
+  "make_trace": true,
+  "patch_review": "none",
+  "stop_blank_repair": false
+}

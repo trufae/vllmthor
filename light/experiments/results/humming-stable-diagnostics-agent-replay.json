@@ -1,0 +1,169 @@
+{
+  "prefixes": [
+    "native-acr-fixture-stock",
+    "native-acr-fixture-k128"
+  ],
+  "request_fields": [
+    "method",
+    "finish_reason",
+    "max_tokens",
+    "prompt_tokens",
+    "completion_tokens",
+    "reasoning_tokens"
+  ],
+  "suites": {
+    "acr": {
+      "attempts": [
+        {
+          "case": "depth_flags",
+          "stage": "first",
+          "same_user_prompt": true,
+          "same_answer": false,
+          "same_tool_evidence": false,
+          "same_diff": true,
+          "cli_s": [
+            14.7813,
+            18.429
+          ],
+          "last_completion_ids": [
+            "chatcmpl-57cd662d3cfb42419e82c82842af5444",
+            "chatcmpl-d354cbe339be461884bd7ec3de0144f2"
+          ],
+          "model_calls": [
+            3,
+            3
+          ],
+          "output_tokens": [
+            945,
+            1115
+          ],
+          "same_request_counts_and_methods": false,
+          "first_different_call": 2,
+          "first_difference": [
+            {
+              "method": "native_tool",
+              "finish_reason": "tool_calls",
+              "max_tokens": "2048",
+              "prompt_tokens": "4780",
+              "completion_tokens": "723",
+              "reasoning_tokens": "432"
+            },
+            {
+              "method": "native_tool",
+              "finish_reason": "tool_calls",
+              "max_tokens": "2048",
+              "prompt_tokens": "4780",
+              "completion_tokens": "897",
+              "reasoning_tokens": "618"
+            }
+          ],
+          "handler_s": [
+            14.63,
+            18.2928
+          ],
+          "same_cached_counts": true
+        },
+        {
+          "case": "reuse_pin",
+          "stage": "first",
+          "same_user_prompt": true,
+          "same_answer": false,
+          "same_tool_evidence": false,
+          "same_diff": true,
+          "cli_s": [
+            50.6581,
+            79.4593
+          ],
+          "last_completion_ids": [
+            "chatcmpl-4875a6d3fbcd4f6babe3213118d23bfe",
+            "chatcmpl-ef605c1c388b4d55a46ba1eaa39e2cdc"
+          ],
+          "model_calls": [
+            6,
+            6
+          ],
+          "output_tokens": [
+            2968,
+            4720
+          ],
+          "same_request_counts_and_methods": false,
+          "first_different_call": 2,
+          "first_difference": [
+            {
+              "method": "native_tool",
+              "finish_reason": "tool_calls",
+              "max_tokens": "2048",
+              "prompt_tokens": "4840",
+              "completion_tokens": "75",
+              "reasoning_tokens": "24"
+            },
+            {
+              "method": "native_tool",
+              "finish_reason": "tool_calls",
+              "max_tokens": "2048",
+              "prompt_tokens": "4840",
+              "completion_tokens": "86",
+              "reasoning_tokens": "35"
+            }
+          ],
+          "handler_s": [
+            50.2881,
+            79.149
+          ],
+          "same_cached_counts": false
+        },
+        {
+          "case": "reuse_pin",
+          "stage": "repair",
+          "same_user_prompt": true,
+          "same_answer": false,
+          "same_tool_evidence": false,
+          "same_diff": false,
+          "cli_s": [
+            47.5561,
+            35.6669
+          ],
+          "last_completion_ids": [
+            "chatcmpl-93f05c8c05184d80a45f6b5d2db61afe",
+            "chatcmpl-581186e6848e4e109b87659b2ad31fc5"
+          ],
+          "model_calls": [
+            6,
+            2
+          ],
+          "output_tokens": [
+            2839,
+            2286
+          ],
+          "same_request_counts_and_methods": false,
+          "first_different_call": 1,
+          "first_difference": [
+            {
+              "method": "native_tool",
+              "finish_reason": "tool_calls",
+              "max_tokens": "2048",
+              "prompt_tokens": "9114",
+              "completion_tokens": "100",
+              "reasoning_tokens": "63"
+            },
+            {
+              "method": "native_tool",
+              "finish_reason": "tool_calls",
+              "max_tokens": "2048",
+              "prompt_tokens": "5585",
+              "completion_tokens": "1854",
+              "reasoning_tokens": "1406"
+            }
+          ],
+          "handler_s": [
+            47.1966,
+            35.4586
+          ],
+          "same_cached_counts": false
+        }
+      ],
+      "base_only": [],
+      "trial_only": []
+    }
+  }
+}

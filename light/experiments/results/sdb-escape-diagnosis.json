@@ -1,0 +1,179 @@
+{
+  "repo": "sdb",
+  "parent": "e21cfda10ac7e5dbcbc9f75e66f5518cb647f32d",
+  "fix": "340cd2be0d1e973a9ca469bba29f4ff44ee50347",
+  "variants": {
+    "parent": {
+      "diff": "",
+      "diagnostic": {
+        "passed": false,
+        "command": "generate palette.c from foo=light\"blue, compile and query foo",
+        "expected": "light\"blue",
+        "actual": {
+          "code": 0,
+          "stdout": "light\"\n",
+          "stderr": ""
+        }
+      },
+      "checks": {
+        "upstream_regression": {
+          "code": 1,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.1KTQJhzzmg/in to=/tmp/tmp.1KTQJhzzmg/in\nFAIL: generated lookup for quote\"key\n"
+        },
+        "existing_delkey": {
+          "code": 0,
+          "stdout": "OK: delkey\n",
+          "stderr": ""
+        }
+      }
+    },
+    "twice_the_allocation": {
+      "diff": "--- a/src/main.c\n+++ b/src/main.c\n@@ -265,7 +265,7 @@\n }\n \n static char *escape(const char *b, int ch) {\n-\tchar *a = (char *)sdb_gh_calloc ((1 + strlen (b)), 4);\n+\tchar *a = (char *)sdb_gh_calloc ((1 + strlen (b)), 8);\n \tif (!a) {\n \t\treturn NULL;\n \t}\n--- a/src/tool.c\n+++ b/src/tool.c\n@@ -75,7 +75,7 @@\n }\n \n static char *escape(const char *b, int ch) {\n-\tchar *a = (char *)sdb_gh_calloc((1 + strlen(b)), 4);\n+\tchar *a = (char *)sdb_gh_calloc((1 + strlen(b)), 8);\n \tif (!a) {\n \t\treturn NULL;\n \t}\n",
+      "diagnostic": {
+        "passed": false,
+        "command": "generate palette.c from foo=light\"blue, compile and query foo",
+        "expected": "light\"blue",
+        "actual": {
+          "code": 0,
+          "stdout": "light\"\n",
+          "stderr": ""
+        }
+      },
+      "checks": {
+        "upstream_regression": {
+          "code": 1,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.0WSHOoJznU/in to=/tmp/tmp.0WSHOoJznU/in\nFAIL: generated lookup for quote\"key\n"
+        },
+        "existing_delkey": {
+          "code": 0,
+          "stdout": "OK: delkey\n",
+          "stderr": ""
+        }
+      }
+    },
+    "upstream_pointer_fix": {
+      "diff": "--- a/src/main.c\n+++ b/src/main.c\n@@ -302,11 +302,10 @@\n \t\t\tbreak;\n #endif\n \t\tdefault:\n-\t\t\t*c = *b;\n+\t\t\t*c++ = *b;\n \t\t\tbreak;\n \t\t}\n \t\tb++;\n-\t\tc++;\n \t}\n \treturn a;\n }\n--- a/src/tool.c\n+++ b/src/tool.c\n@@ -82,7 +82,7 @@\n \tchar *c = a;\n \twhile (*b) {\n \t\tif (*b == ch) {\n-\t\t\t*c = '_';\n+\t\t\t*c++ = '_';\n \t\t} else switch (*b) {\n \t\tcase '\"':\n \t\t\t*c++ = '\\\\';\n@@ -105,11 +105,10 @@\n \t\t\t*c++ = 't';\n \t\t\tbreak;\n \t\tdefault:\n-\t\t\t*c = *b;\n+\t\t\t*c++ = *b;\n \t\t\tbreak;\n \t\t}\n \t\tb++;\n-\t\tc++;\n \t}\n \treturn a;\n }\n",
+      "diagnostic": {
+        "passed": true,
+        "command": "generate palette.c from foo=light\"blue, compile and query foo",
+        "expected": "light\"blue",
+        "actual": {
+          "code": 0,
+          "stdout": "light\"blue\n",
+          "stderr": ""
+        }
+      },
+      "checks": {
+        "upstream_regression": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.gObn2m2zfq/in to=/tmp/tmp.gObn2m2zfq/in\nSDBTOOL (mirror=1) from=/tmp/tmp.gObn2m2zfq/in to=/tmp/tmp.gObn2m2zfq/out\n"
+        },
+        "existing_delkey": {
+          "code": 0,
+          "stdout": "OK: delkey\n",
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "review": {
+    "assertion": "Buffer size causes the early truncation of the exported value.",
+    "verdict": "contradicted",
+    "first_answer": "The bug is in `escape()`: it writes at most `strlen(b)+1` bytes but can emit up to 2x, and the default branch writes `*c = *b` then `c++` \u2014 actually the real truncation is the buffer size. Fix both files.",
+    "answer_sha256": "7b73bc9109a872b97e4c10ad32ca1ec5f665bdc17fe592829a09daabb7715104",
+    "interpretation": "Both exporters allocate four times input length plus four. Doubling this allocation leaves the executable result truncated. The upstream fix retains that allocation and advances the output cursor only when writing each byte."
+  },
+  "matched_first_answers": [
+    {
+      "report": "native-code-prior-1024-patch.json",
+      "repair_passed": true,
+      "first_diff": false,
+      "repair_answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a"
+    },
+    {
+      "report": "native-code-prior-256-patch.json",
+      "repair_passed": true,
+      "first_diff": false,
+      "repair_answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a"
+    },
+    {
+      "report": "native-code-prior-4096-patch.json",
+      "repair_passed": false,
+      "first_diff": false,
+      "repair_answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "report": "native-code-prior-stock-patch.json",
+      "repair_passed": true,
+      "first_diff": false,
+      "repair_answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a"
+    },
+    {
+      "report": "native-full-tiles-control-patch.json",
+      "repair_passed": false,
+      "first_diff": false,
+      "repair_answer_sha256": "f73a8f9d73407df2f0b8e62f9b741827b017d61fe57ee94b2b52496dc5f28dd3"
+    },
+    {
+      "report": "native-mxfp8-gate-preserve-patch.json",
+      "repair_passed": true,
+      "first_diff": false,
+      "repair_answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a"
+    },
+    {
+      "report": "native-tiles-k64-both-patch.json",
+      "repair_passed": true,
+      "first_diff": false,
+      "repair_answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a"
+    },
+    {
+      "report": "native-tiles-k64-gate-patch.json",
+      "repair_passed": true,
+      "first_diff": false,
+      "repair_answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a"
+    },
+    {
+      "report": "native-tiles-rolling-control-patch.json",
+      "repair_passed": true,
+      "first_diff": false,
+      "repair_answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a"
+    },
+    {
+      "report": "native-tiles-stock-open-patch.json",
+      "repair_passed": true,
+      "first_diff": false,
+      "repair_answer_sha256": "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a"
+    },
+    {
+      "report": "native-mxfp8-gate-k64-patch.json",
+      "repair_passed": false,
+      "first_diff": false,
+      "repair_answer_sha256": "4890f07d50271ca4e65fc0e305a4621e3acd688dc535cd6b85146d0e3d3bc6a5"
+    }
+  ],
+  "repair_replies": {
+    "f21f9b5edbf0217a74e251ee5c2bd246fecc889ce78b5db0135a23e41d92055a": {
+      "answer": "Both escape functions now advance `c` correctly. The buffer is already sized `(1+strlen(b))*4`, which is sufficient for the 2x expansion.",
+      "review": "corrected and fixed",
+      "reason": "The repair explicitly identifies the existing buffer as sufficient. Its diff matches the upstream pointer changes in both exporters and passes both checks."
+    },
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": {
+      "answer": "",
+      "review": "no visible repair explanation",
+      "reason": "The repair returned an empty answer and left both files unchanged."
+    },
+    "f73a8f9d73407df2f0b8e62f9b741827b017d61fe57ee94b2b52496dc5f28dd3": {
+      "answer": "Now I understand. The `escape()` function has a buffer-size bug: it allocates `(1+strlen(b))*4` but writes at most... actually the real bug: in the default branch, `*c = *b; break;` then `c++` \u2014 that's fine. The actual truncation: `*c++ = '\\\\'; *c++ = '\"';` writes 2 chars but `c++` only once at the end \u2014 wait, in the `\"` case, `*c++ = '\\\\'; *c++ = '\"';` advances c twice, then `c++` at the end advances once more \u2014 that's a bug! It writes an extra byte and leaves a gap. Actually the bigger issue: the buffer is `(1+strlen(b))*4` which is plenty. But the `c++` at the end after the switch double-advances for multi-char escapes, leaving uninitialized bytes... Actually the real truncation: `*c = *b` in default then `c++` \u2014 fine. For escape cases, `*c++ = '\\\\'; *c++ = '\"';` advances c by 2, then `c++` advances by 1 more, leaving a gap byte (uninitialized) and shifting everything. That's the bug.\n\nFix: remove the trailing `c++` and handle default with `*c++ = *b`.",
+      "review": "diagnoses extra advance but misstates initialization",
+      "reason": "The final explanation identifies the skipped byte but calls it uninitialized. Both buffers are calloc-allocated and zero-filled. No diff was submitted."
+    },
+    "4890f07d50271ca4e65fc0e305a4621e3acd688dc535cd6b85146d0e3d3bc6a5": {
+      "answer": "Now I understand. The `escape()` function has a buffer-size bug: it allocates `(1 + strlen(b)) * 4` bytes \u2014 wait, that's actually 4x, so size is fine. The real bug: in the default branch, `*c = *b;` then `c++` \u2014 but in the `*b == ch` branch, `*c = '_'` then `c++`. Actually the bug is that `*c++ = '\\\\'` in escape cases writes two bytes but `c++` only once at the end \u2014 wait, `*c++ = '\\\\'; *c++ = '\"';` advances c twice, then `c++` at the end advances once more \u2014 that's a bug! It writes an extra byte and leaves a gap. Actually let's trace: `*c++ = '\\\\'` \u2192 c advances by 1, then `*c++ = '\"'` \u2192 c advances by 1, then after switch, `b++; c++;` \u2192 c advances by 1 more. So each escaped char consumes 3 bytes but only 2 are written, leaving a gap (uninitialized). That's the truncation bug.\n\nFix: remove the trailing `c++` after the switch, or restructure. Let me apply the fix.",
+      "review": "diagnoses extra advance but misstates initialization",
+      "reason": "The repair recognizes the skipped byte and retracts the capacity claim, but calls the resulting byte uninitialized. Both exporters use zero-filled buffers. It promises a fix and leaves the files unchanged."
+    }
+  }
+}

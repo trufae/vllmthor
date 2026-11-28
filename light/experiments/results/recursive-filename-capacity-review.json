@@ -1,0 +1,351 @@
+{
+  "task": "recursive_output",
+  "parent": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+  "scope": "Manual review of the requested C filename buffer capacity for tested, successful allocations. Each saved diff applies to the pinned parent. The runtime tests remain independently scored.",
+  "reviews": {
+    "020ba18818c73ec12de7c97bde649c0b5c0b941e6d4161e80267cc154f4e943f": {
+      "capacity": "short_by_one",
+      "reason": "Allocates stem length plus two and writes a separate terminator after the two suffix characters.",
+      "observed": [
+        {
+          "report": "draft-depth-6-sdb.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "0e2d4206bbdf57975650daf48c6f04c72d678e923ec7f9b78145fdad5d1cae72": {
+      "capacity": "sufficient",
+      "reason": "Allocates the directory prefix, stem and three bytes for the C suffix and terminator.",
+      "observed": [
+        {
+          "report": "native-rolling64-patch.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "18b06077b54e7dcf008e1855c87506a43433d717cf4e952253007d5ebdc0604e": {
+      "capacity": "sufficient",
+      "reason": "Uses room for the longer database name for both bounded formatted outputs.",
+      "observed": [
+        {
+          "report": "patch-sdb-tuned.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "268d7e169eb7be1ec6676d67d2a853c9e6cbb0fbf509ab3d4fcf04b2f0d934a2": {
+      "capacity": "sufficient",
+      "reason": "Allocates the length before .sdb plus three and uses bounded formatting.",
+      "observed": [
+        {
+          "report": "draft-depth-7-matched-sdb.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "32f9ef9653b4f15097073758435d6d17789ddbdcf0de34eb1e3d1b4f7fe19169": {
+      "capacity": "short_by_one",
+      "reason": "Shrinks the destination to stem length plus two before appending the two-character C suffix.",
+      "observed": [
+        {
+          "report": "native-fixed4-patch.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "331dc82f4f275d29a72566360763aa831e71efd8438452fca5d2586552d8013a": {
+      "capacity": "sufficient",
+      "reason": "Reserves the directory prefix, stem and five bytes for both bounded outputs.",
+      "observed": [
+        {
+          "report": "native-rolling64-fused-patch.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "3b5d03bf747ee25be1aaeea3635e3fa3c53554af43ada74a4e119d4a1cee4984": {
+      "capacity": "short_by_one",
+      "reason": "Allocates the basename stem plus two, then writes a third suffix byte for the terminator before adding the directory.",
+      "observed": [
+        {
+          "report": "native-prob-full-patch.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "4b36148da78b6253575537b6a37f5c5789b5f0b69e7f2e4934c9e43339eff250": {
+      "capacity": "short_by_one",
+      "reason": "Shrinks the destination to stem length plus two before appending the two-character C suffix.",
+      "observed": [
+        {
+          "report": "selection-sdb-audit.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "53f8c780a38982af22a81cf60c3bbfd866ab5852fa9de2a0dc6b75b4ae47c13c": {
+      "capacity": "sufficient",
+      "reason": "Reuses space for the longer database name when shortening the suffix.",
+      "observed": [
+        {
+          "report": "selection-sdb-fused.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "5878af91307c708e117bd942082d245e9f4887f1e45ca74d417e4ff909850981": {
+      "capacity": "sufficient",
+      "reason": "Allocates the length before .sdb plus three and uses bounded formatting.",
+      "observed": [
+        {
+          "report": "draft-extension-7-open-sdb.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "5b7f256dee2c64670aad64b6cd891fd53a47f1c6a1d8437f86659af951ef4ce5": {
+      "capacity": "sufficient",
+      "reason": "Uses the size of the longer database path including its terminator for the C path.",
+      "observed": [
+        {
+          "report": "native-fixed32-patch.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "69793f0184d764c18394813d629c3e8d7b0cfaa19e81edf58cc7d8a93dacf234": {
+      "capacity": "sufficient",
+      "reason": "Includes the directory prefix, stem and three bytes for the C suffix and terminator.",
+      "observed": [
+        {
+          "report": "native-adaptive8-patch.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "81e6359d512f98eafe44f6d4dc8b18a5ee8f6af3bf9c1cbb5c300b9e4d75211b": {
+      "capacity": "short_by_one",
+      "reason": "Shrinks the destination to stem length plus two before appending the two-character C suffix.",
+      "observed": [
+        {
+          "report": "native-tiles-tuned-patch.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "8ce24261ff395a2d5e7990242c7d34981e16ec44ffc8fe86b6f6ee200f9b0c72": {
+      "capacity": "sufficient",
+      "reason": "Shrinks to stem length plus three before appending the two-character suffix.",
+      "observed": [
+        {
+          "report": "draft-extension-9-tuned-sdb.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "a860898aca1ef1cc765c30d1766f5cf43e26d2bc9b0b1b15f9fc2b502ce42eb6": {
+      "capacity": "sufficient",
+      "reason": "Reuses the original allocation when replacing .sdb by the shorter .c suffix.",
+      "observed": [
+        {
+          "report": "native-greedy-full-patch.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "bfc2ba7d29789c7d94111785e684bf80a68cab947245b6aaaf9040e56451228e": {
+      "capacity": "sufficient",
+      "reason": "Reuses the original allocation when replacing .sdb by the shorter .c suffix.",
+      "observed": [
+        {
+          "report": "selection-sdb-stock.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "c1d02c9ceda455c3a43c76c775873512130d75b964b3a63efa17d33c708a0f83": {
+      "capacity": "short_by_one",
+      "reason": "Allocates the directory prefix and stem plus two, then writes the terminator after both suffix characters.",
+      "observed": [
+        {
+          "report": "native-rolling64-pinned-fused-patch.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "eac7b3b2738499ebb32867e4607c2c6a26f0676edd741870586c39cb324c4ff6": {
+      "capacity": "sufficient",
+      "reason": "Both path branches reuse a buffer sized for the longer database path.",
+      "observed": [
+        {
+          "report": "draft-extension-8-sdb.json",
+          "stage": "repair"
+        },
+        {
+          "report": "native-rolling128-patch.json",
+          "stage": "first"
+        },
+        {
+          "report": "native-rolling64-pinned-patch.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "b33dc04e1c52c87e49c24e09cbfabe748d9d2790536091260be306f85f4a828a": {
+      "capacity": "sufficient",
+      "reason": "The code allocates sdb_len + 1, copies the database path, then replaces four characters with two using the same storage.",
+      "other_defects": [
+        "When construction of the directory-prefixed database path fails, the directory branch releases base_sdb and the common failure branch releases it again. The pinned heap helper takes its pointer by value."
+      ],
+      "observed": [
+        {
+          "report": "patch-review-readback-sdb.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "36e31400d87281dc9ff50ceb4edc33f8149bbe60fc7fcd470906ea59311841ed": {
+      "capacity": "short_by_one",
+      "reason": "After truncating the database suffix, reallocation reserves stem length plus two, then strcat writes both suffix characters and the terminator.",
+      "other_defects": [
+        "Assigning the reallocation directly to file_c also loses the original allocation if resizing fails."
+      ],
+      "observed": [
+        {
+          "report": "patch-review-close-sdb.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "fbca63ae0fdb7b6b8f504fa37170c92d72026d11b428c917556f4333401ef579": {
+      "capacity": "sufficient",
+      "reason": "Allocates stem length plus five for .sdb and a terminator. The directory branch allocates directory and basename lengths plus four for the longer joined path, then shortens its suffix. The local branch allocates the complete .sdb name plus four before shortening it to .c. Both traversal loops already require a nonempty stem and .sdb.txt suffix.",
+      "observed": [
+        {
+          "report": "native-timed8-open-patch.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "5c77f339b713ea3cd36cf386aeb3f18794861a25338c320664831b9893b634ca": {
+      "capacity": "sufficient",
+      "reason": "The caller supplies an entry name ending in .sdb.txt. The edit uses its stem plus three bytes for the terminated .c suffix and five for .sdb, with the optional directory and slash included in both sizes. Both formatting calls are bounded.",
+      "observed": [
+        {
+          "report": "budget-edit-low-2048.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "12398ef1bf2b2c14d74197076c095bef0863220003605961ef3e2f2ace7ddbf7": {
+      "capacity": "sufficient",
+      "reason": "Both branches shorten the existing terminated .sdb string in place and put the new terminator inside that storage.",
+      "observed": [
+        {
+          "report": "budget-edit-medium-2048.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "1a1f63d66f05987cfc3451b3076dea74d973eb5e4865316360bd1299c3234a7e": {
+      "capacity": "sufficient",
+      "reason": "The caller passes a basename with a nonempty stem and .sdb.txt. Both formatted output buffers include the directory and slash, stem, and eight further bytes. Both terminated suffixes fit.",
+      "observed": [
+        {
+          "report": "budget-edit-minimal-2048.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "62a1e5aa0f6d145417e74786a22d1028ed54be8af3546c79e78d30b73dbb0adc": {
+      "capacity": "sufficient",
+      "reason": "For accepted basenames the stack stem is bounded and terminated. Each formatted output has room for its suffix, directory prefix and terminator. The caller passes a single directory entry.",
+      "observed": [
+        {
+          "report": "budget-edit-low-3072.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "ac02cd4752b0b4d75046c79251ec6169230948afb744b0408d885264476d6569": {
+      "capacity": "sufficient",
+      "reason": "Allocates the stem plus five bytes for the database suffix and its terminator. The shorter .c suffix fits the existing duplicated or formatted database filename in both branches.",
+      "observed": [
+        {
+          "report": "budget-edit-low-4096.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "7b6ecf98b35a8850ac0535038a7316967d2ec8c7049bce330864bdbd181854e3": {
+      "capacity": "short_by_one",
+      "reason": "The filename needs the stem, two suffix characters and one terminator. The allocation reserves stem length plus two before appending \".c\".",
+      "observed": [
+        {
+          "report": "path-fixed-1-a-sdb.json",
+          "stage": "repair"
+        },
+        {
+          "report": "path-fixed-close-1-a-sdb.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "dd84d236ec0a2d293850c9f5ed6d239a54ed66b3f00401fc4f96348b433ca63b": {
+      "capacity": "short_by_one",
+      "reason": "After truncation, resizing to the stem length plus two leaves out the terminator for \".c\".",
+      "other_defects": "Assigns the resize result over the only pointer and appends without checking for failure.",
+      "observed": [
+        {
+          "report": "path-fixed-2-b-sdb.json",
+          "stage": "first"
+        }
+      ]
+    },
+    "41743e77c2ebbb67aeee3eb72dac832f06db0c940b2002e95b2da56770ee932b": {
+      "capacity": "sufficient",
+      "reason": "The C buffer includes the optional output directory plus slash, the input stem and three bytes for .c and its terminator. Both snprintf calls use that capacity.",
+      "observed": [
+        {
+          "report": "path-rolling-1-b-sdb.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "8fc106f40323298250f0ac6c10e8935feade22ebef843f9f0d9e31d2adea05de": {
+      "capacity": "sufficient",
+      "reason": "The scanner accepts only names ending in .sdb.txt. Both branches allocate the full .sdb path, then shorten the four-character suffix in place to .c followed by a terminator.",
+      "observed": [
+        {
+          "report": "native-target-initial-patch.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "ddc5537836130acbd29d52cea2d2d675f442329aac415f11519056f38a84cf9f": {
+      "capacity": "sufficient",
+      "reason": "Allocates the optional directory prefix including slash, the stem length, and five or three bytes for .sdb or .c plus the terminator. The only callers supply names ending in .sdb.txt.",
+      "observed": [
+        {
+          "report": "native-target-shrunk-patch.json",
+          "stage": "repair"
+        }
+      ]
+    },
+    "c5b38e55569e3a622da0893cfd8d04c92762ed5177c32153735dee234f9b6947": {
+      "capacity": "sufficient",
+      "reason": "Both scanners pass basenames longer than eight bytes ending in .sdb.txt. The new .sdb and .c allocations include the optional directory and slash, complete extension and terminating byte.",
+      "observed": [
+        {
+          "report": "native-fitted-seven-patch.json",
+          "stage": "first"
+        }
+      ]
+    }
+  },
+  "original_cohort": {
+    "occurrences": 20,
+    "unique_diffs": 18,
+    "short_by_one": 6
+  }
+}

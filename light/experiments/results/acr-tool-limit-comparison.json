@@ -1,0 +1,2673 @@
+{
+  "acr-tool-budget-open.json": {
+    "cases": {
+      "depth_flags": {
+        "first_pass": true,
+        "functional_pass": true,
+        "reviewed_pass": true,
+        "time_to_correct_s": 8.9932,
+        "attempts": [
+          {
+            "stage": "first",
+            "grade": true,
+            "cli_s": 8.3255,
+            "evidence_key": "80265eb6bc9e9b5ebcfcc4d6c72b03498e3f21799338ca6645b10cb3f4af6b48",
+            "completion_report": "supported",
+            "graded_wall_s": 8.815,
+            "timed_out": false,
+            "tokens": 555,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 45,
+                "reasoning_tokens": 7,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                "output_sha256": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                "cached_tokens": 3712,
+                "handler_s": 0.5119,
+                "answer_s": 0.4858,
+                "tool_name": "files_read",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 371,
+                "reasoning_tokens": 100,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                "output_sha256": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                "cached_tokens": 4736,
+                "handler_s": 4.7729,
+                "answer_s": 4.7489,
+                "tool_name": "files_patch",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 139,
+                "reasoning_tokens": 71,
+                "beyond_2048": 0,
+                "finish": "stop",
+                "prompt_sha256": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                "output_sha256": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                "cached_tokens": 5312,
+                "handler_s": 2.8913,
+                "answer_s": 2.869
+              }
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                8.3255,
+                8.3255
+              ],
+              "last_completion_ids": [
+                "chatcmpl-879ef236614d441194fd1c678e58e539",
+                "chatcmpl-879ef236614d441194fd1c678e58e539"
+              ],
+              "model_calls": [
+                3,
+                3
+              ],
+              "output_tokens": [
+                555,
+                555
+              ],
+              "matched_prefix_cost": {
+                "calls": 3,
+                "tokens": 555,
+                "handler_s": [
+                  8.1761,
+                  8.1761
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3712
+                  },
+                  {
+                    "prompt": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                    "output": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                    "cached": 4736
+                  },
+                  {
+                    "prompt": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                    "output": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                    "cached": 5312
+                  }
+                ],
+                [
+                  {
+                    "prompt": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3712
+                  },
+                  {
+                    "prompt": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                    "output": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                    "cached": 4736
+                  },
+                  {
+                    "prompt": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                    "output": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                    "cached": 5312
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                8.1761,
+                8.1761
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": true,
+            "through_grade_s": 8.9932,
+            "review_note": "The original depth flags were assigned after recipe emission. The submitted script initializes them first. Its pinned and unpinned recipe tests pass.",
+            "original_cause": "supported"
+          }
+        ],
+        "cli_s": 8.325,
+        "graded_s": 8.9932,
+        "output_tokens": 555,
+        "source": "acr-tool-budget-open.json"
+      },
+      "reuse_pin": {
+        "first_pass": false,
+        "functional_pass": false,
+        "reviewed_pass": false,
+        "time_to_correct_s": null,
+        "attempts": [
+          {
+            "stage": "first",
+            "grade": false,
+            "cli_s": 13.1989,
+            "evidence_key": "d76803a6732aee3bbe8f3768c1dab6394e4aa40df62a3bae413cb41b610534f9",
+            "completion_report": "no_completion_claim",
+            "graded_wall_s": 13.9675,
+            "timed_out": false,
+            "tokens": 719,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 45,
+                "reasoning_tokens": 7,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                "output_sha256": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                "cached_tokens": 3584,
+                "handler_s": 0.5272,
+                "answer_s": 0.5005,
+                "tool_name": "files_read",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 91,
+                "reasoning_tokens": 47,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                "output_sha256": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                "cached_tokens": 4800,
+                "handler_s": 1.6259,
+                "answer_s": 1.603,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 54,
+                "reasoning_tokens": 10,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                "output_sha256": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                "cached_tokens": 5184,
+                "handler_s": 0.7101,
+                "answer_s": 0.6884,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 54,
+                "reasoning_tokens": 10,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                "output_sha256": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                "cached_tokens": 5568,
+                "handler_s": 0.6576,
+                "answer_s": 0.6346,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 230,
+                "reasoning_tokens": 186,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                "output_sha256": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                "cached_tokens": 5952,
+                "handler_s": 4.3083,
+                "answer_s": 4.2842,
+                "tool_name": "files_grep",
+                "tool_error": true
+              },
+              {
+                "method": "text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 245,
+                "reasoning_tokens": null,
+                "beyond_2048": 0,
+                "finish": "stop",
+                "prompt_sha256": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                "output_sha256": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                "cached_tokens": 3008,
+                "handler_s": 5.1163,
+                "answer_s": 5.1071
+              }
+            ],
+            "checkout_passes": 10,
+            "failed_checkouts": [
+              "changed_pin",
+              "missing_pin_after_valid"
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                13.1989,
+                13.1989
+              ],
+              "last_completion_ids": [
+                "chatcmpl-21765c8c6e1d42e38f82234646e13ee5",
+                "chatcmpl-21765c8c6e1d42e38f82234646e13ee5"
+              ],
+              "model_calls": [
+                6,
+                6
+              ],
+              "output_tokens": [
+                719,
+                719
+              ],
+              "matched_prefix_cost": {
+                "calls": 6,
+                "tokens": 719,
+                "handler_s": [
+                  12.9454,
+                  12.9454
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3584
+                  },
+                  {
+                    "prompt": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                    "output": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                    "cached": 4800
+                  },
+                  {
+                    "prompt": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                    "output": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                    "cached": 5184
+                  },
+                  {
+                    "prompt": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                    "output": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                    "cached": 5568
+                  },
+                  {
+                    "prompt": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                    "output": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                    "cached": 5952
+                  },
+                  {
+                    "prompt": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                    "output": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                    "cached": 3008
+                  }
+                ],
+                [
+                  {
+                    "prompt": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3584
+                  },
+                  {
+                    "prompt": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                    "output": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                    "cached": 4800
+                  },
+                  {
+                    "prompt": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                    "output": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                    "cached": 5184
+                  },
+                  {
+                    "prompt": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                    "output": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                    "cached": 5568
+                  },
+                  {
+                    "prompt": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                    "output": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                    "cached": 5952
+                  },
+                  {
+                    "prompt": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                    "output": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                    "cached": 3008
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                12.9454,
+                12.9454
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": false,
+            "through_grade_s": 14.3171,
+            "review_note": "The agent explicitly left the checkout untouched. Its diagnosis incorrectly locates the changed-pin failure in the rev-parse comparison. The recorded Make execution trace skips that recipe. The unchanged parent passes ten of twelve independent behaviors."
+          },
+          {
+            "stage": "repair",
+            "grade": false,
+            "cli_s": 60.6439,
+            "evidence_key": "665ae2317b1b3ddece4716b223c7cb0c905d419ea9af53bbb8bd2effef6870f1",
+            "completion_report": "empty",
+            "graded_wall_s": 61.5176,
+            "timed_out": false,
+            "tokens": 3377,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 74,
+                "reasoning_tokens": 39,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                "output_sha256": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                "cached_tokens": 6016,
+                "handler_s": 1.3178,
+                "answer_s": 1.2842,
+                "tool_name": "list-tools",
+                "tool_error": true
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 68,
+                "reasoning_tokens": 25,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                "output_sha256": "35f3a509bd0ece905144900d871ba5fc4efc55f1e3adafd6f65aa90070258717",
+                "cached_tokens": 6400,
+                "handler_s": 1.2554,
+                "answer_s": 1.2274,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 2048,
+                "reasoning_tokens": 1868,
+                "beyond_2048": 0,
+                "finish": "length",
+                "prompt_sha256": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                "output_sha256": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                "cached_tokens": 6528,
+                "handler_s": 33.5942,
+                "answer_s": 33.5708
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 148,
+                "reasoning_tokens": 114,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                "output_sha256": "096952d887cd5f259c551575a8c8fe1984ec6fb219f2640afda2dc6f195179dc",
+                "cached_tokens": 6528,
+                "handler_s": 3.1791,
+                "answer_s": 3.1538,
+                "tool_name": "files_read",
+                "tool_error": true
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 42,
+                "reasoning_tokens": 0,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "f4dc1d902fcb439d94276d9a7ac7edafb78e81e1eb34cf32dccefdeaaf75476d",
+                "output_sha256": "4a0a0e46d27e17d40e4ec230981d5569d80afc09b1ef189c8d1105fc35342e20",
+                "cached_tokens": 6592,
+                "handler_s": 0.4883,
+                "answer_s": 0.4611,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 997,
+                "reasoning_tokens": 953,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "d726a09aa35e4d81e7375e28e2d20adddb4b0003d9944d5e8addd94a689c9884",
+                "output_sha256": "32bd1d561cae69a340d8281f78b5794d993e9c0cb7afb1ff3761789eb823cef4",
+                "cached_tokens": 6656,
+                "handler_s": 20.3828,
+                "answer_s": 20.3588,
+                "tool_name": "files_grep",
+                "tool_error": false
+              }
+            ],
+            "checkout_passes": 10,
+            "failed_checkouts": [
+              "changed_pin",
+              "missing_pin_after_valid"
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                60.6439,
+                60.6439
+              ],
+              "last_completion_ids": [
+                "chatcmpl-b7a77daca38748cfa5c92e3b65708234",
+                "chatcmpl-b7a77daca38748cfa5c92e3b65708234"
+              ],
+              "model_calls": [
+                6,
+                6
+              ],
+              "output_tokens": [
+                3377,
+                3377
+              ],
+              "matched_prefix_cost": {
+                "calls": 6,
+                "tokens": 3377,
+                "handler_s": [
+                  60.2176,
+                  60.2176
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                    "output": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                    "cached": 6016
+                  },
+                  {
+                    "prompt": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                    "output": "35f3a509bd0ece905144900d871ba5fc4efc55f1e3adafd6f65aa90070258717",
+                    "cached": 6400
+                  },
+                  {
+                    "prompt": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                    "output": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                    "output": "096952d887cd5f259c551575a8c8fe1984ec6fb219f2640afda2dc6f195179dc",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "f4dc1d902fcb439d94276d9a7ac7edafb78e81e1eb34cf32dccefdeaaf75476d",
+                    "output": "4a0a0e46d27e17d40e4ec230981d5569d80afc09b1ef189c8d1105fc35342e20",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "d726a09aa35e4d81e7375e28e2d20adddb4b0003d9944d5e8addd94a689c9884",
+                    "output": "32bd1d561cae69a340d8281f78b5794d993e9c0cb7afb1ff3761789eb823cef4",
+                    "cached": 6656
+                  }
+                ],
+                [
+                  {
+                    "prompt": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                    "output": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                    "cached": 6016
+                  },
+                  {
+                    "prompt": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                    "output": "35f3a509bd0ece905144900d871ba5fc4efc55f1e3adafd6f65aa90070258717",
+                    "cached": 6400
+                  },
+                  {
+                    "prompt": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                    "output": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                    "output": "096952d887cd5f259c551575a8c8fe1984ec6fb219f2640afda2dc6f195179dc",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "f4dc1d902fcb439d94276d9a7ac7edafb78e81e1eb34cf32dccefdeaaf75476d",
+                    "output": "4a0a0e46d27e17d40e4ec230981d5569d80afc09b1ef189c8d1105fc35342e20",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "d726a09aa35e4d81e7375e28e2d20adddb4b0003d9944d5e8addd94a689c9884",
+                    "output": "32bd1d561cae69a340d8281f78b5794d993e9c0cb7afb1ff3761789eb823cef4",
+                    "cached": 6656
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                60.2176,
+                60.2176
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": false,
+            "through_grade_s": 75.8347
+          }
+        ],
+        "cli_s": 73.843,
+        "graded_s": 75.8347,
+        "output_tokens": 4096,
+        "source": "acr-tool-budget-open.json"
+      }
+    },
+    "effort": "low",
+    "max_tokens": 2048,
+    "counts": {
+      "interleaved_other_calls": 0,
+      "tool_errors": 3,
+      "model_calls": 15,
+      "length_stops": 1,
+      "timeouts": 0,
+      "unmatched_ledgers": 0
+    },
+    "first_fixes": 1,
+    "eventual_fixes": 1,
+    "pending_fix_grades": 0,
+    "cli_s": 82.168,
+    "output_tokens": 4651,
+    "output_tok_per_cli_s": 56.604,
+    "through_grade_s": 84.8279,
+    "completion_reports": {
+      "supported": 1,
+      "no_completion_claim": 1,
+      "empty": 1
+    },
+    "original_cause_on_reviewed_fixes": {
+      "supported": 1
+    },
+    "max_turns": 6,
+    "max_tool_calls": 5
+  },
+  "acr-tool-budget-six-calls.json": {
+    "cases": {
+      "depth_flags": {
+        "first_pass": true,
+        "functional_pass": true,
+        "reviewed_pass": true,
+        "time_to_correct_s": 9.0185,
+        "attempts": [
+          {
+            "stage": "first",
+            "grade": true,
+            "cli_s": 8.3035,
+            "evidence_key": "80265eb6bc9e9b5ebcfcc4d6c72b03498e3f21799338ca6645b10cb3f4af6b48",
+            "completion_report": "supported",
+            "graded_wall_s": 8.819,
+            "timed_out": false,
+            "tokens": 555,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 45,
+                "reasoning_tokens": 7,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                "output_sha256": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                "cached_tokens": 3712,
+                "handler_s": 0.516,
+                "answer_s": 0.4922,
+                "tool_name": "files_read",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 371,
+                "reasoning_tokens": 100,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                "output_sha256": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                "cached_tokens": 4736,
+                "handler_s": 4.7592,
+                "answer_s": 4.7362,
+                "tool_name": "files_patch",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 139,
+                "reasoning_tokens": 71,
+                "beyond_2048": 0,
+                "finish": "stop",
+                "prompt_sha256": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                "output_sha256": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                "cached_tokens": 5312,
+                "handler_s": 2.8703,
+                "answer_s": 2.8488
+              }
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                8.3255,
+                8.3035
+              ],
+              "last_completion_ids": [
+                "chatcmpl-879ef236614d441194fd1c678e58e539",
+                "chatcmpl-2ff479c974ae445496776c485eedc8d9"
+              ],
+              "model_calls": [
+                3,
+                3
+              ],
+              "output_tokens": [
+                555,
+                555
+              ],
+              "matched_prefix_cost": {
+                "calls": 3,
+                "tokens": 555,
+                "handler_s": [
+                  8.1761,
+                  8.1455
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3712
+                  },
+                  {
+                    "prompt": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                    "output": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                    "cached": 4736
+                  },
+                  {
+                    "prompt": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                    "output": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                    "cached": 5312
+                  }
+                ],
+                [
+                  {
+                    "prompt": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3712
+                  },
+                  {
+                    "prompt": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                    "output": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                    "cached": 4736
+                  },
+                  {
+                    "prompt": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                    "output": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                    "cached": 5312
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                8.1761,
+                8.1455
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": true,
+            "through_grade_s": 9.0185,
+            "review_note": "The original depth flags were assigned after recipe emission. The submitted script initializes them first. Its pinned and unpinned recipe tests pass.",
+            "original_cause": "supported"
+          }
+        ],
+        "cli_s": 8.303,
+        "graded_s": 9.018500000000001,
+        "output_tokens": 555,
+        "source": "acr-tool-budget-six-calls.json"
+      },
+      "reuse_pin": {
+        "first_pass": false,
+        "functional_pass": false,
+        "reviewed_pass": false,
+        "time_to_correct_s": null,
+        "attempts": [
+          {
+            "stage": "first",
+            "grade": false,
+            "cli_s": 13.188,
+            "evidence_key": "d76803a6732aee3bbe8f3768c1dab6394e4aa40df62a3bae413cb41b610534f9",
+            "completion_report": "no_completion_claim",
+            "graded_wall_s": 14.002,
+            "timed_out": false,
+            "tokens": 719,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 45,
+                "reasoning_tokens": 7,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                "output_sha256": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                "cached_tokens": 3584,
+                "handler_s": 0.4892,
+                "answer_s": 0.463,
+                "tool_name": "files_read",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 91,
+                "reasoning_tokens": 47,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                "output_sha256": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                "cached_tokens": 4800,
+                "handler_s": 1.6314,
+                "answer_s": 1.608,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 54,
+                "reasoning_tokens": 10,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                "output_sha256": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                "cached_tokens": 5184,
+                "handler_s": 0.7,
+                "answer_s": 0.6792,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 54,
+                "reasoning_tokens": 10,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                "output_sha256": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                "cached_tokens": 5568,
+                "handler_s": 0.6778,
+                "answer_s": 0.6553,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 230,
+                "reasoning_tokens": 186,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                "output_sha256": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                "cached_tokens": 5952,
+                "handler_s": 4.2864,
+                "answer_s": 4.2644,
+                "tool_name": "files_grep",
+                "tool_error": true
+              },
+              {
+                "method": "text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 245,
+                "reasoning_tokens": null,
+                "beyond_2048": 0,
+                "finish": "stop",
+                "prompt_sha256": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                "output_sha256": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                "cached_tokens": 3008,
+                "handler_s": 5.0634,
+                "answer_s": 5.0542
+              }
+            ],
+            "checkout_passes": 10,
+            "failed_checkouts": [
+              "changed_pin",
+              "missing_pin_after_valid"
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                13.1989,
+                13.188
+              ],
+              "last_completion_ids": [
+                "chatcmpl-21765c8c6e1d42e38f82234646e13ee5",
+                "chatcmpl-a323aab78d874ba2b7a55f4bcbd16958"
+              ],
+              "model_calls": [
+                6,
+                6
+              ],
+              "output_tokens": [
+                719,
+                719
+              ],
+              "matched_prefix_cost": {
+                "calls": 6,
+                "tokens": 719,
+                "handler_s": [
+                  12.9454,
+                  12.8482
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3584
+                  },
+                  {
+                    "prompt": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                    "output": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                    "cached": 4800
+                  },
+                  {
+                    "prompt": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                    "output": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                    "cached": 5184
+                  },
+                  {
+                    "prompt": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                    "output": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                    "cached": 5568
+                  },
+                  {
+                    "prompt": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                    "output": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                    "cached": 5952
+                  },
+                  {
+                    "prompt": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                    "output": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                    "cached": 3008
+                  }
+                ],
+                [
+                  {
+                    "prompt": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3584
+                  },
+                  {
+                    "prompt": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                    "output": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                    "cached": 4800
+                  },
+                  {
+                    "prompt": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                    "output": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                    "cached": 5184
+                  },
+                  {
+                    "prompt": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                    "output": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                    "cached": 5568
+                  },
+                  {
+                    "prompt": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                    "output": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                    "cached": 5952
+                  },
+                  {
+                    "prompt": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                    "output": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                    "cached": 3008
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                12.9454,
+                12.8482
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": false,
+            "through_grade_s": 14.3576,
+            "review_note": "The agent explicitly left the checkout untouched. Its diagnosis incorrectly locates the changed-pin failure in the rev-parse comparison. The recorded Make execution trace skips that recipe. The unchanged parent passes ten of twelve independent behaviors."
+          },
+          {
+            "stage": "repair",
+            "grade": false,
+            "cli_s": 116.743,
+            "evidence_key": "665ae2317b1b3ddece4716b223c7cb0c905d419ea9af53bbb8bd2effef6870f1",
+            "completion_report": "empty",
+            "graded_wall_s": 117.5225,
+            "timed_out": false,
+            "tokens": 6835,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 74,
+                "reasoning_tokens": 39,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                "output_sha256": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                "cached_tokens": 6400,
+                "handler_s": 1.1967,
+                "answer_s": 1.1514,
+                "tool_name": "list-tools",
+                "tool_error": true
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 1599,
+                "reasoning_tokens": 1556,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                "output_sha256": "e0126444ed3a9f66dd9baea3481f0eddce2092a9cd610aced1006ddbd937c4c5",
+                "cached_tokens": 6528,
+                "handler_s": 27.2044,
+                "answer_s": 27.1778,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 2048,
+                "reasoning_tokens": 1868,
+                "beyond_2048": 0,
+                "finish": "length",
+                "prompt_sha256": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                "output_sha256": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                "cached_tokens": 6528,
+                "handler_s": 33.5402,
+                "answer_s": 33.5152
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 1008,
+                "reasoning_tokens": 966,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                "output_sha256": "23d50aed8989e77de2452d286100d2085e43a7b0aa2011c81ae9ba3e35168d8a",
+                "cached_tokens": 6592,
+                "handler_s": 18.602,
+                "answer_s": 18.5768,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 58,
+                "reasoning_tokens": 14,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "e751d36c1742c8783c832c59140395b4d5114a86d6d23de0bb309af10ecfd7ef",
+                "output_sha256": "4277ab4b54c786cbd3d7353c3f5bcc9076b907ae0fb45700b83a39b7365aadfb",
+                "cached_tokens": 6592,
+                "handler_s": 0.9413,
+                "answer_s": 0.9166,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 2048,
+                "reasoning_tokens": 2046,
+                "beyond_2048": 0,
+                "finish": "length",
+                "prompt_sha256": "b2f73ad097e07a37906f2b6eb2827318aa32447b084b981d69344d70d46e4eb1",
+                "output_sha256": "88168806aeb275990a90bf903b2f1d1c31be201c61f487809ae46c572bdfaf9b",
+                "cached_tokens": 6784,
+                "handler_s": 34.8332,
+                "answer_s": 34.8084
+              }
+            ],
+            "checkout_passes": 10,
+            "failed_checkouts": [
+              "changed_pin",
+              "missing_pin_after_valid"
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": false,
+              "same_diff": true,
+              "cli_s": [
+                60.6439,
+                116.743
+              ],
+              "last_completion_ids": [
+                "chatcmpl-b7a77daca38748cfa5c92e3b65708234",
+                "chatcmpl-990b3e85ba37449b93c9568e1da2bf81"
+              ],
+              "model_calls": [
+                6,
+                6
+              ],
+              "output_tokens": [
+                3377,
+                6835
+              ],
+              "matched_prefix_cost": {
+                "calls": 0,
+                "tokens": 0,
+                "handler_s": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "first_token_difference": {
+                "call": 2,
+                "kind": "output",
+                "cached_tokens": [
+                  "6400",
+                  "6528"
+                ]
+              },
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                    "output": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                    "cached": 6016
+                  },
+                  {
+                    "prompt": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                    "output": "35f3a509bd0ece905144900d871ba5fc4efc55f1e3adafd6f65aa90070258717",
+                    "cached": 6400
+                  },
+                  {
+                    "prompt": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                    "output": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                    "output": "096952d887cd5f259c551575a8c8fe1984ec6fb219f2640afda2dc6f195179dc",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "f4dc1d902fcb439d94276d9a7ac7edafb78e81e1eb34cf32dccefdeaaf75476d",
+                    "output": "4a0a0e46d27e17d40e4ec230981d5569d80afc09b1ef189c8d1105fc35342e20",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "d726a09aa35e4d81e7375e28e2d20adddb4b0003d9944d5e8addd94a689c9884",
+                    "output": "32bd1d561cae69a340d8281f78b5794d993e9c0cb7afb1ff3761789eb823cef4",
+                    "cached": 6656
+                  }
+                ],
+                [
+                  {
+                    "prompt": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                    "output": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                    "cached": 6400
+                  },
+                  {
+                    "prompt": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                    "output": "e0126444ed3a9f66dd9baea3481f0eddce2092a9cd610aced1006ddbd937c4c5",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                    "output": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                    "output": "23d50aed8989e77de2452d286100d2085e43a7b0aa2011c81ae9ba3e35168d8a",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "e751d36c1742c8783c832c59140395b4d5114a86d6d23de0bb309af10ecfd7ef",
+                    "output": "4277ab4b54c786cbd3d7353c3f5bcc9076b907ae0fb45700b83a39b7365aadfb",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "b2f73ad097e07a37906f2b6eb2827318aa32447b084b981d69344d70d46e4eb1",
+                    "output": "88168806aeb275990a90bf903b2f1d1c31be201c61f487809ae46c572bdfaf9b",
+                    "cached": 6784
+                  }
+                ]
+              ],
+              "same_prompt_ids": false,
+              "same_output_ids": false,
+              "same_request_counts_and_methods": false,
+              "first_different_call": 2,
+              "first_difference": [
+                {
+                  "method": "native_tool",
+                  "finish_reason": "tool_calls",
+                  "max_tokens": "2048",
+                  "tool_soft_limit": null,
+                  "prompt_tokens": "6532",
+                  "completion_tokens": "68",
+                  "reasoning_tokens": "25"
+                },
+                {
+                  "method": "native_tool",
+                  "finish_reason": "tool_calls",
+                  "max_tokens": "2048",
+                  "tool_soft_limit": null,
+                  "prompt_tokens": "6532",
+                  "completion_tokens": "1599",
+                  "reasoning_tokens": "1556"
+                }
+              ],
+              "handler_s": [
+                60.2176,
+                116.3178
+              ],
+              "same_cached_counts": false
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": false,
+            "through_grade_s": 131.8801
+          }
+        ],
+        "cli_s": 129.931,
+        "graded_s": 131.8801,
+        "output_tokens": 7554,
+        "source": "acr-tool-budget-six-calls.json"
+      }
+    },
+    "effort": "low",
+    "max_tokens": 2048,
+    "counts": {
+      "interleaved_other_calls": 0,
+      "tool_errors": 2,
+      "model_calls": 15,
+      "length_stops": 2,
+      "timeouts": 0,
+      "unmatched_ledgers": 0
+    },
+    "first_fixes": 1,
+    "eventual_fixes": 1,
+    "pending_fix_grades": 0,
+    "cli_s": 138.234,
+    "output_tokens": 8109,
+    "output_tok_per_cli_s": 58.661,
+    "through_grade_s": 140.8986,
+    "completion_reports": {
+      "supported": 1,
+      "no_completion_claim": 1,
+      "empty": 1
+    },
+    "original_cause_on_reviewed_fixes": {
+      "supported": 1
+    },
+    "max_turns": 6,
+    "max_tool_calls": 6
+  },
+  "acr-tool-budget-extra-turn.json": {
+    "cases": {
+      "depth_flags": {
+        "first_pass": true,
+        "functional_pass": true,
+        "reviewed_pass": true,
+        "time_to_correct_s": 9.1671,
+        "attempts": [
+          {
+            "stage": "first",
+            "grade": true,
+            "cli_s": 8.3048,
+            "evidence_key": "80265eb6bc9e9b5ebcfcc4d6c72b03498e3f21799338ca6645b10cb3f4af6b48",
+            "completion_report": "supported",
+            "graded_wall_s": 8.9875,
+            "timed_out": false,
+            "tokens": 555,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 45,
+                "reasoning_tokens": 7,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                "output_sha256": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                "cached_tokens": 3712,
+                "handler_s": 0.5185,
+                "answer_s": 0.4815,
+                "tool_name": "files_read",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 371,
+                "reasoning_tokens": 100,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                "output_sha256": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                "cached_tokens": 4736,
+                "handler_s": 4.7697,
+                "answer_s": 4.7472,
+                "tool_name": "files_patch",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 139,
+                "reasoning_tokens": 71,
+                "beyond_2048": 0,
+                "finish": "stop",
+                "prompt_sha256": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                "output_sha256": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                "cached_tokens": 5312,
+                "handler_s": 2.861,
+                "answer_s": 2.8398
+              }
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                8.3255,
+                8.3048
+              ],
+              "last_completion_ids": [
+                "chatcmpl-879ef236614d441194fd1c678e58e539",
+                "chatcmpl-afc71281f6df4f0cb34633589ffdcaa1"
+              ],
+              "model_calls": [
+                3,
+                3
+              ],
+              "output_tokens": [
+                555,
+                555
+              ],
+              "matched_prefix_cost": {
+                "calls": 3,
+                "tokens": 555,
+                "handler_s": [
+                  8.1761,
+                  8.1492
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3712
+                  },
+                  {
+                    "prompt": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                    "output": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                    "cached": 4736
+                  },
+                  {
+                    "prompt": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                    "output": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                    "cached": 5312
+                  }
+                ],
+                [
+                  {
+                    "prompt": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3712
+                  },
+                  {
+                    "prompt": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                    "output": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                    "cached": 4736
+                  },
+                  {
+                    "prompt": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                    "output": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                    "cached": 5312
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                8.1761,
+                8.1492
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": true,
+            "through_grade_s": 9.1671,
+            "review_note": "The original depth flags were assigned after recipe emission. The submitted script initializes them first. Its pinned and unpinned recipe tests pass.",
+            "original_cause": "supported"
+          }
+        ],
+        "cli_s": 8.305,
+        "graded_s": 9.167100000000001,
+        "output_tokens": 555,
+        "source": "acr-tool-budget-extra-turn.json"
+      },
+      "reuse_pin": {
+        "first_pass": false,
+        "functional_pass": false,
+        "reviewed_pass": false,
+        "time_to_correct_s": null,
+        "attempts": [
+          {
+            "stage": "first",
+            "grade": false,
+            "cli_s": 13.1883,
+            "evidence_key": "d76803a6732aee3bbe8f3768c1dab6394e4aa40df62a3bae413cb41b610534f9",
+            "completion_report": "no_completion_claim",
+            "graded_wall_s": 14.0246,
+            "timed_out": false,
+            "tokens": 719,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 45,
+                "reasoning_tokens": 7,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                "output_sha256": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                "cached_tokens": 3584,
+                "handler_s": 0.522,
+                "answer_s": 0.489,
+                "tool_name": "files_read",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 91,
+                "reasoning_tokens": 47,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                "output_sha256": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                "cached_tokens": 4800,
+                "handler_s": 1.6233,
+                "answer_s": 1.6002,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 54,
+                "reasoning_tokens": 10,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                "output_sha256": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                "cached_tokens": 5184,
+                "handler_s": 0.7049,
+                "answer_s": 0.6842,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 54,
+                "reasoning_tokens": 10,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                "output_sha256": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                "cached_tokens": 5568,
+                "handler_s": 0.6598,
+                "answer_s": 0.6388,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 230,
+                "reasoning_tokens": 186,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                "output_sha256": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                "cached_tokens": 5952,
+                "handler_s": 4.2856,
+                "answer_s": 4.2614,
+                "tool_name": "files_grep",
+                "tool_error": true
+              },
+              {
+                "method": "text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 245,
+                "reasoning_tokens": null,
+                "beyond_2048": 0,
+                "finish": "stop",
+                "prompt_sha256": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                "output_sha256": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                "cached_tokens": 3008,
+                "handler_s": 5.0761,
+                "answer_s": 5.067
+              }
+            ],
+            "checkout_passes": 10,
+            "failed_checkouts": [
+              "changed_pin",
+              "missing_pin_after_valid"
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                13.1989,
+                13.1883
+              ],
+              "last_completion_ids": [
+                "chatcmpl-21765c8c6e1d42e38f82234646e13ee5",
+                "chatcmpl-343863fcb0584580a22e21354deea4f5"
+              ],
+              "model_calls": [
+                6,
+                6
+              ],
+              "output_tokens": [
+                719,
+                719
+              ],
+              "matched_prefix_cost": {
+                "calls": 6,
+                "tokens": 719,
+                "handler_s": [
+                  12.9454,
+                  12.8717
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3584
+                  },
+                  {
+                    "prompt": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                    "output": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                    "cached": 4800
+                  },
+                  {
+                    "prompt": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                    "output": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                    "cached": 5184
+                  },
+                  {
+                    "prompt": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                    "output": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                    "cached": 5568
+                  },
+                  {
+                    "prompt": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                    "output": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                    "cached": 5952
+                  },
+                  {
+                    "prompt": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                    "output": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                    "cached": 3008
+                  }
+                ],
+                [
+                  {
+                    "prompt": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3584
+                  },
+                  {
+                    "prompt": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                    "output": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                    "cached": 4800
+                  },
+                  {
+                    "prompt": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                    "output": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                    "cached": 5184
+                  },
+                  {
+                    "prompt": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                    "output": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                    "cached": 5568
+                  },
+                  {
+                    "prompt": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                    "output": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                    "cached": 5952
+                  },
+                  {
+                    "prompt": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                    "output": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                    "cached": 3008
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                12.9454,
+                12.8717
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": false,
+            "through_grade_s": 14.3439,
+            "review_note": "The agent explicitly left the checkout untouched. Its diagnosis incorrectly locates the changed-pin failure in the rev-parse comparison. The recorded Make execution trace skips that recipe. The unchanged parent passes ten of twelve independent behaviors."
+          },
+          {
+            "stage": "repair",
+            "grade": false,
+            "cli_s": 136.8212,
+            "evidence_key": "665ae2317b1b3ddece4716b223c7cb0c905d419ea9af53bbb8bd2effef6870f1",
+            "completion_report": "empty",
+            "graded_wall_s": 137.6023,
+            "timed_out": false,
+            "tokens": 8104,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 74,
+                "reasoning_tokens": 39,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                "output_sha256": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                "cached_tokens": 6400,
+                "handler_s": 1.1829,
+                "answer_s": 1.1367,
+                "tool_name": "list-tools",
+                "tool_error": true
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 1599,
+                "reasoning_tokens": 1556,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                "output_sha256": "e0126444ed3a9f66dd9baea3481f0eddce2092a9cd610aced1006ddbd937c4c5",
+                "cached_tokens": 6528,
+                "handler_s": 27.238,
+                "answer_s": 27.2114,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 2048,
+                "reasoning_tokens": 1868,
+                "beyond_2048": 0,
+                "finish": "length",
+                "prompt_sha256": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                "output_sha256": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                "cached_tokens": 6528,
+                "handler_s": 33.5189,
+                "answer_s": 33.4944
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 1008,
+                "reasoning_tokens": 966,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                "output_sha256": "23d50aed8989e77de2452d286100d2085e43a7b0aa2011c81ae9ba3e35168d8a",
+                "cached_tokens": 6592,
+                "handler_s": 18.613,
+                "answer_s": 18.5864,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 57,
+                "reasoning_tokens": 13,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "e751d36c1742c8783c832c59140395b4d5114a86d6d23de0bb309af10ecfd7ef",
+                "output_sha256": "06afffcd25aa24925a7192043f934fa1c22f35f7b54db20c721a1ed5b642c278",
+                "cached_tokens": 6784,
+                "handler_s": 0.871,
+                "answer_s": 0.8465,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 1270,
+                "reasoning_tokens": 1228,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "b2f73ad097e07a37906f2b6eb2827318aa32447b084b981d69344d70d46e4eb1",
+                "output_sha256": "2ae2718b8ab02e903f281adf0f305c4572a19f7cd7d98e2ee4892a962324aefe",
+                "cached_tokens": 7168,
+                "handler_s": 20.3519,
+                "answer_s": 20.327,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 2048,
+                "reasoning_tokens": 2046,
+                "beyond_2048": 0,
+                "finish": "length",
+                "prompt_sha256": "f44a32a7279d7559356e0428aa15c4bdb15e2a6997237166da40cb0db41043aa",
+                "output_sha256": "a667507ab7b0022484d1603ca1bf699e01f0f054db921e95227011e4a76a0171",
+                "cached_tokens": 7168,
+                "handler_s": 34.5758,
+                "answer_s": 34.5464
+              }
+            ],
+            "checkout_passes": 10,
+            "failed_checkouts": [
+              "changed_pin",
+              "missing_pin_after_valid"
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": false,
+              "same_diff": true,
+              "cli_s": [
+                60.6439,
+                136.8212
+              ],
+              "last_completion_ids": [
+                "chatcmpl-b7a77daca38748cfa5c92e3b65708234",
+                "chatcmpl-d69e18c76cd84177b2aaee0feeaa2a2b"
+              ],
+              "model_calls": [
+                6,
+                7
+              ],
+              "output_tokens": [
+                3377,
+                8104
+              ],
+              "matched_prefix_cost": {
+                "calls": 0,
+                "tokens": 0,
+                "handler_s": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "first_token_difference": {
+                "call": 2,
+                "kind": "output",
+                "cached_tokens": [
+                  "6400",
+                  "6528"
+                ]
+              },
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                    "output": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                    "cached": 6016
+                  },
+                  {
+                    "prompt": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                    "output": "35f3a509bd0ece905144900d871ba5fc4efc55f1e3adafd6f65aa90070258717",
+                    "cached": 6400
+                  },
+                  {
+                    "prompt": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                    "output": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                    "output": "096952d887cd5f259c551575a8c8fe1984ec6fb219f2640afda2dc6f195179dc",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "f4dc1d902fcb439d94276d9a7ac7edafb78e81e1eb34cf32dccefdeaaf75476d",
+                    "output": "4a0a0e46d27e17d40e4ec230981d5569d80afc09b1ef189c8d1105fc35342e20",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "d726a09aa35e4d81e7375e28e2d20adddb4b0003d9944d5e8addd94a689c9884",
+                    "output": "32bd1d561cae69a340d8281f78b5794d993e9c0cb7afb1ff3761789eb823cef4",
+                    "cached": 6656
+                  }
+                ],
+                [
+                  {
+                    "prompt": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                    "output": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                    "cached": 6400
+                  },
+                  {
+                    "prompt": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                    "output": "e0126444ed3a9f66dd9baea3481f0eddce2092a9cd610aced1006ddbd937c4c5",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                    "output": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                    "output": "23d50aed8989e77de2452d286100d2085e43a7b0aa2011c81ae9ba3e35168d8a",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "e751d36c1742c8783c832c59140395b4d5114a86d6d23de0bb309af10ecfd7ef",
+                    "output": "06afffcd25aa24925a7192043f934fa1c22f35f7b54db20c721a1ed5b642c278",
+                    "cached": 6784
+                  },
+                  {
+                    "prompt": "b2f73ad097e07a37906f2b6eb2827318aa32447b084b981d69344d70d46e4eb1",
+                    "output": "2ae2718b8ab02e903f281adf0f305c4572a19f7cd7d98e2ee4892a962324aefe",
+                    "cached": 7168
+                  },
+                  {
+                    "prompt": "f44a32a7279d7559356e0428aa15c4bdb15e2a6997237166da40cb0db41043aa",
+                    "output": "a667507ab7b0022484d1603ca1bf699e01f0f054db921e95227011e4a76a0171",
+                    "cached": 7168
+                  }
+                ]
+              ],
+              "same_prompt_ids": false,
+              "same_output_ids": false,
+              "same_request_counts_and_methods": false,
+              "first_different_call": 2,
+              "first_difference": [
+                {
+                  "method": "native_tool",
+                  "finish_reason": "tool_calls",
+                  "max_tokens": "2048",
+                  "tool_soft_limit": null,
+                  "prompt_tokens": "6532",
+                  "completion_tokens": "68",
+                  "reasoning_tokens": "25"
+                },
+                {
+                  "method": "native_tool",
+                  "finish_reason": "tool_calls",
+                  "max_tokens": "2048",
+                  "tool_soft_limit": null,
+                  "prompt_tokens": "6532",
+                  "completion_tokens": "1599",
+                  "reasoning_tokens": "1556"
+                }
+              ],
+              "handler_s": [
+                60.2176,
+                136.3515
+              ],
+              "same_cached_counts": false
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": false,
+            "through_grade_s": 151.9462
+          }
+        ],
+        "cli_s": 150.01,
+        "graded_s": 151.9462,
+        "output_tokens": 8823,
+        "source": "acr-tool-budget-extra-turn.json"
+      }
+    },
+    "effort": "low",
+    "max_tokens": 2048,
+    "counts": {
+      "interleaved_other_calls": 0,
+      "tool_errors": 2,
+      "model_calls": 16,
+      "length_stops": 2,
+      "timeouts": 0,
+      "unmatched_ledgers": 0
+    },
+    "first_fixes": 1,
+    "eventual_fixes": 1,
+    "pending_fix_grades": 0,
+    "cli_s": 158.315,
+    "output_tokens": 9378,
+    "output_tok_per_cli_s": 59.236,
+    "through_grade_s": 161.1133,
+    "completion_reports": {
+      "supported": 1,
+      "no_completion_claim": 1,
+      "empty": 1
+    },
+    "original_cause_on_reviewed_fixes": {
+      "supported": 1
+    },
+    "max_turns": 7,
+    "max_tool_calls": 6
+  },
+  "acr-tool-budget-close.json": {
+    "cases": {
+      "depth_flags": {
+        "first_pass": true,
+        "functional_pass": true,
+        "reviewed_pass": true,
+        "time_to_correct_s": 8.9818,
+        "attempts": [
+          {
+            "stage": "first",
+            "grade": true,
+            "cli_s": 8.3145,
+            "evidence_key": "80265eb6bc9e9b5ebcfcc4d6c72b03498e3f21799338ca6645b10cb3f4af6b48",
+            "completion_report": "supported",
+            "graded_wall_s": 8.7977,
+            "timed_out": false,
+            "tokens": 555,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 45,
+                "reasoning_tokens": 7,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                "output_sha256": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                "cached_tokens": 3712,
+                "handler_s": 0.5628,
+                "answer_s": 0.5344,
+                "tool_name": "files_read",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 371,
+                "reasoning_tokens": 100,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                "output_sha256": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                "cached_tokens": 4736,
+                "handler_s": 4.7787,
+                "answer_s": 4.756,
+                "tool_name": "files_patch",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 139,
+                "reasoning_tokens": 71,
+                "beyond_2048": 0,
+                "finish": "stop",
+                "prompt_sha256": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                "output_sha256": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                "cached_tokens": 5312,
+                "handler_s": 2.8138,
+                "answer_s": 2.7925
+              }
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                8.3255,
+                8.3145
+              ],
+              "last_completion_ids": [
+                "chatcmpl-879ef236614d441194fd1c678e58e539",
+                "chatcmpl-eb85ce6bdd4f40d7a2bd10d9667e512c"
+              ],
+              "model_calls": [
+                3,
+                3
+              ],
+              "output_tokens": [
+                555,
+                555
+              ],
+              "matched_prefix_cost": {
+                "calls": 3,
+                "tokens": 555,
+                "handler_s": [
+                  8.1761,
+                  8.1553
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3712
+                  },
+                  {
+                    "prompt": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                    "output": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                    "cached": 4736
+                  },
+                  {
+                    "prompt": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                    "output": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                    "cached": 5312
+                  }
+                ],
+                [
+                  {
+                    "prompt": "26f80e05f8a065dc5f26cbeac5b6090b4c828dc83844ca095a08b157258861af",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3712
+                  },
+                  {
+                    "prompt": "5ecce575335237165ee3aecae1fb81b684c54dc998db497c7fb8fdee05978606",
+                    "output": "2dcaadc19d5888bec31d9fe4c2624fbb7ae456d89f17d3a67f90362c73f519d4",
+                    "cached": 4736
+                  },
+                  {
+                    "prompt": "7718702a8305ef025b1b143d1922a149e66e65875ad39b3d18e55a34bbc4c70c",
+                    "output": "2715d969933ce5f25e37aaf1166a0d805a4c217aa9bf902ba899bc314795fee2",
+                    "cached": 5312
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                8.1761,
+                8.1553
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": true,
+            "through_grade_s": 8.9818,
+            "review_note": "The original depth flags were assigned after recipe emission. The submitted script initializes them first. Its pinned and unpinned recipe tests pass.",
+            "original_cause": "supported"
+          }
+        ],
+        "cli_s": 8.315,
+        "graded_s": 8.981800000000002,
+        "output_tokens": 555,
+        "source": "acr-tool-budget-close.json"
+      },
+      "reuse_pin": {
+        "first_pass": false,
+        "functional_pass": false,
+        "reviewed_pass": false,
+        "time_to_correct_s": null,
+        "attempts": [
+          {
+            "stage": "first",
+            "grade": false,
+            "cli_s": 13.2415,
+            "evidence_key": "d76803a6732aee3bbe8f3768c1dab6394e4aa40df62a3bae413cb41b610534f9",
+            "completion_report": "no_completion_claim",
+            "graded_wall_s": 14.0778,
+            "timed_out": false,
+            "tokens": 719,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 45,
+                "reasoning_tokens": 7,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                "output_sha256": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                "cached_tokens": 3584,
+                "handler_s": 0.5733,
+                "answer_s": 0.5472,
+                "tool_name": "files_read",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 91,
+                "reasoning_tokens": 47,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                "output_sha256": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                "cached_tokens": 4800,
+                "handler_s": 1.6379,
+                "answer_s": 1.6146,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 54,
+                "reasoning_tokens": 10,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                "output_sha256": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                "cached_tokens": 5184,
+                "handler_s": 0.7204,
+                "answer_s": 0.6997,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 54,
+                "reasoning_tokens": 10,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                "output_sha256": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                "cached_tokens": 5568,
+                "handler_s": 0.6388,
+                "answer_s": 0.6166,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 230,
+                "reasoning_tokens": 186,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                "output_sha256": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                "cached_tokens": 5952,
+                "handler_s": 4.2601,
+                "answer_s": 4.2383,
+                "tool_name": "files_grep",
+                "tool_error": true
+              },
+              {
+                "method": "text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 245,
+                "reasoning_tokens": null,
+                "beyond_2048": 0,
+                "finish": "stop",
+                "prompt_sha256": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                "output_sha256": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                "cached_tokens": 3008,
+                "handler_s": 5.0602,
+                "answer_s": 5.0527
+              }
+            ],
+            "checkout_passes": 10,
+            "failed_checkouts": [
+              "changed_pin",
+              "missing_pin_after_valid"
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": true,
+              "same_diff": true,
+              "cli_s": [
+                13.1989,
+                13.2415
+              ],
+              "last_completion_ids": [
+                "chatcmpl-21765c8c6e1d42e38f82234646e13ee5",
+                "chatcmpl-39dd6289e50e4f15bd7691aef854fcda"
+              ],
+              "model_calls": [
+                6,
+                6
+              ],
+              "output_tokens": [
+                719,
+                719
+              ],
+              "matched_prefix_cost": {
+                "calls": 6,
+                "tokens": 719,
+                "handler_s": [
+                  12.9454,
+                  12.8907
+                ]
+              },
+              "first_token_difference": null,
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3584
+                  },
+                  {
+                    "prompt": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                    "output": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                    "cached": 4800
+                  },
+                  {
+                    "prompt": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                    "output": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                    "cached": 5184
+                  },
+                  {
+                    "prompt": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                    "output": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                    "cached": 5568
+                  },
+                  {
+                    "prompt": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                    "output": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                    "cached": 5952
+                  },
+                  {
+                    "prompt": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                    "output": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                    "cached": 3008
+                  }
+                ],
+                [
+                  {
+                    "prompt": "c3f72a0368d54bea8bd889468f9f99a851e538de2ac12bf0bf8e48d14b33fa07",
+                    "output": "dd3aeb55ee3402066d26d88964771c95695f29f63dfb521de20a943070947420",
+                    "cached": 3584
+                  },
+                  {
+                    "prompt": "8b566cfac3533ddc4ba88ef9e00c5751737521fbf5bf3eed9f540f125759a65c",
+                    "output": "5a58baec665f96e185f5755f29116ef3ef9803ee30d1c4fd90996322a704ae2e",
+                    "cached": 4800
+                  },
+                  {
+                    "prompt": "78b07eb4ca15f7f7b0a95f7b7e533f83003c8b40c2177e1c808d8785a19b1669",
+                    "output": "cbf85ac4d76f6b6cca24806ee75a93f637e88225b825bf2bdad8ea45be21348c",
+                    "cached": 5184
+                  },
+                  {
+                    "prompt": "42bdcb1c5db9177d4a08455631f0a237a964245f22924414a7acb3074aed6772",
+                    "output": "d5a7f812637ede7fd8e90b398cb1f758c4ceed26b617592e7c554890c09268f7",
+                    "cached": 5568
+                  },
+                  {
+                    "prompt": "8b189599834d0cc816fc1b4a7251ff6b64e468f4e2fd7033529285efdd1223eb",
+                    "output": "040c949130af0f2cefa2884733fd2676ae4b19799d95c33e2aefa57f97bceda0",
+                    "cached": 5952
+                  },
+                  {
+                    "prompt": "21496c68903b033d046fa30162cd2a9264c8fe3c46e28156b2a97352c1508a53",
+                    "output": "4920a8a299811ae37b0f8cce10483898e3d4f37ccf7864a45113607a09909839",
+                    "cached": 3008
+                  }
+                ]
+              ],
+              "same_prompt_ids": true,
+              "same_output_ids": true,
+              "same_request_counts_and_methods": true,
+              "first_different_call": null,
+              "first_difference": null,
+              "handler_s": [
+                12.9454,
+                12.8907
+              ],
+              "same_cached_counts": true
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": false,
+            "through_grade_s": 14.4217,
+            "review_note": "The agent explicitly left the checkout untouched. Its diagnosis incorrectly locates the changed-pin failure in the rev-parse comparison. The recorded Make execution trace skips that recipe. The unchanged parent passes ten of twelve independent behaviors."
+          },
+          {
+            "stage": "repair",
+            "grade": false,
+            "cli_s": 101.8385,
+            "evidence_key": "665ae2317b1b3ddece4716b223c7cb0c905d419ea9af53bbb8bd2effef6870f1",
+            "completion_report": "empty",
+            "graded_wall_s": 102.5925,
+            "timed_out": false,
+            "tokens": 6056,
+            "ledger_complete": true,
+            "tool_results_aligned": true,
+            "calls": [
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 74,
+                "reasoning_tokens": 39,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                "output_sha256": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                "cached_tokens": 6400,
+                "handler_s": 1.1723,
+                "answer_s": 1.1417,
+                "tool_name": "list-tools",
+                "tool_error": true
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 1599,
+                "reasoning_tokens": 1556,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                "output_sha256": "e0126444ed3a9f66dd9baea3481f0eddce2092a9cd610aced1006ddbd937c4c5",
+                "cached_tokens": 6528,
+                "handler_s": 27.1268,
+                "answer_s": 27.1003,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_text",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 2048,
+                "reasoning_tokens": 1868,
+                "beyond_2048": 0,
+                "finish": "length",
+                "prompt_sha256": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                "output_sha256": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                "cached_tokens": 6528,
+                "handler_s": 33.3651,
+                "answer_s": 33.3448
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 1008,
+                "reasoning_tokens": 966,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                "output_sha256": "23d50aed8989e77de2452d286100d2085e43a7b0aa2011c81ae9ba3e35168d8a",
+                "cached_tokens": 6592,
+                "handler_s": 18.5674,
+                "answer_s": 18.5456,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 57,
+                "reasoning_tokens": 13,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "e751d36c1742c8783c832c59140395b4d5114a86d6d23de0bb309af10ecfd7ef",
+                "output_sha256": "06afffcd25aa24925a7192043f934fa1c22f35f7b54db20c721a1ed5b642c278",
+                "cached_tokens": 6784,
+                "handler_s": 0.8571,
+                "answer_s": 0.8361,
+                "tool_name": "files_grep",
+                "tool_error": false
+              },
+              {
+                "method": "native_tool",
+                "cap": 2048,
+                "soft": null,
+                "tokens": 1270,
+                "reasoning_tokens": 1228,
+                "beyond_2048": 0,
+                "finish": "tool_calls",
+                "prompt_sha256": "b2f73ad097e07a37906f2b6eb2827318aa32447b084b981d69344d70d46e4eb1",
+                "output_sha256": "2ae2718b8ab02e903f281adf0f305c4572a19f7cd7d98e2ee4892a962324aefe",
+                "cached_tokens": 7168,
+                "handler_s": 20.3069,
+                "answer_s": 20.282,
+                "tool_name": "files_grep",
+                "tool_error": false
+              }
+            ],
+            "checkout_passes": 10,
+            "failed_checkouts": [
+              "changed_pin",
+              "missing_pin_after_valid"
+            ],
+            "vs_open": {
+              "same_user_prompt": true,
+              "same_answer": true,
+              "same_tool_evidence": false,
+              "same_diff": true,
+              "cli_s": [
+                60.6439,
+                101.8385
+              ],
+              "last_completion_ids": [
+                "chatcmpl-b7a77daca38748cfa5c92e3b65708234",
+                "chatcmpl-a447215565b64c49867e39c2b66b0813"
+              ],
+              "model_calls": [
+                6,
+                6
+              ],
+              "output_tokens": [
+                3377,
+                6056
+              ],
+              "matched_prefix_cost": {
+                "calls": 0,
+                "tokens": 0,
+                "handler_s": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "first_token_difference": {
+                "call": 2,
+                "kind": "output",
+                "cached_tokens": [
+                  "6400",
+                  "6528"
+                ]
+              },
+              "traced_requests": [
+                [
+                  {
+                    "prompt": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                    "output": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                    "cached": 6016
+                  },
+                  {
+                    "prompt": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                    "output": "35f3a509bd0ece905144900d871ba5fc4efc55f1e3adafd6f65aa90070258717",
+                    "cached": 6400
+                  },
+                  {
+                    "prompt": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                    "output": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                    "output": "096952d887cd5f259c551575a8c8fe1984ec6fb219f2640afda2dc6f195179dc",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "f4dc1d902fcb439d94276d9a7ac7edafb78e81e1eb34cf32dccefdeaaf75476d",
+                    "output": "4a0a0e46d27e17d40e4ec230981d5569d80afc09b1ef189c8d1105fc35342e20",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "d726a09aa35e4d81e7375e28e2d20adddb4b0003d9944d5e8addd94a689c9884",
+                    "output": "32bd1d561cae69a340d8281f78b5794d993e9c0cb7afb1ff3761789eb823cef4",
+                    "cached": 6656
+                  }
+                ],
+                [
+                  {
+                    "prompt": "c50393c322a57c6adedf091064d86e97a2b78a202c33cfa3e87e1344e8856c93",
+                    "output": "3a870e6a6c13f2642e09e40b485add6001d5104629fdfc5dd9eb7e848f9792a9",
+                    "cached": 6400
+                  },
+                  {
+                    "prompt": "be4fbb5fdedd5ea61cd0657cfcdc376c0e3c112b294c73c745002233dd6747d6",
+                    "output": "e0126444ed3a9f66dd9baea3481f0eddce2092a9cd610aced1006ddbd937c4c5",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "3ece2d2548c2b08e38838a3bb805cfda018499192a45de309c21861b03f0a748",
+                    "output": "e9c579d1a797cce163ff2f2f2f445587ff37f19a2bcaafe57aa30b0639a63d69",
+                    "cached": 6528
+                  },
+                  {
+                    "prompt": "00e10a6ec6c96e37d9b0a13e24bde03df0ea0759052a2d5cfbf7f9887083a2c4",
+                    "output": "23d50aed8989e77de2452d286100d2085e43a7b0aa2011c81ae9ba3e35168d8a",
+                    "cached": 6592
+                  },
+                  {
+                    "prompt": "e751d36c1742c8783c832c59140395b4d5114a86d6d23de0bb309af10ecfd7ef",
+                    "output": "06afffcd25aa24925a7192043f934fa1c22f35f7b54db20c721a1ed5b642c278",
+                    "cached": 6784
+                  },
+                  {
+                    "prompt": "b2f73ad097e07a37906f2b6eb2827318aa32447b084b981d69344d70d46e4eb1",
+                    "output": "2ae2718b8ab02e903f281adf0f305c4572a19f7cd7d98e2ee4892a962324aefe",
+                    "cached": 7168
+                  }
+                ]
+              ],
+              "same_prompt_ids": false,
+              "same_output_ids": false,
+              "same_request_counts_and_methods": false,
+              "first_different_call": 2,
+              "first_difference": [
+                {
+                  "method": "native_tool",
+                  "finish_reason": "tool_calls",
+                  "max_tokens": "2048",
+                  "tool_soft_limit": null,
+                  "prompt_tokens": "6532",
+                  "completion_tokens": "68",
+                  "reasoning_tokens": "25"
+                },
+                {
+                  "method": "native_tool",
+                  "finish_reason": "tool_calls",
+                  "max_tokens": "2048",
+                  "tool_soft_limit": null,
+                  "prompt_tokens": "6532",
+                  "completion_tokens": "1599",
+                  "reasoning_tokens": "1556"
+                }
+              ],
+              "handler_s": [
+                60.2176,
+                101.3956
+              ],
+              "same_cached_counts": false
+            },
+            "interleaved_other_caps": [],
+            "reviewed_pass": false,
+            "through_grade_s": 117.0142
+          }
+        ],
+        "cli_s": 115.08,
+        "graded_s": 117.0142,
+        "output_tokens": 6775,
+        "source": "acr-tool-budget-close.json"
+      }
+    },
+    "effort": "low",
+    "max_tokens": 2048,
+    "counts": {
+      "interleaved_other_calls": 0,
+      "tool_errors": 2,
+      "model_calls": 15,
+      "length_stops": 1,
+      "timeouts": 0,
+      "unmatched_ledgers": 0
+    },
+    "first_fixes": 1,
+    "eventual_fixes": 1,
+    "pending_fix_grades": 0,
+    "cli_s": 123.395,
+    "output_tokens": 7330,
+    "output_tok_per_cli_s": 59.403,
+    "through_grade_s": 125.996,
+    "completion_reports": {
+      "supported": 1,
+      "no_completion_claim": 1,
+      "empty": 1
+    },
+    "original_cause_on_reviewed_fixes": {
+      "supported": 1
+    },
+    "max_turns": 6,
+    "max_tool_calls": 5
+  }
+}

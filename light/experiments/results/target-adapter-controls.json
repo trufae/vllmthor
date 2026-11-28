@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "case": "emoji-width",
+      "repo": "pmai",
+      "parent": "e1b4c6e2bfdd627da6307b66ecbb458c623d07fd",
+      "fix": "7490d161198cef1051a296328b34f60c6c4f0008",
+      "path": "MaiCore/Sources/MaiMarkdown/MarkdownStyledText.swift",
+      "task": "Fix terminal display width for text-default emoji. Preserve wide ideographs and emoji presentation.",
+      "patch": "--- a/MaiCore/Sources/MaiMarkdown/MarkdownStyledText.swift\n+++ b/MaiCore/Sources/MaiMarkdown/MarkdownStyledText.swift\n@@ -126,7 +126,9 @@\n }\n \n /// Terminal cell widths: wide East Asian and emoji glyphs take two cells,\n-/// combining marks and zero-width characters take none.\n+/// combining marks and zero-width characters take none. Emoji outside the\n+/// CJK ranges are wide only with emoji presentation: text-default ones such\n+/// as \ud83d\udd73 or \ud83d\uddd1 take one cell unless followed by U+FE0F.\n public enum MarkdownDisplayWidth {\n   public static func width(of text: String) -> Int {\n     var total = 0\n@@ -159,7 +161,7 @@\n     default:\n       break\n     }\n-    return isWide(value) ? 2 : 1\n+    return isWide(value) || scalar.properties.isEmojiPresentation ? 2 : 1\n   }\n \n   private static func isWide(_ value: UInt32) -> Bool {\n@@ -178,7 +180,6 @@\n     0x2E80...0x303E, 0x3041...0x33FF, 0x3400...0x4DBF, 0x4E00...0x9FFF, 0xA000...0xA4CF,\n     0xA960...0xA97F, 0xAC00...0xD7A3, 0xF900...0xFAFF, 0xFE10...0xFE19, 0xFE30...0xFE6F,\n     0xFF00...0xFF60, 0xFFE0...0xFFE6, 0x1F004...0x1F004, 0x1F0CF...0x1F0CF, 0x1F18E...0x1F18E,\n-    0x1F191...0x1F19A, 0x1F200...0x1F251, 0x1F300...0x1F64F, 0x1F680...0x1F6FF,\n-    0x1F7E0...0x1F7EB, 0x1F90C...0x1F9FF, 0x1FA70...0x1FAFF, 0x20000...0x3FFFD,\n+    0x1F191...0x1F19A, 0x1F200...0x1F251, 0x20000...0x3FFFD,\n   ]\n }\n",
+      "tool_arguments": {
+        "edits": [
+          {
+            "path": "MaiCore/Sources/MaiMarkdown/MarkdownStyledText.swift",
+            "find": "\n/// Terminal cell widths: wide East Asian and emoji glyphs take two cells,\n/// combining marks and zero-width characters take none.\npublic enum MarkdownDisplayWidth {\n  public static func width(of text: String) -> Int {\n",
+            "replace": "\n/// Terminal cell widths: wide East Asian and emoji glyphs take two cells,\n/// combining marks and zero-width characters take none. Emoji outside the\n/// CJK ranges are wide only with emoji presentation: text-default ones such\n/// as \ud83d\udd73 or \ud83d\uddd1 take one cell unless followed by U+FE0F.\npublic enum MarkdownDisplayWidth {\n  public static func width(of text: String) -> Int {\n"
+          },
+          {
+            "path": "MaiCore/Sources/MaiMarkdown/MarkdownStyledText.swift",
+            "find": "      break\n    }\n    return isWide(value) ? 2 : 1\n  }\n\n",
+            "replace": "      break\n    }\n    return isWide(value) || scalar.properties.isEmojiPresentation ? 2 : 1\n  }\n\n"
+          },
+          {
+            "path": "MaiCore/Sources/MaiMarkdown/MarkdownStyledText.swift",
+            "find": "    0xA960...0xA97F, 0xAC00...0xD7A3, 0xF900...0xFAFF, 0xFE10...0xFE19, 0xFE30...0xFE6F,\n    0xFF00...0xFF60, 0xFFE0...0xFFE6, 0x1F004...0x1F004, 0x1F0CF...0x1F0CF, 0x1F18E...0x1F18E,\n    0x1F191...0x1F19A, 0x1F200...0x1F251, 0x1F300...0x1F64F, 0x1F680...0x1F6FF,\n    0x1F7E0...0x1F7EB, 0x1F90C...0x1F9FF, 0x1FA70...0x1FAFF, 0x20000...0x3FFFD,\n  ]\n}\n",
+            "replace": "    0xA960...0xA97F, 0xAC00...0xD7A3, 0xF900...0xFAFF, 0xFE10...0xFE19, 0xFE30...0xFE6F,\n    0xFF00...0xFF60, 0xFFE0...0xFFE6, 0x1F004...0x1F004, 0x1F0CF...0x1F0CF, 0x1F18E...0x1F18E,\n    0x1F191...0x1F19A, 0x1F200...0x1F251, 0x20000...0x3FFFD,\n  ]\n}\n"
+          }
+        ]
+      },
+      "original": "import Foundation\n\n/// The block-level role of a span, which decides its colour in a theme.\npublic enum MarkdownTextRole: Hashable, Sendable {\n  case body\n  case heading(Int)\n  case quote\n  /// A line inside a fenced code block.\n  case code\n  /// The opening and closing fence lines of a code block.\n  case fence\n  case listMarker\n  case taskMarker(checked: Bool)\n  /// The destination printed after a link's text.\n  case linkDestination\n  case tableBorder\n  case tableHeader\n  case rule\n  case footnoteLabel\n}\n\npublic struct MarkdownSpanStyle: Hashable, Sendable {\n  public var role: MarkdownTextRole\n  public var inline: MarkdownInlineStyle\n\n  public init(role: MarkdownTextRole = .body, inline: MarkdownInlineStyle = []) {\n    self.role = role\n    self.inline = inline\n  }\n\n  public static let plain = MarkdownSpanStyle()\n}\n\n/// Rendered text with the style it should be drawn in. Spans never contain\n/// newlines; line structure lives in ``MarkdownLayoutEvent``.\npublic struct MarkdownSpan: Equatable, Sendable {\n  public var text: String\n  public var style: MarkdownSpanStyle\n  public var destination: String?\n\n  public init(_ text: String, _ style: MarkdownSpanStyle = .plain, destination: String? = nil) {\n    self.text = text\n    self.style = style\n    self.destination = destination\n  }\n\n  public init(_ text: String, role: MarkdownTextRole) {\n    self.init(text, MarkdownSpanStyle(role: role))\n  }\n}\n\npublic typealias MarkdownStyledLine = [MarkdownSpan]\n\n/// What a layout emits: text for the current line, or the end of that line.\npublic enum MarkdownLayoutEvent: Equatable, Sendable {\n  case spans([MarkdownSpan])\n  case lineBreak\n}\n\nextension MarkdownSpan {\n  /// Converts inline runs to spans with a role; links are followed by their\n  /// destination when it adds information.\n  public static func spans(\n    for runs: [MarkdownInlineRun],\n    role: MarkdownTextRole,\n    linkDestinations: Bool\n  ) -> [MarkdownSpan] {\n    var spans: [MarkdownSpan] = []\n    var index = 0\n    while index < runs.count {\n      let run = runs[index]\n      spans.append(\n        MarkdownSpan(\n          run.text, MarkdownSpanStyle(role: role, inline: run.style), destination: run.destination))\n      index += 1\n      guard linkDestinations, run.style.contains(.link), let destination = run.destination else {\n        continue\n      }\n      // A link's text may span several runs (emphasis inside the label); the\n      // destination goes after the last of them.\n      var linkText = run.text\n      while index < runs.count, runs[index].style.contains(.link),\n        runs[index].destination == destination\n      {\n        let next = runs[index]\n        spans.append(\n          MarkdownSpan(\n            next.text, MarkdownSpanStyle(role: role, inline: next.style), destination: destination))\n        linkText += next.text\n        index += 1\n      }\n      let trimmed = destination.trimmingCharacters(in: .whitespaces)\n      if !trimmed.isEmpty, trimmed != linkText.trimmingCharacters(in: .whitespaces),\n        \"mailto:\" + linkText.trimmingCharacters(in: .whitespaces) != trimmed\n      {\n        spans.append(MarkdownSpan(\" (\\(trimmed))\", role: .linkDestination))\n      }\n    }\n    return spans\n  }\n\n  /// Splits spans containing `<br>` line breaks into layout events.\n  public static func events(for spans: [MarkdownSpan]) -> [MarkdownLayoutEvent] {\n    var events: [MarkdownLayoutEvent] = []\n    var current: [MarkdownSpan] = []\n    for span in spans {\n      guard span.text.contains(\"\\n\") else {\n        current.append(span)\n        continue\n      }\n      let pieces = span.text.split(separator: \"\\n\", omittingEmptySubsequences: false)\n      for (offset, piece) in pieces.enumerated() {\n        if offset > 0 {\n          if !current.isEmpty { events.append(.spans(current)) }\n          events.append(.lineBreak)\n          current = []\n        }\n        if !piece.isEmpty {\n          current.append(MarkdownSpan(String(piece), span.style, destination: span.destination))\n        }\n      }\n    }\n    if !current.isEmpty { events.append(.spans(current)) }\n    return events\n  }\n}\n\n/// Terminal cell widths: wide East Asian and emoji glyphs take two cells,\n/// combining marks and zero-width characters take none.\npublic enum MarkdownDisplayWidth {\n  public static func width(of text: String) -> Int {\n    var total = 0\n    for char in text { total += width(of: char) }\n    return total\n  }\n\n  public static func width(of line: MarkdownStyledLine) -> Int {\n    line.reduce(0) { $0 + width(of: $1.text) }\n  }\n\n  public static func width(of char: Character) -> Int {\n    let scalars = char.unicodeScalars\n    if scalars.contains(where: { $0.value == 0xFE0F }) { return 2 }\n    if let first = scalars.first, first.properties.isEmojiPresentation { return 2 }\n    return scalars.reduce(0) { $0 + width(of: $1) }\n  }\n\n  public static func width(of scalar: Unicode.Scalar) -> Int {\n    let value = scalar.value\n    if value < 0x20 || (0x7F..<0xA0).contains(value) { return 0 }\n    if value == 0x200B || value == 0x200C || value == 0x200D || value == 0xFEFF\n      || (0xFE00...0xFE0F).contains(value) || value == 0x00AD\n    {\n      return 0\n    }\n    switch scalar.properties.generalCategory {\n    case .nonspacingMark, .enclosingMark, .format:\n      return 0\n    default:\n      break\n    }\n    return isWide(value) ? 2 : 1\n  }\n\n  private static func isWide(_ value: UInt32) -> Bool {\n    for range in wideRanges where range.contains(value) { return true }\n    return false\n  }\n\n  private static let wideRanges: [ClosedRange<UInt32>] = [\n    0x1100...0x115F, 0x231A...0x231B, 0x2329...0x232A, 0x23E9...0x23EC, 0x23F0...0x23F0,\n    0x23F3...0x23F3, 0x25FD...0x25FE, 0x2614...0x2615, 0x2648...0x2653, 0x267F...0x267F,\n    0x2693...0x2693, 0x26A1...0x26A1, 0x26AA...0x26AB, 0x26BD...0x26BE, 0x26C4...0x26C5,\n    0x26CE...0x26CE, 0x26D4...0x26D4, 0x26EA...0x26EA, 0x26F2...0x26F3, 0x26F5...0x26F5,\n    0x26FA...0x26FA, 0x26FD...0x26FD, 0x2705...0x2705, 0x270A...0x270B, 0x2728...0x2728,\n    0x274C...0x274C, 0x274E...0x274E, 0x2753...0x2755, 0x2757...0x2757, 0x2795...0x2797,\n    0x27B0...0x27B0, 0x27BF...0x27BF, 0x2B1B...0x2B1C, 0x2B50...0x2B50, 0x2B55...0x2B55,\n    0x2E80...0x303E, 0x3041...0x33FF, 0x3400...0x4DBF, 0x4E00...0x9FFF, 0xA000...0xA4CF,\n    0xA960...0xA97F, 0xAC00...0xD7A3, 0xF900...0xFAFF, 0xFE10...0xFE19, 0xFE30...0xFE6F,\n    0xFF00...0xFF60, 0xFFE0...0xFFE6, 0x1F004...0x1F004, 0x1F0CF...0x1F0CF, 0x1F18E...0x1F18E,\n    0x1F191...0x1F19A, 0x1F200...0x1F251, 0x1F300...0x1F64F, 0x1F680...0x1F6FF,\n    0x1F7E0...0x1F7EB, 0x1F90C...0x1F9FF, 0x1FA70...0x1FAFF, 0x20000...0x3FFFD,\n  ]\n}\n",
+      "regression": "import Foundation\nlet inputs = [\"abc\", \"\u65e5\u672c\", \"e\u0301\", \"\ud83d\ude42\", \"\ud83d\udd73\", \"\ud83d\uddd1\", \"\ud83d\uddd1\ufe0f\", \"\ud83c\ude1a\"]\nlet expected = [3, 4, 1, 2, 1, 1, 2, 2]\nlet actual = inputs.map { MarkdownDisplayWidth.width(of: $0) }\nprint(\"widths\", actual)\nexit(actual == expected ? 0 : 1)\n",
+      "before": {
+        "command": [
+          "./width-check"
+        ],
+        "exit_code": 1,
+        "output": "widths [3, 4, 1, 2, 2, 2, 2, 2]\n"
+      },
+      "after": {
+        "command": [
+          "./width-check"
+        ],
+        "exit_code": 0,
+        "output": "widths [3, 4, 1, 2, 1, 1, 2, 2]\n"
+      }
+    },
+    {
+      "case": "unique-docs",
+      "repo": "mai",
+      "parent": "3ba8d234452cf92f2a45ce979e57d38933d34d9e",
+      "fix": "d7b0318af45e54ba6d57b3bf1f587d11309f2c6a",
+      "path": "src/vdb/vectordb/db.go",
+      "task": "Make repeated insertion of the same document idempotent and return distinct nearest documents.",
+      "patch": "--- a/src/vdb/vectordb/db.go\n+++ b/src/vdb/vectordb/db.go\n@@ -18,10 +18,11 @@\n \tTokens    []Token\n \tTotalDocs int\n \tSize      int\n+\tInserted  map[string]bool\n }\n \n func NewVectorDB(dimension int) *VectorDB {\n-\treturn &VectorDB{Dimension: dimension}\n+\treturn &VectorDB{Dimension: dimension, Inserted: make(map[string]bool)}\n }\n \n func (db *VectorDB) isValidToken(token string) bool {\n@@ -83,9 +84,10 @@\n }\n \n func (db *VectorDB) Insert(text string) {\n-\tif text == \"\" {\n+\tif text == \"\" || db.Inserted[text] {\n \t\treturn\n \t}\n+\tdb.Inserted[text] = true\n \tembedding := db.computeEmbedding(text)\n \tdb.Root = insertRecursive(db.Root, embedding, text, 0, db.Dimension)\n \tdb.Size++\n@@ -97,11 +99,18 @@\n \t}\n \n \tqueryVec := db.computeEmbedding(text)\n-\tresults := knnSearch(db.Root, queryVec, k, db.Dimension)\n+\tresults := knnSearch(db.Root, queryVec, k*2, db.Dimension) // get more to account for duplicates\n \n+\tseen := make(map[string]bool)\n \tvar out []string\n \tfor _, r := range results {\n-\t\tout = append(out, r.Node.Text)\n+\t\tif !seen[r.Node.Text] {\n+\t\t\tseen[r.Node.Text] = true\n+\t\t\tout = append(out, r.Node.Text)\n+\t\t\tif len(out) == k {\n+\t\t\t\tbreak\n+\t\t\t}\n+\t\t}\n \t}\n \treturn out\n }\n",
+      "tool_arguments": {
+        "edits": [
+          {
+            "path": "src/vdb/vectordb/db.go",
+            "find": "\tTotalDocs int\n\tSize      int\n}\n\nfunc NewVectorDB(dimension int) *VectorDB {\n\treturn &VectorDB{Dimension: dimension}\n}\n\n",
+            "replace": "\tTotalDocs int\n\tSize      int\n\tInserted  map[string]bool\n}\n\nfunc NewVectorDB(dimension int) *VectorDB {\n\treturn &VectorDB{Dimension: dimension, Inserted: make(map[string]bool)}\n}\n\n"
+          },
+          {
+            "path": "src/vdb/vectordb/db.go",
+            "find": "\nfunc (db *VectorDB) Insert(text string) {\n\tif text == \"\" {\n\t\treturn\n\t}\n\tembedding := db.computeEmbedding(text)\n\tdb.Root = insertRecursive(db.Root, embedding, text, 0, db.Dimension)\n",
+            "replace": "\nfunc (db *VectorDB) Insert(text string) {\n\tif text == \"\" || db.Inserted[text] {\n\t\treturn\n\t}\n\tdb.Inserted[text] = true\n\tembedding := db.computeEmbedding(text)\n\tdb.Root = insertRecursive(db.Root, embedding, text, 0, db.Dimension)\n"
+          },
+          {
+            "path": "src/vdb/vectordb/db.go",
+            "find": "\n\tqueryVec := db.computeEmbedding(text)\n\tresults := knnSearch(db.Root, queryVec, k, db.Dimension)\n\n\tvar out []string\n\tfor _, r := range results {\n\t\tout = append(out, r.Node.Text)\n\t}\n\treturn out\n",
+            "replace": "\n\tqueryVec := db.computeEmbedding(text)\n\tresults := knnSearch(db.Root, queryVec, k*2, db.Dimension) // get more to account for duplicates\n\n\tseen := make(map[string]bool)\n\tvar out []string\n\tfor _, r := range results {\n\t\tif !seen[r.Node.Text] {\n\t\t\tseen[r.Node.Text] = true\n\t\t\tout = append(out, r.Node.Text)\n\t\t\tif len(out) == k {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n"
+          }
+        ]
+      },
+      "original": "package vectordb\n\nimport (\n\t\"math\"\n\t\"regexp\"\n\t\"strings\"\n)\n\ntype Token struct {\n\tToken string\n\tCount int\n\tDF    int\n}\n\ntype VectorDB struct {\n\tDimension int\n\tRoot      *KDNode\n\tTokens    []Token\n\tTotalDocs int\n\tSize      int\n}\n\nfunc NewVectorDB(dimension int) *VectorDB {\n\treturn &VectorDB{Dimension: dimension}\n}\n\nfunc (db *VectorDB) isValidToken(token string) bool {\n\tswitch token {\n\tcase \"pancake\", \"author\", \"radare2\":\n\t\treturn false\n\tdefault:\n\t\treturn true\n\t}\n}\n\nfunc findToken(tokens []Token, token string) *Token {\n\tfor i := range tokens {\n\t\tif tokens[i].Token == token {\n\t\t\treturn &tokens[i]\n\t\t}\n\t}\n\treturn nil\n}\n\nfunc (db *VectorDB) computeEmbedding(text string) []float32 {\n\tvec := make([]float32, db.Dimension)\n\n\tre := regexp.MustCompile(`[^a-z0-9\\s]+`)\n\twords := strings.Fields(re.ReplaceAllString(strings.ToLower(text), \" \"))\n\n\tlocalTokens := make(map[string]int)\n\tfor _, word := range words {\n\t\tlocalTokens[word]++\n\t}\n\n\tdb.TotalDocs++\n\n\tfor token, count := range localTokens {\n\t\tglobal := findToken(db.Tokens, token)\n\t\tif global != nil {\n\t\t\tif db.isValidToken(token) {\n\t\t\t\tglobal.Count++\n\t\t\t\tglobal.DF++\n\t\t\t}\n\t\t} else {\n\t\t\tdb.Tokens = append(db.Tokens, Token{Token: token, Count: count, DF: 1})\n\t\t}\n\t}\n\n\tfor token, count := range localTokens {\n\t\ttf := 1 + math.Log(float64(count))\n\t\tdf := 1\n\t\tif global := findToken(db.Tokens, token); global != nil {\n\t\t\tdf = global.DF\n\t\t}\n\t\tidf := math.Log(float64(db.TotalDocs+1)/float64(df+1)) + 1\n\t\tweight := tf * idf\n\t\tindex := db.simpleHash(token) % db.Dimension\n\t\tvec[index] += float32(weight)\n\t}\n\n\treturn normalizeVector(vec)\n}\n\nfunc (db *VectorDB) Insert(text string) {\n\tif text == \"\" {\n\t\treturn\n\t}\n\tembedding := db.computeEmbedding(text)\n\tdb.Root = insertRecursive(db.Root, embedding, text, 0, db.Dimension)\n\tdb.Size++\n}\n\nfunc (db *VectorDB) Query(text string, k int) []string {\n\tif db.Root == nil || text == \"\" {\n\t\treturn nil\n\t}\n\n\tqueryVec := db.computeEmbedding(text)\n\tresults := knnSearch(db.Root, queryVec, k, db.Dimension)\n\n\tvar out []string\n\tfor _, r := range results {\n\t\tout = append(out, r.Node.Text)\n\t}\n\treturn out\n}\n\nfunc (db *VectorDB) GetSize() int {\n\treturn db.Size\n}\n",
+      "regression": "package vectordb\nimport \"testing\"\nfunc TestDistinctDocuments(t *testing.T) {\n    db := NewVectorDB(16)\n    db.Insert(\"first document\")\n    db.Insert(\"first document\")\n    db.Insert(\"second document\")\n    hits := db.Query(\"first document\", 2)\n    t.Logf(\"size=%d hits=%q\", db.Size, hits)\n    if db.Size != 2 || len(hits) != 2 || hits[0] == hits[1] { t.Fail() }\n}\n",
+      "before": {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-count=1",
+          "-run",
+          "^TestDistinctDocuments$",
+          "-v",
+          "."
+        ],
+        "exit_code": 1,
+        "output": "=== RUN   TestDistinctDocuments\n    adapter_case_test.go:9: size=3 hits=[\"first document\" \"first document\"]\n--- FAIL: TestDistinctDocuments (0.00s)\nFAIL\nFAIL\tvectordb\t0.003s\nFAIL\n"
+      },
+      "after": {
+        "command": [
+          "go",
+          "test",
+          "-p=1",
+          "-count=1",
+          "-run",
+          "^TestDistinctDocuments$",
+          "-v",
+          "."
+        ],
+        "exit_code": 0,
+        "output": "=== RUN   TestDistinctDocuments\n    adapter_case_test.go:9: size=2 hits=[\"first document\" \"second document\"]\n--- PASS: TestDistinctDocuments (0.00s)\nPASS\nok  \tvectordb\t0.003s\n"
+      }
+    }
+  ]
+}

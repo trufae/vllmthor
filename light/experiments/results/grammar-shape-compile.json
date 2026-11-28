@@ -1,0 +1,823 @@
+{
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "cases": [
+    {
+      "case": "visible integer",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "wrong but valid value",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "wrong type",
+      "accepts": false,
+      "expected": false
+    },
+    {
+      "case": "valid tool",
+      "accepts": true,
+      "expected": true
+    },
+    {
+      "case": "unknown tool",
+      "accepts": false,
+      "expected": false
+    },
+    {
+      "case": "missing argument",
+      "accepts": false,
+      "expected": false
+    }
+  ],
+  "recorded_answers": {
+    "source": "grammar-none.json",
+    "cases": [
+      {
+        "case": "sdb-count",
+        "passed": true,
+        "requested_keys": [
+          "length_helper",
+          "size_helper",
+          "fast_declared"
+        ],
+        "returned_keys": [
+          "length_helper",
+          "size_helper",
+          "fast_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "sdb-number",
+        "passed": true,
+        "requested_keys": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "uint64_declared"
+        ],
+        "returned_keys": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "uint64_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-list",
+        "passed": true,
+        "requested_keys": [
+          "iterator_function",
+          "data_function",
+          "at_index_declared"
+        ],
+        "returned_keys": [
+          "iterator_function",
+          "data_function",
+          "at_index_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-append",
+        "passed": true,
+        "requested_keys": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "owned_declared"
+        ],
+        "returned_keys": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "owned_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "sdb-count-present",
+        "passed": true,
+        "requested_keys": [
+          "length_helper",
+          "size_helper",
+          "push_num_declared"
+        ],
+        "returned_keys": [
+          "length_helper",
+          "size_helper",
+          "push_num_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "sdb-number-present",
+        "passed": true,
+        "requested_keys": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "pop_num_declared"
+        ],
+        "returned_keys": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "pop_num_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-list-present",
+        "passed": true,
+        "requested_keys": [
+          "iterator_function",
+          "data_function",
+          "pop_declared"
+        ],
+        "returned_keys": [
+          "iterator_function",
+          "data_function",
+          "pop_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-append-present",
+        "passed": true,
+        "requested_keys": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "prepend_declared"
+        ],
+        "returned_keys": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "prepend_declared"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "sdb-stack",
+        "passed": false,
+        "requested_keys": [
+          "push_impl",
+          "pop_impl",
+          "empty_result",
+          "empty_cas"
+        ],
+        "returned_keys": null,
+        "accepts": {
+          "stock": {
+            "returned": false
+          },
+          "required_order": {
+            "returned": false
+          }
+        }
+      },
+      {
+        "case": "sdb-negative",
+        "passed": false,
+        "requested_keys": [
+          "string_value",
+          "number_value",
+          "string_normalizes",
+          "number_normalizes"
+        ],
+        "returned_keys": [
+          "string_value",
+          "number_value",
+          "string_normalizes",
+          "number_normalizes"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      },
+      {
+        "case": "r2-sort",
+        "passed": true,
+        "requested_keys": [
+          "at_24",
+          "at_25",
+          "cutoff",
+          "merge_at_cutoff"
+        ],
+        "returned_keys": [
+          "at_24",
+          "at_25",
+          "cutoff",
+          "merge_at_cutoff"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": true
+          }
+        }
+      },
+      {
+        "case": "r2-move",
+        "passed": true,
+        "requested_keys": [
+          "head",
+          "tail",
+          "sorted",
+          "length"
+        ],
+        "returned_keys": [
+          "head",
+          "tail",
+          "sorted",
+          "length"
+        ],
+        "accepts": {
+          "stock": {
+            "returned": false,
+            "requested": false,
+            "alphabetical": true
+          },
+          "required_order": {
+            "returned": true,
+            "requested": true,
+            "alphabetical": false
+          }
+        }
+      }
+    ]
+  },
+  "compiler_timing": {
+    "1": {
+      "threads": 1,
+      "cache_mb": 512,
+      "vocab_size": 201024,
+      "answers": "grammar-none.json",
+      "tools": "grammar-r2-field-evidence.json",
+      "modes": {
+        "tools": [
+          {
+            "case": "sdb-count",
+            "new_layout": true,
+            "first_ms": 48.137,
+            "immediate_repeat_ms": 0.047
+          },
+          {
+            "case": "sdb-number",
+            "new_layout": false,
+            "first_ms": 0.012,
+            "immediate_repeat_ms": 0.004
+          },
+          {
+            "case": "r2-list",
+            "new_layout": false,
+            "first_ms": 0.005,
+            "immediate_repeat_ms": 0.004
+          },
+          {
+            "case": "r2-append",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "sdb-count-present",
+            "new_layout": false,
+            "first_ms": 0.004,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "sdb-number-present",
+            "new_layout": false,
+            "first_ms": 0.004,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-list-present",
+            "new_layout": false,
+            "first_ms": 0.004,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-append-present",
+            "new_layout": false,
+            "first_ms": 0.004,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "sdb-stack",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "sdb-negative",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-sort",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-move",
+            "new_layout": false,
+            "first_ms": 0.004,
+            "immediate_repeat_ms": 0.003
+          }
+        ],
+        "answers": [
+          {
+            "case": "sdb-count",
+            "new_layout": true,
+            "first_ms": 41.013,
+            "immediate_repeat_ms": 0.02
+          },
+          {
+            "case": "sdb-number",
+            "new_layout": true,
+            "first_ms": 3.384,
+            "immediate_repeat_ms": 0.012
+          },
+          {
+            "case": "r2-list",
+            "new_layout": true,
+            "first_ms": 2.987,
+            "immediate_repeat_ms": 0.017
+          },
+          {
+            "case": "r2-append",
+            "new_layout": true,
+            "first_ms": 3.181,
+            "immediate_repeat_ms": 0.011
+          },
+          {
+            "case": "sdb-count-present",
+            "new_layout": true,
+            "first_ms": 2.893,
+            "immediate_repeat_ms": 0.016
+          },
+          {
+            "case": "sdb-number-present",
+            "new_layout": true,
+            "first_ms": 3.18,
+            "immediate_repeat_ms": 0.015
+          },
+          {
+            "case": "r2-list-present",
+            "new_layout": true,
+            "first_ms": 2.856,
+            "immediate_repeat_ms": 0.01
+          },
+          {
+            "case": "r2-append-present",
+            "new_layout": true,
+            "first_ms": 2.606,
+            "immediate_repeat_ms": 0.01
+          },
+          {
+            "case": "sdb-stack",
+            "new_layout": true,
+            "first_ms": 2.7,
+            "immediate_repeat_ms": 0.011
+          },
+          {
+            "case": "sdb-negative",
+            "new_layout": true,
+            "first_ms": 3.33,
+            "immediate_repeat_ms": 0.009
+          },
+          {
+            "case": "r2-sort",
+            "new_layout": true,
+            "first_ms": 3.187,
+            "immediate_repeat_ms": 0.011
+          },
+          {
+            "case": "r2-move",
+            "new_layout": true,
+            "first_ms": 2.905,
+            "immediate_repeat_ms": 0.012
+          }
+        ],
+        "both": [
+          {
+            "case": "sdb-count",
+            "new_layout": true,
+            "first_ms": 48.221,
+            "immediate_repeat_ms": 0.027
+          },
+          {
+            "case": "sdb-number",
+            "new_layout": true,
+            "first_ms": 7.496,
+            "immediate_repeat_ms": 0.025
+          },
+          {
+            "case": "r2-list",
+            "new_layout": true,
+            "first_ms": 7.354,
+            "immediate_repeat_ms": 0.024
+          },
+          {
+            "case": "r2-append",
+            "new_layout": true,
+            "first_ms": 7.515,
+            "immediate_repeat_ms": 0.025
+          },
+          {
+            "case": "sdb-count-present",
+            "new_layout": true,
+            "first_ms": 7.185,
+            "immediate_repeat_ms": 0.021
+          },
+          {
+            "case": "sdb-number-present",
+            "new_layout": true,
+            "first_ms": 7.588,
+            "immediate_repeat_ms": 0.025
+          },
+          {
+            "case": "r2-list-present",
+            "new_layout": true,
+            "first_ms": 7.486,
+            "immediate_repeat_ms": 0.022
+          },
+          {
+            "case": "r2-append-present",
+            "new_layout": true,
+            "first_ms": 7.131,
+            "immediate_repeat_ms": 0.015
+          },
+          {
+            "case": "sdb-stack",
+            "new_layout": true,
+            "first_ms": 7.462,
+            "immediate_repeat_ms": 0.022
+          },
+          {
+            "case": "sdb-negative",
+            "new_layout": true,
+            "first_ms": 8.008,
+            "immediate_repeat_ms": 0.024
+          },
+          {
+            "case": "r2-sort",
+            "new_layout": true,
+            "first_ms": 7.51,
+            "immediate_repeat_ms": 0.028
+          },
+          {
+            "case": "r2-move",
+            "new_layout": true,
+            "first_ms": 7.314,
+            "immediate_repeat_ms": 0.018
+          }
+        ]
+      }
+    },
+    "8": {
+      "threads": 8,
+      "cache_mb": 512,
+      "vocab_size": 201024,
+      "answers": "grammar-none.json",
+      "tools": "grammar-r2-field-evidence.json",
+      "modes": {
+        "tools": [
+          {
+            "case": "sdb-count",
+            "new_layout": true,
+            "first_ms": 35.592,
+            "immediate_repeat_ms": 0.03
+          },
+          {
+            "case": "sdb-number",
+            "new_layout": false,
+            "first_ms": 0.006,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-list",
+            "new_layout": false,
+            "first_ms": 0.004,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-append",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "sdb-count-present",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "sdb-number-present",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-list-present",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-append-present",
+            "new_layout": false,
+            "first_ms": 0.004,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "sdb-stack",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "sdb-negative",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.004
+          },
+          {
+            "case": "r2-sort",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          },
+          {
+            "case": "r2-move",
+            "new_layout": false,
+            "first_ms": 0.003,
+            "immediate_repeat_ms": 0.003
+          }
+        ],
+        "answers": [
+          {
+            "case": "sdb-count",
+            "new_layout": true,
+            "first_ms": 26.863,
+            "immediate_repeat_ms": 0.018
+          },
+          {
+            "case": "sdb-number",
+            "new_layout": true,
+            "first_ms": 3.848,
+            "immediate_repeat_ms": 0.02
+          },
+          {
+            "case": "r2-list",
+            "new_layout": true,
+            "first_ms": 2.528,
+            "immediate_repeat_ms": 0.019
+          },
+          {
+            "case": "r2-append",
+            "new_layout": true,
+            "first_ms": 2.789,
+            "immediate_repeat_ms": 0.016
+          },
+          {
+            "case": "sdb-count-present",
+            "new_layout": true,
+            "first_ms": 2.921,
+            "immediate_repeat_ms": 0.015
+          },
+          {
+            "case": "sdb-number-present",
+            "new_layout": true,
+            "first_ms": 3.752,
+            "immediate_repeat_ms": 0.013
+          },
+          {
+            "case": "r2-list-present",
+            "new_layout": true,
+            "first_ms": 2.953,
+            "immediate_repeat_ms": 0.014
+          },
+          {
+            "case": "r2-append-present",
+            "new_layout": true,
+            "first_ms": 2.77,
+            "immediate_repeat_ms": 0.015
+          },
+          {
+            "case": "sdb-stack",
+            "new_layout": true,
+            "first_ms": 3.153,
+            "immediate_repeat_ms": 0.013
+          },
+          {
+            "case": "sdb-negative",
+            "new_layout": true,
+            "first_ms": 3.024,
+            "immediate_repeat_ms": 0.014
+          },
+          {
+            "case": "r2-sort",
+            "new_layout": true,
+            "first_ms": 3.02,
+            "immediate_repeat_ms": 0.013
+          },
+          {
+            "case": "r2-move",
+            "new_layout": true,
+            "first_ms": 3.032,
+            "immediate_repeat_ms": 0.012
+          }
+        ],
+        "both": [
+          {
+            "case": "sdb-count",
+            "new_layout": true,
+            "first_ms": 42.773,
+            "immediate_repeat_ms": 0.037
+          },
+          {
+            "case": "sdb-number",
+            "new_layout": true,
+            "first_ms": 8.974,
+            "immediate_repeat_ms": 0.028
+          },
+          {
+            "case": "r2-list",
+            "new_layout": true,
+            "first_ms": 7.745,
+            "immediate_repeat_ms": 0.023
+          },
+          {
+            "case": "r2-append",
+            "new_layout": true,
+            "first_ms": 6.623,
+            "immediate_repeat_ms": 0.031
+          },
+          {
+            "case": "sdb-count-present",
+            "new_layout": true,
+            "first_ms": 10.994,
+            "immediate_repeat_ms": 0.022
+          },
+          {
+            "case": "sdb-number-present",
+            "new_layout": true,
+            "first_ms": 6.5,
+            "immediate_repeat_ms": 0.021
+          },
+          {
+            "case": "r2-list-present",
+            "new_layout": true,
+            "first_ms": 7.259,
+            "immediate_repeat_ms": 0.021
+          },
+          {
+            "case": "r2-append-present",
+            "new_layout": true,
+            "first_ms": 6.642,
+            "immediate_repeat_ms": 0.023
+          },
+          {
+            "case": "sdb-stack",
+            "new_layout": true,
+            "first_ms": 7.584,
+            "immediate_repeat_ms": 0.022
+          },
+          {
+            "case": "sdb-negative",
+            "new_layout": true,
+            "first_ms": 7.308,
+            "immediate_repeat_ms": 0.023
+          },
+          {
+            "case": "r2-sort",
+            "new_layout": true,
+            "first_ms": 6.946,
+            "immediate_repeat_ms": 0.024
+          },
+          {
+            "case": "r2-move",
+            "new_layout": true,
+            "first_ms": 7.659,
+            "immediate_repeat_ms": 0.022
+          }
+        ]
+      }
+    }
+  }
+}

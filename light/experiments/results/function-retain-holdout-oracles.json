@@ -1,0 +1,67 @@
+{
+  "sdb-empty-slots": {
+    "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+    "source": "#include <sdb/sdb.h>\n#include <stdio.h>\nint main(void) {\n    Sdb *db = sdb_new0();\n    if (!db || !sdb_set(db, \"items\", \"oak,ash\", 0) || !sdb_array_set(db, \"items\", 4, \"elm\", 0)) return 1;\n    printf(\"{\\\"after_set\\\":\\\"%s\\\",\", sdb_const_get(db, \"items\", NULL));\n    if (!sdb_array_unset(db, \"items\", 1, 0)) return 1;\n    printf(\"\\\"after_unset\\\":\\\"%s\\\",\\\"size\\\":%d,\\\"length\\\":%d}\\n\",\n        sdb_const_get(db, \"items\", NULL), sdb_array_size(db, \"items\"), sdb_array_length(db, \"items\"));\n    sdb_free(db);\n    return 0;\n}\n",
+    "commands": [
+      [
+        "make",
+        "-j1"
+      ],
+      [
+        "cc",
+        "-Iinclude",
+        "probe.c",
+        "src/libsdb.a",
+        "-o",
+        "probe"
+      ],
+      [
+        "./probe"
+      ]
+    ],
+    "stdout": "{\"after_set\":\"oak,ash,,,elm\",\"after_unset\":\"oak,,,,elm\",\"size\":5,\"length\":2}\n",
+    "actual": {
+      "after_set": "oak,ash,,,elm",
+      "after_unset": "oak,,,,elm",
+      "size": 5,
+      "length": 2
+    }
+  },
+  "r2-join-reverse": {
+    "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+    "source": "#include <r_util.h>\n#include <stdio.h>\nint main(void) {\n    RList *dest = r_list_new(), *second = r_list_new();\n    if (!dest || !second) return 1;\n    r_list_append(second, \"B\");\n    r_list_append(second, \"D\");\n    r_list_append(second, \"F\");\n    dest->sorted = true;\n    if (!r_list_join(dest, second)) return 1;\n    printf(\"{\\\"sorted_after_join\\\":%s,\", dest->sorted ? \"true\" : \"false\");\n    r_list_reverse(dest);\n    printf(\"\\\"order_after_reverse\\\":\\\"\");\n    for (RListIter *it = dest->head; it; it = it->n) printf(\"%s\", (char *)it->data);\n    printf(\"\\\",\\\"sorted_after_reverse\\\":%s,\", dest->sorted ? \"true\" : \"false\");\n    printf(\"\\\"second_join\\\":%d}\\n\", r_list_join(dest, second));\n    r_list_free(second);\n    r_list_free(dest);\n    return 0;\n}\n",
+    "commands": [
+      [
+        "cc",
+        "-O1",
+        "-finstrument-functions",
+        "-I/usr/local/include/libr",
+        "-c",
+        "list.c",
+        "-o",
+        "list.o"
+      ],
+      [
+        "cc",
+        "-I/usr/local/include/libr",
+        "probe.c",
+        "list.o",
+        "-L/usr/local/lib",
+        "-lr_util",
+        "-ldl",
+        "-o",
+        "probe"
+      ],
+      [
+        "./probe"
+      ]
+    ],
+    "stdout": "{\"sorted_after_join\":true,\"order_after_reverse\":\"FDB\",\"sorted_after_reverse\":true,\"second_join\":0}\n",
+    "actual": {
+      "sorted_after_join": true,
+      "order_after_reverse": "FDB",
+      "sorted_after_reverse": true,
+      "second_join": 0
+    }
+  }
+}

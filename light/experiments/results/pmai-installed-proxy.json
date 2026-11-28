@@ -1,0 +1,504 @@
+{
+  "client": "1.16.4",
+  "method": "Scripted provider replies to the real Pocket Mai CLI on a local recorder.",
+  "source": "native-adaptive16-acr.json",
+  "parent": "7be29fd0e2666838e349ef4dd966f7920224889b",
+  "tool_schemas": {
+    "files_grep": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "query": "text"
+        }
+      ],
+      "properties": {
+        "glob": {
+          "description": "Optional file filter, e.g. *.swift.",
+          "type": "string"
+        },
+        "path": {
+          "description": "File or folder. Default: current directory.",
+          "type": "string"
+        },
+        "queries": {
+          "description": "Match any of these literal strings. Use instead of query; do not set regex=true.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "query": {
+          "description": "Text to find. When regex is true, write the regular expression here; backslashes must be double-escaped in the JSON string so one survives to the regex engine (e.g. '\\\\*' for a literal *, '\\\\(' for a literal parenthesis, '\\\\b' for a word boundary).",
+          "type": "string"
+        },
+        "regex": {
+          "description": "true for regex, false for literal text (default). Never put the pattern here.",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "files_patch": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "find": "old_name",
+          "path": "source.txt",
+          "replace": "new_name"
+        }
+      ],
+      "properties": {
+        "edits": {
+          "description": "Ordered patches, each with find and replace, plus optional path, regex and expected_matches. path defaults to the top-level path. Do not combine with top-level find/replace/regex/expected_matches.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "expected_matches": {
+                "description": "Required number of matches, 1-100. Default: 1.",
+                "type": "integer"
+              },
+              "find": {
+                "description": "Exact text to find, or a regular expression when regex is true. Must match exactly expected_matches times (default once). In literal mode, JSON \\n represents a newline; JSON \\\\n searches for a literal backslash followed by n. When regex is true, backslashes must be double-escaped in the JSON string so one survives to the regex engine (e.g. '\\\\(' to match a literal parenthesis, '\\\\b' for a word boundary).",
+                "type": "string"
+              },
+              "path": {
+                "description": "Exact file or folder path, relative to the working folder or absolute inside it. Wildcards are not expanded.",
+                "type": "string"
+              },
+              "regex": {
+                "description": "Interpret find as a regular expression. Default: false.",
+                "type": "boolean"
+              },
+              "replace": {
+                "description": "Replacement text. Use an empty string to delete the match.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "find",
+              "replace"
+            ],
+            "type": "object"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
+        },
+        "expected_matches": {
+          "description": "Required number of matches, 1-100. Default: 1.",
+          "type": "integer"
+        },
+        "find": {
+          "description": "Exact text to find, or a regular expression when regex is true. Must match exactly expected_matches times (default once). In literal mode, JSON \\n represents a newline; JSON \\\\n searches for a literal backslash followed by n. When regex is true, backslashes must be double-escaped in the JSON string so one survives to the regex engine (e.g. '\\\\(' to match a literal parenthesis, '\\\\b' for a word boundary).",
+          "type": "string"
+        },
+        "path": {
+          "description": "Exact file or folder path, relative to the working folder or absolute inside it. Wildcards are not expanded.",
+          "type": "string"
+        },
+        "regex": {
+          "description": "Interpret find as a regular expression. Default: false.",
+          "type": "boolean"
+        },
+        "replace": {
+          "description": "Replacement text. Use an empty string to delete the match.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "files_read": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "path": "source.txt"
+        }
+      ],
+      "properties": {
+        "end_line": {
+          "description": "Absolute last line, inclusive, at least start_line. Omit to read up to 200 lines from start_line.",
+          "type": "integer"
+        },
+        "format": {
+          "description": "auto (default): convert PDF/DOCX/EPUB and OCR images, keep other text as source. markdown: detect and convert documents, HTML and images to readable Markdown; other text stays unchanged. text: read original UTF-8 source without conversion (binary files are rejected). Conversion happens in memory and never changes the file.",
+          "type": "string"
+        },
+        "max_bytes": {
+          "description": "Byte paging only: maximum bytes to return, up to 500000. Default: up to 120000, reduced to fit the runtime's context budget.",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "UTF-8 byte offset in the returned text, after conversion if any. Continue using the same format. Default: 0.",
+          "type": "integer"
+        },
+        "path": {
+          "description": "Exact file or folder path, relative to the working folder or absolute inside it. Wildcards are not expanded.",
+          "type": "string"
+        },
+        "reads": {
+          "description": "Independent file/range reads. Use instead of all top-level file arguments.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "end_line": {
+                "description": "Absolute last line, inclusive, at least start_line. Omit to read up to 200 lines from start_line.",
+                "type": "integer"
+              },
+              "format": {
+                "description": "auto (default): convert PDF/DOCX/EPUB and OCR images, keep other text as source. markdown: detect and convert documents, HTML and images to readable Markdown; other text stays unchanged. text: read original UTF-8 source without conversion (binary files are rejected). Conversion happens in memory and never changes the file.",
+                "type": "string"
+              },
+              "max_bytes": {
+                "description": "Byte paging only: maximum bytes to return, up to 500000. Default: up to 120000, reduced to fit the runtime's context budget.",
+                "type": "integer"
+              },
+              "offset": {
+                "description": "UTF-8 byte offset in the returned text, after conversion if any. Continue using the same format. Default: 0.",
+                "type": "integer"
+              },
+              "path": {
+                "description": "Exact file or folder path, relative to the working folder or absolute inside it. Wildcards are not expanded.",
+                "type": "string"
+              },
+              "start_line": {
+                "description": "First line, 1-based. Omit for line 1 when end_line is given. Do not combine with offset or max_bytes.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        "start_line": {
+          "description": "First line, 1-based. Omit for line 1 when end_line is given. Do not combine with offset or max_bytes.",
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "files_read_range": {
+      "properties": {
+        "end_line": {
+          "description": "Absolute last line number, inclusive; must be >= start_line. For N lines, use start_line + N - 1. Omit to read up to 200 lines from start_line.",
+          "type": "integer"
+        },
+        "path": {
+          "description": "Exact file or folder path, relative to the working folder or absolute inside it. Wildcards are not expanded.",
+          "type": "string"
+        },
+        "start_line": {
+          "description": "Absolute first line number, at least 1. Default: 1.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "list_tools": {
+      "properties": {
+        "keywords": {
+          "description": "Tool names or capabilities. Omit to browse.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "call_tool": {
+      "properties": {
+        "arguments": {
+          "description": "Tool parameters, or {}.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Exact tool name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "type": "object"
+    }
+  },
+  "runs": [
+    {
+      "mode": "off",
+      "probes": {
+        "read": {
+          "probe": "read",
+          "provider_name": "files_read",
+          "arguments": {
+            "path": "src/acr-wrap"
+          },
+          "first_request_sha256": "c724d4b03a8ef58b439084209006e9733282e2bca2922fb072db96a028c00fe9",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "files_read_range"
+          ],
+          "recorded_name": "files_read",
+          "error": false,
+          "error_detail": null,
+          "result_excerpt": [
+            {
+              "text": "<file name=\"acr-wrap\">\n#!/bin/sh\n# convert meson wrap files into makefiles for compatibility reasons\nF=\"$1\"\nS=\"$\"\nif [ -z \"$F\" ]; then\n\techo \"Usage: acr-wrap foo.wrap > foo.mk\"\n\texit 1\nfi\n(\necho \"# This file is autogenerated by acr-wrap\"\necho\nNAME=\"\"\nwhile : ; do\n\tread LINE\n\t[ $? != 0 ] && break\n\techo \"$LINE\" | grep -q =\n\tif [ $? = 0 ]; then\n\t\tif [ -z \"${NAME}\" ]; then\n\t\t\techo \"malformed\"\n\t\t\tbreak\n\t\tfi\n\t\techo ${LINE} |grep '^#' && continue\n\t\tLINE=`echo \"$LINE\"|sed -e 's, ,,g'`\n\t\techo \"WRAP_${NAME}_${LINE}\" | sed -e 's/=/:=/g'\n\t\teval \"export WRAP_${LINE}\"\n\telse\n\t\techo \"$LINE\" | grep -q '^\\['\n\t\tif [ $? = 0 ]; then\n\t\t\tNAME=$(echo \"$LINE\" |sed -e 's,-,_,g' -e 's,\\[,,g' -e 's,\\],,g')\n\t\tfi\n\tfi\ndone\n\nWRAP_name=`echo ${WRAP_directory}|sed -e 's/-/-/g'`\n\ncat <<EOF\n\n.PHONY: ${WRAP_directory}\n\n${WRAP_directory}:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" -o \\\"${WRAP_revision}\\\" != \\\"${S}(shell cd ${WRAP_directory} 2>/dev/null && git rev-parse HEAD)\\\" ]; then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\nelse\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\ncat <<EOF\n\n${WRAP_directory}_all:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tgit clone --no-checkout ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\tcd ${WRAP_directory} && git fetch ${GIT_FLAGS} origin ${WRAP_revision}\"\nelse\n\techo \"\tgit clone ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\nGIT_FLAGS=\"\"\nif [ -n \"${WRAP_depth}\" ]; then\n\tGIT_FLAGS=\"--depth=${WRAP_depth}\"\nfi\necho \"${NAME}\" | grep -q -- '_git'\nif [ $? != 0 ]; then\n\techo \"\techo Not supported && exit 1\"\nfi\n\techo \"\tcd ${WRAP_directory} && git checkout FETCH_HEAD\"\nif [ -n \"$WRAP_patch_directory\" ]; then\n\techo \"\tcp -rf packagefiles/${WRAP_patch_directory}/* ${WRAP_directory}\"\nfi\nif [ -n \"$WRAP_diff_files\" ]; then\n\techo \"\tfor a in $(echo \"${WRAP_diff_files}\" | tr \",\" \" \") ; do echo \\\"patch -d ${WRAP_directory} -p1 < \\$\\$a\\\" ; patch -d ${WRAP_directory} -p1 < \\$\\$a ; done\"\nfi\n\ncat <<EOF\n\n${WRAP_name}_clean:\n\trm -rf ${WRAP_directory}\nEOF\n\n) < $F\n\n</file>",
+              "type": "text"
+            }
+          ],
+          "result_sha256": "bdf25d75089813a9154dd7d8c4df5fba34959fbf2d34d36da9bdca538903cbdf"
+        }
+      }
+    },
+    {
+      "mode": "catalog",
+      "probes": {
+        "list": {
+          "probe": "list",
+          "provider_name": "list_tools",
+          "arguments": {},
+          "first_request_sha256": "3f4c4055be117b70f9dfa12d0184a2e3d1efd80800bf834eb81e8eecdaaad000",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "list_tools",
+            "call_tool"
+          ],
+          "recorded_name": "list-tools",
+          "error": false,
+          "error_detail": null,
+          "result_excerpt": "[Tool catalog loaded by list-tools, call probe-1; exact schemas supplied separately.]",
+          "result_sha256": "22461c238a2499b4d740120978f584688d63615fcdd72df5f50f165f5d28dc04"
+        },
+        "wrapped_read": {
+          "probe": "wrapped_read",
+          "provider_name": "call_tool",
+          "arguments": {
+            "name": "files_read",
+            "arguments": {
+              "path": "src/acr-wrap"
+            }
+          },
+          "first_request_sha256": "3f4c4055be117b70f9dfa12d0184a2e3d1efd80800bf834eb81e8eecdaaad000",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "list_tools",
+            "call_tool"
+          ],
+          "recorded_name": "call-tool",
+          "error": false,
+          "error_detail": null,
+          "result_excerpt": [
+            {
+              "text": "<file name=\"acr-wrap\">\n#!/bin/sh\n# convert meson wrap files into makefiles for compatibility reasons\nF=\"$1\"\nS=\"$\"\nif [ -z \"$F\" ]; then\n\techo \"Usage: acr-wrap foo.wrap > foo.mk\"\n\texit 1\nfi\n(\necho \"# This file is autogenerated by acr-wrap\"\necho\nNAME=\"\"\nwhile : ; do\n\tread LINE\n\t[ $? != 0 ] && break\n\techo \"$LINE\" | grep -q =\n\tif [ $? = 0 ]; then\n\t\tif [ -z \"${NAME}\" ]; then\n\t\t\techo \"malformed\"\n\t\t\tbreak\n\t\tfi\n\t\techo ${LINE} |grep '^#' && continue\n\t\tLINE=`echo \"$LINE\"|sed -e 's, ,,g'`\n\t\techo \"WRAP_${NAME}_${LINE}\" | sed -e 's/=/:=/g'\n\t\teval \"export WRAP_${LINE}\"\n\telse\n\t\techo \"$LINE\" | grep -q '^\\['\n\t\tif [ $? = 0 ]; then\n\t\t\tNAME=$(echo \"$LINE\" |sed -e 's,-,_,g' -e 's,\\[,,g' -e 's,\\],,g')\n\t\tfi\n\tfi\ndone\n\nWRAP_name=`echo ${WRAP_directory}|sed -e 's/-/-/g'`\n\ncat <<EOF\n\n.PHONY: ${WRAP_directory}\n\n${WRAP_directory}:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" -o \\\"${WRAP_revision}\\\" != \\\"${S}(shell cd ${WRAP_directory} 2>/dev/null && git rev-parse HEAD)\\\" ]; then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\nelse\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\ncat <<EOF\n\n${WRAP_directory}_all:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tgit clone --no-checkout ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\tcd ${WRAP_directory} && git fetch ${GIT_FLAGS} origin ${WRAP_revision}\"\nelse\n\techo \"\tgit clone ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\nGIT_FLAGS=\"\"\nif [ -n \"${WRAP_depth}\" ]; then\n\tGIT_FLAGS=\"--depth=${WRAP_depth}\"\nfi\necho \"${NAME}\" | grep -q -- '_git'\nif [ $? != 0 ]; then\n\techo \"\techo Not supported && exit 1\"\nfi\n\techo \"\tcd ${WRAP_directory} && git checkout FETCH_HEAD\"\nif [ -n \"$WRAP_patch_directory\" ]; then\n\techo \"\tcp -rf packagefiles/${WRAP_patch_directory}/* ${WRAP_directory}\"\nfi\nif [ -n \"$WRAP_diff_files\" ]; then\n\techo \"\tfor a in $(echo \"${WRAP_diff_files}\" | tr \",\" \" \") ; do echo \\\"patch -d ${WRAP_directory} -p1 < \\$\\$a\\\" ; patch -d ${WRAP_directory} -p1 < \\$\\$a ; done\"\nfi\n\ncat <<EOF\n\n${WRAP_name}_clean:\n\trm -rf ${WRAP_directory}\nEOF\n\n) < $F\n\n</file>",
+              "type": "text"
+            }
+          ],
+          "result_sha256": "bdf25d75089813a9154dd7d8c4df5fba34959fbf2d34d36da9bdca538903cbdf"
+        },
+        "read": {
+          "probe": "read",
+          "provider_name": "files_read",
+          "arguments": {
+            "path": "src/acr-wrap"
+          },
+          "first_request_sha256": "3f4c4055be117b70f9dfa12d0184a2e3d1efd80800bf834eb81e8eecdaaad000",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "list_tools",
+            "call_tool"
+          ],
+          "recorded_name": "files_read",
+          "error": false,
+          "error_detail": null,
+          "result_excerpt": [
+            {
+              "text": "<file name=\"acr-wrap\">\n#!/bin/sh\n# convert meson wrap files into makefiles for compatibility reasons\nF=\"$1\"\nS=\"$\"\nif [ -z \"$F\" ]; then\n\techo \"Usage: acr-wrap foo.wrap > foo.mk\"\n\texit 1\nfi\n(\necho \"# This file is autogenerated by acr-wrap\"\necho\nNAME=\"\"\nwhile : ; do\n\tread LINE\n\t[ $? != 0 ] && break\n\techo \"$LINE\" | grep -q =\n\tif [ $? = 0 ]; then\n\t\tif [ -z \"${NAME}\" ]; then\n\t\t\techo \"malformed\"\n\t\t\tbreak\n\t\tfi\n\t\techo ${LINE} |grep '^#' && continue\n\t\tLINE=`echo \"$LINE\"|sed -e 's, ,,g'`\n\t\techo \"WRAP_${NAME}_${LINE}\" | sed -e 's/=/:=/g'\n\t\teval \"export WRAP_${LINE}\"\n\telse\n\t\techo \"$LINE\" | grep -q '^\\['\n\t\tif [ $? = 0 ]; then\n\t\t\tNAME=$(echo \"$LINE\" |sed -e 's,-,_,g' -e 's,\\[,,g' -e 's,\\],,g')\n\t\tfi\n\tfi\ndone\n\nWRAP_name=`echo ${WRAP_directory}|sed -e 's/-/-/g'`\n\ncat <<EOF\n\n.PHONY: ${WRAP_directory}\n\n${WRAP_directory}:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" -o \\\"${WRAP_revision}\\\" != \\\"${S}(shell cd ${WRAP_directory} 2>/dev/null && git rev-parse HEAD)\\\" ]; then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\nelse\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\ncat <<EOF\n\n${WRAP_directory}_all:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tgit clone --no-checkout ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\tcd ${WRAP_directory} && git fetch ${GIT_FLAGS} origin ${WRAP_revision}\"\nelse\n\techo \"\tgit clone ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\nGIT_FLAGS=\"\"\nif [ -n \"${WRAP_depth}\" ]; then\n\tGIT_FLAGS=\"--depth=${WRAP_depth}\"\nfi\necho \"${NAME}\" | grep -q -- '_git'\nif [ $? != 0 ]; then\n\techo \"\techo Not supported && exit 1\"\nfi\n\techo \"\tcd ${WRAP_directory} && git checkout FETCH_HEAD\"\nif [ -n \"$WRAP_patch_directory\" ]; then\n\techo \"\tcp -rf packagefiles/${WRAP_patch_directory}/* ${WRAP_directory}\"\nfi\nif [ -n \"$WRAP_diff_files\" ]; then\n\techo \"\tfor a in $(echo \"${WRAP_diff_files}\" | tr \",\" \" \") ; do echo \\\"patch -d ${WRAP_directory} -p1 < \\$\\$a\\\" ; patch -d ${WRAP_directory} -p1 < \\$\\$a ; done\"\nfi\n\ncat <<EOF\n\n${WRAP_name}_clean:\n\trm -rf ${WRAP_directory}\nEOF\n\n) < $F\n\n</file>",
+              "type": "text"
+            }
+          ],
+          "result_sha256": "bdf25d75089813a9154dd7d8c4df5fba34959fbf2d34d36da9bdca538903cbdf"
+        },
+        "unconfigured": {
+          "probe": "unconfigured",
+          "provider_name": "call_tool",
+          "arguments": {
+            "name": "files_list",
+            "arguments": {
+              "path": "."
+            }
+          },
+          "first_request_sha256": "3f4c4055be117b70f9dfa12d0184a2e3d1efd80800bf834eb81e8eecdaaad000",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "list_tools",
+            "call_tool"
+          ],
+          "recorded_name": "call-tool",
+          "error": true,
+          "error_detail": "[{'text': {'_0': \"Error: unknown tool 'files_list'. Call list_tools directly with relevant keywords.\"}}]",
+          "result_excerpt": "Error: unknown tool 'files_list'. Call list_tools directly with relevant keywords.",
+          "result_sha256": "233d0b3d942cfdaeede5d3b1a1f9acf99e8b8421f7759ff35881ecf573a43e4b"
+        }
+      }
+    },
+    {
+      "mode": "exposed",
+      "probes": {
+        "list": {
+          "probe": "list",
+          "provider_name": "list_tools",
+          "arguments": {},
+          "first_request_sha256": "44c2eb04a9365462c87684b9163d63828ab43718aa538e039621999991d09b67",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "files_read_range",
+            "list_tools",
+            "call_tool"
+          ],
+          "recorded_name": "list-tools",
+          "error": false,
+          "error_detail": null,
+          "result_excerpt": "[Tool catalog loaded by list-tools, call probe-1; exact schemas supplied separately.]",
+          "result_sha256": "22461c238a2499b4d740120978f584688d63615fcdd72df5f50f165f5d28dc04"
+        },
+        "wrapped_read": {
+          "probe": "wrapped_read",
+          "provider_name": "call_tool",
+          "arguments": {
+            "name": "files_read",
+            "arguments": {
+              "path": "src/acr-wrap"
+            }
+          },
+          "first_request_sha256": "44c2eb04a9365462c87684b9163d63828ab43718aa538e039621999991d09b67",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "files_read_range",
+            "list_tools",
+            "call_tool"
+          ],
+          "recorded_name": "call-tool",
+          "error": false,
+          "error_detail": null,
+          "result_excerpt": [
+            {
+              "text": "<file name=\"acr-wrap\">\n#!/bin/sh\n# convert meson wrap files into makefiles for compatibility reasons\nF=\"$1\"\nS=\"$\"\nif [ -z \"$F\" ]; then\n\techo \"Usage: acr-wrap foo.wrap > foo.mk\"\n\texit 1\nfi\n(\necho \"# This file is autogenerated by acr-wrap\"\necho\nNAME=\"\"\nwhile : ; do\n\tread LINE\n\t[ $? != 0 ] && break\n\techo \"$LINE\" | grep -q =\n\tif [ $? = 0 ]; then\n\t\tif [ -z \"${NAME}\" ]; then\n\t\t\techo \"malformed\"\n\t\t\tbreak\n\t\tfi\n\t\techo ${LINE} |grep '^#' && continue\n\t\tLINE=`echo \"$LINE\"|sed -e 's, ,,g'`\n\t\techo \"WRAP_${NAME}_${LINE}\" | sed -e 's/=/:=/g'\n\t\teval \"export WRAP_${LINE}\"\n\telse\n\t\techo \"$LINE\" | grep -q '^\\['\n\t\tif [ $? = 0 ]; then\n\t\t\tNAME=$(echo \"$LINE\" |sed -e 's,-,_,g' -e 's,\\[,,g' -e 's,\\],,g')\n\t\tfi\n\tfi\ndone\n\nWRAP_name=`echo ${WRAP_directory}|sed -e 's/-/-/g'`\n\ncat <<EOF\n\n.PHONY: ${WRAP_directory}\n\n${WRAP_directory}:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" -o \\\"${WRAP_revision}\\\" != \\\"${S}(shell cd ${WRAP_directory} 2>/dev/null && git rev-parse HEAD)\\\" ]; then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\nelse\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\ncat <<EOF\n\n${WRAP_directory}_all:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tgit clone --no-checkout ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\tcd ${WRAP_directory} && git fetch ${GIT_FLAGS} origin ${WRAP_revision}\"\nelse\n\techo \"\tgit clone ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\nGIT_FLAGS=\"\"\nif [ -n \"${WRAP_depth}\" ]; then\n\tGIT_FLAGS=\"--depth=${WRAP_depth}\"\nfi\necho \"${NAME}\" | grep -q -- '_git'\nif [ $? != 0 ]; then\n\techo \"\techo Not supported && exit 1\"\nfi\n\techo \"\tcd ${WRAP_directory} && git checkout FETCH_HEAD\"\nif [ -n \"$WRAP_patch_directory\" ]; then\n\techo \"\tcp -rf packagefiles/${WRAP_patch_directory}/* ${WRAP_directory}\"\nfi\nif [ -n \"$WRAP_diff_files\" ]; then\n\techo \"\tfor a in $(echo \"${WRAP_diff_files}\" | tr \",\" \" \") ; do echo \\\"patch -d ${WRAP_directory} -p1 < \\$\\$a\\\" ; patch -d ${WRAP_directory} -p1 < \\$\\$a ; done\"\nfi\n\ncat <<EOF\n\n${WRAP_name}_clean:\n\trm -rf ${WRAP_directory}\nEOF\n\n) < $F\n\n</file>",
+              "type": "text"
+            }
+          ],
+          "result_sha256": "bdf25d75089813a9154dd7d8c4df5fba34959fbf2d34d36da9bdca538903cbdf"
+        },
+        "read": {
+          "probe": "read",
+          "provider_name": "files_read",
+          "arguments": {
+            "path": "src/acr-wrap"
+          },
+          "first_request_sha256": "44c2eb04a9365462c87684b9163d63828ab43718aa538e039621999991d09b67",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "files_read_range",
+            "list_tools",
+            "call_tool"
+          ],
+          "recorded_name": "files_read",
+          "error": false,
+          "error_detail": null,
+          "result_excerpt": [
+            {
+              "text": "<file name=\"acr-wrap\">\n#!/bin/sh\n# convert meson wrap files into makefiles for compatibility reasons\nF=\"$1\"\nS=\"$\"\nif [ -z \"$F\" ]; then\n\techo \"Usage: acr-wrap foo.wrap > foo.mk\"\n\texit 1\nfi\n(\necho \"# This file is autogenerated by acr-wrap\"\necho\nNAME=\"\"\nwhile : ; do\n\tread LINE\n\t[ $? != 0 ] && break\n\techo \"$LINE\" | grep -q =\n\tif [ $? = 0 ]; then\n\t\tif [ -z \"${NAME}\" ]; then\n\t\t\techo \"malformed\"\n\t\t\tbreak\n\t\tfi\n\t\techo ${LINE} |grep '^#' && continue\n\t\tLINE=`echo \"$LINE\"|sed -e 's, ,,g'`\n\t\techo \"WRAP_${NAME}_${LINE}\" | sed -e 's/=/:=/g'\n\t\teval \"export WRAP_${LINE}\"\n\telse\n\t\techo \"$LINE\" | grep -q '^\\['\n\t\tif [ $? = 0 ]; then\n\t\t\tNAME=$(echo \"$LINE\" |sed -e 's,-,_,g' -e 's,\\[,,g' -e 's,\\],,g')\n\t\tfi\n\tfi\ndone\n\nWRAP_name=`echo ${WRAP_directory}|sed -e 's/-/-/g'`\n\ncat <<EOF\n\n.PHONY: ${WRAP_directory}\n\n${WRAP_directory}:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" -o \\\"${WRAP_revision}\\\" != \\\"${S}(shell cd ${WRAP_directory} 2>/dev/null && git rev-parse HEAD)\\\" ]; then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\nelse\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\ncat <<EOF\n\n${WRAP_directory}_all:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tgit clone --no-checkout ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\tcd ${WRAP_directory} && git fetch ${GIT_FLAGS} origin ${WRAP_revision}\"\nelse\n\techo \"\tgit clone ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\nGIT_FLAGS=\"\"\nif [ -n \"${WRAP_depth}\" ]; then\n\tGIT_FLAGS=\"--depth=${WRAP_depth}\"\nfi\necho \"${NAME}\" | grep -q -- '_git'\nif [ $? != 0 ]; then\n\techo \"\techo Not supported && exit 1\"\nfi\n\techo \"\tcd ${WRAP_directory} && git checkout FETCH_HEAD\"\nif [ -n \"$WRAP_patch_directory\" ]; then\n\techo \"\tcp -rf packagefiles/${WRAP_patch_directory}/* ${WRAP_directory}\"\nfi\nif [ -n \"$WRAP_diff_files\" ]; then\n\techo \"\tfor a in $(echo \"${WRAP_diff_files}\" | tr \",\" \" \") ; do echo \\\"patch -d ${WRAP_directory} -p1 < \\$\\$a\\\" ; patch -d ${WRAP_directory} -p1 < \\$\\$a ; done\"\nfi\n\ncat <<EOF\n\n${WRAP_name}_clean:\n\trm -rf ${WRAP_directory}\nEOF\n\n) < $F\n\n</file>",
+              "type": "text"
+            }
+          ],
+          "result_sha256": "bdf25d75089813a9154dd7d8c4df5fba34959fbf2d34d36da9bdca538903cbdf"
+        },
+        "unconfigured": {
+          "probe": "unconfigured",
+          "provider_name": "call_tool",
+          "arguments": {
+            "name": "files_list",
+            "arguments": {
+              "path": "."
+            }
+          },
+          "first_request_sha256": "44c2eb04a9365462c87684b9163d63828ab43718aa538e039621999991d09b67",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "files_read_range",
+            "list_tools",
+            "call_tool"
+          ],
+          "recorded_name": "call-tool",
+          "error": true,
+          "error_detail": "[{'text': {'_0': \"Error: unknown tool 'files_list'. Call list_tools directly with relevant keywords.\"}}]",
+          "result_excerpt": "Error: unknown tool 'files_list'. Call list_tools directly with relevant keywords.",
+          "result_sha256": "233d0b3d942cfdaeede5d3b1a1f9acf99e8b8421f7759ff35881ecf573a43e4b"
+        }
+      }
+    },
+    {
+      "mode": "off",
+      "probes": {
+        "read": {
+          "probe": "read",
+          "provider_name": "files_read",
+          "arguments": {
+            "path": "src/acr-wrap"
+          },
+          "first_request_sha256": "c724d4b03a8ef58b439084209006e9733282e2bca2922fb072db96a028c00fe9",
+          "menu": [
+            "files_grep",
+            "files_patch",
+            "files_read",
+            "files_read_range"
+          ],
+          "recorded_name": "files_read",
+          "error": false,
+          "error_detail": null,
+          "result_excerpt": [
+            {
+              "text": "<file name=\"acr-wrap\">\n#!/bin/sh\n# convert meson wrap files into makefiles for compatibility reasons\nF=\"$1\"\nS=\"$\"\nif [ -z \"$F\" ]; then\n\techo \"Usage: acr-wrap foo.wrap > foo.mk\"\n\texit 1\nfi\n(\necho \"# This file is autogenerated by acr-wrap\"\necho\nNAME=\"\"\nwhile : ; do\n\tread LINE\n\t[ $? != 0 ] && break\n\techo \"$LINE\" | grep -q =\n\tif [ $? = 0 ]; then\n\t\tif [ -z \"${NAME}\" ]; then\n\t\t\techo \"malformed\"\n\t\t\tbreak\n\t\tfi\n\t\techo ${LINE} |grep '^#' && continue\n\t\tLINE=`echo \"$LINE\"|sed -e 's, ,,g'`\n\t\techo \"WRAP_${NAME}_${LINE}\" | sed -e 's/=/:=/g'\n\t\teval \"export WRAP_${LINE}\"\n\telse\n\t\techo \"$LINE\" | grep -q '^\\['\n\t\tif [ $? = 0 ]; then\n\t\t\tNAME=$(echo \"$LINE\" |sed -e 's,-,_,g' -e 's,\\[,,g' -e 's,\\],,g')\n\t\tfi\n\tfi\ndone\n\nWRAP_name=`echo ${WRAP_directory}|sed -e 's/-/-/g'`\n\ncat <<EOF\n\n.PHONY: ${WRAP_directory}\n\n${WRAP_directory}:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tif [ ! -d \\\"${WRAP_directory}\\\" -o \\\"${WRAP_revision}\\\" != \\\"${S}(shell cd ${WRAP_directory} 2>/dev/null && git rev-parse HEAD)\\\" ]; then rm -rf \\\"${WRAP_directory}\\\"; ${S}{MAKE} ${WRAP_directory}_all; fi\"\nelse\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\ncat <<EOF\n\n${WRAP_directory}_all:\nEOF\nif [ -n \"$WRAP_revision\" ]; then\n\techo \"\tgit clone --no-checkout ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\tcd ${WRAP_directory} && git fetch ${GIT_FLAGS} origin ${WRAP_revision}\"\nelse\n\techo \"\tgit clone ${GIT_FLAGS} ${WRAP_url} ${WRAP_directory}\"\n\techo \"\t${S}{MAKE} ${WRAP_directory}_all\"\nfi\n\nGIT_FLAGS=\"\"\nif [ -n \"${WRAP_depth}\" ]; then\n\tGIT_FLAGS=\"--depth=${WRAP_depth}\"\nfi\necho \"${NAME}\" | grep -q -- '_git'\nif [ $? != 0 ]; then\n\techo \"\techo Not supported && exit 1\"\nfi\n\techo \"\tcd ${WRAP_directory} && git checkout FETCH_HEAD\"\nif [ -n \"$WRAP_patch_directory\" ]; then\n\techo \"\tcp -rf packagefiles/${WRAP_patch_directory}/* ${WRAP_directory}\"\nfi\nif [ -n \"$WRAP_diff_files\" ]; then\n\techo \"\tfor a in $(echo \"${WRAP_diff_files}\" | tr \",\" \" \") ; do echo \\\"patch -d ${WRAP_directory} -p1 < \\$\\$a\\\" ; patch -d ${WRAP_directory} -p1 < \\$\\$a ; done\"\nfi\n\ncat <<EOF\n\n${WRAP_name}_clean:\n\trm -rf ${WRAP_directory}\nEOF\n\n) < $F\n\n</file>",
+              "type": "text"
+            }
+          ],
+          "result_sha256": "bdf25d75089813a9154dd7d8c4df5fba34959fbf2d34d36da9bdca538903cbdf"
+        }
+      }
+    }
+  ],
+  "historical": {
+    "labels": [],
+    "counts": {},
+    "unavailable": []
+  }
+}

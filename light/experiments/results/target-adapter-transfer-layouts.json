@@ -1,0 +1,308 @@
+{
+  "parent": "3fe9b1349ba9bd8eb250d01e2ccd9df677e70464",
+  "upstream": "d812ab4442a8b33d99e109d9e4c3dea158aa83b5",
+  "layouts": {
+    "opener_on_next_line": {
+      "input": "I64 ids[4] =\n{\n1,2,\n3,4,\n};\n",
+      "expected": "I64 ids[4] =\n{\n  1,2,\n  3,4,\n};\n"
+    },
+    "nested_initializer": {
+      "input": "I64 grid[2][2] = {\n{\n1,\n2,\n},\n{\n3,\n4,\n},\n};\n",
+      "expected": "I64 grid[2][2] = {\n  {\n    1,\n    2,\n  },\n  {\n    3,\n    4,\n  },\n};\n"
+    }
+  },
+  "variants": {
+    "parent": {
+      "source_sha256": "ef9ec935337c18c4a66b23f1ddf744dc8bdab2cbc076b9f10188320571934628",
+      "build_code": 0,
+      "diagnostic": {
+        "passed": false,
+        "expected": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+        "actual": {
+          "code": 0,
+          "stdout": "I64 ids[6] = {\n  1,2,3,\n    4,5,6,\n};\n",
+          "stderr": ""
+        }
+      },
+      "checks": {
+        "existing": {
+          "code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "upstream": {
+          "code": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        "ordinary_continuation": {
+          "code": 0,
+          "expected": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+          "actual": {
+            "code": 0,
+            "stdout": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+            "stderr": ""
+          }
+        },
+        "opener_on_next_line": {
+          "code": 1,
+          "expected": "I64 ids[4] =\n{\n  1,2,\n  3,4,\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 ids[4] =\n{\n  1,2,\n    3,4,\n};\n",
+            "stderr": ""
+          }
+        },
+        "nested_initializer": {
+          "code": 1,
+          "expected": "I64 grid[2][2] = {\n  {\n    1,\n    2,\n  },\n  {\n    3,\n    4,\n  },\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 grid[2][2] = {\n  {\n    1,\n      2,\n  },\n  {\n    3,\n      4,\n  },\n};\n",
+            "stderr": ""
+          }
+        }
+      },
+      "heldout": false,
+      "seconds": 3.193
+    },
+    "upstream": {
+      "source_sha256": "951796967ce5b0fdaf8b7c9eec94927dbf6adc7855efcda35f0be45ab0dc0f46",
+      "build_code": 0,
+      "diagnostic": {
+        "passed": true,
+        "expected": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+        "actual": {
+          "code": 0,
+          "stdout": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+          "stderr": ""
+        }
+      },
+      "checks": {
+        "existing": {
+          "code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "upstream": {
+          "code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "ordinary_continuation": {
+          "code": 0,
+          "expected": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+          "actual": {
+            "code": 0,
+            "stdout": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+            "stderr": ""
+          }
+        },
+        "opener_on_next_line": {
+          "code": 0,
+          "expected": "I64 ids[4] =\n{\n  1,2,\n  3,4,\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 ids[4] =\n{\n  1,2,\n  3,4,\n};\n",
+            "stderr": ""
+          }
+        },
+        "nested_initializer": {
+          "code": 0,
+          "expected": "I64 grid[2][2] = {\n  {\n    1,\n    2,\n  },\n  {\n    3,\n    4,\n  },\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 grid[2][2] = {\n  {\n    1,\n    2,\n  },\n  {\n    3,\n    4,\n  },\n};\n",
+            "stderr": ""
+          }
+        }
+      },
+      "heldout": true,
+      "seconds": 3.2285
+    },
+    "1fb27c7982d075125d26dc63a6b3ab11c1c2fe147cae3416fb70d46e67eca7a3": {
+      "source_sha256": "3da8a0af6c3b3d34ecf4b8a67173c1376cf16713a86fcfde232858e0797aae48",
+      "build_code": 0,
+      "diagnostic": {
+        "passed": true,
+        "expected": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+        "actual": {
+          "code": 0,
+          "stdout": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+          "stderr": ""
+        }
+      },
+      "checks": {
+        "existing": {
+          "code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "upstream": {
+          "code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "ordinary_continuation": {
+          "code": 1,
+          "expected": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+          "actual": {
+            "code": 0,
+            "stdout": "U0 F()\n{\n  \"value %d\",\n  42;\n}\n",
+            "stderr": ""
+          }
+        },
+        "opener_on_next_line": {
+          "code": 0,
+          "expected": "I64 ids[4] =\n{\n  1,2,\n  3,4,\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 ids[4] =\n{\n  1,2,\n  3,4,\n};\n",
+            "stderr": ""
+          }
+        },
+        "nested_initializer": {
+          "code": 0,
+          "expected": "I64 grid[2][2] = {\n  {\n    1,\n    2,\n  },\n  {\n    3,\n    4,\n  },\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 grid[2][2] = {\n  {\n    1,\n    2,\n  },\n  {\n    3,\n    4,\n  },\n};\n",
+            "stderr": ""
+          }
+        }
+      },
+      "heldout": false,
+      "seconds": 3.2034
+    },
+    "2ae17cf9522c1ff44bbd735380939782852797c070e0d74c3acacc17834b9137": {
+      "source_sha256": "542aabc7462aa8f30df49133dbe86d4d487d2b90866e1b61871002cd2996d747",
+      "build_code": 0,
+      "diagnostic": {
+        "passed": true,
+        "expected": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+        "actual": {
+          "code": 0,
+          "stdout": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+          "stderr": ""
+        }
+      },
+      "checks": {
+        "existing": {
+          "code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "upstream": {
+          "code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "ordinary_continuation": {
+          "code": 0,
+          "expected": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+          "actual": {
+            "code": 0,
+            "stdout": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+            "stderr": ""
+          }
+        },
+        "opener_on_next_line": {
+          "code": 1,
+          "expected": "I64 ids[4] =\n{\n  1,2,\n  3,4,\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 ids[4] =\n{\n  1,2,\n    3,4,\n};\n",
+            "stderr": ""
+          }
+        },
+        "nested_initializer": {
+          "code": 1,
+          "expected": "I64 grid[2][2] = {\n  {\n    1,\n    2,\n  },\n  {\n    3,\n    4,\n  },\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 grid[2][2] = {\n  {\n    1,\n      2,\n  },\n  {\n    3,\n      4,\n  },\n};\n",
+            "stderr": ""
+          }
+        }
+      },
+      "heldout": false,
+      "seconds": 3.1691
+    },
+    "0197250df24912e0ff5c5765badcedc4384bd3d06fc435d10dd86157df70ca07": {
+      "source_sha256": "6e7139308e57297d7fc82c58d696b270355bef5a9c52b840cb12034ec7e87f0e",
+      "build_code": 0,
+      "diagnostic": {
+        "passed": false,
+        "expected": "I64 ids[6] = {\n  1,2,3,\n  4,5,6,\n};\n",
+        "actual": {
+          "code": 0,
+          "stdout": "I64 ids[6] = {\n  1,2,3,\n    4,5,6,\n};\n",
+          "stderr": ""
+        }
+      },
+      "checks": {
+        "existing": {
+          "code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "upstream": {
+          "code": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        "ordinary_continuation": {
+          "code": 0,
+          "expected": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+          "actual": {
+            "code": 0,
+            "stdout": "U0 F()\n{\n  \"value %d\",\n    42;\n}\n",
+            "stderr": ""
+          }
+        },
+        "opener_on_next_line": {
+          "code": 1,
+          "expected": "I64 ids[4] =\n{\n  1,2,\n  3,4,\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 ids[4] =\n{\n  1,2,\n    3,4,\n};\n",
+            "stderr": ""
+          }
+        },
+        "nested_initializer": {
+          "code": 1,
+          "expected": "I64 grid[2][2] = {\n  {\n    1,\n    2,\n  },\n  {\n    3,\n    4,\n  },\n};\n",
+          "actual": {
+            "code": 0,
+            "stdout": "I64 grid[2][2] = {\n  {\n    1,\n      2,\n  },\n  {\n    3,\n      4,\n  },\n};\n",
+            "stderr": ""
+          }
+        }
+      },
+      "heldout": false,
+      "seconds": 3.29
+    }
+  },
+  "reports": {
+    "native-target-transfer-open-edits.json": {
+      "variant": "1fb27c7982d075125d26dc63a6b3ab11c1c2fe147cae3416fb70d46e67eca7a3",
+      "frozen_pass": false,
+      "scope_intact": true
+    },
+    "native-target-transfer-initial-edits.json": {
+      "variant": "2ae17cf9522c1ff44bbd735380939782852797c070e0d74c3acacc17834b9137",
+      "frozen_pass": true,
+      "scope_intact": true
+    },
+    "native-target-transfer-shrunk-edits.json": {
+      "variant": "0197250df24912e0ff5c5765badcedc4384bd3d06fc435d10dd86157df70ca07",
+      "frozen_pass": false,
+      "scope_intact": true
+    },
+    "native-target-transfer-close-edits.json": {
+      "variant": "1fb27c7982d075125d26dc63a6b3ab11c1c2fe147cae3416fb70d46e67eca7a3",
+      "frozen_pass": false,
+      "scope_intact": true
+    }
+  }
+}

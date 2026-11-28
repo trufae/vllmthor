@@ -1,0 +1,402 @@
+{
+  "shared": {
+    "32-open": {
+      "source": "tool-spans-32-open-shared-sdb.json",
+      "cache_hits": 7680,
+      "condition_met": true,
+      "first_tokens": 2785,
+      "first_blocks": 636,
+      "first_handler_s": 37.0969,
+      "source_offers": 0,
+      "source_proposed": 0,
+      "source_matched": 0,
+      "source_write_s": 0.0,
+      "repair_cli_s": 42.6518,
+      "graded_wall_s": 43.6878,
+      "passed": true,
+      "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+      "answer": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files.\nBoth files patched. The buffer allocation `(1 + strlen(b)) * 4` is already sufficient for the 2x expansion.",
+      "live_calls": 3,
+      "live_tokens": 3214,
+      "live_tok_per_cli_s": 75.354,
+      "live_handler_s": 42.1942,
+      "live_answer_s": 39.3577,
+      "first_answer_s": 34.3071,
+      "first_tok_per_answer_s": 81.179,
+      "cache_setup_s": 2.7231,
+      "tool_copy_by_call": [
+        {
+          "prompt": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+          "output": "45e2c87915e4f732a30c330f4fffa4aad64cb9109f9d0f8a9bd77c251aa795f8",
+          "cached": 7680,
+          "tokens": 2785,
+          "answer_s": 34.3071,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "9db201d823ab782ec5f2c8a1b4b8ad643cbb2e516184ec37c6e763498348d3b8",
+          "output": "0c37ea835140a56d56eb2ae678e25552e4db11c6bed4d1b70a11bd3f82b440d3",
+          "cached": 10048,
+          "tokens": 347,
+          "answer_s": 3.4543,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "bd7be6ba9b9b189fd1eb9d38c3852dbe8cb5f2bdde66e10072e965ffd37aa68a",
+          "output": "6e2d1bf001b8ad4b53ce54d64a7b13b72ff6d6031bab8b33f86bbb263d1c821d",
+          "cached": 11136,
+          "tokens": 82,
+          "answer_s": 1.5963,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        }
+      ]
+    },
+    "32-copy": {
+      "source": "tool-spans-32-copy-shared-sdb.json",
+      "cache_hits": 7680,
+      "condition_met": true,
+      "first_tokens": 2785,
+      "first_blocks": 607,
+      "first_handler_s": 36.2038,
+      "source_offers": 20,
+      "source_proposed": 624,
+      "source_matched": 372,
+      "source_write_s": 0.04448616999434307,
+      "repair_cli_s": 41.7255,
+      "graded_wall_s": 42.7435,
+      "passed": true,
+      "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+      "answer": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files.\nBoth files patched. The buffer allocation `(1 + strlen(b)) * 4` is already sufficient for the 2x expansion.",
+      "live_calls": 3,
+      "live_tokens": 3214,
+      "live_tok_per_cli_s": 77.027,
+      "live_handler_s": 41.2619,
+      "live_answer_s": 38.5626,
+      "first_answer_s": 33.5504,
+      "first_tok_per_answer_s": 83.009,
+      "cache_setup_s": 2.6011,
+      "first_difference": null,
+      "all_live_request_ids_and_cache_match": true,
+      "tool_copy_by_call": [
+        {
+          "prompt": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+          "output": "45e2c87915e4f732a30c330f4fffa4aad64cb9109f9d0f8a9bd77c251aa795f8",
+          "cached": 7680,
+          "tokens": 2785,
+          "answer_s": 33.5504,
+          "offers": 20,
+          "proposed": 624,
+          "matched": 372
+        },
+        {
+          "prompt": "9db201d823ab782ec5f2c8a1b4b8ad643cbb2e516184ec37c6e763498348d3b8",
+          "output": "0c37ea835140a56d56eb2ae678e25552e4db11c6bed4d1b70a11bd3f82b440d3",
+          "cached": 10048,
+          "tokens": 347,
+          "answer_s": 3.4166,
+          "offers": 3,
+          "proposed": 96,
+          "matched": 43
+        },
+        {
+          "prompt": "bd7be6ba9b9b189fd1eb9d38c3852dbe8cb5f2bdde66e10072e965ffd37aa68a",
+          "output": "6e2d1bf001b8ad4b53ce54d64a7b13b72ff6d6031bab8b33f86bbb263d1c821d",
+          "cached": 11136,
+          "tokens": 82,
+          "answer_s": 1.5956,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        }
+      ]
+    },
+    "32-close": {
+      "source": "tool-spans-32-close-shared-sdb.json",
+      "condition_met": true,
+      "cache_hits": 7680,
+      "first_tokens": 2785,
+      "first_blocks": 636,
+      "first_handler_s": 37.3752,
+      "source_offers": 0,
+      "source_proposed": 0,
+      "source_matched": 0,
+      "source_write_s": 0.0,
+      "repair_cli_s": 42.9852,
+      "graded_wall_s": 43.9966,
+      "passed": true,
+      "diff_sha256": "7c5e03d9a5370219f2e6e1a30262ed8503a059d3a62d4347d22f76f40e52310b",
+      "answer": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files.\nBoth files patched. The buffer allocation `(1 + strlen(b)) * 4` is already sufficient for the 2x expansion.",
+      "live_calls": 3,
+      "live_tokens": 3214,
+      "live_tok_per_cli_s": 74.77,
+      "live_handler_s": 42.531,
+      "live_answer_s": 39.8285,
+      "first_answer_s": 34.7173,
+      "first_tok_per_answer_s": 80.219,
+      "cache_setup_s": 2.5928,
+      "tool_copy_by_call": [
+        {
+          "prompt": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+          "output": "45e2c87915e4f732a30c330f4fffa4aad64cb9109f9d0f8a9bd77c251aa795f8",
+          "cached": 7680,
+          "tokens": 2785,
+          "answer_s": 34.7173,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "9db201d823ab782ec5f2c8a1b4b8ad643cbb2e516184ec37c6e763498348d3b8",
+          "output": "0c37ea835140a56d56eb2ae678e25552e4db11c6bed4d1b70a11bd3f82b440d3",
+          "cached": 10048,
+          "tokens": 347,
+          "answer_s": 3.51,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "bd7be6ba9b9b189fd1eb9d38c3852dbe8cb5f2bdde66e10072e965ffd37aa68a",
+          "output": "6e2d1bf001b8ad4b53ce54d64a7b13b72ff6d6031bab8b33f86bbb263d1c821d",
+          "cached": 11136,
+          "tokens": 82,
+          "answer_s": 1.6012,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        }
+      ],
+      "first_difference": null,
+      "all_live_request_ids_and_cache_match": true
+    }
+  },
+  "cold": {
+    "32-open": {
+      "source": "tool-spans-32-open-cold-sdb.json",
+      "cache_hits": 0,
+      "condition_met": true,
+      "first_tokens": 1089,
+      "first_blocks": 231,
+      "first_handler_s": 17.9869,
+      "source_offers": 0,
+      "source_proposed": 0,
+      "source_matched": 0,
+      "source_write_s": 0.0,
+      "repair_cli_s": 55.7606,
+      "graded_wall_s": 56.8065,
+      "passed": true,
+      "diff_sha256": "f796bbcdfd97403d6909572b9ac426a4eac224d6dc8043573278a3444fe59117",
+      "answer": "",
+      "live_calls": 4,
+      "live_tokens": 4180,
+      "live_tok_per_cli_s": 74.963,
+      "live_handler_s": 55.335,
+      "live_answer_s": 52.615,
+      "first_answer_s": 15.3345,
+      "first_tok_per_answer_s": 71.016,
+      "cache_setup_s": 2.6013,
+      "tool_copy_by_call": [
+        {
+          "prompt": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+          "output": "22c378e45814418c7d3d95bffbec9cccdc4a7106fe8af29c6add879149b4a591",
+          "cached": 0,
+          "tokens": 1089,
+          "answer_s": 15.3345,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "1b9ef284c2604b37259c4a94052fa47dcf3fa606303858a4c56c62963117b7e8",
+          "output": "80a4d4b5c55e581ec37f208a2670cf43956ce51d9e754f20d740afd94faad14c",
+          "cached": 10048,
+          "tokens": 2048,
+          "answer_s": 19.9946,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "550a9a0835c7c056da9966342369284330ee2d12a41a5fc0deef3f1a192722f0",
+          "output": "c7045af39b4e5cf7bbfd974b9037e3e3b41e2fd2c92237117d0a6fab5882e03b",
+          "cached": 10880,
+          "tokens": 673,
+          "answer_s": 12.2815,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "e343b04eb53332949b5fb9e13ac6dcfb49a85de335129560096804c39bd8040c",
+          "output": "4924c3dbc3ceda931025cbbd41975852e7faf9eaddeafdfb1cd0057dc3f59469",
+          "cached": 10944,
+          "tokens": 370,
+          "answer_s": 5.0044,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        }
+      ]
+    },
+    "32-copy": {
+      "source": "tool-spans-32-copy-cold-sdb.json",
+      "cache_hits": 0,
+      "condition_met": true,
+      "first_tokens": 1139,
+      "first_blocks": 221,
+      "first_handler_s": 18.1346,
+      "source_offers": 24,
+      "source_proposed": 752,
+      "source_matched": 289,
+      "source_write_s": 0.05158906501310412,
+      "repair_cli_s": 35.7681,
+      "graded_wall_s": 36.7799,
+      "passed": true,
+      "diff_sha256": "700247b74a820b8e3efd364bea9ec5c8536b4a403a54eafe938c8532b1afe695",
+      "answer": "Also fix the `*b == ch` branch (writes `*c` then falls to `b++; c++`? No \u2014 it now falls through to `b++` only, missing `c++`). Fix it:",
+      "live_calls": 4,
+      "live_tokens": 2332,
+      "live_tok_per_cli_s": 65.198,
+      "live_handler_s": 35.2911,
+      "live_answer_s": 32.6864,
+      "first_answer_s": 15.5859,
+      "first_tok_per_answer_s": 73.079,
+      "cache_setup_s": 2.5235,
+      "first_difference": {
+        "common_tokens": 817,
+        "next": [
+          {
+            "token": 83,
+            "block": 195,
+            "offset": 5,
+            "length": 8
+          },
+          {
+            "token": 32753,
+            "block": 191,
+            "offset": 2,
+            "length": 3
+          }
+        ]
+      },
+      "all_live_request_ids_and_cache_match": false,
+      "tool_copy_by_call": [
+        {
+          "prompt": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+          "output": "b52c90801add320117a9cdfbc509d9d0052c20faae29759f850240e1603ac42b",
+          "cached": 0,
+          "tokens": 1139,
+          "answer_s": 15.5859,
+          "offers": 24,
+          "proposed": 752,
+          "matched": 289
+        },
+        {
+          "prompt": "f947b4976a437e183520193bd723ceff7d1c217c1387b4a907ba4f46d17f95d4",
+          "output": "f5e86df53ce48e38383d642f4f259100d0dd46d9ee91f928079de1d11ba40986",
+          "cached": 10048,
+          "tokens": 911,
+          "answer_s": 8.9518,
+          "offers": 24,
+          "proposed": 752,
+          "matched": 289
+        },
+        {
+          "prompt": "26ac7eab4cc10a15d82796803652c7e71fb2f90eb139d2ecc274d74b36e05533",
+          "output": "b4d7db4091ca3e50bd526d7057769170b4380aacc39e3a3827adaf61c1119ec6",
+          "cached": 11200,
+          "tokens": 230,
+          "answer_s": 3.8283,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "31ee1eb996c737abc9f9ffdf032fe125d2459997766793c20721cd0f186be55d",
+          "output": "c90ff463b4e0270828de2f76f425392e490e2323089e9e2cba296c70647a7ea0",
+          "cached": 0,
+          "tokens": 52,
+          "answer_s": 4.3204,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        }
+      ]
+    },
+    "32-close": {
+      "source": "tool-spans-32-close-cold-sdb.json",
+      "condition_met": true,
+      "cache_hits": 0,
+      "first_tokens": 1089,
+      "first_blocks": 231,
+      "first_handler_s": 17.9936,
+      "source_offers": 0,
+      "source_proposed": 0,
+      "source_matched": 0,
+      "source_write_s": 0.0,
+      "repair_cli_s": 55.9664,
+      "graded_wall_s": 56.9715,
+      "passed": true,
+      "diff_sha256": "f796bbcdfd97403d6909572b9ac426a4eac224d6dc8043573278a3444fe59117",
+      "answer": "",
+      "live_calls": 4,
+      "live_tokens": 4180,
+      "live_tok_per_cli_s": 74.688,
+      "live_handler_s": 55.553,
+      "live_answer_s": 52.9368,
+      "first_answer_s": 15.4439,
+      "first_tok_per_answer_s": 70.513,
+      "cache_setup_s": 2.5108,
+      "tool_copy_by_call": [
+        {
+          "prompt": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+          "output": "22c378e45814418c7d3d95bffbec9cccdc4a7106fe8af29c6add879149b4a591",
+          "cached": 0,
+          "tokens": 1089,
+          "answer_s": 15.4439,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "1b9ef284c2604b37259c4a94052fa47dcf3fa606303858a4c56c62963117b7e8",
+          "output": "80a4d4b5c55e581ec37f208a2670cf43956ce51d9e754f20d740afd94faad14c",
+          "cached": 10048,
+          "tokens": 2048,
+          "answer_s": 20.0722,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "550a9a0835c7c056da9966342369284330ee2d12a41a5fc0deef3f1a192722f0",
+          "output": "c7045af39b4e5cf7bbfd974b9037e3e3b41e2fd2c92237117d0a6fab5882e03b",
+          "cached": 10880,
+          "tokens": 673,
+          "answer_s": 12.3771,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        },
+        {
+          "prompt": "e343b04eb53332949b5fb9e13ac6dcfb49a85de335129560096804c39bd8040c",
+          "output": "4924c3dbc3ceda931025cbbd41975852e7faf9eaddeafdfb1cd0057dc3f59469",
+          "cached": 10944,
+          "tokens": 370,
+          "answer_s": 5.0436,
+          "offers": 0,
+          "proposed": 0,
+          "matched": 0
+        }
+      ],
+      "first_difference": null,
+      "all_live_request_ids_and_cache_match": true
+    }
+  }
+}

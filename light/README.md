@@ -1,21 +1,21 @@
 # Inkling Light
 
-Light serves text and function calls on the Jetson AGX Thor, one GPU request at a time. For coding agents, keep the default of seven greedy DSpark proposals per block (`--draft-depth 7`). Full Inkling 2 Mini verifies them and can verify longer spans copied from the prompt during edits. For text-only experiments, Light can also fit a compact decoder to the current conversation using Inkling’s own weights and hidden states. That decoder can write hundreds of tokens between full-model evaluations. [Depth benchmark results](doc/experiments.md#experiment-results) · [Startup and tuning](doc/intro.md)
+Light serves text and function calls on the Jetson AGX Thor, one GPU request at a time. For coding agents, keep the default of seven greedy DSpark proposals per block (`--draft-depth 7`). Full Inkling 2 Mini verifies them and can verify longer spans copied from the prompt during edits. For text-only experiments, Light can also fit a compact decoder to the current conversation using Inkling’s own weights and hidden states. That decoder can write hundreds of tokens between full-model evaluations. [Depth benchmark results](experiments/README.md#experiment-results) · [Startup and tuning](doc/intro.md)
 
-**Checked Swift Pocket Mai** completed the standard `sumarize the readme` task in 9.08 s on the running defaults, including a directory listing and file read. Stock Inkling’s best repeat was 9.04 s. On a TOML edit, Light finished in 2.54 s versus 4.56 s for stock and reproduced every requested line. Full Inkling verifies proposed output and makes the tool decisions. [Swift timings and setup](doc/pmai.md) · [Source-copy and draft experiments](doc/sampling.md)
+**Checked Swift Pocket Mai** completed the standard `sumarize the readme` task in 9.08 s on the running defaults, including a directory listing and file read. Stock Inkling’s best repeat was 9.04 s. On a TOML edit, Light finished in 2.54 s versus 4.56 s for stock and reproduced every requested line. Full Inkling verifies proposed output and makes the tool decisions. [Swift timings and setup](doc/pmai.md) · [Source-copy and draft experiments](experiments/doc/sampling.md)
 
-**With Light alone on the Thor, the unchecked decoder emitted 2,024 tokens/s and one repair pass emitted 655 tokens/s** on warm 512-token requests. The optimized baseline ran alone at 54.3 tokens/s on the same inputs, giving 37.3× and 12.1× speedups for emitted text. Correctness was scored in separate natural-stop tests. Unchecked generation failed all five 256K-source tasks. With focused sources and full-answer checking, it passed four, including a Python function that passed ten cases. The native full target reused 262,144 input tokens across follow-ups, bringing latency down to 1.09–2.92 seconds after the initial cold read. [Throughput](doc/results.md) · [256K outcomes](doc/long-context.md)
+**With Light alone on the Thor, the unchecked decoder emitted 2,024 tokens/s and one repair pass emitted 655 tokens/s** on warm 512-token requests. The optimized baseline ran alone at 54.3 tokens/s on the same inputs, giving 37.3× and 12.1× speedups for emitted text. Correctness was scored in separate natural-stop tests. Unchecked generation failed all five 256K-source tasks. With focused sources and full-answer checking, it passed four, including a Python function that passed ten cases. The native full target reused 262,144 input tokens across follow-ups, bringing latency down to 1.09–2.92 seconds after the initial cold read. [Throughput](experiments/doc/results.md) · [256K outcomes](experiments/doc/long-context.md)
 
 ## Experiment notes
 
-Evaluate each Light experiment through Pocket Mai on real repository tasks. The [experiment requirements](AGENTS.md) describe tuning and recording the comparison, and the [experiment log](doc/experiments.md) links the measurements.
+Evaluate each Light experiment through Pocket Mai on real repository tasks. The [experiment requirements](AGENTS.md) describe tuning and recording the comparison, and the [experiment log](experiments/README.md) links the measurements.
 
 - [Pocket Mai setup and tool measurements](doc/pmai.md) covers launch defaults, output budgets and reducing the prompt cost of tool schemas.
-- [Adaptive drafting for code edits](doc/sampling.md) reports source verification, exact file comparisons and failure modes.
-- [Results and quality](doc/results.md) covers throughput, correct answers, tool calls and measurement conditions.
+- [Adaptive drafting for code edits](experiments/doc/sampling.md) reports source verification, exact file comparisons and failure modes.
+- [Results and quality](experiments/doc/results.md) covers throughput, correct answers, tool calls and measurement conditions.
 - [How the small model is fitted and cached](doc/decoder.md) describes the teacher, the learned weights, CUDA kernels and memory footprint.
-- [Large-context coding and conversation](doc/long-context.md) describes native attention, evidence selection, stale information and measured outcomes.
-- [What is innovative](doc/novelty.md) compares Light with published work. The [coding-agent research roadmap](doc/experiments.md) ranks experiments for checked throughput, grounded answers and time to a passing patch.
+- [Large-context coding and conversation](experiments/doc/long-context.md) describes native attention, evidence selection, stale information and measured outcomes.
+- [What is innovative](doc/novelty.md) compares Light with published work. The [coding-agent research roadmap](experiments/README.md) ranks experiments for checked throughput, grounded answers and time to a passing patch.
 
 ## Run on Thor
 

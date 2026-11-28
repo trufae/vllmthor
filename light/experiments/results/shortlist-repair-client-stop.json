@@ -1,0 +1,22 @@
+{
+  "source": "shortlist-repair-first-replies.json",
+  "pmai": "1.16.4",
+  "method": "Reproduce the same reads, return the observed visible text and a length finish, then answer any further request with a fixed acknowledgement.",
+  "cases": {
+    "repair-history-1024-shared": {
+      "visible_reply": "",
+      "requests_including_cap": 2,
+      "added_messages": [
+        {
+          "content": "The previous response reached its output token limit before producing a tool call or an answer. No tools from that response were executed. Keep reasoning brief and call the next needed tool with the available inputs, or answer directly if no tool is needed.",
+          "role": "assistant"
+        }
+      ]
+    },
+    "repair-history-4096-shared": {
+      "visible_reply": "Found it: in `escape()`, the escape branches do `*c++ = '\\\\'; *c++ = '\"';` and then the loop's trailing `c++` advances one extra slot, leaving a NUL in the middle of the string \u2014 truncating at the first escaped char. Fix both files.",
+      "requests_including_cap": 1,
+      "added_messages": []
+    }
+  }
+}

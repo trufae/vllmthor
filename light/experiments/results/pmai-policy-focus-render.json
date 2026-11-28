@@ -1,0 +1,155 @@
+{
+  "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "capacity": 262144,
+  "trials": [
+    {
+      "build": "installed",
+      "case": "sdb-negative",
+      "budget": 3072,
+      "menu": [
+        "files_grep",
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ],
+      "fits": true,
+      "input_tokens": 3015,
+      "prompt_sha256": "7df2bb6a6794255a8fd27874cb3cce1c7b8677145b9dfff13d8f9fc3e39073b6"
+    },
+    {
+      "build": "installed",
+      "case": "sdb-negative",
+      "budget": 1024,
+      "menu": [
+        "files_grep",
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ],
+      "fits": false,
+      "http": 400,
+      "response": {
+        "error": {
+          "code": "focus_budget_exceeded",
+          "type": "invalid_request_error",
+          "param": "focus_tokens",
+          "message": "Pinned text, latest task and tool framing needs 1733 input tokens including 4 declared tools. The focus budget is 1024 tokens. The model allows 261376 input tokens for this request. Increase focus_tokens or use auto mode without a focus cap.",
+          "focus_tokens": 1024,
+          "required_tokens": 1733
+        }
+      }
+    },
+    {
+      "build": "installed",
+      "case": "r2-move",
+      "budget": 3072,
+      "menu": [
+        "files_grep",
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ],
+      "fits": false,
+      "http": 400,
+      "response": {
+        "error": {
+          "code": "focus_budget_exceeded",
+          "type": "invalid_request_error",
+          "param": "focus_tokens",
+          "message": "Pinned text, latest task and tool framing needs 3087 input tokens including 4 declared tools. The focus budget is 3072 tokens. The model allows 261376 input tokens for this request. Increase focus_tokens or use auto mode without a focus cap.",
+          "focus_tokens": 3072,
+          "required_tokens": 3087
+        }
+      }
+    },
+    {
+      "build": "installed",
+      "case": "r2-move",
+      "budget": 1024,
+      "menu": [
+        "files_grep",
+        "files_read_range",
+        "list_tools",
+        "call_tool"
+      ],
+      "fits": false,
+      "http": 400,
+      "response": {
+        "error": {
+          "code": "focus_budget_exceeded",
+          "type": "invalid_request_error",
+          "param": "focus_tokens",
+          "message": "Pinned text, latest task and tool framing needs 2858 input tokens including 4 declared tools. The focus budget is 1024 tokens. The model allows 261376 input tokens for this request. Increase focus_tokens or use auto mode without a focus cap.",
+          "focus_tokens": 1024,
+          "required_tokens": 2858
+        }
+      }
+    },
+    {
+      "build": "local",
+      "case": "sdb-negative",
+      "budget": 3072,
+      "menu": [
+        "files_grep",
+        "files_read_range"
+      ],
+      "fits": true,
+      "input_tokens": 2989,
+      "prompt_sha256": "02f17fb7e0b6481fac1959bfc3635be4e0330224d67fbe717b5534aefbc9da9c"
+    },
+    {
+      "build": "local",
+      "case": "sdb-negative",
+      "budget": 1024,
+      "menu": [
+        "files_grep",
+        "files_read_range"
+      ],
+      "fits": false,
+      "http": 400,
+      "response": {
+        "error": {
+          "code": "focus_budget_exceeded",
+          "type": "invalid_request_error",
+          "param": "focus_tokens",
+          "message": "Pinned text, latest task and tool framing needs 1501 input tokens including 2 declared tools. The focus budget is 1024 tokens. The model allows 261376 input tokens for this request. Increase focus_tokens or use auto mode without a focus cap.",
+          "focus_tokens": 1024,
+          "required_tokens": 1501
+        }
+      }
+    },
+    {
+      "build": "local",
+      "case": "r2-move",
+      "budget": 3072,
+      "menu": [
+        "files_grep",
+        "files_read_range"
+      ],
+      "fits": true,
+      "input_tokens": 3058,
+      "prompt_sha256": "63a5dffe6bb9bae1ddc3f396395adee3c25148e5c299d4177bf6f48e158d808a"
+    },
+    {
+      "build": "local",
+      "case": "r2-move",
+      "budget": 1024,
+      "menu": [
+        "files_grep",
+        "files_read_range"
+      ],
+      "fits": false,
+      "http": 400,
+      "response": {
+        "error": {
+          "code": "focus_budget_exceeded",
+          "type": "invalid_request_error",
+          "param": "focus_tokens",
+          "message": "Pinned text, latest task and tool framing needs 2626 input tokens including 2 declared tools. The focus budget is 1024 tokens. The model allows 261376 input tokens for this request. Increase focus_tokens or use auto mode without a focus cap.",
+          "focus_tokens": 1024,
+          "required_tokens": 2626
+        }
+      }
+    }
+  ]
+}

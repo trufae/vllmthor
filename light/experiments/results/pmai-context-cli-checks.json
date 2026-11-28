@@ -1,0 +1,37 @@
+{
+  "version": "1.16.4",
+  "binary_sha256": "24f83337a0d9187a8106b725c3742cf6d2da007755d77928bfe95dca06efe228",
+  "source_commit": "e34c50d7f499763b1cd2a229dd1f0af7589d13f2",
+  "provider": "Local scripted providers in the Pocket Mai smoke suite",
+  "tests": [
+    {
+      "script": "test/repl-smart-context-smoke.py",
+      "exit_code": 0,
+      "result": "smart context CLI smoke passed"
+    },
+    {
+      "script": "test/repl-small-context-smoke.py",
+      "exit_code": 0,
+      "result": "PASS 32k chunked compaction, retained history, resumed context, and atomic failure"
+    },
+    {
+      "script": "test/repl-compaction-smoke.py",
+      "exit_codes": [
+        1,
+        1
+      ],
+      "check": "Conversation cleared.",
+      "first_run": "x and clear passed, /chat clear timed out",
+      "second_run": "x timed out waiting for the same confirmation",
+      "paced_recheck": {
+        "change": "Insert time.sleep(0.25) before each write to the pseudo-terminal in the test harness. Use the identical installed CLI.",
+        "exit_code": 0,
+        "passed": [
+          "x",
+          "clear",
+          "/chat clear"
+        ]
+      }
+    }
+  ]
+}

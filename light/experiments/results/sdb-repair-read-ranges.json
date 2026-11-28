@@ -1,0 +1,110 @@
+{
+  "source": "native-code-prior-1024-patch.json",
+  "parent": "e21cfda10ac7e5dbcbc9f75e66f5518cb647f32d",
+  "task": "generated_escapes",
+  "prompt_sha256": "09878447ccb98a5fe49ac4020663d928d87b8f9f99fa42512d5c0d5b307198d6",
+  "read_result_sha256": [
+    "1b310556bab71b83552ff9720dff14b85bb8b9e8556d5670241d370e17504fbe",
+    "c37e29c3a6dff705989843c9bddc8a894a33a1677c43f46fad554f20187735ba",
+    "abf5b845d47fd972e7ab58c910e07ae7d1f69e410912aaecea5094a84c8e7f4c",
+    "34ee02097969b6ce8f014c360c2a51c06ffc82d773d894da76d2c1f1cb4b61fd",
+    "1543b5aab64c090fd393ca9c6f806df7f9a18e9949ec6e094b2ab91abda7703f"
+  ],
+  "messages": [
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"end_line\":130,\"path\":\"src\\/tool.c\",\"start_line\":60}",
+            "name": "files_read_range"
+          },
+          "id": "chatcmpl-tool-b2242bfc26df862d",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "File: src/tool.c, lines 60-130 of 500\n60: \t}\n61: \tchar *n = sdb_strdup(name);\n62: \tchar *v, *d = n;\n63: \tfor (v = n; *v; v++) {\n64: \t\tif (*v == '/' || *v == '-') {\n65: \t\t\t*d++ = '_';\n66: \t\t\tcontinue;\n67: \t\t}\n68: \t\tif (*v == '.') {\n69: \t\t\tbreak;\n70: \t\t}\n71: \t\t*d++ = *v;\n72: \t}\n73: \t*d++ = 0;\n74: \treturn n;\n75: }\n76: \n77: static char *escape(const char *b, int ch) {\n78: \tchar *a = (char *)sdb_gh_calloc((1 + strlen(b)), 4);\n79: \tif (!a) {\n80: \t\treturn NULL;\n81: \t}\n82: \tchar *c = a;\n83: \twhile (*b) {\n84: \t\tif (*b == ch) {\n85: \t\t\t*c = '_';\n86: \t\t} else switch (*b) {\n87: \t\tcase '\"':\n88: \t\t\t*c++ = '\\\\';\n89: \t\t\t*c++ = '\"';\n90: \t\t\tbreak;\n91: \t\tcase '\\\\':\n92: \t\t\t*c++ = '\\\\';\n93: \t\t\t*c++ = '\\\\';\n94: \t\t\tbreak;\n95: \t\tcase '\\r':\n96: \t\t\t*c++ = '\\\\';\n97: \t\t\t*c++ = 'r';\n98: \t\t\tbreak;\n99: \t\tcase '\\n':\n100: \t\t\t*c++ = '\\\\';\n101: \t\t\t*c++ = 'n';\n102: \t\t\tbreak;\n103: \t\tcase '\\t':\n104: \t\t\t*c++ = '\\\\';\n105: \t\t\t*c++ = 't';\n106: \t\t\tbreak;\n107: \t\tdefault:\n108: \t\t\t*c = *b;\n109: \t\t\tbreak;\n110: \t\t}\n111: \t\tb++;\n112: \t\tc++;\n113: \t}\n114: \treturn a;\n115: }\n116: \n117: static bool dothec(const char *file_txt, const char *file_gperf, const char *file_c, bool compile_gperf, bool mirror_mode, const char *output_dir) {\n118: \t// Create output directory if it doesn't exist\n119: \tif (output_dir) {\n120: \t\t#if defined(_WIN32)\n121: \t\tif (_mkdir(output_dir) != 0 && errno != EEXIST) {\n122: \t\t\t// Ignore if directory already exists\n123: \t\t\tfprintf(stderr, \"Failed to create output directory: %s\\n\", output_dir);\n124: \t\t}\n125: \t\t#else\n126: \t\tif (mkdir(output_dir, 0755) != 0 && errno != EEXIST) {\n127: \t\t\t// Ignore if directory already exists\n128: \t\t\tfprintf(stderr, \"Failed to create output directory: %s\\n\", output_dir);\n129: \t\t}\n130: \t\t#endif",
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-b2242bfc26df862d"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"end_line\":300,\"path\":\"src\\/main.c\",\"start_line\":255}",
+            "name": "files_read_range"
+          },
+          "id": "chatcmpl-tool-8f20f09699b36ef9",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "File: src/main.c, lines 255-300 of 1003\n255: \t\t\t*d++ = '_';\n256: \t\t\tcontinue;\n257: \t\t}\n258: \t\tif (*v == '.') {\n259: \t\t\tbreak;\n260: \t\t}\n261: \t\t*d++ = *v;\n262: \t}\n263: \t*d = 0;\n264: \treturn n;\n265: }\n266: \n267: static char *escape(const char *b, int ch) {\n268: \tchar *a = (char *)sdb_gh_calloc ((1 + strlen (b)), 4);\n269: \tif (!a) {\n270: \t\treturn NULL;\n271: \t}\n272: \tchar *c = a;\n273: \twhile (*b) {\n274: \t\tif (*b == ch) {\n275: \t\t\t*c++ = '_';\n276: \t\t} else\n277: \t\tswitch (*b) {\n278: \t\tcase '\"':\n279: \t\t\t*c++ = '\\\\';\n280: \t\t\t*c++ = '\"';\n281: \t\t\tbreak;\n282: \t\tcase '\\\\':\n283: \t\t\t*c++ = '\\\\';\n284: \t\t\t*c++ = '\\\\';\n285: \t\t\tbreak;\n286: \t\tcase '\\r':\n287: \t\t\t*c++ = '\\\\';\n288: \t\t\t*c++ = 'r';\n289: \t\t\tbreak;\n290: \t\tcase '\\n':\n291: \t\t\t*c++ = '\\\\';\n292: \t\t\t*c++ = 'n';\n293: \t\t\tbreak;\n294: \t\tcase '\\t':\n295: \t\t\t*c++ = '\\\\';\n296: \t\t\t*c++ = 't';\n297: \t\t\tbreak;\n298: #if 0\n299: \t\tcase ' ':\n300: \t\t\t*c++ = '\\\\';",
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-8f20f09699b36ef9"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"end_line\":330,\"path\":\"src\\/main.c\",\"start_line\":300}",
+            "name": "files_read_range"
+          },
+          "id": "chatcmpl-tool-90fd5259f0d99abd",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "File: src/main.c, lines 300-330 of 1003\n300: \t\t\t*c++ = '\\\\';\n301: \t\t\t*c++ = 's';\n302: \t\t\tbreak;\n303: #endif\n304: \t\tdefault:\n305: \t\t\t*c = *b;\n306: \t\t\tbreak;\n307: \t\t}\n308: \t\tb++;\n309: \t\tc++;\n310: \t}\n311: \treturn a;\n312: }\n313: \n314: static void sdb_dump_cb(MainOptions *mo, const char *k, const char *v, const char *comma) {\n315: \tswitch (mo->format) {\n316: \tcase JSON:\n317: \t\tif (!strcmp (v, \"true\") || !strcmp (v, \"false\")) {\n318: \t\t\tprintf (\"%s\\\"%s\\\":%s\", comma, k, v);\n319: \t\t} else if (sdb_isnum (v)) {\n320: \t\t\tprintf (\"%s\\\"%s\\\":%\" PRIu64, comma, k, sdb_atoi (v));\n321: \t\t} else if (*v == '{' || *v == '[') {\n322: \t\t\tprintf (\"%s\\\"%s\\\":%s\", comma, k, v);\n323: \t\t} else {\n324: \t\t\tprintf (\"%s\\\"%s\\\":\\\"%s\\\"\", comma, k, v);\n325: \t\t}\n326: \t\tbreak;\n327: \tcase PERF:\n328: \tcase CGEN:\n329: \t\t{\n330: \t\t\tchar *a = escape (k, ',');",
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-90fd5259f0d99abd"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"end_line\":210,\"path\":\"src\\/tool.c\",\"start_line\":175}",
+            "name": "files_read_range"
+          },
+          "id": "chatcmpl-tool-b81b473d53ef75ec",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "File: src/tool.c, lines 175-210 of 500\n175: \t}\n176: \tif (!sdb_text_load (db, file_txt)) {\n177: \t\tfprintf (stderr, \"Failed to load SDB text file %s\\n\", file_txt);\n178: \t\tgoto fail;\n179: \t}\n180: \t// Iterate and collect all key-value pairs in the string buffer\n181: \tl = sdb_foreach_list (db, true);\n182: \tls_foreach_cast (l, it, SdbKv*, kv) {\n183: \t\tconst char *k = sdbkv_key (kv);\n184: \t\tconst char *v = sdbkv_value (kv);\n185: \n186: \t\t// Escape special characters\n187: \t\tek = escape (k, 0); // ',');\n188: \t\tev = escape (v, 0);\n189: \n190: \t\tif (ek && ev) {\n191: \t\t\tstrbuf_appendf (sb, 0, \"\\t{\\\"%s\\\", \\\"%s\\\"},\\n\", ek, ev);\n192: \t\t\tif (mirror_mode) {\n193: \t\t\t\tchar *comma = strchr (ev, ',');\n194: \t\t\t\tif (comma) {\n195: \t\t\t\t\t*comma++ = '.';\n196: \t\t\t\t\tcomma = strchr (ev, ',');\n197: \t\t\t\t\tif (comma) {\n198: \t\t\t\t\t\t*comma++ = 0;\n199: \t\t\t\t\t}\n200: \t\t\t\t}\n201: \t\t\t\tif (strcmp (ek, \"_\")) {\n202: \t\t\t\t\tstrbuf_appendf (sb, 0, \"\\t{\\\"%s\\\", \\\"%s\\\"},\\n\", ev, ek);\n203: \t\t\t\t}\n204: \t\t\t}\n205: \t\t}\n206: \t\tsdb_gh_free (ek);\n207: \t\tsdb_gh_free (ev);\n208: \t}\n209: \tls_free (l);\n210: ",
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-b81b473d53ef75ec"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"end_line\":175,\"path\":\"src\\/tool.c\",\"start_line\":130}",
+            "name": "files_read_range"
+          },
+          "id": "chatcmpl-tool-a61b69d72025e8cb",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "File: src/tool.c, lines 130-175 of 500\n130: \t\t#endif\n131: \t}\n132: \tSdb *db = NULL;\n133: \tchar *header = NULL;\n134: \tchar *footer = NULL;\n135: \tchar *content = NULL;\n136: \tStrBuf *sb = NULL;\n137: \t// Variables declared at top to avoid jumping over initializations in C++\n138: \tSdbList *l;\n139: \tSdbKv *kv;\n140: \tSdbListIter *it;\n141: \tchar *ek;\n142: \tchar *ev;\n143: \tFILE *f;\n144: \tsize_t content_len;\n145: \tsize_t written;\n146: \n147: \t// Extract name and cname from file_txt\n148: \tchar *name = get_name (file_txt);\n149: \tchar *cname = get_cname (file_txt);\n150: \n151: \tbool textmode = !compile_gperf;\n152: \t// Generate header string using the sdb API\n153: \theader = sdb_cgen_header (cname, textmode);\n154: \tif (!header) {\n155: \t\tfprintf (stderr, \"Failed to generate header\\n\");\n156: \t\tsdb_gh_free (name);\n157: \t\tsdb_gh_free (cname);\n158: \t\treturn false;\n159: \t}\n160: \t// Create a string buffer for the entire file content\n161: \tsb = strbuf_new ();\n162: \tif (!sb) {\n163: \t\tfprintf (stderr, \"Failed to create string buffer\\n\");\n164: \t\tgoto fail;\n165: \t}\n166: \t// Add header to the buffer\n167: \tstrbuf_append (sb, header, 0);\n168: \tsdb_gh_free (header);\n169: \theader = NULL;\n170: \t// Read key-value pairs from the SDB file\n171: \tdb = sdb_new (NULL, NULL, 0);\n172: \tif (!db) {\n173: \t\tfprintf (stderr, \"Failed to create SDB instance\\n\");\n174: \t\tgoto fail;\n175: \t}",
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-a61b69d72025e8cb"
+    }
+  ]
+}

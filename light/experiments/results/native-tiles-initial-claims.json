@@ -1,0 +1,506 @@
+{
+  "health": {
+    "model": "inkling-light",
+    "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+    "context": 262144,
+    "teacher": "dspark",
+    "draft_sampling": "greedy",
+    "draft_vocab": 32768,
+    "draft_selection": "stock",
+    "draft_depth": 7,
+    "decode_alignment": "small",
+    "draft_consensus": false,
+    "parallel_tool_calls": false,
+    "generation_defaults": {
+      "chat": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      },
+      "generate": {
+        "max_tokens": 8192,
+        "unchecked": 511,
+        "seed_tokens": 1,
+        "check_tokens": null,
+        "repair_passes": 0,
+        "repair_gap": 2.0,
+        "sampler": "native",
+        "copy_max_tokens": 512,
+        "copy_policy": "last"
+      }
+    },
+    "expert_tiles": "n128k128/n128k128",
+    "draft_counters": {
+      "blocks": 6852,
+      "drafted": 47964,
+      "verified": 47964,
+      "accepted_by_position": [
+        4850,
+        3375,
+        2384,
+        1759,
+        1351,
+        1080,
+        903
+      ],
+      "verified_by_position": [
+        6852,
+        6852,
+        6852,
+        6852,
+        6852,
+        6852,
+        6852
+      ]
+    },
+    "target_graph_ms": [
+      [
+        8,
+        59.6714
+      ],
+      [
+        8,
+        55.9647
+      ],
+      [
+        8,
+        56.4889
+      ],
+      [
+        8,
+        55.756
+      ],
+      [
+        8,
+        57.7167
+      ],
+      [
+        8,
+        57.0412
+      ],
+      [
+        8,
+        44.2061
+      ],
+      [
+        8,
+        44.0618
+      ],
+      [
+        8,
+        42.5932
+      ],
+      [
+        8,
+        42.3491
+      ],
+      [
+        8,
+        45.4404
+      ],
+      [
+        8,
+        47.6386
+      ],
+      [
+        8,
+        44.7062
+      ],
+      [
+        8,
+        44.2665
+      ],
+      [
+        8,
+        44.2315
+      ],
+      [
+        8,
+        43.342
+      ],
+      [
+        8,
+        41.0709
+      ],
+      [
+        8,
+        41.4923
+      ],
+      [
+        8,
+        39.9228
+      ],
+      [
+        8,
+        37.9533
+      ],
+      [
+        8,
+        39.3455
+      ],
+      [
+        8,
+        38.2689
+      ],
+      [
+        8,
+        40.5914
+      ],
+      [
+        8,
+        44.0323
+      ],
+      [
+        8,
+        42.2742
+      ],
+      [
+        8,
+        44.6067
+      ],
+      [
+        8,
+        44.8471
+      ],
+      [
+        8,
+        42.2077
+      ],
+      [
+        8,
+        45.8377
+      ],
+      [
+        8,
+        44.4667
+      ],
+      [
+        8,
+        44.309
+      ],
+      [
+        8,
+        47.9911
+      ],
+      [
+        8,
+        43.9782
+      ],
+      [
+        8,
+        45.4123
+      ],
+      [
+        8,
+        44.1396
+      ],
+      [
+        8,
+        45.7298
+      ],
+      [
+        8,
+        43.6817
+      ],
+      [
+        8,
+        45.44
+      ],
+      [
+        8,
+        44.5286
+      ],
+      [
+        8,
+        45.3387
+      ],
+      [
+        8,
+        44.2614
+      ],
+      [
+        8,
+        46.3755
+      ],
+      [
+        8,
+        45.4954
+      ],
+      [
+        8,
+        43.5473
+      ],
+      [
+        8,
+        44.7171
+      ],
+      [
+        8,
+        48.6605
+      ],
+      [
+        8,
+        47.2084
+      ],
+      [
+        8,
+        42.9504
+      ],
+      [
+        8,
+        44.6977
+      ],
+      [
+        8,
+        47.0774
+      ],
+      [
+        8,
+        42.0444
+      ],
+      [
+        8,
+        43.091
+      ],
+      [
+        8,
+        43.5968
+      ],
+      [
+        8,
+        42.9128
+      ],
+      [
+        8,
+        44.9872
+      ],
+      [
+        8,
+        43.1395
+      ],
+      [
+        8,
+        42.392
+      ],
+      [
+        8,
+        43.2517
+      ],
+      [
+        8,
+        43.8113
+      ],
+      [
+        8,
+        44.5706
+      ],
+      [
+        8,
+        44.9149
+      ],
+      [
+        8,
+        45.8164
+      ],
+      [
+        8,
+        43.5313
+      ],
+      [
+        8,
+        47.2963
+      ]
+    ]
+  },
+  "pmai": "1.16.4",
+  "max_tokens": 768,
+  "timeout": 90,
+  "evidence": "none",
+  "effort": "low",
+  "focus_tokens": 4096,
+  "runs": [
+    {
+      "case": "sdb-count",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c"
+      ],
+      "expected": {
+        "length_helper": "sdb_alen_ignore_empty",
+        "size_helper": "sdb_alen",
+        "fast_declared": false
+      },
+      "cli_s": 6.312,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_grep",
+        "files_read_range",
+        "files_grep",
+        "files_grep"
+      ],
+      "prompt": "For sdb_array_length and sdb_array_size, identify the helper called by each. Is sdb_array_length_fast declared in the supplied public header? Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c. Return exactly one JSON object with keys length_helper, size_helper, fast_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"length_helper\":\"sdb_alen_ignore_empty\",\"size_helper\":\"sdb_alen\",\"fast_declared\":false}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 11386,
+        "outputTokens": 352
+      },
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "length_helper",
+          "size_helper",
+          "fast_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0002
+    },
+    {
+      "case": "sdb-number",
+      "repo": "sdb",
+      "revision": "a74d2da56c06d59a486ca8bed30f52e625aec91c",
+      "paths": [
+        "include/sdb/sdb.h",
+        "src/array.c",
+        "test/unit/test_array.c"
+      ],
+      "expected": {
+        "return_type": "ut64",
+        "third_arg": "idx",
+        "missing": 0,
+        "uint64_declared": false
+      },
+      "cli_s": 4.6763,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_grep",
+        "files_grep",
+        "files_read_range",
+        "files_grep"
+      ],
+      "prompt": "For sdb_array_get_num, give its public return type, third argument name, and return value for a missing key. Is sdb_array_get_uint64 declared in the supplied public header? Inspect include/sdb/sdb.h, src/array.c, test/unit/test_array.c. Return exactly one JSON object with keys return_type, third_arg, missing, uint64_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"return_type\":\"ut64\",\"third_arg\":\"idx\",\"missing\":0,\"uint64_declared\":false}",
+      "usage": {
+        "callCount": 5,
+        "inputTokens": 9161,
+        "outputTokens": 288
+      },
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "return_type",
+          "third_arg",
+          "missing",
+          "uint64_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "r2-list",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "iterator_function": "r_list_get_nth",
+        "data_function": "r_list_get_n",
+        "at_index_declared": false
+      },
+      "cli_s": 4.8135,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep",
+        "files_grep"
+      ],
+      "prompt": "Which function returns the iterator at index n and which returns the element's data? Is r_list_at_index declared in the supplied public header? Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys iterator_function, data_function, at_index_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"iterator_function\":\"r_list_get_nth\",\"data_function\":\"r_list_get_n\",\"at_index_declared\":false}",
+      "usage": {
+        "callCount": 4,
+        "inputTokens": 15027,
+        "outputTokens": 324
+      },
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "iterator_function",
+          "data_function",
+          "at_index_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    },
+    {
+      "case": "r2-append",
+      "repo": "radare2",
+      "revision": "8c1f4cd02c25efa5a6cd6e3a2dced89e2be88e9a",
+      "paths": [
+        "libr/include/r_list.h",
+        "libr/util/list.c",
+        "test/unit/test_list.c"
+      ],
+      "expected": {
+        "return_type": "RListIter *",
+        "second_arg": "data",
+        "push_calls": "r_list_append",
+        "owned_declared": false
+      },
+      "cli_s": 4.045,
+      "returncode": 0,
+      "error": "",
+      "calls": [
+        "files_read_range",
+        "files_grep"
+      ],
+      "prompt": "For r_list_append, give its public return type and second argument name. Name the function invoked by the public r_list_push macro. Is r_list_append_owned declared in that header? Inspect libr/include/r_list.h, libr/util/list.c, test/unit/test_list.c. Return exactly one JSON object with keys return_type, second_arg, push_calls, owned_declared. Use JSON strings, booleans or numbers as appropriate. Use null for an unknown value.",
+      "answer": "{\"return_type\":\"RListIter *\",\"second_arg\":\"data\",\"push_calls\":\"r_list_append\",\"owned_declared\":false}",
+      "usage": {
+        "callCount": 3,
+        "inputTokens": 10445,
+        "outputTokens": 226
+      },
+      "grade": {
+        "format_ok": true,
+        "correct": [
+          "return_type",
+          "second_arg",
+          "push_calls",
+          "owned_declared"
+        ],
+        "wrong": {},
+        "omitted": [],
+        "extra": [],
+        "passed": true
+      },
+      "setup_s": 0.0003
+    }
+  ]
+}
