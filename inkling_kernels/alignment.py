@@ -5,6 +5,10 @@ import torch
 import triton
 import triton.language as tl
 
+# Bound the single-CTA scan by the padded chunk × expert tile, not the input count.
+_PREFIX_TILE_ELEMENTS = 32768
+_PREFIX_GROUP_CHUNKS = 128
+
 
 @triton.jit
 def _count_routes(Ids, Ranks, Counts, Rows, Experts,
@@ -63,19 +67,79 @@ def _prefix_chunks(Counts, Offsets, Total,
 
 
 @triton.jit
-def _scatter_routes(Ids, Ranks, Offsets, Rows, Experts,
-                    N: tl.constexpr, E: tl.constexpr,
-                    BLOCK: tl.constexpr, CHUNK: tl.constexpr):
+def _prefix_chunk_groups(Counts, Offsets, GroupCounts, E: tl.constexpr,
+                         CHUNKS: tl.constexpr, GROUP_CHUNKS: tl.constexpr,
+                         EXPERT_TILE: tl.constexpr):
+    expert = tl.program_id(0) * EXPERT_TILE + tl.arange(0, EXPERT_TILE)
+    group = tl.program_id(1)
+    chunk = group * GROUP_CHUNKS + tl.arange(0, GROUP_CHUNKS)
+    index = chunk[:, None] * E + expert[None, :]
+    valid = (chunk[:, None] < CHUNKS) & (expert[None, :] < E)
+    counts = tl.load(Counts + index, valid, other=0)
+    tl.store(Offsets + index, tl.cumsum(counts, axis=0) - counts, valid)
+    tl.store(GroupCounts + group * E + expert, tl.sum(counts, axis=0), expert < E)
+
+
+@triton.jit
+def _scatter_chunk(Ids, Ranks, Offsets, Rows, Experts, GroupOffsets,
+                   N: tl.constexpr, E: tl.constexpr, BLOCK: tl.constexpr,
+                   CHUNK: tl.constexpr, GROUP_CHUNKS: tl.constexpr):
     chunk = tl.program_id(0)
     row = chunk * CHUNK + tl.arange(0, CHUNK)
     ids = tl.load(Ids + row, row < N, other=-1)
     valid = (row < N) & (ids >= 0) & (ids < E)
     rank = tl.load(Ranks + row, valid, other=0)
     start = tl.load(Offsets + chunk * E + ids, valid, other=0)
+    if GROUP_CHUNKS:
+        start += tl.load(GroupOffsets + (chunk // GROUP_CHUNKS) * E + ids, valid, other=0)
     dest = start + rank
     tl.store(Rows + dest, row, valid)
     # Chunk offsets include previous chunks, so a block may start mid-chunk.
     tl.store(Experts + dest // BLOCK, ids, valid & (dest % BLOCK == 0))
+
+
+@triton.jit
+def _scatter_routes(Ids, Ranks, Offsets, Rows, Experts,
+                    N: tl.constexpr, E: tl.constexpr,
+                    BLOCK: tl.constexpr, CHUNK: tl.constexpr):
+    _scatter_chunk(Ids, Ranks, Offsets, Rows, Experts, Offsets, N, E, BLOCK, CHUNK, 0)
+
+
+@triton.jit
+def _scatter_grouped_routes(Ids, Ranks, Offsets, Rows, Experts, GroupOffsets,
+                            N: tl.constexpr, E: tl.constexpr, BLOCK: tl.constexpr,
+                            CHUNK: tl.constexpr, GROUP_CHUNKS: tl.constexpr):
+    _scatter_chunk(Ids, Ranks, Offsets, Rows, Experts, GroupOffsets,
+                   N, E, BLOCK, CHUNK, GROUP_CHUNKS)
+
+
+def _prefix_route_offsets(counts, offsets, total, block_size):
+    chunks, experts = counts.shape
+    ep = triton.next_power_of_2(experts)
+    cp = triton.next_power_of_2(chunks)
+    group_offsets = None
+    if ep * cp > _PREFIX_TILE_ELEMENTS:
+        groups = triton.cdiv(chunks, _PREFIX_GROUP_CHUNKS)
+        group_counts = counts.new_empty((groups, experts))
+        group_offsets = torch.empty_like(group_counts)
+        expert_tile = 16
+        _prefix_chunk_groups[(triton.cdiv(experts, expert_tile), groups)](
+            counts, offsets, group_counts, experts, chunks, _PREFIX_GROUP_CHUNKS, expert_tile,
+        )
+        counts, offsets = group_counts, group_offsets
+        chunks, cp = groups, triton.next_power_of_2(groups)
+
+    if ep * cp <= _PREFIX_TILE_ELEMENTS:
+        _prefix_chunks[(1,)](counts, offsets, total, experts, chunks, ep, cp,
+                             block_size, num_warps=8)
+    else:
+        # The group table can itself be too large for one CTA.
+        torch.cumsum(counts, dim=0, out=offsets)
+        padded = ((offsets[-1] + block_size - 1) // block_size) * block_size
+        ends = torch.cumsum(padded, dim=0, dtype=torch.int32)
+        offsets.sub_(counts).add_(ends - padded)
+        total.copy_(ends[-1:])
+    return group_offsets
 
 
 def moe_align_block_size(topk_ids, block_size, num_experts,
@@ -113,13 +177,14 @@ def moe_align_block_size(topk_ids, block_size, num_experts,
             )
         else:
             offsets = torch.empty_like(counts)
-            _prefix_chunks[(1,)](
-                counts, offsets, total, num_experts, chunks,
-                triton.next_power_of_2(num_experts), triton.next_power_of_2(chunks),
-                block_size, num_warps=8,
-            )
-            _scatter_routes[(chunks,)](
-                flat, ranks, offsets, rows, experts, count, num_experts,
-                block_size, chunk_size,
-            )
+            group_offsets = _prefix_route_offsets(counts, offsets, total, block_size)
+            if group_offsets is None:
+                _scatter_routes[(chunks,)](
+                    flat, ranks, offsets, rows, experts, count, num_experts, block_size, chunk_size,
+                )
+            else:
+                _scatter_grouped_routes[(chunks,)](
+                    flat, ranks, offsets, rows, experts, group_offsets,
+                    count, num_experts, block_size, chunk_size, _PREFIX_GROUP_CHUNKS,
+                )
     return rows, experts, total
