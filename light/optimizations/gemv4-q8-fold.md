@@ -24,3 +24,5 @@ An empty or unset `INKLING2_DRAFT_FOLD_KERNEL` selects the baseline. The setting
 | Seven dependent picks, repeat | 240.696 µs | 208.280 µs |
 
 The two-stage kernel matched 3,145,728 held-out BF16 values, the cancellation case, and the seven selected IDs in each paired run. The direct one-row reduction changed 92 held-out values and flipped the winner in the cancellation case. The timings are CUDA graph medians from synthetic inputs. A matched Pocket Mai run is pending, so the effect on time to a correct coding result is open. [Experiment and reproduction](../experiments/doc/experiment-q8-single-row.md) · [Raw Thor results](../experiments/results/q8-single-row-thor.json)
+
+The batched `rows` path uses a request-indexed fold with its own two-warp setting and separate measurements. [Batched indexed fold](gemv4-indexed-fold.md)

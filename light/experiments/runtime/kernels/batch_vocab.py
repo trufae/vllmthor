@@ -8,6 +8,8 @@ import torch
 import triton
 import triton.language as tl
 
+_TWO_WARP_INDEXED_FOLD = os.environ.get("LIGHT_INDEXED_FOLD_WARPS") == "2"
+
 
 @triton.jit
 def _indexed_q8(X, W, SCALE, BIAS, IDS, SLOTS, OUT, N: tl.constexpr, K: tl.constexpr,
@@ -39,9 +41,14 @@ def indexed_q8(hidden, weights, ids, slots, bias=None):
         raise ValueError("Expected contiguous quantized DSpark rows and at most 16 positions")
     out = hidden.new_empty((requests, steps, size))
     bn, bk = (64, 256) if width <= 256 else (32, 512)
+    warps = 4
+    if (_TWO_WARP_INDEXED_FOLD and steps == 1 and width == 256 and bias is not None
+            and q.dtype == torch.int8 and scale.dtype == torch.float32
+            and hidden.dtype == bias.dtype == torch.bfloat16):
+        warps = 2
     _indexed_q8[(triton.cdiv(size, bn), requests)](hidden.contiguous(), q, scale, bias, ids, slots, out,
                                                     size, width, steps, bn, bk, bias is not None,
-                                                    num_warps=4, num_stages=3)
+                                                    num_warps=warps, num_stages=3)
     return out
 
 
