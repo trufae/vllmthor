@@ -1,8 +1,12 @@
 """Single-launch stable expert alignment for small Inkling verification batches."""
 
+import os
+
 import torch
 import triton
 import triton.language as tl
+
+_SORT_ONCE = os.environ.get("LIGHT_SMALL_ROUTE_SORT_ONCE") == "1"
 
 
 @triton.jit
@@ -11,17 +15,22 @@ def _maximum(a, b):
 
 
 @triton.jit
-def _small_routes(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
-                  B: tl.constexpr, WIDTH: tl.constexpr, LANES: tl.constexpr, CAPACITY: tl.constexpr):
-    block = tl.program_id(0)
-    slot = tl.arange(0, WIDTH)
+def _sorted_route_keys(Ids, slot, N: tl.constexpr, E: tl.constexpr, WIDTH: tl.constexpr):
     token = tl.load(Ids + slot, slot < N, other=-1)
     if token.dtype != tl.int64 and token.dtype != tl.uint64:
         token = token.to(tl.int32)
     # Keep the full 64-bit range for validation before packing the sort key.
     expert = tl.where((token >= 0) & (token < E), token, E).to(tl.int32)
     # Include the source offset in the key so equal experts retain their row order.
-    keys = tl.sort(expert * WIDTH + slot, descending=False)
+    return tl.sort(expert * WIDTH + slot, descending=False)
+
+
+@triton.jit
+def _small_routes(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
+                  B: tl.constexpr, WIDTH: tl.constexpr, LANES: tl.constexpr, CAPACITY: tl.constexpr):
+    block = tl.program_id(0)
+    slot = tl.arange(0, WIDTH)
+    keys = _sorted_route_keys(Ids, slot, N, E, WIDTH)
     groups = keys // WIDTH
     previous = tl.gather(groups, tl.maximum(slot - 1, 0), axis=0)
     first = (slot == 0) | (groups != previous)
@@ -45,6 +54,42 @@ def _small_routes(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
     tl.store(Rows + dest, value, (lane < B) & (dest < CAPACITY))
 
 
+@triton.jit
+def _small_routes_sort_once(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
+                            B: tl.constexpr, WIDTH: tl.constexpr, CAPACITY: tl.constexpr,
+                            ROW_WIDTH: tl.constexpr, EXPERT_WIDTH: tl.constexpr):
+    slot = tl.arange(0, WIDTH)
+    keys = _sorted_route_keys(Ids, slot, N, E, WIDTH).to(tl.uint32)
+    group = keys // WIDTH
+    valid = group < E
+    previous = tl.gather(group, tl.maximum(slot - 1, 0), axis=0)
+    first = (slot == 0) | (group != previous)
+    start = tl.associative_scan(tl.where(first, slot, 0), 0, _maximum)
+    rank = (slot - start).to(tl.uint32)
+
+    if N <= B:
+        boundary = (first & valid).to(tl.int32)
+        dest = (tl.cumsum(boundary) - 1) * B + rank.to(tl.int32)
+        total = tl.sum(boundary) * B
+    else:
+        following = tl.gather(group, tl.minimum(slot + 1, WIDTH - 1), axis=0)
+        last = ((slot == WIDTH - 1) | (group != following)) & valid
+        padding = tl.where(last, B - 1 - rank % B, 0).to(tl.int32)
+        # Insert padding only after the group's final real row.
+        dest = slot + tl.cumsum(padding) - padding
+        total = tl.sum(valid.to(tl.int32) + padding)
+
+    row = tl.arange(0, ROW_WIDTH)
+    block = tl.arange(0, EXPERT_WIDTH)
+    tl.store(Rows + row, N, row < CAPACITY)
+    tl.store(Experts + block, -1, block < tl.cdiv(CAPACITY, B))
+    # Finish sentinel stores before any thread overwrites a real row or expert.
+    tl.debug_barrier()
+    tl.store(Rows + dest, keys % WIDTH, valid)
+    tl.store(Experts + dest // B, group, valid & (rank % B == 0))
+    tl.store(Total, total)
+
+
 def align(topk_ids, block_size, num_experts, ignore_invalid_experts=False, *, max_routes=64):
     from vllm.models.inkling2.nvidia.ops.thor_alignment import moe_align_block_size
     n = topk_ids.numel()
@@ -56,6 +101,14 @@ def align(topk_ids, block_size, num_experts, ignore_invalid_experts=False, *, ma
     experts = rows.new_empty(blocks)
     total = rows.new_empty(1)
     flat = topk_ids.reshape(-1).contiguous()
-    _small_routes[(blocks,)](flat, rows, experts, total, n, num_experts, block_size,
-                             triton.next_power_of_2(n), triton.next_power_of_2(block_size), capacity, num_warps=4)
+    width = triton.next_power_of_2(n)
+    if (_SORT_ONCE and blocks > 1 and n <= 80 and capacity <= 5120
+            and flat.dtype in (torch.int32, torch.int64)):
+        _small_routes_sort_once[(1,)](
+            flat, rows, experts, total, n, num_experts, block_size, width, capacity,
+            triton.next_power_of_2(capacity), triton.next_power_of_2(blocks), num_warps=1,
+        )
+    else:
+        _small_routes[(blocks,)](flat, rows, experts, total, n, num_experts, block_size,
+                                 width, triton.next_power_of_2(block_size), capacity, num_warps=4)
     return rows, experts, total

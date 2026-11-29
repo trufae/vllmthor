@@ -6,6 +6,7 @@ from pathlib import Path
 import random
 import runpy
 import sys
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -129,17 +130,42 @@ def check_route_id_ranges_cuda(align, shared, check):
         print(f"PASS CUDA Light int64 routing and four graph replays n={n}", flush=True)
 
 
+def check_sort_once_cuda(routes, check):
+    import torch
+
+    cases = ((8, 8, 128), (8, 64, 128), (9, 7, 13), (63, 1, 13), (63, 7, 13),
+             (64, 8, 128), (64, 16, 128), (64, 64, 128), (64, 128, 128), (80, 64, 128))
+    with patch.object(routes, "_SORT_ONCE", True):
+        for n, block, experts in cases:
+            logical = (torch.arange(n, dtype=torch.int64) % (experts + 2)) - 1
+            logical[0] = 1 << 32
+            backing = torch.ones((n, 2), device="cuda", dtype=logical.dtype)
+            ids = backing[:, 0]
+            ids.copy_(logical)
+            check(routes.align(ids, block, experts, True, max_routes=80), logical, block, experts)
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph):
+                actual = routes.align(ids, block, experts, True, max_routes=80)
+            for current in (logical, torch.zeros_like(logical), torch.full_like(logical, -1)):
+                ids.copy_(current)
+                graph.replay()
+                check(actual, current, block, experts)
+            print(f"PASS CUDA sort-once graph replays n={n} block={block} experts={experts}", flush=True)
+
+
 def check_light_routes_cuda(check):
     import torch
     from inkling_kernels import alignment
-    from light.kernels.routes import align
+    from light.kernels import routes
 
     installed = "vllm.models.inkling2.nvidia.ops.thor_alignment"
+    align = routes.align
     wrappers = (("Light", align), ("shared", alignment.moe_align_block_size))
     # Bind Light's fallback to the local source the Thor installer copies.
     original = sys.modules.get(installed)
     sys.modules[installed] = alignment
     try:
+        check_sort_once_cuda(routes, check)
         check_route_id_ranges_cuda(align, alignment.moe_align_block_size, check)
         for n in (8, 64, 128, 512):
             for name, wrapper in wrappers:
