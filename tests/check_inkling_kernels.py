@@ -197,9 +197,34 @@ def check_light_routes_cuda(check):
             sys.modules[installed] = original
 
 
+def check_sorted_chunks_cuda(alignment, check):
+    import torch
+
+    cases = ((2047, 128, 8), (2048, 64, 1), (2049, 130, 7),
+             (2049, 256, 128), (65536, 128, 8), (65537, 128, 8))
+    with patch.object(alignment, "_SORT_CHUNKS", True):
+        for n, experts, block in cases:
+            logical = (torch.arange(n, dtype=torch.int64) % (experts + 2)) - 1
+            logical[:4] = torch.tensor((1 << 32, -(1 << 32), -(1 << 63), (1 << 63) - 1))
+            backing = torch.ones((n, 2), device="cuda", dtype=logical.dtype)
+            ids = backing[:, 0]
+            ids.copy_(logical)
+            align = alignment.moe_align_block_size
+            check(align(ids, block, experts, True), logical, block, experts)
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph):
+                actual = align(ids, block, experts, True)
+            for current in (logical, torch.full_like(logical, experts - 1),
+                            torch.full_like(logical, -1)):
+                ids.copy_(current)
+                graph.replay()
+                check(actual, current, block, experts)
+            print(f"PASS CUDA sorted-chunk graph replays n={n} experts={experts} block={block}", flush=True)
+
+
 def check_alignment_cuda():
     import torch
-    from inkling_kernels.alignment import moe_align_block_size
+    from inkling_kernels import alignment
 
     reference = runpy.run_path(str(ROOT / "inkling-thor.py"))["thor_moe_align_block_size"]
     torch.set_num_threads(1)
@@ -210,6 +235,7 @@ def check_alignment_cuda():
             torch.testing.assert_close(got.cpu(), want, atol=0, rtol=0)
 
     check_light_routes_cuda(check)
+    check_sorted_chunks_cuda(alignment, check)
 
     # Exercise the exact boundary, multiple groups, a partial expert tile,
     # and the device-wide fallback for a very wide group table.
@@ -218,13 +244,13 @@ def check_alignment_cuda():
     for n, experts, block in cases:
         ids = torch.randint(-2, experts + 2, (n,), dtype=torch.int32, generator=rng)
         device_ids = ids.cuda()
-        actual = moe_align_block_size(device_ids, block, experts, True)
+        actual = alignment.moe_align_block_size(device_ids, block, experts, True)
         check(actual, ids, block, experts)
         print(f"PASS CUDA routing n={n} experts={experts} block={block}", flush=True)
         if (n, experts) == (65537, 128):
             graph = torch.cuda.CUDAGraph()
             with torch.cuda.graph(graph):
-                actual = moe_align_block_size(device_ids, block, experts, True)
+                actual = alignment.moe_align_block_size(device_ids, block, experts, True)
             for fill in (None, -1, 0, experts - 1):
                 if fill is not None:
                     ids.fill_(fill)

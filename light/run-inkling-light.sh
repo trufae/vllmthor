@@ -42,6 +42,7 @@ exec docker run --rm --label vllmqwen.profile=light --name "${LIGHT_CONTAINER:-i
     -e LIGHT_BATCH_WINNER_LOOKUP="${LIGHT_BATCH_WINNER_LOOKUP:-}" \
     -e LIGHT_INDEXED_FOLD_WARPS="${LIGHT_INDEXED_FOLD_WARPS:-}" \
     -e LIGHT_SMALL_ROUTE_SORT_ONCE="${LIGHT_SMALL_ROUTE_SORT_ONCE:-}" \
+    -e INKLING_MOE_ALIGNMENT_SORT_CHUNKS="${INKLING_MOE_ALIGNMENT_SORT_CHUNKS:-}" \
     -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONUNBUFFERED=1 \
     "${profile_mounts[@]}" --entrypoint bash "$image" -ec \
     'python3 /work/inkling-thor.py --check-only && exec "$@"' light "${server[@]}" "$@"

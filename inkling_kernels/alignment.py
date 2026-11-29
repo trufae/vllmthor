@@ -1,9 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Stable Humming route alignment without native CUDA extensions or CPU reads."""
 
+import os
+
 import torch
 import triton
 import triton.language as tl
+
+_SORT_CHUNKS = os.environ.get("INKLING_MOE_ALIGNMENT_SORT_CHUNKS") == "1"
 
 # Bound the single-CTA scan by the padded chunk × expert tile, not the input count.
 _PREFIX_TILE_ELEMENTS = 32768
@@ -27,6 +31,44 @@ def _count_routes(Ids, Ranks, Counts, Rows, Experts,
     init = (chunk * E + expert) * INIT + tl.arange(0, INIT)
     tl.store(Rows + init, N, init < CAPACITY)
     tl.store(Experts + init, -1, init < tl.cdiv(CAPACITY, BLOCK))
+
+
+@triton.jit
+def _latest_start(a, b):
+    return tl.maximum(a, b)
+
+
+@triton.jit
+def _count_sorted_chunks(Ids, Ranks, Counts, Rows, Experts,
+                         N: tl.constexpr, E: tl.constexpr, BLOCK: tl.constexpr,
+                         CAPACITY: tl.constexpr, CHUNK: tl.constexpr,
+                         EP: tl.constexpr, INIT: tl.constexpr):
+    chunk = tl.program_id(0)
+    slot = tl.arange(0, CHUNK)
+    row = chunk * CHUNK + slot
+    ids = tl.load(Ids + row, row < N, other=-1)
+    expert = tl.where((row < N) & (ids >= 0) & (ids < E), ids, E).to(tl.uint32)
+    # The original slot makes each expert's run stable.
+    keys = tl.sort(expert * CHUNK + slot.to(tl.uint32), descending=False)
+    group = keys // CHUNK
+    previous = tl.gather(group, tl.maximum(slot - 1, 0), axis=0)
+    first = (slot == 0) | (group != previous)
+    start = tl.associative_scan(tl.where(first, slot, 0), 0, _latest_start)
+    rank = slot - start
+    valid = group < E
+    tl.store(Ranks + chunk * CHUNK + keys % CHUNK, rank, valid)
+
+    expert_slot = tl.arange(0, EP)
+    tl.store(Counts + chunk * E + expert_slot, 0, expert_slot < E)
+    init = chunk * INIT + tl.arange(0, INIT)
+    tl.store(Rows + init, N, init < CAPACITY)
+    tl.store(Experts + init, -1, init < tl.cdiv(CAPACITY, BLOCK))
+
+    # Each run's final row overwrites its expert's initialized count.
+    tl.debug_barrier()
+    following = tl.gather(group, tl.minimum(slot + 1, CHUNK - 1), axis=0)
+    last = (slot == CHUNK - 1) | (group != following)
+    tl.store(Counts + chunk * E + group, rank + 1, valid & last)
 
 
 @triton.jit
@@ -159,16 +201,25 @@ def moe_align_block_size(topk_ids, block_size, num_experts,
     if not count:
         return rows, experts, torch.zeros(1, dtype=torch.int32, device=flat.device)
     total = torch.empty(1, dtype=torch.int32, device=flat.device)
-    chunk_size = 256
+    sort_chunks = (_SORT_CHUNKS and count >= 2048 and 64 <= num_experts <= 256
+                   and block_size <= 128 and flat.dtype in (torch.int32, torch.int64))
+    chunk_size = 128 if sort_chunks else 256
     chunks = triton.cdiv(count, chunk_size)
     ranks = torch.empty(count, dtype=torch.int32, device=flat.device)
     counts = torch.empty((chunks, num_experts), dtype=torch.int32, device=flat.device)
     with torch.cuda.device(flat.device):
-        _count_routes[(num_experts, chunks)](
-            flat, ranks, counts, rows, experts, count, num_experts, block_size,
-            capacity, chunk_size, chunks,
-            triton.next_power_of_2(triton.cdiv(capacity, num_experts * chunks)),
-        )
+        if sort_chunks:
+            _count_sorted_chunks[(chunks,)](
+                flat, ranks, counts, rows, experts, count, num_experts, block_size,
+                capacity, chunk_size, triton.next_power_of_2(num_experts),
+                triton.next_power_of_2(triton.cdiv(capacity, chunks)), num_warps=1,
+            )
+        else:
+            _count_routes[(num_experts, chunks)](
+                flat, ranks, counts, rows, experts, count, num_experts, block_size,
+                capacity, chunk_size, chunks,
+                triton.next_power_of_2(triton.cdiv(capacity, num_experts * chunks)),
+            )
         if chunks == 1:
             _finish_decode[(1,)](
                 flat, ranks, counts, rows, experts, total,
