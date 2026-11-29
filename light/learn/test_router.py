@@ -12,8 +12,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from unittest.mock import patch
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from oracles import request_key
 from router import Handler, Router
 from store import Store, encode
 from workflow import evaluate, write
@@ -81,8 +83,9 @@ def body(model="learn", prompt="Check the test status", **fields):
     return dict(model=model, messages=[dict(role="user", content=prompt)], **fields)
 
 
-def request(url, payload):
-    return urlopen(Request(url + "/chat/completions", data=encode(payload).encode(),
+def request(url, payload, completion_id=None):
+    path = "/chat/completions" + (f"/{completion_id}" if completion_id else "")
+    return urlopen(Request(url + path, data=encode(payload).encode(),
                            headers={"Content-Type": "application/json", "Authorization": "Bearer client-key"}), timeout=5)
 
 
@@ -120,6 +123,79 @@ class RouterTests(unittest.TestCase):
                 self.assertTrue(store.discard(tool_turn))
                 self.assertEqual(store.pending(), [])
                 self.assertTrue(all(token is None for _, token in calls))
+
+    def test_update_stored_completion_metadata(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as tmp, listen(
+                Stub, answer=lambda req: dict(content="evidence"), pause=0, seen=calls) as upstream:
+            root = Path(tmp)
+            config = root / "router.toml"
+            config.write_text(f'default="light"\n[backends.light]\nurl="{upstream}"\nmodel="upstream-id"\n')
+            store = Store(root / "state")
+            with listen(QuietHandler, router=Router(config, store)) as endpoint:
+                with request(endpoint, body("learn", store=True, stream=True, metadata={"tag": "test"})) as response:
+                    turn = response.headers["X-Learn-Turn"]
+                    events = [json.loads(line[6:]) for line in response if line.startswith(b"data: {")]
+                completion_id = f"chatcmpl-{turn}"
+                self.assertTrue(events)
+                self.assertEqual({event["id"] for event in events}, {completion_id})
+                self.assertEqual(store.pending(turn)["backend"], "light")
+
+                path = dict(completion_id=completion_id)
+                with request(endpoint, {"metadata": {"rating": "good"}}, **path) as response:
+                    result = json.load(response)
+                self.assertEqual(result["id"], completion_id)
+                self.assertEqual(result["choices"][0]["message"]["content"], "evidence")
+                self.assertEqual(result["metadata"], {"tag": "test", "rating": "good"})
+                self.assertEqual(store.pending(turn)["rating"], "good")
+                with request(endpoint, {"metadata": {"rating": "bad"}}, **path) as response:
+                    self.assertEqual(json.load(response)["metadata"]["rating"], "bad")
+                self.assertEqual(store.pending(turn)["rating"], "bad")
+                self.assertEqual(len(calls), 1)
+                self.assertTrue({"store", "metadata"}.isdisjoint(calls[0][0]))
+
+                store.discard(turn)
+                with self.assertRaises(HTTPError) as removed:
+                    request(endpoint, {"metadata": {"rating": "good"}}, **path)
+                with removed.exception as response:
+                    self.assertEqual(response.code, 404)
+
+    def test_automatic_capture_checks_exact_request_and_preserves_review(self):
+        answer = dict(content='{"status":false,"code":1}')
+        with tempfile.TemporaryDirectory() as tmp, listen(Stub, answer=lambda req: answer, pause=0, seen=[]) as upstream:
+            root = Path(tmp)
+            config = root / "config.toml"
+            config.write_text(
+                f'default="inkling-light"\nauto_approve_oracles="oracles.json"\n'
+                f'[backends.inkling-light]\nurl="{upstream}"\nmodel="upstream-id"\n'
+            )
+            payload = body("learn-capture")
+            write(root / "oracles.json", [dict(request_sha256=request_key(payload), domain="status", group="example",
+                                              evidence="Inspected exit code", expected_json=dict(code=1, status=False))])
+            store = Store(root / "state")
+            with listen(QuietHandler, router=Router(config, store)) as endpoint:
+                with request(endpoint, dict(payload, stream=True)) as response:
+                    self.assertIn(b"[DONE]", response.read())
+                example = store.examples("status")[0]
+                self.assertEqual(example["oracle"]["expected_json"], dict(code=1, status=False))
+                self.assertEqual(store.pending(), [])
+
+                answer["content"] = '{"status":false,"status":false,"code":1}'
+                with request(endpoint, payload) as response:
+                    response.read()
+                self.assertEqual(len(store.pending()), 1)
+
+                answer["content"] = '{"code":1,"status":false}'
+                with request(endpoint, body("learn-capture", prompt="Unregistered request")) as response:
+                    response.read()
+                self.assertEqual(len(store.pending()), 2)
+
+                store.revise(example["id"], dict(role="assistant", content="Reviewed correction"), "Updated evidence")
+                with request(endpoint, payload) as response:
+                    response.read()
+                revision, = store.examples("status")
+                self.assertEqual(revision["answer"]["content"], "Reviewed correction")
+                self.assertNotIn("oracle", revision)
 
     def test_grade_activate_route_and_fallback(self):
         primary_calls, candidate_calls, reviewer_calls = [], [], []
@@ -162,6 +238,11 @@ class RouterTests(unittest.TestCase):
                         data = response.read()
                     self.assertIn(b"candidate answer", data)
                     self.assertIn(b"total_tokens", data)
+                    with request(endpoint, body(store=True)) as response:
+                        turn = response.headers["X-Learn-Turn"]
+                        routed = json.load(response)
+                    self.assertEqual(routed["id"], f"chatcmpl-{turn}")
+                    self.assertEqual(store.pending(turn)["backend"], "special")
                     with request(endpoint, body(tools=[{"type": "function"}])) as response:
                         self.assertEqual(json.load(response)["model"], "inkling-light")
                     verdict["ok"] = 1  # A numeric vote must not pass.

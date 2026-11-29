@@ -7,6 +7,7 @@ from statistics import median
 from time import perf_counter
 from uuid import uuid4
 
+from oracles import answer_matches
 from store import digest, encode
 
 
@@ -71,15 +72,6 @@ def approval(args):
     return args.domain, group_key(args.group), args.evidence.strip()
 
 
-def check(answer, case):
-    if "expected_text" in case:
-        return answer.strip() == case["expected_text"].strip()
-    try:
-        return encode(json.loads(answer)) == encode(case["expected_json"])
-    except ValueError:
-        return False
-
-
 def percentile_95(samples):
     ordered = sorted(samples)
     return ordered[(95 * len(samples) + 99) // 100 - 1]
@@ -136,7 +128,7 @@ def evaluate(args, router, store):
             try:
                 completion = arms[arm](case["request"])
                 answer = finished_text(completion)
-                row[arm] = dict(ok=check(answer, case), answer_sha256=digest(answer), usage=completion.get("usage"))
+                row[arm] = dict(ok=answer_matches(answer, case), answer_sha256=digest(answer), usage=completion.get("usage"))
             except ERRORS as error:
                 row[arm] = dict(ok=False, error=type(error).__name__)
             row[arm]["seconds"] = perf_counter() - tick
@@ -168,8 +160,11 @@ def run(args, store, router_class):
             for turn, created, item in store.pending():
                 prompt = next((message.get("content") for message in reversed(item["request"]["messages"])
                                if message.get("role") == "user"), "")
-                print(encode(dict(turn=turn, created=created, tool_call=bool(item["answer"].get("tool_calls")),
-                                  prompt=str(prompt)[:120])))
+                summary = dict(turn=turn, created=created, tool_call=bool(item["answer"].get("tool_calls")),
+                               prompt=str(prompt)[:120])
+                if "rating" in item:
+                    summary["rating"] = item["rating"]
+                print(encode(summary))
     elif args.command == "approve":
         answer = answer_from(args.answer_file) if args.answer_file else None
         print(store.approve(args.turn, *approval(args), answer))

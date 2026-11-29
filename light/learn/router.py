@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import uuid4
 
+from oracles import load_oracles, request_key, validates
 from store import Store, digest, encode
 
 
@@ -86,6 +87,10 @@ class Router:
             with path.open("rb") as source:
                 config = tomllib.load(source)
         self.store = store
+        self.oracles = {}
+        if config.get("auto_approve_oracles"):
+            oracle_path = Path(config["auto_approve_oracles"]).expanduser()
+            self.oracles = load_oracles(path.parent / oracle_path)
         self.backends = {}
         for name, settings in config["backends"].items():
             if name in (AUTO, CAPTURE):
@@ -100,6 +105,13 @@ class Router:
                                           settings.get("version", ""))
         self.primary = self.backends[config["default"]]
         self.verifier = self.backends[config["verifier"]] if config.get("verifier") else None
+
+    def capture(self, turn, payload, message, backend, completion):
+        oracle = (self.oracles.get(request_key(payload))
+                  if self.oracles and message and payload.get("model") == CAPTURE else None)
+        if oracle and not validates(dict(request=payload, answer=message), oracle):
+            oracle = None
+        return self.store.stage(turn, payload, message, backend.name, oracle, completion)
 
     def identity(self, backend):
         return dict(primary=self.primary.identity, candidate=backend.identity,
@@ -181,10 +193,14 @@ class Capture:
         self.content = []
         self.calls = {}
         self.finished = None
+        self.fields = {}
 
     def event(self, result):
         if not isinstance(result, dict):
             return
+        for key in ("model", "created", "usage", "system_fingerprint", "service_tier"):
+            if result.get(key) is not None:
+                self.fields[key] = result[key]
         for choice in result.get("choices", []):
             if choice.get("index", 0):
                 continue
@@ -202,8 +218,6 @@ class Capture:
                         item["function"][key] += part
 
     def message(self):
-        if self.finished not in ("stop", "tool_calls"):
-            return None
         text = "".join(self.content)
         if not (text.strip() or self.calls):
             return None
@@ -211,6 +225,23 @@ class Capture:
         if self.calls:
             message["tool_calls"] = [self.calls[index] for index in sorted(self.calls)]
         return message
+
+    def completion(self):
+        if not self.finished:
+            return None
+        message = self.message() or dict(role="assistant", content=None)
+        return dict(self.fields, choices=[dict(index=0, message=message, finish_reason=self.finished)])
+
+
+def validate_metadata(metadata):
+    if metadata is None:
+        return
+    if (not isinstance(metadata, dict) or len(metadata) > 16
+            or any(len(key) > 64 or not isinstance(value, str) or len(value) > 512
+                   for key, value in metadata.items())):
+        raise ValueError("Expected at most 16 metadata strings, with keys up to 64 and values up to 512 characters")
+    if "rating" in metadata and metadata["rating"] not in ("good", "bad"):
+        raise ValueError("Expected rating to be good or bad")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -242,7 +273,8 @@ class Handler(BaseHTTPRequestHandler):
             self.error_json(404, "Unknown endpoint")
 
     def do_POST(self):
-        if self.path != "/v1/chat/completions":
+        update = re.fullmatch(r"/v1/chat/completions/chatcmpl-([a-f0-9]{32})", self.path)
+        if self.path != "/v1/chat/completions" and not update:
             return self.error_json(404, "Unknown endpoint")
         router = self.server.router
         try:
@@ -250,6 +282,8 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= MAX_BODY:
                 return self.error_json(413, "Expected a request body up to 16 MiB")
             payload = json.loads(self.rfile.read(size))
+            if update:
+                return self.update_completion(update[1], payload)
             if (not isinstance(payload, dict) or not isinstance(payload.get("messages"), list)
                     or not payload["messages"] or not all(isinstance(message, dict) for message in payload["messages"])):
                 return self.error_json(400, "Expected a nonempty messages array")
@@ -257,8 +291,19 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(alias, str):
                 return self.error_json(400, "Expected a model name")
             encode(payload)  # Reject values that cannot be represented on the wire or stored for review.
+            stored = payload.pop("store", alias == CAPTURE)
+            if not isinstance(stored, bool):
+                return self.error_json(400, "Expected store to be a boolean")
+            metadata = payload.pop("metadata", None)
         except (ValueError, TypeError):
             return self.error_json(400, "Invalid JSON request")
+        try:
+            validate_metadata(metadata)
+        except ValueError as error:
+            return self.error_json(400, str(error))
+        if (stored or alias == CAPTURE) and payload.get("n", 1) != 1:
+            return self.error_json(400, "Stored completions and capture require exactly one choice")
+        turn = uuid4().hex if stored or alias == CAPTURE else None
 
         if alias == AUTO:
             backend = router.pick(payload)
@@ -268,20 +313,36 @@ class Handler(BaseHTTPRequestHandler):
                 except ERRORS:
                     self.log_message("Specialist %s unavailable or declined. Falling back.", backend.name)
                 else:
+                    if stored:
+                        result = self.record(backend, payload, turn, stored, metadata, result)
                     try:
                         if payload.get("stream"):
-                            self.synthetic_stream(result, payload)
+                            self.synthetic_stream(result, payload, turn)
                         else:
-                            self.send_json(200, result)
+                            self.send_json(200, result, turn)
                     except OSError:
                         pass
                     return
         backend = router.primary if alias in (AUTO, CAPTURE) else router.backends.get(alias)
         if backend is None:
             return self.error_json(404, "Unknown model")
-        if alias == CAPTURE and payload.get("n", 1) != 1:
-            return self.error_json(400, "Capture requires exactly one choice")
-        self.forward(backend, payload, uuid4().hex if alias == CAPTURE else None)
+        self.forward(backend, payload, turn, stored, metadata)
+
+    def update_completion(self, turn, payload):
+        if not isinstance(payload, dict) or set(payload) != {"metadata"}:
+            return self.error_json(400, "Expected a metadata field")
+        try:
+            metadata = payload["metadata"]
+            validate_metadata(metadata)
+            result = self.server.router.store.update_completion(turn, metadata)
+        except ValueError as error:
+            return self.error_json(400, str(error))
+        except (OSError, sqlite3.Error):
+            self.log_error("Completion %s could not be updated", turn)
+            return self.error_json(500, "Could not update stored completion")
+        if result is None:
+            return self.error_json(404, "No stored completion with that ID")
+        self.send_json(200, result)
 
     def sse_headers(self, turn=None):
         self.send_response(200)
@@ -296,14 +357,14 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(b"data: " + data + b"\n\n")
         self.wfile.flush()
 
-    def synthetic_stream(self, result, payload):
+    def synthetic_stream(self, result, payload, turn):
         choice = result["choices"][0]
         header = {key: result[key] for key in ("id", "model", "created") if key in result}
         header["object"] = "chat.completion.chunk"
         include_usage = (payload.get("stream_options") or {}).get("include_usage")
         if include_usage:
             header["usage"] = None
-        self.sse_headers()
+        self.sse_headers(turn)
         for delta, finish in (({"role": "assistant"}, None), ({"content": choice["message"]["content"]}, None),
                               ({}, choice["finish_reason"])):
             data = dict(header, choices=[dict(index=0, delta=delta, finish_reason=finish)])
@@ -312,15 +373,28 @@ class Handler(BaseHTTPRequestHandler):
             self.sse_data(encode(dict(header, choices=[], usage=result["usage"])).encode())
         self.sse_data(b"[DONE]")
 
-    def save(self, turn, payload, capture, backend):
-        message = capture.message()
-        if message:
+    def record(self, backend, payload, turn, stored, metadata, result, capture=None):
+        if capture is None:
+            capture = Capture()
             try:
-                self.server.router.store.stage(turn, payload, message, backend.name)
+                capture.event(result)
+            except (TypeError, AttributeError):
+                self.log_error("Upstream returned unusable capture metadata")
+                return result
+        message = capture.message() if capture.finished in ("stop", "tool_calls") else None
+        completion = None
+        if stored and capture.finished and isinstance(result, dict):
+            completion = dict(result, id=f"chatcmpl-{turn}", object="chat.completion", metadata=metadata)
+        if message or completion:
+            try:
+                example = self.server.router.capture(turn, payload, message, backend, completion)
+                if example:
+                    self.log_message("Verified training capture %s as %s", turn, example)
             except (OSError, ValueError, sqlite3.Error):
                 self.log_error("Capture %s could not be saved", turn)
+        return completion if completion is not None else result
 
-    def forward(self, backend, payload, turn):
+    def forward(self, backend, payload, turn, stored, metadata):
         try:
             response = backend.open(payload)
         except HTTPError as error:
@@ -341,11 +415,7 @@ class Handler(BaseHTTPRequestHandler):
                 except ERRORS:
                     return self.error_json(502, "Backend returned an unreadable completion")
                 if capture:
-                    try:
-                        capture.event(result)
-                        self.save(turn, payload, capture, backend)
-                    except (TypeError, AttributeError):
-                        self.log_error("Upstream returned unusable capture metadata")
+                    result = self.record(backend, payload, turn, stored, metadata, result)
                 try:
                     self.send_json(response.status, result, turn)
                 except OSError:
@@ -358,11 +428,15 @@ class Handler(BaseHTTPRequestHandler):
                     if capture and line.startswith(b"data:"):
                         data = line[5:].strip()
                         if data == b"[DONE]":
-                            self.save(turn, payload, capture, backend)
+                            self.record(backend, payload, turn, stored, metadata, capture.completion(), capture)
                             capture = None
                         else:
                             try:
-                                capture.event(json.loads(data))
+                                event = json.loads(data)
+                                capture.event(event)
+                                if stored and isinstance(event, dict) and "choices" in event:
+                                    event["id"] = f"chatcmpl-{turn}"
+                                    line = b"data: " + encode(event).encode() + b"\n"
                             except (ValueError, TypeError, AttributeError):
                                 capture = None
                     self.wfile.write(line)

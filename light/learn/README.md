@@ -5,7 +5,7 @@ Pocket Mai can use this router as an OpenAI-compatible provider. Inkling Light o
 | Model selected in Pocket Mai | Behavior |
 | --- | --- |
 | `learn` | Use an active specialist if exactly one evaluated route matches. Otherwise use the default backend. |
-| `learn-capture` | Use the default backend and stage completed turns locally for review. |
+| `learn-capture` | Use the default backend and collect completed turns for local review or automatic approval. |
 | `inkling-light` or another configured backend alias | Send the request directly to that backend. |
 
 ## Why keep the training and routing decisions separate?
@@ -36,9 +36,17 @@ pmai --model learn-local::learn-capture --tool-agent - 'Summarize README.md.'
 
 The default backend forwards chat, streaming deltas, tool calls, and usage from Light. Pocket Mai still runs tools and sends the results. The router binds to loopback and uses one local review store. Set `LEARN_STATE` to use an isolated state directory. The default is `${XDG_STATE_HOME:-$HOME/.local/state}/light-learn`.
 
+## Rate a reply in Pocket Mai
+
+Select `learn-capture` in the REPL. After an answer, type `/good` or `/bad`, or enter 👍 or 👎 on its own. The commands also take a message number from `/msg list` or a message ID. Pocket Mai saves the vote on the reply and displays it in the conversation.
+
+The router stores completions for `learn-capture` by default. To rate replies routed through `learn` or a named backend, set `"options": {"additional": {"store": true}}` on the Pocket Mai agent. Pocket Mai posts `{"metadata":{"rating":"good"}}` or `{"metadata":{"rating":"bad"}}` to `/v1/chat/completions/{completion_id}` for the original reply. The vote appears in `pending` while the turn is available for review. Approval and specialist activation still use their existing evidence.
+
 ## Review a result and build the dataset
 
-1. Run a task with `learn-capture`. The response includes an `X-Learn-Turn` header. The pending list also shows the ID and a preview, so Pocket Mai needs no client patch for the pilot.
+Use the [learning data guide](doc/data.md) for automatic approval from independent answer keys, storage locations, audits, corrections, deletion, and backup and restore.
+
+1. Run a task with `learn-capture`. The response includes an `X-Learn-Turn` header. The pending list shows the turn ID, preview, and any rating.
 2. Inspect the proposed training turn and its evidence. Use a stable group for the repository or task family so related examples stay on one side of the training/evaluation split.
 3. Approve the turn, replace the answer with a correction, or discard it. A successful CLI exit or a claim inside a model reply has no effect on approval.
 

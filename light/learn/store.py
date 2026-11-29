@@ -16,6 +16,11 @@ def digest(value):
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
+def example_key(domain, group, request):
+    canonical = {key: request.get(key) for key in ("messages", "tools", "tool_choice")}
+    return digest([domain, group, canonical])
+
+
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -30,6 +35,9 @@ class Store:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS pending (
                     id TEXT PRIMARY KEY, created TEXT NOT NULL, data TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS completions (
+                    turn TEXT PRIMARY KEY, backend TEXT NOT NULL, request TEXT NOT NULL, data TEXT NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS examples (
                     id TEXT PRIMARY KEY, domain TEXT NOT NULL, task_group TEXT NOT NULL,
@@ -53,53 +61,116 @@ class Store:
         finally:
             db.close()
 
-    def stage(self, turn_id, payload, message, backend):
+    def stage(self, turn_id, payload, message, backend, oracle=None, completion=None):
+        item = dict(request=payload, answer=message, backend=backend)
         with self.connect() as db:
+            if completion is not None:
+                db.execute("INSERT INTO completions VALUES (?, ?, ?, ?)",
+                           (turn_id, backend, encode(payload), encode(completion)))
+            if message is None:
+                return None
+            if oracle:
+                return self.save_example(db, turn_id, item, oracle["domain"], oracle["group"],
+                                         oracle["evidence"], oracle)
             db.execute("INSERT INTO pending VALUES (?, ?, ?)", (
-                turn_id, now(), encode(dict(request=payload, answer=message, backend=backend)),
+                turn_id, now(), encode(item),
             ))
 
     def pending(self, turn_id=None):
+        query = """
+            SELECT pending.id, pending.created, pending.data, json_extract(completions.data, '$.metadata.rating')
+            FROM pending LEFT JOIN completions ON pending.id=completions.turn
+        """
         with self.connect() as db:
-            if turn_id:
-                row = db.execute("SELECT data FROM pending WHERE id=?", (turn_id,)).fetchone()
-                if not row:
-                    raise ValueError("No pending turn with that ID")
-                return json.loads(row[0])
-            return [(turn_id, created, json.loads(data)) for turn_id, created, data in
-                    db.execute("SELECT * FROM pending ORDER BY created, rowid")]
+            rows = (db.execute(query + " WHERE pending.id=?", (turn_id,)) if turn_id
+                    else db.execute(query + " ORDER BY pending.created, pending.rowid"))
+            pending = []
+            for uid, created, raw, rating in rows:
+                item = json.loads(raw)
+                if rating is not None:
+                    item["rating"] = rating
+                pending.append((uid, created, item))
+            if not turn_id:
+                return pending
+            if not pending:
+                raise ValueError("No pending turn with that ID")
+            return pending[0][2]
 
-    def approve(self, turn_id, domain, group, evidence, answer):
+    def update_completion(self, turn_id, metadata):
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT data FROM completions WHERE turn=?", (turn_id,)).fetchone()
+            if row is None:
+                return None
+            completion = json.loads(row[0])
+            updated = {} if metadata is None else {**(completion.get("metadata") or {}), **metadata}
+            if len(updated) > 16:
+                raise ValueError("Expected at most 16 metadata fields")
+            completion["metadata"] = updated
+            db.execute("UPDATE completions SET data=? WHERE turn=?", (encode(completion), turn_id))
+            return completion
+
+    def save_example(self, db, turn_id, item, domain, group, evidence, oracle=None):
+        example_id = example_key(domain, group, item["request"])
+        item.update(evidence=evidence, turn=turn_id)
+        if oracle:
+            # Automated collection must preserve a previously reviewed correction.
+            item["oracle"] = oracle
+            statement = "INSERT INTO examples VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING"
+        else:
+            statement = "INSERT OR REPLACE INTO examples VALUES (?, ?, ?, ?, ?)"
+        db.execute(statement, (example_id, domain, group, now(), encode(item)))
+        return example_id
+
+    def approve(self, turn_id, domain, group, evidence, answer, oracle=None):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT data FROM pending WHERE id=?", (turn_id,)).fetchone()
             if not row:
+                if oracle:
+                    return None
                 raise ValueError("No pending turn with that ID")
             item = json.loads(row[0])
             if answer is not None:
                 item["answer"] = answer
-            request = item["request"]
-            canonical = {key: request.get(key) for key in ("messages", "tools", "tool_choice")}
-            example_id = digest([domain, group, canonical])
-            item.update(evidence=evidence, turn=turn_id)
-            db.execute("INSERT OR REPLACE INTO examples VALUES (?, ?, ?, ?, ?)",
-                       (example_id, domain, group, now(), encode(item)))
+            example_id = self.save_example(db, turn_id, item, domain, group, evidence, oracle)
             db.execute("DELETE FROM pending WHERE id=?", (turn_id,))
         return example_id
 
+    def revise(self, example_id, answer, evidence):
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT data FROM examples WHERE id=?", (example_id,)).fetchone()
+            if not row:
+                raise ValueError("No approved example with that ID")
+            item = json.loads(row[0])
+            item.pop("oracle", None)
+            item.update(answer=answer, evidence=evidence, updated=now())
+            db.execute("UPDATE examples SET data=? WHERE id=?", (encode(item), example_id))
+
     def discard(self, turn_id):
         with self.connect() as db:
-            return bool(db.execute("DELETE FROM pending WHERE id=?", (turn_id,)).rowcount)
+            removed = db.execute("DELETE FROM pending WHERE id=?", (turn_id,)).rowcount
+            stored = db.execute("DELETE FROM completions WHERE turn=?", (turn_id,)).rowcount
+            return bool(removed or stored)
 
     def forget(self, example_id):
         with self.connect() as db:
             return bool(db.execute("DELETE FROM examples WHERE id=?", (example_id,)).rowcount)
 
-    def examples(self, domain):
+    def examples(self, domain=None, example_id=None):
+        conditions, values = [], []
+        if domain is not None:
+            conditions.append("domain=?")
+            values.append(domain)
+        if example_id is not None:
+            conditions.append("id=?")
+            values.append(example_id)
+        where = " WHERE " + " AND ".join(conditions) if conditions else ""
+        query = "SELECT id, domain, task_group, created, data FROM examples" + where + " ORDER BY id"
         with self.connect() as db:
             return [dict(id=uid, domain=domain, group=group, created=created, **json.loads(data))
-                    for uid, group, created, data in db.execute(
-                        "SELECT id, task_group, created, data FROM examples WHERE domain=? ORDER BY id", (domain,))]
+                    for uid, domain, group, created, data in db.execute(query, values)]
 
     def record_evaluation(self, report):
         stamp = now()
