@@ -42,7 +42,18 @@ The chat endpoint supports streaming and non-streaming greedy generation, text c
 
 Use `--batch-sessions 0` to run the single-request server for fitted decoding, unchecked drafts, or repair passes. Startup settings such as `--teacher eager` and `--adaptive-depth-window` select that mode automatically when capacity is omitted.
 
-Set `INKLING2_DRAFT_FOLD_KERNEL=stages2` with `--batch-sessions 0` to test the two-stage pipeline for the packed INT8 draft fold. The launcher forwards the setting into the container. [Scope and measured results](optimizations/gemv4-q8-fold.md)
+### Run the experimental kernels
+
+The Thor bootstrap installs the patched shared kernels inside the container at startup. The experimental launcher sets and forwards the runtime flags. Run either command from the repository root.
+
+```bash
+./light/run-experimental.sh
+./light/run-experimental.sh --batched
+```
+
+The serial launch uses the `transpose8` packed INT8 draft fold on eligible shapes. The batched launch uses four sessions with indexed shortlist rows, the two-warp indexed fold and fused winner lookup. Both enable sorting once for eligible small routes and shared route chunks, with packed boundary selection on the small-route fallback. Set `LIGHT_SMALL_ROUTE_SORT_ONCE=0` to exercise packed boundary selection on shapes that would otherwise use the single-sort kernel. Both commands forward server arguments, such as `--context 8192`. The [optimization review](optimizations/README.md) records the scope and measurements of each variant.
+
+The experimental container defaults to `inkling-light-experimental` and serves the same model on port 8001. Run `./light/stop.sh` to stop containers started by the experimental launcher, including ones named with `LIGHT_CONTAINER`. The repository-root stop script manages all project servers.
 
 ### One server for coding and patch repairs
 

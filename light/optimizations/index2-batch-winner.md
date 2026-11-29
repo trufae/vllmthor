@@ -11,4 +11,4 @@ LIGHT_BATCH_WINNER_LOOKUP=fused ./light/run-inkling-light.sh \
 
 Use `direct` for the PyTorch lookup comparison or `copy` for the baseline. An empty setting also selects `copy`. The local matched Thor run reduced four-request remapping from 20.818 to 6.435 µs and the full seven-pick sequence from 1,979.320 to 1,958.272 µs. All draft IDs matched on the checked reordering, graph-padding and stride cases. The matched Pocket Mai comparison is pending. [Experiment and reproduction](../experiments/doc/experiment-batch-winner.md) · [Raw samples](../experiments/results/batch-winner-thor.json)
 
-The experimental launcher selects `--batch-sessions 0` for the packed GEMV4 test. Use the batched launch above to exercise INDEX2. [Serial launcher](../run-experimental.sh) · [GEMV4 scope](gemv4-q8-fold.md)
+Use `./light/run-experimental.sh --batched` to exercise INDEX2 with the two-warp indexed fold. The command above isolates INDEX2 with the regular indexed fold. [Experimental launcher](../run-experimental.sh) · [Indexed fold scope](gemv4-indexed-fold.md)

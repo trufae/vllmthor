@@ -26,7 +26,8 @@ if [[ -n ${LIGHT_PROFILE_DIR:-} ]]; then
             -o /trace/light python3 /work/light/experiments/profile_native.py)
 fi
 # A cached snapshot is mounted read-only. All source patches are container-local.
-exec docker run --rm --label vllmqwen.profile=light --name "${LIGHT_CONTAINER:-inkling-light}" --runtime nvidia \
+exec docker run --rm --label vllmqwen.profile=light \
+    --label "vllmqwen.experimental=${LIGHT_EXPERIMENTAL:-0}" --name "${LIGHT_CONTAINER:-inkling-light}" --runtime nvidia \
     -p "127.0.0.1:$port:8001" --shm-size 2g \
     --mount "type=bind,src=$cache,dst=/root/.cache/huggingface,readonly" \
     --mount "type=volume,src=${LIGHT_KERNEL_CACHE:-inkling-light-kernels},dst=/var/cache/light" \
