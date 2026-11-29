@@ -17,7 +17,7 @@ import triton
 import triton.language as tl
 
 MAX_M = 64
-_TWO_STAGE_FOLD = os.environ.get("INKLING2_DRAFT_FOLD_KERNEL") == "stages2"
+_FOLD_KERNEL = os.environ.get("INKLING2_DRAFT_FOLD_KERNEL")
 
 
 def draft_quant_mode() -> str | None:
@@ -114,6 +114,24 @@ def _config(n: int, k: int) -> tuple[int, int, int, int]:
     return 32, 256, 4, 4
 
 
+@triton.jit
+def _gemv_q8_transposed_fold(X, W, S, B, Y, N, SW, BN: tl.constexpr):
+    cols = tl.program_id(0) * BN + tl.arange(0, BN)
+    pos = tl.arange(0, 8)
+    acc = tl.zeros((BN, 8), tl.float32)
+    for start in range(0, 256, 128):
+        ks = start + tl.arange(0, 128)
+        w = tl.load(W + cols[:, None].to(tl.int64) * SW + ks[None, :], cols[:, None] < N, other=0)
+        x = tl.load(X + ks[:, None] + pos[None, :] * 256, pos[None, :] == 0, other=0)
+        # Carry the same FP32 accumulator through both coefficient tiles.
+        acc = tl.dot(w.to(tl.bfloat16), x, acc)
+    scale = tl.load(S + cols, cols < N, other=0)
+    bias = tl.load(B + cols, cols < N, other=0).to(tl.float32)
+    acc = acc * scale[:, None] + bias[:, None]
+    tl.store(Y + cols[:, None] + pos[None, :] * N, acc,
+             (cols[:, None] < N) & (pos[None, :] == 0))
+
+
 def gemv_q8(
     x: torch.Tensor,
     q: torch.Tensor,
@@ -135,9 +153,15 @@ def gemv_q8(
         mp = 16 if m <= 16 else 32 if m <= 32 else 64
         if mp > 16:
             bn, bk, warps, stages = 32, min(bk, 256), 4, 2
-        elif (_TWO_STAGE_FOLD and m == 1 and k == 256 and bias is not None
+        elif (_FOLD_KERNEL in ("stages2", "transpose8") and m == 1 and k == 256 and bias is not None
               and q.dtype == torch.int8 and scale.dtype == torch.float32
               and x.dtype == bias.dtype == out.dtype == torch.bfloat16):
+            if (_FOLD_KERNEL == "transpose8" and 8192 <= n <= 49152
+                    and scale.stride(0) == bias.stride(0) == 1):
+                _gemv_q8_transposed_fold[(triton.cdiv(n, bn),)](
+                    x2, q, scale, bias, out, n, q.stride(0), BN=bn, num_warps=2, num_stages=2,
+                )
+                return out.view(*lead, n)
             stages = 2
         _gemv_q8_kernel[(triton.cdiv(n, bn), triton.cdiv(m, mp))](
             x2,

@@ -177,7 +177,7 @@ def binding_checks(baseline, candidate, inputs):
             for name, case in cases.items()}
 
 
-def dependent_picks(ops, inputs, samples, vllm_source):
+def dependent_picks(ops, inputs, samples, vllm_source, *, require_identical=False):
     dspark = load_functions(vllm_source / DSPARK_SOURCE,
                             {"_round_bf16", "_markov_gate_kernel", "markov_gate",
                              "_add_softcap_kernel", "add_softcap"})
@@ -208,6 +208,8 @@ def dependent_picks(ops, inputs, samples, vllm_source):
         return tokens
 
     tokens = {name: seven(op, record=True) for name, op in ops.items()}
+    if require_identical and any(sequence != tokens["baseline"] for sequence in tokens.values()):
+        return {"tokens": tokens, "graphs": {}}
     timing = graph_times({name: lambda op=op: seven(op) for name, op in ops.items()}, 8, samples)
     return {"tokens": tokens, "graphs": timing}
 
