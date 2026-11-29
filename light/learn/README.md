@@ -36,6 +36,10 @@ pmai --model learn-local::learn-capture --tool-agent - 'Summarize README.md.'
 
 The default backend forwards chat, streaming deltas, tool calls, and usage from Light. Pocket Mai still runs tools and sends the results. The router binds to loopback and uses one local review store. Set `LEARN_STATE` to use an isolated state directory. The default is `${XDG_STATE_HOME:-$HOME/.local/state}/light-learn`.
 
+## Learn from ordinary chat
+
+Keep using `learn` and configure `[learning] capture = "normal"` on the router. The [learning controls guide](doc/learning.md) covers capture filters, independent checks, background Pocket Mai and external teachers, and how evidence enters training.
+
 ## Rate a reply in Pocket Mai
 
 Select `learn-capture` in the REPL. After an answer, type `/good` or `/bad`, or enter 👍 or 👎 on its own. The commands also take a message number from `/msg list` or a message ID. Pocket Mai saves the vote on the reply and displays it in the conversation.

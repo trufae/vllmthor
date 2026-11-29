@@ -87,6 +87,22 @@ class Router:
             with path.open("rb") as source:
                 config = tomllib.load(source)
         self.store = store
+        learning = config.get("learning", {})
+        if not isinstance(learning, dict):
+            raise ValueError("Expected a [learning] configuration table")
+        self.capture_mode = learning.get("capture", "explicit")
+        self.approval = learning.get("approval", "oracle")
+        if self.capture_mode not in ("explicit", "normal") or self.approval not in ("review", "oracle"):
+            raise ValueError("Set learning.capture to explicit or normal and learning.approval to review or oracle")
+        self.capture_pattern = learning.get("capture_pattern")
+        try:
+            if self.capture_pattern is not None:
+                re.compile(self.capture_pattern, re.IGNORECASE)
+        except (re.error, TypeError) as error:
+            raise ValueError(f"Invalid learning.capture_pattern: {error}") from error
+        self.worker = learning.get("worker")
+        if self.worker is not None and not isinstance(self.worker, dict):
+            raise ValueError("Expected a [learning.worker] configuration table")
         self.oracles = {}
         if config.get("auto_approve_oracles"):
             oracle_path = Path(config["auto_approve_oracles"]).expanduser()
@@ -106,9 +122,15 @@ class Router:
         self.primary = self.backends[config["default"]]
         self.verifier = self.backends[config["verifier"]] if config.get("verifier") else None
 
+    def captures_normally(self, alias, payload):
+        return (alias == AUTO and self.capture_mode == "normal" and payload.get("n", 1) == 1
+                and (self.capture_pattern is None or matches(payload, self.capture_pattern)))
+
     def capture(self, turn, payload, message, backend, completion):
+        alias = payload.get("model", AUTO)
+        eligible = alias == CAPTURE or (alias == AUTO and self.capture_mode == "normal")
         oracle = (self.oracles.get(request_key(payload))
-                  if self.oracles and message and payload.get("model") == CAPTURE else None)
+                  if eligible and self.approval == "oracle" and self.oracles and message else None)
         if oracle and not validates(dict(request=payload, answer=message), oracle):
             oracle = None
         return self.store.stage(turn, payload, message, backend.name, oracle, completion)
@@ -169,9 +191,12 @@ def specialist_input(payload):
 
 
 def matches(payload, pattern):
-    last_user = next((message["content"] for message in reversed(payload["messages"])
+    last_user = next((message.get("content") for message in reversed(payload["messages"])
                       if message.get("role") == "user"), "")
-    return bool(re.search(pattern, last_user, re.IGNORECASE))
+    if isinstance(last_user, list):
+        last_user = "\n".join(part["text"] for part in last_user if isinstance(part, dict)
+                              and part.get("type") == "text" and isinstance(part.get("text"), str))
+    return isinstance(last_user, str) and bool(re.search(pattern, last_user, re.IGNORECASE))
 
 
 def finished_text(result):
@@ -267,6 +292,7 @@ class Handler(BaseHTTPRequestHandler):
             ]})
         elif self.path == "/health":
             self.send_json(200, dict(default=router.primary.name, verifier=router.verifier.name if router.verifier else None,
+                                     learning=dict(capture=router.capture_mode, approval=router.approval, oracles=len(router.oracles)),
                                      active=[dict(domain=row["domain"], backend=row["backend"], evaluation=row["evaluation"])
                                              for row in router.store.routes()]))
         else:
@@ -291,7 +317,7 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(alias, str):
                 return self.error_json(400, "Expected a model name")
             encode(payload)  # Reject values that cannot be represented on the wire or stored for review.
-            stored = payload.pop("store", alias == CAPTURE)
+            stored = payload.pop("store", alias == CAPTURE or router.captures_normally(alias, payload))
             if not isinstance(stored, bool):
                 return self.error_json(400, "Expected store to be a boolean")
             metadata = payload.pop("metadata", None)
@@ -301,9 +327,9 @@ class Handler(BaseHTTPRequestHandler):
             validate_metadata(metadata)
         except ValueError as error:
             return self.error_json(400, str(error))
-        if (stored or alias == CAPTURE) and payload.get("n", 1) != 1:
+        if stored and payload.get("n", 1) != 1:
             return self.error_json(400, "Stored completions and capture require exactly one choice")
-        turn = uuid4().hex if stored or alias == CAPTURE else None
+        turn = uuid4().hex if stored else None
 
         if alias == AUTO:
             backend = router.pick(payload)
@@ -448,6 +474,9 @@ class Handler(BaseHTTPRequestHandler):
 def serve(router, port):
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
         server.router = router
+        if router.worker and router.worker.get("autostart", False):
+            from worker import start
+            start(router, server.server_port)
         print(f"Pocket Mai provider http://127.0.0.1:{server.server_port}/v1", flush=True)
         server.serve_forever()
 
@@ -462,11 +491,18 @@ def main():
     sub = cli.add_subparsers(dest="command", required=True)
     sub.add_parser("serve").add_argument("--port", type=int, default=8002)
     commands(sub)
+    work = sub.add_parser("work", help="Grade queued conversations with an independent answer key")
+    work.add_argument("--watch", action="store_true")
+    work.add_argument("--router-port", type=int, default=8002)
     args = cli.parse_args()
     try:
         store = Store(args.state.expanduser())
         if args.command == "serve":
             serve(Router(args.config, store), args.port)
+        elif args.command == "work":
+            from worker import Worker
+            worker = Worker(Router(args.config, store), args.router_port)
+            worker.run(watch=args.watch)
         else:
             run(args, store, Router)
     except KeyboardInterrupt:

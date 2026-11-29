@@ -25,3 +25,22 @@ model = "inkling-light"
 # key_env = "REVIEW_MODEL_API_KEY"
 # version = "provider-model-release-id"
 # timeout = 15
+
+[learning]
+# Use "normal" to capture ordinary requests to the learn alias.
+capture = "explicit"
+# Optional restriction for normal capture on the last user message.
+# capture_pattern = "^Report test status"
+# Use "review" to put matching answers in the review queue.
+approval = "oracle"
+
+# Retry eligible captured text with a configured model.
+# [learning.worker]
+# backend = "inkling-light"
+# method = "pmai"  # Or "api" for direct Chat Completions.
+# trigger = "oracle-miss"  # Or "rated-bad" to wait for a vote.
+# autostart = true
+# interval = 30
+# limit = 2
+# timeout = 120
+# retry_after = 300

@@ -1,6 +1,6 @@
 # Learning data and verification
 
-The router can collect and approve samples automatically when it has an independent answer key for the request. Use `learn-capture` to opt in. Matching completed text answers go directly into the training corpus. Other completed turns stay pending for review. Requests to `learn` or named backends collect examples for manual review when the client explicitly sets `store: true`.
+The router can collect and approve samples automatically when it has an independent answer key for the request. Use `learn-capture` to opt in. Matching completed text answers go directly into the training corpus. Other completed turns stay pending for review. Use the [learning controls](learning.md) to capture normal `learn` chats or configure a background teacher. Clients can also explicitly request storage with `store: true`.
 
 ## Where the data lives
 

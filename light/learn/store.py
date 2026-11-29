@@ -43,6 +43,11 @@ class Store:
                     id TEXT PRIMARY KEY, domain TEXT NOT NULL, task_group TEXT NOT NULL,
                     created TEXT NOT NULL, data TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS learning_attempts (
+                    turn TEXT NOT NULL REFERENCES pending(id) ON DELETE CASCADE,
+                    worker TEXT NOT NULL, started INTEGER NOT NULL, status TEXT NOT NULL,
+                    PRIMARY KEY(turn, worker)
+                );
                 CREATE TABLE IF NOT EXISTS evaluations (
                     id TEXT PRIMARY KEY, created TEXT NOT NULL, data TEXT NOT NULL
                 );
@@ -122,7 +127,7 @@ class Store:
         db.execute(statement, (example_id, domain, group, now(), encode(item)))
         return example_id
 
-    def approve(self, turn_id, domain, group, evidence, answer, oracle=None):
+    def approve(self, turn_id, domain, group, evidence, answer, oracle=None, teacher=None):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT data FROM pending WHERE id=?", (turn_id,)).fetchone()
@@ -133,9 +138,35 @@ class Store:
             item = json.loads(row[0])
             if answer is not None:
                 item["answer"] = answer
+            if teacher is not None:
+                item["teacher"] = teacher
             example_id = self.save_example(db, turn_id, item, domain, group, evidence, oracle)
             db.execute("DELETE FROM pending WHERE id=?", (turn_id,))
         return example_id
+
+    def claim_attempt(self, turn, worker, started, expired, retry):
+        with self.connect() as db:
+            result = db.execute("""
+                INSERT INTO learning_attempts SELECT id, ?, ?, 'running' FROM pending WHERE id=?
+                ON CONFLICT(turn, worker) DO UPDATE SET started=excluded.started, status='running'
+                WHERE (status='running' AND started < ?) OR (status='failed' AND started < ?)
+                """, (worker, started, turn, expired, retry))
+            return bool(result.rowcount)
+
+    def finish_attempt(self, turn, worker, started, status):
+        with self.connect() as db:
+            db.execute("UPDATE learning_attempts SET status=? WHERE turn=? AND worker=? AND started=?",
+                       (status, turn, worker, started))
+
+    def stage_replacement(self, turn, worker, started, replacement, item):
+        with self.connect() as db:
+            result = db.execute("""
+                INSERT INTO pending SELECT ?, ?, ? FROM learning_attempts
+                WHERE turn=? AND worker=? AND started=? AND status='running'
+                """, (replacement, now(), encode(item), turn, worker, started))
+            if result.rowcount:
+                db.execute("UPDATE learning_attempts SET status='review' WHERE turn=? AND worker=?", (turn, worker))
+            return bool(result.rowcount)
 
     def revise(self, example_id, answer, evidence):
         with self.connect() as db:
@@ -145,6 +176,7 @@ class Store:
                 raise ValueError("No approved example with that ID")
             item = json.loads(row[0])
             item.pop("oracle", None)
+            item.pop("teacher", None)
             item.update(answer=answer, evidence=evidence, updated=now())
             db.execute("UPDATE examples SET data=? WHERE id=?", (encode(item), example_id))
 
