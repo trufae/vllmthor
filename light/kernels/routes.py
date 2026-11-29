@@ -52,6 +52,7 @@ def align(topk_ids, block_size, num_experts, ignore_invalid_experts=False, *, ma
     rows = torch.empty(capacity, device=topk_ids.device, dtype=torch.int32)
     experts = rows.new_empty(blocks)
     total = rows.new_empty(1)
-    _small_routes[(blocks,)](topk_ids.reshape(-1), rows, experts, total, n, num_experts, block_size,
+    flat = topk_ids.reshape(-1).contiguous()
+    _small_routes[(blocks,)](flat, rows, experts, total, n, num_experts, block_size,
                              triton.next_power_of_2(n), triton.next_power_of_2(block_size), capacity, num_warps=4)
     return rows, experts, total

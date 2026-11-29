@@ -149,7 +149,7 @@ def moe_align_block_size(topk_ids, block_size, num_experts,
         raise ValueError("Thor alignment requires positive sizes and ignore_invalid_experts=True")
     if not topk_ids.is_cuda:
         raise ValueError("Triton alignment requires CUDA route indices")
-    flat = topk_ids.reshape(-1)
+    flat = topk_ids.reshape(-1).contiguous()
     count = flat.numel()
     capacity = count + num_experts * (block_size - 1)
     if count < num_experts:

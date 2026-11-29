@@ -97,7 +97,48 @@ def compile_sm110():
                     dict(HAS_BIAS=True, BN=bn, BK=bk, MP=mp))
 
 
-def check_large_prefix_cuda():
+def check_strided_routes_cuda(check):
+    import torch
+    from inkling_kernels import alignment
+    from light.kernels.routes import align
+
+    installed = "vllm.models.inkling2.nvidia.ops.thor_alignment"
+    wrappers = (("Light", align), ("shared", alignment.moe_align_block_size))
+    # Bind Light's fallback to the local source the Thor installer copies.
+    original = sys.modules.get(installed)
+    sys.modules[installed] = alignment
+    try:
+        for n in (8, 64, 128, 512):
+            for name, wrapper in wrappers:
+                backing = torch.ones((n, 2), dtype=torch.int32)
+                logical = backing[:, 0].view(-1, 8)
+                logical.zero_()
+                gpu_backing = backing.cuda()
+                ids = gpu_backing[:, 0].view_as(logical)
+                assert ids.reshape(-1).stride(0) == 2
+
+                check(wrapper(ids, 8, 128, True), logical, 8, 128)
+                check(wrapper(ids.contiguous(), 8, 128, True), logical, 8, 128)
+                graph = torch.cuda.CUDAGraph()
+                with torch.cuda.graph(graph):
+                    actual = wrapper(ids, 8, 128, True)
+
+                mixed = ((torch.arange(n, dtype=torch.int32) % 7) - 1).view_as(logical)
+                mixed[:, -1] = 128
+                for routes in (logical.clone(), mixed, torch.full_like(logical, -1)):
+                    logical.copy_(routes)
+                    gpu_backing.copy_(backing)
+                    graph.replay()
+                    check(actual, logical, 8, 128)
+                print(f"PASS CUDA {name} strided routing and three graph replays n={n}", flush=True)
+    finally:
+        if original is None:
+            del sys.modules[installed]
+        else:
+            sys.modules[installed] = original
+
+
+def check_alignment_cuda():
     import torch
     from inkling_kernels.alignment import moe_align_block_size
 
@@ -108,6 +149,8 @@ def check_large_prefix_cuda():
     def check(actual, ids, block, experts):
         for got, want in zip(actual, reference(ids, block, experts, True), strict=True):
             torch.testing.assert_close(got.cpu(), want, atol=0, rtol=0)
+
+    check_strided_routes_cuda(check)
 
     # Exercise the exact boundary, multiple groups, a partial expert tile,
     # and the device-wide fallback for a very wide group table.
@@ -143,6 +186,6 @@ if __name__ == "__main__":
         os.environ["TRITON_INTERPRET"] = "1"
         interpret()
     elif args.cuda:
-        check_large_prefix_cuda()
+        check_alignment_cuda()
     else:
         compile_sm110()
