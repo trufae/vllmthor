@@ -97,7 +97,39 @@ def compile_sm110():
                     dict(HAS_BIAS=True, BN=bn, BK=bk, MP=mp))
 
 
-def check_strided_routes_cuda(check):
+def check_route_id_ranges_cuda(align, shared, check):
+    import torch
+
+    wide = 1 << 32
+    patterns = (
+        (wide, -1, -1, -1, -1, -1, -1, -1),
+        (-wide, -1, -1, -1, -1, -1, -1, -1),
+        (0, 127, 128, -1, wide + 127, -wide + 127, -(1 << 63), (1 << 63) - 1),
+        (127, 0, 127, 0, 128, -1, wide, -wide),
+    )
+    for n in (8, 64):
+        cases = [torch.tensor(pattern * (n // 8), dtype=torch.int64) for pattern in patterns]
+        ids = cases[0].cuda()
+        check(align(ids, 8, 128, True), cases[0], 8, 128)
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph):
+            actual = align(ids, 8, 128, True)
+        for logical in cases:
+            ids.copy_(logical)
+            graph.replay()
+            check(actual, logical, 8, 128)
+            for got, expected in zip(actual, shared(ids, 8, 128, True), strict=True):
+                torch.testing.assert_close(got, expected, atol=0, rtol=0)
+
+        for dtype in (torch.int8, torch.int16, torch.int32):
+            limits = torch.iinfo(dtype)
+            boundary = (limits.min, -1, 0, 127, min(128, limits.max), limits.max, 127, 0)
+            logical = torch.tensor(boundary * (n // 8), dtype=dtype)
+            check(align(logical.cuda(), 8, 128, True), logical, 8, 128)
+        print(f"PASS CUDA Light int64 routing and four graph replays n={n}", flush=True)
+
+
+def check_light_routes_cuda(check):
     import torch
     from inkling_kernels import alignment
     from light.kernels.routes import align
@@ -108,6 +140,7 @@ def check_strided_routes_cuda(check):
     original = sys.modules.get(installed)
     sys.modules[installed] = alignment
     try:
+        check_route_id_ranges_cuda(align, alignment.moe_align_block_size, check)
         for n in (8, 64, 128, 512):
             for name, wrapper in wrappers:
                 backing = torch.ones((n, 2), dtype=torch.int32)
@@ -150,7 +183,7 @@ def check_alignment_cuda():
         for got, want in zip(actual, reference(ids, block, experts, True), strict=True):
             torch.testing.assert_close(got.cpu(), want, atol=0, rtol=0)
 
-    check_strided_routes_cuda(check)
+    check_light_routes_cuda(check)
 
     # Exercise the exact boundary, multiple groups, a partial expert tile,
     # and the device-wide fallback for a very wide group table.

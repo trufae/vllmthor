@@ -15,8 +15,11 @@ def _small_routes(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
                   B: tl.constexpr, WIDTH: tl.constexpr, LANES: tl.constexpr, CAPACITY: tl.constexpr):
     block = tl.program_id(0)
     slot = tl.arange(0, WIDTH)
-    token = tl.load(Ids + slot, slot < N, other=-1).to(tl.int32)
-    expert = tl.where((token >= 0) & (token < E), token, E)
+    token = tl.load(Ids + slot, slot < N, other=-1)
+    if token.dtype != tl.int64 and token.dtype != tl.uint64:
+        token = token.to(tl.int32)
+    # Keep the full 64-bit range for validation before packing the sort key.
+    expert = tl.where((token >= 0) & (token < E), token, E).to(tl.int32)
     # Include the source offset in the key so equal experts retain their row order.
     keys = tl.sort(expert * WIDTH + slot, descending=False)
     groups = keys // WIDTH
