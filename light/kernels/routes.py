@@ -7,6 +7,7 @@ import triton
 import triton.language as tl
 
 _SORT_ONCE = os.environ.get("LIGHT_SMALL_ROUTE_SORT_ONCE") == "1"
+_PACKED_BOUNDARY = os.environ.get("LIGHT_SMALL_ROUTE_PACKED_BOUNDARY") == "1"
 
 
 @triton.jit
@@ -27,10 +28,13 @@ def _sorted_route_keys(Ids, slot, N: tl.constexpr, E: tl.constexpr, WIDTH: tl.co
 
 @triton.jit
 def _small_routes(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
-                  B: tl.constexpr, WIDTH: tl.constexpr, LANES: tl.constexpr, CAPACITY: tl.constexpr):
+                  B: tl.constexpr, WIDTH: tl.constexpr, LANES: tl.constexpr, CAPACITY: tl.constexpr,
+                  PACKED_BOUNDARY: tl.constexpr = False):
     block = tl.program_id(0)
     slot = tl.arange(0, WIDTH)
     keys = _sorted_route_keys(Ids, slot, N, E, WIDTH)
+    if PACKED_BOUNDARY:
+        keys = keys.to(tl.uint32)
     groups = keys // WIDTH
     previous = tl.gather(groups, tl.maximum(slot - 1, 0), axis=0)
     first = (slot == 0) | (groups != previous)
@@ -41,11 +45,20 @@ def _small_routes(Ids, Rows, Experts, Total, N: tl.constexpr, E: tl.constexpr,
         offset = slot - tl.associative_scan(tl.where(first, slot, 0), 0, _maximum)
         boundary = (groups < E) & (offset % B == 0)
     group_block = tl.cumsum(boundary.to(tl.int32)) - 1
-    start = tl.min(tl.where(boundary & (group_block == block), slot, WIDTH))
+    selected_boundary = boundary & (group_block == block)
+    if PACKED_BOUNDARY:
+        # Each output block has at most one boundary. Replace the source slot
+        # in its sort key with the sorted position to recover both fields.
+        packed = tl.min(tl.where(selected_boundary, groups * WIDTH + slot.to(tl.uint32), E * WIDTH))
+        selected = packed // WIDTH
+        start = tl.where(selected < E, (packed % WIDTH).to(tl.int32), WIDTH)
+    else:
+        start = tl.min(tl.where(selected_boundary, slot, WIDTH))
     if block == 0:
         tl.store(Total, tl.sum(boundary.to(tl.int32)) * B)
-    selected = tl.min(tl.where(slot == start, groups, E))
-    tl.store(Experts + block, tl.where(start < WIDTH, selected, -1))
+    if not PACKED_BOUNDARY:
+        selected = tl.min(tl.where(slot == start, groups, E))
+    tl.store(Experts + block, tl.where(start < WIDTH, selected.to(tl.int32), -1))
     lane = tl.arange(0, LANES)
     index = start + lane
     key = tl.gather(keys, tl.minimum(index, WIDTH - 1), axis=0)
@@ -110,5 +123,6 @@ def align(topk_ids, block_size, num_experts, ignore_invalid_experts=False, *, ma
         )
     else:
         _small_routes[(blocks,)](flat, rows, experts, total, n, num_experts, block_size,
-                                 width, triton.next_power_of_2(block_size), capacity, num_warps=4)
+                                 width, triton.next_power_of_2(block_size), capacity,
+                                 PACKED_BOUNDARY=_PACKED_BOUNDARY and n <= 80, num_warps=4)
     return rows, experts, total
