@@ -5,4 +5,5 @@ Use this directory to review changes by finding ID. Each note records the affect
 | ID | Area | Classification | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | [GEMV4](gemv4-q8-fold.md) | DSpark packed INT8 fold | Latency | Opt-in for the serial packed head | About 20% lower fold latency and 13.5% lower latency across seven dependent synthetic picks on Thor. The two-stage path matched all measured BF16 outputs and winner IDs. Pocket Mai comparison is pending. |
+| [INDEX2](index2-batch-winner.md) | DSpark batched winner remapping | Latency and memory traffic | Opt-in for indexed shortlist rows | Fused batch-four remapping took 6.435 vs 20.818 µs, with exact draft IDs. The complete seven-pick chain moved by about 1% in the matched GPU run. Pocket Mai comparison is pending. |
 | [ROUTE5](route5-alignment-prefix.md) | Shared MoE route alignment | Capacity and correctness | Landed in `400a1dd` | The same Thor workload that hit the shared-memory limit now matches the CPU reference beyond the old boundary. |

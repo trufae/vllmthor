@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 from functools import partial
+import os
 
 import torch
 import triton
@@ -44,7 +45,19 @@ def indexed_q8(hidden, weights, ids, slots, bias=None):
     return out
 
 
-def sample_scoped(spec, mode, num_reqs, head_hidden):
+@triton.jit
+def _save_winners(Ids, Slots, Winners, Draft, Prev, N: tl.constexpr,
+                  ID_ROW: tl.constexpr, ID_COL: tl.constexpr,
+                  DRAFT_STRIDE: tl.constexpr, BLOCK: tl.constexpr):
+    request = tl.arange(0, BLOCK)
+    slot = tl.load(Slots + request, request < N, other=0).to(tl.int64)
+    winner = tl.load(Winners + request, request < N, other=0).to(tl.int64)
+    token = tl.load(Ids + slot * ID_ROW + winner * ID_COL, request < N, other=0)
+    tl.store(Draft + request * DRAFT_STRIDE, token, request < N)
+    tl.store(Prev + request, token, request < N)
+
+
+def sample_scoped(spec, mode, num_reqs, head_hidden, *, winner_lookup="copy"):
     from vllm.models.inkling2.nvidia.dspark import markov_gate
     model = spec.model
     head = model.model.markov_head
@@ -54,7 +67,9 @@ def sample_scoped(spec, mode, num_reqs, head_hidden):
     # vLLM writes the persistent state slot into each sampled position, even
     # when a request moves within a physical batch. -1 marks graph padding.
     slots = spec.sample_idx_mapping[:n].view(num_reqs, depth)[:, 0].clamp_min(0).contiguous()
-    ids = spec.light_ids.index_select(0, slots)
+    if mode != "rows":
+        winner_lookup = "copy"
+    ids = spec.light_ids.index_select(0, slots) if winner_lookup == "copy" else None
     if mode == "rows":
         base = indexed_q8(hidden.view(num_reqs, depth, -1), model.lm_head_q8, spec.light_ids, slots)
     else:
@@ -75,8 +90,19 @@ def sample_scoped(spec, mode, num_reqs, head_hidden):
             state, full_bias = model.markov_step(state, prev, context[i])
             bias = full_bias.gather(1, ids)
         winner = model.markov_argmax(base[:, i], bias).long()
-        prev = ids.gather(1, winner[:, None]).squeeze(1)
-        spec.draft_tokens[:num_reqs, i] = prev
+        if winner_lookup == "fused":
+            draft = spec.draft_tokens[:num_reqs, i]
+            prev = winner.new_empty((num_reqs,))
+            _save_winners[(1,)](
+                spec.light_ids, slots, winner, draft, prev, num_reqs, *spec.light_ids.stride(),
+                draft.stride(0), triton.next_power_of_2(num_reqs), num_warps=1,
+            )
+        else:
+            if winner_lookup == "direct":
+                prev = spec.light_ids[slots, winner]
+            else:
+                prev = ids.gather(1, winner[:, None]).squeeze(1)
+            spec.draft_tokens[:num_reqs, i] = prev
 
 
 @contextmanager
@@ -85,12 +111,15 @@ def scoped_vocab(size, mode):
     from vllm.models.inkling2.speculator import Inkling2DSparkSpeculator
     original = Inkling2DSparkSpeculator.__init__
     chooser = DraftVocabulary(size)
+    winner_lookup = os.environ.get("LIGHT_BATCH_WINNER_LOOKUP") or "copy"
+    if winner_lookup not in ("copy", "direct", "fused"):
+        raise ValueError("LIGHT_BATCH_WINNER_LOOKUP expects copy, direct, or fused")
 
     def initialize(spec, *args, **kwargs):
         original(spec, *args, **kwargs)
         initial = torch.tensor(sorted(chooser.base_tokens([])), dtype=torch.long, device=spec.device)
         spec.light_ids = initial.repeat(spec.max_num_reqs, 1)
-        spec._sample_sequential = partial(sample_scoped, spec, mode)
+        spec._sample_sequential = partial(sample_scoped, spec, mode, winner_lookup=winner_lookup)
         add = spec.add_request
 
         def add_request(index, request):
