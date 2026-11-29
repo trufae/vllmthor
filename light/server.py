@@ -24,11 +24,11 @@ parser.add_argument("--proposal-strength", type=float, default=1.0, help="Multip
 parser.add_argument("--proposal-table", action="store_true", help="Precompute the trained candidate corrections at model load")
 parser.add_argument("--fitted-span", type=int, choices=(7, 14), help="Verify this many prompt-fitted draft tokens per scoring pass")
 parser.add_argument("--fitted-reuse-features", action="store_true", help="Prepare the next draft from causal rows captured during verification")
-parser.add_argument("--batch-sessions", type=int, choices=(0, 1, 2, 4), default=0,
-                    help="Enable request-isolated native scheduling with N concurrent sequences")
+parser.add_argument("--batch-sessions", type=int, choices=(0, 1, 2, 4),
+                    help="Concurrent sequences (4 by default for checked decoding, 0 for serial-only settings)")
 parser.add_argument("--batch-wait-ms", type=int, choices=(0, 1, 2, 4), default=0,
                     help="Delay the first step of an idle batch by N milliseconds")
-parser.add_argument("--batch-shortlist", choices=("full", "mask", "rows"), default="full",
+parser.add_argument("--batch-shortlist", choices=("full", "mask", "rows"),
                     help="Use a full draft head or isolate each client's shortlist with masking or indexed Q8")
 parser.add_argument("--checkpoint", choices=("Inkling-2-Mini", "TML-d24-varloop-research"), default="Inkling-2-Mini")
 parser.add_argument("--loop-passes", type=int, help="Core layer passes for the variable-loop research checkpoint")
@@ -100,6 +100,22 @@ generation.add_argument("--repair-passes", type=int, default=argparse.SUPPRESS,
 generation.add_argument("--repair-gap", type=float, default=argparse.SUPPRESS,
                         help="Minimum logit gap to trigger a repair (built-in: 2.0)")
 args = parser.parse_args()
+quantized = os.environ.get("INKLING2_DRAFT_QUANT") == "int8"
+greedy_dspark = args.teacher == "dspark" and args.draft_sampling == "greedy"
+batch_decode = (args.teacher in ("dspark", "target") and args.draft_depth == 7 and args.draft_selection == "stock"
+                and not (args.draft_vocab_refresh or args.adaptive_depth_window
+                         or args.source_verify_width or args.draft_consensus))
+serial_only = (not batch_decode or args.draft_temperature is not None or args.proposal_head or args.fit_target_adapters
+               or args.fitted_span or args.trace_vocab_coverage or args.draft_code_rows or args.probe_prefix_cache
+               or getattr(args, "sampler", "native") not in ("native", "auto")
+               or (getattr(args, "check_tokens", None) is not None and getattr(args, "unchecked", 511))
+               or getattr(args, "unchecked", 0) or getattr(args, "repair_passes", 0))
+if args.batch_sessions is None:
+    args.batch_sessions = 0 if serial_only else 4
+    if args.batch_sessions and args.batch_shortlist is None and quantized and greedy_dspark and args.draft_vocab != 0:
+        args.batch_shortlist = "rows"
+if args.batch_shortlist is None:
+    args.batch_shortlist = "full"
 if args.batch_wait_ms and not args.batch_sessions:
     parser.error("--batch-wait-ms requires --batch-sessions")
 if args.batch_shortlist != "full" and not args.batch_sessions:
@@ -108,12 +124,9 @@ if args.loop_passes is not None and (args.checkpoint != "TML-d24-varloop-researc
                                     or args.teacher != "target"):
     parser.error("--loop-passes requires the research checkpoint, a positive count and --teacher target")
 if args.draft_vocab is None:
-    quantized = os.environ.get("INKLING2_DRAFT_QUANT") == "int8"
     local = not args.batch_sessions or args.batch_shortlist != "full"
-    args.draft_vocab = 32768 if args.teacher == "dspark" and args.draft_sampling == "greedy" and quantized and local else 0
-if args.batch_sessions and (args.teacher not in ("dspark", "target") or args.draft_depth != 7 or args.draft_vocab_refresh
-                            or args.adaptive_depth_window or args.source_verify_width or args.draft_consensus
-                            or args.draft_selection != "stock" or bool(args.draft_vocab) != (args.batch_shortlist != "full")):
+    args.draft_vocab = 32768 if greedy_dspark and quantized and local else 0
+if args.batch_sessions and (not batch_decode or bool(args.draft_vocab) != (args.batch_shortlist != "full")):
     parser.error("--batch-sessions needs a native target or fixed-seven DSpark with a matching batch shortlist")
 if args.batch_shortlist == "rows" and os.environ.get("INKLING2_DRAFT_QUANT") != "int8":
     parser.error("indexed shortlist rows require INKLING2_DRAFT_QUANT=int8")
@@ -188,8 +201,6 @@ elif defaults.get("sampler") == "fitted" or args.fitted_reuse_features:
     parser.error("the fitted sampler and feature reuse require --fitted-span")
 if args.teacher == "target" or args.batch_sessions:
     defaults.setdefault("unchecked", 0)
-if args.batch_sessions:
-    defaults.setdefault("sampler", "native")
 if "max_tokens" in defaults and options.max_tokens >= args.context:
     parser.error("--max-tokens must leave room for the prompt inside --context")
 if "max_tokens" not in defaults and options.max_tokens >= args.context:

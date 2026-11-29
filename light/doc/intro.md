@@ -1,8 +1,8 @@
 # Running and tuning Inkling Light
 
-Light serves the model `inkling-light` at `http://localhost:8001/v1` with a default 256K context window. Set speed, quality and output defaults at startup, or override individual fields per request. For tools-enabled coding with an 8,192-token output budget, see the [Pocket Mai setup](pmai.md).
+Light serves the model `inkling-light` at `http://localhost:8001/v1` with a default 256K context window and up to four concurrent requests. Set speed, quality and output defaults at startup, or override individual fields per request. For tools-enabled coding with an 8,192-token output budget, see the [Pocket Mai setup](pmai.md).
 
-With the running defaults, Swift Pocket Mai read a TOML file and returned the requested one-line edit exactly in **2.54 s**, or **214 provider-output tok/s** across the CLI task. Stock took **4.56 s** at **112 tok/s**. On `sumarize the readme`, Light took **9.08 s** at **76.4 tok/s** and stock took **9.04 s** at **76.1 tok/s**. With the installed 53-tool configuration and the main agent handling tool choices, Light's 1,265-token final request reached **84.9 tok/s**. These are single-client measurements on this Thor. [Swift results and reproduction](pmai.md)
+On the earlier single-request profile, Swift Pocket Mai read a TOML file and returned the requested one-line edit exactly in **2.54 s**, or **214 provider-output tok/s** across the CLI task. Stock took **4.56 s** at **112 tok/s**. On `sumarize the readme`, Light took **9.08 s** at **76.4 tok/s** and stock took **9.04 s** at **76.1 tok/s**. With the installed 53-tool configuration and the main agent handling tool choices, Light's 1,265-token final request reached **84.9 tok/s**. These are single-client measurements on this Thor. [Swift results and reproduction](pmai.md)
 
 Start the server from the vllmqwen checkout. In another terminal, run Swift Pocket Mai from the repository you want it to read. These examples assume its local provider is named `vllm`.
 
@@ -31,7 +31,7 @@ Equivalent startup flags are `--context 262144 --max-tokens 8192 --teacher dspar
 | **Checked answer** | Set `check_tokens` equal to the output budget, or launch with `--check-tokens all` and omit the field. | Light returns full Inkling’s greedy answer. A numeric threshold also measures the draft’s matching prefix. **6/6** short tests passed, versus **3/6** unchecked and **4/6** with one repair. |
 | **Full Inkling inside Light** | `unchecked: 0` | Full-target greedy decoding. Use it for difficult turns or to diagnose whether the draft caused an error. |
 
-The historical draft measurements used the eager teacher. The launcher defaults to checked text and an 8,192-token output budget. In normal chat the teacher verifies DSpark proposals and any eligible source copies as generation proceeds. A numeric threshold can still exercise verification of the separately fitted draft. The headline draft rates came from warm, single-client requests with short prompts and exactly 512 generated tokens. On five practical 256K-source tasks, unchecked generation passed **0/5**. Focused context plus full-answer checking passed **4/5**. [Throughput measurements](../experiments/doc/results.md) · [Long-context results](../experiments/doc/long-context.md)
+The historical draft measurements used the eager teacher. The launcher defaults to checked text and an 8,192-token output budget. In normal chat the teacher verifies DSpark proposals and any eligible source copies as generation proceeds. Launch with `--batch-sessions 0` to use a fitted draft, unchecked text, or repair passes. A numeric threshold can exercise verification of the separately fitted draft in that mode. The headline draft rates came from warm, single-client requests with short prompts and exactly 512 generated tokens. On five practical 256K-source tasks, unchecked generation passed **0/5**. Focused context plus full-answer checking passed **4/5**. [Throughput measurements](../experiments/doc/results.md) · [Long-context results](../experiments/doc/long-context.md)
 
 ## 2. Start, stop, and connect
 
@@ -55,11 +55,11 @@ Select the **OpenAI-compatible Chat Completions** provider. Set the base URL to 
 
 | Request | How Light generates the reply |
 | --- | --- |
-| No tools, or `tool_choice: "none"` | Uses the text generation settings. The default verifies the reply. Setting `check_tokens: 0` and `repair_passes: 0` enables unchecked text with the default 511-token draft interval. |
+| No tools, or `tool_choice: "none"` | Uses the text generation settings. The default verifies the reply. On a serial server, set `unchecked: 511`, `check_tokens: 0`, and `repair_passes: 0` for unchecked text. |
 | Tools with `tool_choice: "auto"` (the usual agent request) | Inkling generates the turn, including any reasoning and tool arguments. The default sampler can copy and verify source spans in visible text. The unchecked draft interval and repair settings have no effect on this path. |
 | Named tool or `tool_choice: "required"` | Returns one schema-validated call. Light selects among finite argument combinations where possible and uses grammar-constrained generation for open arguments. |
 
-The following request streams unchecked text without declaring tools.
+Start Light with `--batch-sessions 0` to stream unchecked text with this request.
 
 ```bash
 curl -N http://localhost:8001/v1/chat/completions \
@@ -80,7 +80,7 @@ curl -N http://localhost:8001/v1/chat/completions \
 
 For the **~650 tok/s profile**, change `repair_passes` to `1`. Unchecked text can stream as Light generates draft blocks. Stateless checked text with repair off streams tokens as the teacher verifies them. Numeric draft checking and repair buffer the answer until verification finishes. Light validates each complete tool call before sending it to the client. In the OpenAI Python SDK, put Light’s custom fields in `extra_body`, for example `extra_body={"unchecked": 511, "check_tokens": 0, "repair_passes": 1}`. Use the same fields in your agent’s custom request-body settings.
 
-For a one-line reproduction of the historical draft workload, launch the eager profile and run the following twice. The second request benefits from warm kernels and prefix reuse. Curl prints wall time and the response contains the measured completion count.
+For a one-line reproduction of the historical draft workload, launch with `--teacher eager` and run the following twice. The second request benefits from warm kernels and prefix reuse. Curl prints wall time and the response contains the measured completion count.
 
 ```bash
 curl -fsS -w '\nwall_seconds=%{time_total}\n' http://localhost:8001/generate -H 'Content-Type: application/json' -d '{"prompt":"Explain how a Python LRU cache works.","max_tokens":512,"ignore_eos":true,"unchecked":511,"check_tokens":0,"repair_passes":0}' | sed -E 's/"token_ids":\[[^]]*\]/"token_ids":"omitted"/'

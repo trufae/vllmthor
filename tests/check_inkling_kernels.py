@@ -1,4 +1,4 @@
-"""Offline checks: --interpret routing on CPU, or --compile for Thor SM110."""
+"""Check routing in the CPU interpreter, compile for SM110, or test on CUDA."""
 
 import argparse
 import os
@@ -97,14 +97,52 @@ def compile_sm110():
                     dict(HAS_BIAS=True, BN=bn, BK=bk, MP=mp))
 
 
+def check_large_prefix_cuda():
+    import torch
+    from inkling_kernels.alignment import moe_align_block_size
+
+    reference = runpy.run_path(str(ROOT / "inkling-thor.py"))["thor_moe_align_block_size"]
+    torch.set_num_threads(1)
+    rng = torch.Generator().manual_seed(110)
+
+    def check(actual, ids, block, experts):
+        for got, want in zip(actual, reference(ids, block, experts, True), strict=True):
+            torch.testing.assert_close(got.cpu(), want, atol=0, rtol=0)
+
+    # Exercise the exact boundary, multiple groups, a partial expert tile,
+    # and the device-wide fallback for a very wide group table.
+    cases = ((65536, 128, 8), (65537, 128, 8), (131073, 128, 8),
+             (32769, 130, 7), (257, 32769, 8))
+    for n, experts, block in cases:
+        ids = torch.randint(-2, experts + 2, (n,), dtype=torch.int32, generator=rng)
+        device_ids = ids.cuda()
+        actual = moe_align_block_size(device_ids, block, experts, True)
+        check(actual, ids, block, experts)
+        print(f"PASS CUDA routing n={n} experts={experts} block={block}", flush=True)
+        if (n, experts) == (65537, 128):
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph):
+                actual = moe_align_block_size(device_ids, block, experts, True)
+            for fill in (None, -1, 0, experts - 1):
+                if fill is not None:
+                    ids.fill_(fill)
+                    device_ids.copy_(ids)
+                graph.replay()
+                check(actual, ids, block, experts)
+                print(f"PASS CUDA graph replay n={n} fill={fill}", flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--interpret", action="store_true")
     mode.add_argument("--compile", action="store_true")
+    mode.add_argument("--cuda", action="store_true")
     args = parser.parse_args()
     if args.interpret:
         os.environ["TRITON_INTERPRET"] = "1"
         interpret()
+    elif args.cuda:
+        check_large_prefix_cuda()
     else:
         compile_sm110()

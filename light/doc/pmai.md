@@ -4,11 +4,11 @@ Point Swift Pocket Mai’s Chat Completions provider at `http://127.0.0.1:8001/v
 
 ## Start Light with a longer output budget
 
-From the repository root, start one instance with `./light/run-inkling-light.sh`. Its defaults are a 262,144-token context window, up to 8,192 output tokens per model turn, and checked responses. The equivalent explicit command is
+From the repository root, start one instance with `./light/run-inkling-light.sh`. Its defaults are a 262,144-token context window, up to 8,192 output tokens per model turn, checked responses, and four concurrent requests. You can specify the context and output budget explicitly.
 
 ```bash
 ./light/run-inkling-light.sh --context 262144 --kv-cache-gib 16 \
-  --max-tokens 8192 --unchecked 511 --check-tokens all --repair-passes 0
+  --max-tokens 8192 --unchecked 0 --check-tokens all --repair-passes 0
 ```
 
 Then run an ordinary tools-enabled prompt.
@@ -37,15 +37,15 @@ curl -fsS http://127.0.0.1:8001/health | jq '{context, generation_defaults}'
 
 | Desired text behavior | Startup flags to use with `--max-tokens 8192` |
 | --- | --- |
-| Stream draft text immediately | `--unchecked 511 --check-tokens 0 --repair-passes 0` |
+| Stream draft text immediately | `--batch-sessions 0 --unchecked 511 --check-tokens 0 --repair-passes 0` |
 | Apply one repair sweep before returning text | `--unchecked 511 --check-tokens 0 --repair-passes 1 --repair-gap 2.0` |
 | Require full Inkling’s greedy answer (default) | `--check-tokens all --repair-passes 0` |
-| Check only proposals at most 64 tokens long | `--check-tokens 64 --repair-passes 0` |
+| Check only proposals at most 64 tokens long | `--batch-sessions 0 --check-tokens 64 --repair-passes 0` |
 | Generate every token with full Inkling | `--unchecked 0` |
 
 `--unchecked 511` controls how often the teacher revisits the separately fitted draft. Generation can continue across many such intervals. `--seed-tokens` controls how many initial tokens the teacher writes (default 1). The 512 in the original benchmark was a chosen output length. A small test window of 8,192 tokens or less defaults to at most 128 output tokens. In the health response, `check_tokens: null` means require a teacher-greedy response. Ordinary chat with the default profile keeps only native proposals and source-copy positions verified by full Inkling.
 
-The context window is shared by instructions, tool schemas, history, framing and the output reservation. A client may override the server’s output default with `max_tokens` or `max_completion_tokens` on chat requests. In default serial mode, Light stops at the end of the first native tool-call block, validates the arguments and returns `finish_reason: "tool_calls"`. Pocket Mai executes that call and supplies its result before another decision. Set the standard field `parallel_tool_calls: true` or launch with `--parallel-tool-calls` to allow several calls in one turn. Named and required choices use the single-call constrained path. [Thor benchmark results](../experiments/doc/results.md)
+The context window is shared by instructions, tool schemas, history, framing and the output reservation. A client may override the server’s output default with `max_tokens` or `max_completion_tokens` on chat requests. By default, Light stops at the end of the first native tool-call block, validates the arguments and returns `finish_reason: "tool_calls"`. Pocket Mai executes that call and supplies its result before another decision. Set the standard field `parallel_tool_calls: true` or launch with `--parallel-tool-calls` to allow several calls in one turn. Named and required choices use the single-call constrained path. [Thor benchmark results](../experiments/doc/results.md)
 
 ### When a tool turn or compaction hits its limit
 
@@ -74,7 +74,7 @@ Omit Light-specific fields to inherit the server defaults. To override a profile
 {"max_tokens": 16384, "check_tokens": null, "repair_passes": 0}
 ```
 
-For unchecked text set `"check_tokens": 0` and `"repair_passes": 0`. For one repair set `"check_tokens": 0`, `"repair_passes": 1` and `"repair_gap": 2.0`. Keep sibling options such as `reasoningEffort` and `includeStreamUsage`. Starting a fresh chat picks up the edit. Remove the override keys to inherit the server profile again.
+On a server launched with `--batch-sessions 0`, set `"unchecked": 511`, `"check_tokens": 0`, and `"repair_passes": 0` for unchecked text. For one repair set `"repair_passes": 1` and `"repair_gap": 2.0`. Keep sibling options such as `reasoningEffort` and `includeStreamUsage`. Starting a fresh chat picks up the edit. Remove the override keys to inherit the server profile again.
 
 This installation maps the tool-decision role to `task-tool`. A captured tools-enabled `pmai -a main` run used that agent’s generation options. Set the override on both `main` and `task-tool` when you want it on both paths. Setting it at server startup covers them both automatically. To pin a particular configuration file, use `pmai --config PATH -a main`. The `--print-config` command prints an example configuration.
 

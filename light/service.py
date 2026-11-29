@@ -1,4 +1,4 @@
-"""Serial text generation server. GPU state belongs to exactly one request at a time."""
+"""Serve checked requests concurrently and reserve serial inference for fitted decoding."""
 
 import asyncio
 from contextlib import aclosing, closing

@@ -1,5 +1,7 @@
 # Which GPU kernels does Inkling Light use?
 
+Browse the [local source collection](allkernels/README.md) for copies organized by provider. The [symbol index](allkernels/index.json) maps each recorded kernel to its implementation or native library.
+
 **The default Thor server uses both `light/kernels/` and `inkling_kernels/`, plus kernels shipped in the vLLM image.** Paths here are relative to the repository root unless stated otherwise. The repository has no top-level `./kernels/`. When Light imports `kernels.routes`, Python finds `/work/light/kernels/routes.py` in the container. When the Inkling model imports `thor_alignment` or `gemv_q8`, it finds copies installed in vLLM by the Thor bootstrap. A single Light server runs all of these. [Launcher](run-inkling-light.sh) · [Bootstrap](../inkling-thor.py) · [Target setup](target.py)
 
 | Where to look | What it contributes |
