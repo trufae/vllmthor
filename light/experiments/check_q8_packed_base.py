@@ -149,7 +149,7 @@ def cancellation_inputs():
     return x, q, torch.ones(N, device=DEVICE)
 
 
-def paired_picks(stock, ops, inputs, vllm_source, samples):
+def paired_picks(stock, ops, inputs, vllm_source, samples, *, require_identical=False):
     dspark = load_functions(vllm_source / DSPARK_SOURCE,
                             {"_round_bf16", "_markov_gate_kernel", "markov_gate",
                              "_add_softcap_kernel", "add_softcap"})
@@ -180,7 +180,10 @@ def paired_picks(stock, ops, inputs, vllm_source, samples):
                 tokens.append(prev.item())
         return tokens
 
-    return {"ids": {name: seven(op, record=True) for name, op in ops.items()},
+    token_ids = {name: seven(op, record=True) for name, op in ops.items()}
+    if require_identical and any(sequence != token_ids["baseline"] for sequence in token_ids.values()):
+        return {"ids": token_ids, "graph": {}}
+    return {"ids": token_ids,
             "graph": graph_times({name: partial(seven, op) for name, op in ops.items()}, 8, samples)}
 
 
