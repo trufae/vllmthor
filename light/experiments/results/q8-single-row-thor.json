@@ -1,0 +1,7059 @@
+{
+  "opening": {
+    "baseline_prep": {
+      "shape": [
+        1,
+        32768,
+        256
+      ],
+      "dtype": "int8/bf16",
+      "seed": 20261129,
+      "timing": "CUDA events, 32 calls per graph, warmups 3",
+      "median_us": 22.936,
+      "samples_us": [
+        110.202,
+        109.946,
+        110.163,
+        109.975,
+        88.241,
+        41.309,
+        22.953,
+        22.952,
+        22.931,
+        22.934,
+        22.884,
+        22.92,
+        22.962,
+        22.878,
+        22.929,
+        22.917,
+        22.899,
+        22.919,
+        22.936,
+        22.934,
+        22.94
+      ],
+      "argmax": 8865,
+      "bf16_sha256": "89ba1537f7c6432fad5788c7df4b8d302f898dcabd0dc39a5a7a80301ffe96ab"
+    },
+    "torch": "2.13.0+cu130",
+    "triton": "3.7.1",
+    "gpu": "NVIDIA Thor"
+  },
+  "initial_row_sweep": "baseline changed 0 argmax 8865\n4/1 changed 0 argmax 8865\n8/1 changed 0 argmax 8865\n8/2 changed 0 argmax 8865\n8/4 changed 0 argmax 8865\n16/1 changed 0 argmax 8865\n16/2 changed 0 argmax 8865\n16/4 changed 0 argmax 8865\n32/2 changed 0 argmax 8865\n32/4 changed 0 argmax 8865\n32/8 changed 0 argmax 8865\n64/4 changed 0 argmax 8865\n{'baseline': 23.148, '4/1': 19.876, '8/1': 18.892, '8/2': 19.082, '8/4': 25.502, '16/1': 19.286, '16/2': 19.174, '16/4': 19.074, '32/2': 19.634, '32/4': 19.252, '32/8': 19.528, '64/4': 19.58}\n",
+  "stage_tile_sweep": {
+    "16/2/1": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        41.336,
+        40.734,
+        40.646,
+        41.102,
+        41.014,
+        41.462,
+        35.274,
+        29.742,
+        24.47,
+        24.53,
+        24.522,
+        24.466,
+        24.458,
+        24.488,
+        24.49,
+        24.51,
+        24.506
+      ],
+      "median_us": 24.53
+    },
+    "16/2/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        109.434,
+        58.864,
+        58.84,
+        59.438,
+        59.23,
+        59.96,
+        57.876,
+        50.368,
+        35.39,
+        35.392,
+        35.368,
+        35.458,
+        35.37,
+        35.392,
+        35.36,
+        35.38,
+        35.356
+      ],
+      "median_us": 35.458
+    },
+    "16/4/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        80.622,
+        80.968,
+        81.676,
+        81.718,
+        81.742,
+        82.49,
+        69.318,
+        49.008,
+        48.618,
+        49.186,
+        48.638,
+        48.652,
+        48.682,
+        48.7,
+        48.65,
+        49.298,
+        48.662
+      ],
+      "median_us": 49.186
+    },
+    "32/2/1": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        35.076,
+        34.992,
+        35.24,
+        35.422,
+        35.642,
+        35.65,
+        30.682,
+        30.69,
+        21.432,
+        21.116,
+        21.14,
+        21.126,
+        21.074,
+        21.124,
+        21.326,
+        21.092,
+        21.054
+      ],
+      "median_us": 21.432
+    },
+    "32/2/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        43.0,
+        42.888,
+        43.5,
+        43.408,
+        43.738,
+        43.778,
+        37.358,
+        28.168,
+        25.902,
+        25.89,
+        25.858,
+        25.862,
+        26.086,
+        25.874,
+        25.772,
+        25.914,
+        25.892
+      ],
+      "median_us": 26.086
+    },
+    "32/4/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        47.03,
+        47.092,
+        47.568,
+        47.564,
+        48.008,
+        48.288,
+        40.392,
+        40.384,
+        28.414,
+        28.352,
+        28.758,
+        28.414,
+        28.84,
+        28.324,
+        28.338,
+        28.362,
+        28.35
+      ],
+      "median_us": 28.84
+    },
+    "64/2/1": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        33.568,
+        33.412,
+        33.412,
+        33.778,
+        33.688,
+        33.996,
+        29.29,
+        29.206,
+        20.17,
+        20.036,
+        20.106,
+        20.068,
+        20.032,
+        20.108,
+        19.916,
+        20.042,
+        20.044
+      ],
+      "median_us": 20.17
+    },
+    "64/2/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        40.364,
+        40.336,
+        40.264,
+        40.566,
+        41.188,
+        41.018,
+        35.238,
+        34.99,
+        24.204,
+        24.236,
+        24.188,
+        24.218,
+        24.244,
+        24.218,
+        24.236,
+        24.224,
+        24.308
+      ],
+      "median_us": 24.308
+    },
+    "64/4/1": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        33.838,
+        33.792,
+        33.988,
+        34.014,
+        34.036,
+        34.494,
+        29.388,
+        28.868,
+        20.47,
+        20.378,
+        20.314,
+        20.414,
+        20.574,
+        20.416,
+        20.402,
+        20.47,
+        20.36
+      ],
+      "median_us": 20.574
+    },
+    "64/4/2": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        30.806,
+        30.92,
+        30.556,
+        30.846,
+        31.23,
+        31.69,
+        26.792,
+        26.766,
+        18.464,
+        18.494,
+        18.446,
+        18.48,
+        18.432,
+        18.416,
+        18.404,
+        18.474,
+        18.486
+      ],
+      "median_us": 18.494
+    },
+    "64/4/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        38.394,
+        38.226,
+        38.53,
+        38.642,
+        39.04,
+        39.086,
+        33.494,
+        33.454,
+        23.08,
+        23.076,
+        23.106,
+        23.026,
+        22.99,
+        23.098,
+        23.046,
+        23.088,
+        23.12
+      ],
+      "median_us": 23.12
+    },
+    "64/4/4": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        46.42,
+        46.19,
+        46.146,
+        46.636,
+        46.606,
+        46.984,
+        40.324,
+        27.842,
+        27.858,
+        27.844,
+        27.724,
+        27.758,
+        27.728,
+        27.744,
+        27.748,
+        27.744,
+        27.808
+      ],
+      "median_us": 27.844
+    },
+    "64/8/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        44.154,
+        44.234,
+        44.574,
+        44.55,
+        44.892,
+        44.974,
+        38.478,
+        38.46,
+        26.544,
+        26.514,
+        26.514,
+        26.518,
+        26.65,
+        26.546,
+        26.526,
+        26.546,
+        26.562
+      ],
+      "median_us": 26.65
+    },
+    "128/4/1": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        32.98,
+        32.886,
+        32.774,
+        33.242,
+        33.266,
+        33.334,
+        28.726,
+        32.326,
+        19.764,
+        19.758,
+        19.758,
+        19.786,
+        19.794,
+        19.84,
+        19.826,
+        19.8,
+        19.762
+      ],
+      "median_us": 19.84
+    },
+    "128/4/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        38.14,
+        38.184,
+        38.408,
+        38.498,
+        38.554,
+        38.856,
+        38.866,
+        33.556,
+        22.936,
+        22.964,
+        22.966,
+        22.942,
+        22.956,
+        22.966,
+        22.956,
+        22.966,
+        22.962
+      ],
+      "median_us": 22.966
+    },
+    "128/8/3": {
+      "normal_diff": 0,
+      "stress_diff": 0,
+      "samples_us": [
+        39.572,
+        39.866,
+        39.79,
+        40.334,
+        40.264,
+        40.628,
+        34.826,
+        34.884,
+        24.024,
+        24.004,
+        24.072,
+        23.972,
+        24.0,
+        23.978,
+        24.038,
+        24.01,
+        23.97
+      ],
+      "median_us": 24.072
+    }
+  },
+  "paired": {
+    "gpu": "NVIDIA Thor",
+    "torch": "2.13.0+cu130",
+    "triton": "3.7.1",
+    "shape_mnk": [
+      1,
+      32768,
+      256
+    ],
+    "baseline_source_sha256": "48c60000415fc7642d99b066ee4e0454b54004c9430d5924498c8229e94bb772",
+    "samples": 21,
+    "mma_tile_bn_warps_stages": null,
+    "tuning_case": {
+      "seed": 20261129,
+      "baseline_argmax": 8865,
+      "baseline_bf16_sha256": "89ba1537f7c6432fad5788c7df4b8d302f898dcabd0dc39a5a7a80301ffe96ab",
+      "comparisons": {
+        "stages2": {
+          "output_values": 32768,
+          "different_values": 0,
+          "winner": 8865,
+          "baseline_winner": 8865
+        },
+        "row_8x1": {
+          "output_values": 32768,
+          "different_values": 0,
+          "winner": 8865,
+          "baseline_winner": 8865
+        },
+        "row_16x4": {
+          "output_values": 32768,
+          "different_values": 0,
+          "winner": 8865,
+          "baseline_winner": 8865
+        }
+      }
+    },
+    "projection_graph": {
+      "baseline": {
+        "median_us": 23.394,
+        "samples_us": [
+          23.408,
+          23.318,
+          23.4,
+          23.346,
+          23.35,
+          23.276,
+          23.326,
+          23.57,
+          24.308,
+          23.268,
+          23.312,
+          23.394,
+          23.428,
+          23.426,
+          23.394,
+          23.488,
+          23.444,
+          23.436,
+          23.444,
+          23.346,
+          23.362
+        ]
+      },
+      "stages2": {
+        "median_us": 18.726,
+        "samples_us": [
+          18.83,
+          18.638,
+          18.702,
+          18.674,
+          18.656,
+          18.628,
+          18.688,
+          18.484,
+          18.746,
+          18.688,
+          18.688,
+          18.766,
+          18.802,
+          18.8,
+          18.734,
+          18.726,
+          18.73,
+          18.808,
+          18.75,
+          18.73,
+          18.612
+        ]
+      },
+      "row_8x1": {
+        "median_us": 19.104,
+        "samples_us": [
+          19.084,
+          19.044,
+          19.0,
+          19.108,
+          19.024,
+          19.072,
+          19.074,
+          19.022,
+          19.598,
+          19.086,
+          19.066,
+          42.574,
+          19.124,
+          19.136,
+          19.104,
+          19.102,
+          19.12,
+          19.122,
+          19.458,
+          19.156,
+          19.124
+        ]
+      },
+      "row_16x4": {
+        "median_us": 19.244,
+        "samples_us": [
+          19.53,
+          19.21,
+          19.16,
+          19.214,
+          19.262,
+          19.144,
+          19.146,
+          19.158,
+          19.228,
+          19.138,
+          19.288,
+          19.322,
+          19.236,
+          19.262,
+          19.248,
+          19.308,
+          19.292,
+          19.364,
+          19.174,
+          19.244,
+          19.506
+        ]
+      }
+    },
+    "dependent_seven_picks": {
+      "tokens": {
+        "baseline": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "stages2": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "row_8x1": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "row_16x4": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ]
+      },
+      "graphs": {
+        "baseline": {
+          "median_us": 240.68,
+          "samples_us": [
+            250.776,
+            240.616,
+            240.376,
+            241.436,
+            240.86,
+            240.544,
+            240.772,
+            240.716,
+            240.672,
+            240.484,
+            240.732,
+            240.54,
+            242.02,
+            240.744,
+            240.704,
+            240.676,
+            240.448,
+            240.772,
+            240.66,
+            240.68,
+            240.592
+          ]
+        },
+        "stages2": {
+          "median_us": 208.284,
+          "samples_us": [
+            216.02,
+            210.532,
+            208.328,
+            208.32,
+            208.524,
+            208.416,
+            208.196,
+            208.224,
+            208.14,
+            209.224,
+            208.64,
+            209.74,
+            208.256,
+            208.284,
+            208.256,
+            208.284,
+            208.216,
+            208.096,
+            208.22,
+            208.844,
+            207.928
+          ]
+        },
+        "row_8x1": {
+          "median_us": 211.048,
+          "samples_us": [
+            214.572,
+            211.408,
+            211.184,
+            211.136,
+            211.16,
+            211.092,
+            211.048,
+            210.98,
+            211.02,
+            211.06,
+            211.016,
+            213.088,
+            210.888,
+            211.048,
+            211.068,
+            210.928,
+            210.908,
+            211.04,
+            210.956,
+            210.972,
+            211.088
+          ]
+        },
+        "row_16x4": {
+          "median_us": 211.62,
+          "samples_us": [
+            213.644,
+            211.788,
+            211.644,
+            211.576,
+            211.62,
+            211.82,
+            211.676,
+            211.716,
+            212.928,
+            211.636,
+            211.564,
+            211.584,
+            212.872,
+            211.596,
+            211.596,
+            211.76,
+            211.548,
+            211.588,
+            211.596,
+            211.6,
+            211.584
+          ]
+        }
+      }
+    },
+    "held_out": {
+      "671": [
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18226,
+            "baseline_winner": 18226
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 18226,
+            "baseline_winner": 18226,
+            "example": {
+              "index": [
+                0,
+                25597
+              ],
+              "baseline": 0.0031890869140625,
+              "candidate": 0.003173828125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 18226,
+            "baseline_winner": 18226,
+            "example": {
+              "index": [
+                0,
+                25597
+              ],
+              "baseline": 0.0031890869140625,
+              "candidate": 0.003173828125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21497,
+            "baseline_winner": 21497
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 21497,
+            "baseline_winner": 21497,
+            "example": {
+              "index": [
+                0,
+                28835
+              ],
+              "baseline": 0.01385498046875,
+              "candidate": 0.013916015625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 21497,
+            "baseline_winner": 21497,
+            "example": {
+              "index": [
+                0,
+                28835
+              ],
+              "baseline": 0.01385498046875,
+              "candidate": 0.013916015625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15374,
+            "baseline_winner": 15374
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15374,
+            "baseline_winner": 15374
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15374,
+            "baseline_winner": 15374
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27186,
+            "baseline_winner": 27186
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27186,
+            "baseline_winner": 27186
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27186,
+            "baseline_winner": 27186
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 16840,
+            "baseline_winner": 16840
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 16840,
+            "baseline_winner": 16840,
+            "example": {
+              "index": [
+                0,
+                11010
+              ],
+              "baseline": -2.3990869522094727e-06,
+              "candidate": -2.384185791015625e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 16840,
+            "baseline_winner": 16840,
+            "example": {
+              "index": [
+                0,
+                11010
+              ],
+              "baseline": -2.3990869522094727e-06,
+              "candidate": -2.384185791015625e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31824,
+            "baseline_winner": 31824
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31824,
+            "baseline_winner": 31824,
+            "example": {
+              "index": [
+                0,
+                25167
+              ],
+              "baseline": -3.6507844924926758e-06,
+              "candidate": -3.6656856536865234e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31824,
+            "baseline_winner": 31824,
+            "example": {
+              "index": [
+                0,
+                25167
+              ],
+              "baseline": -3.6507844924926758e-06,
+              "candidate": -3.6656856536865234e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 19168,
+            "baseline_winner": 19168
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 19168,
+            "baseline_winner": 19168
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 19168,
+            "baseline_winner": 19168
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 22319,
+            "baseline_winner": 22319
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 22319,
+            "baseline_winner": 22319,
+            "example": {
+              "index": [
+                0,
+                2141
+              ],
+              "baseline": 0.000827789306640625,
+              "candidate": 0.00083160400390625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 22319,
+            "baseline_winner": 22319,
+            "example": {
+              "index": [
+                0,
+                2141
+              ],
+              "baseline": 0.000827789306640625,
+              "candidate": 0.00083160400390625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28479,
+            "baseline_winner": 28479
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28479,
+            "baseline_winner": 28479
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28479,
+            "baseline_winner": 28479
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24287,
+            "baseline_winner": 24287
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24287,
+            "baseline_winner": 24287
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24287,
+            "baseline_winner": 24287
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30620,
+            "baseline_winner": 30620
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30620,
+            "baseline_winner": 30620
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30620,
+            "baseline_winner": 30620
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30282,
+            "baseline_winner": 30282
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 30282,
+            "baseline_winner": 30282,
+            "example": {
+              "index": [
+                0,
+                4109
+              ],
+              "baseline": 0.000335693359375,
+              "candidate": 0.0003376007080078125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 30282,
+            "baseline_winner": 30282,
+            "example": {
+              "index": [
+                0,
+                4109
+              ],
+              "baseline": 0.000335693359375,
+              "candidate": 0.0003376007080078125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18773,
+            "baseline_winner": 18773
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18773,
+            "baseline_winner": 18773
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18773,
+            "baseline_winner": 18773
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17967,
+            "baseline_winner": 17967
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 17967,
+            "baseline_winner": 17967,
+            "example": {
+              "index": [
+                0,
+                5169
+              ],
+              "baseline": 0.0015411376953125,
+              "candidate": 0.00153350830078125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 17967,
+            "baseline_winner": 17967,
+            "example": {
+              "index": [
+                0,
+                5169
+              ],
+              "baseline": 0.0015411376953125,
+              "candidate": 0.00153350830078125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 32043,
+            "baseline_winner": 32043
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 32043,
+            "baseline_winner": 32043,
+            "example": {
+              "index": [
+                0,
+                20053
+              ],
+              "baseline": -4.029273986816406e-05,
+              "candidate": -4.00543212890625e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 32043,
+            "baseline_winner": 32043,
+            "example": {
+              "index": [
+                0,
+                20053
+              ],
+              "baseline": -4.029273986816406e-05,
+              "candidate": -4.00543212890625e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 16499,
+            "baseline_winner": 16499
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 16499,
+            "baseline_winner": 16499
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 16499,
+            "baseline_winner": 16499
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28283,
+            "baseline_winner": 28283
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 28283,
+            "baseline_winner": 28283,
+            "example": {
+              "index": [
+                0,
+                11034
+              ],
+              "baseline": 0.004486083984375,
+              "candidate": 0.00445556640625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 28283,
+            "baseline_winner": 28283,
+            "example": {
+              "index": [
+                0,
+                11034
+              ],
+              "baseline": 0.004486083984375,
+              "candidate": 0.00445556640625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20156,
+            "baseline_winner": 20156
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 20156,
+            "baseline_winner": 20156,
+            "example": {
+              "index": [
+                0,
+                6969
+              ],
+              "baseline": -1.9073486328125e-05,
+              "candidate": -1.919269561767578e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 20156,
+            "baseline_winner": 20156,
+            "example": {
+              "index": [
+                0,
+                6969
+              ],
+              "baseline": -1.9073486328125e-05,
+              "candidate": -1.919269561767578e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 13161,
+            "baseline_winner": 13161
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 5,
+            "winner": 13161,
+            "baseline_winner": 13161,
+            "example": {
+              "index": [
+                0,
+                3536
+              ],
+              "baseline": 0.0162353515625,
+              "candidate": 0.016357421875
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 5,
+            "winner": 13161,
+            "baseline_winner": 13161,
+            "example": {
+              "index": [
+                0,
+                3536
+              ],
+              "baseline": 0.0162353515625,
+              "candidate": 0.016357421875
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27864,
+            "baseline_winner": 27864
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 27864,
+            "baseline_winner": 27864,
+            "example": {
+              "index": [
+                0,
+                20651
+              ],
+              "baseline": 0.0177001953125,
+              "candidate": 0.017822265625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 27864,
+            "baseline_winner": 27864,
+            "example": {
+              "index": [
+                0,
+                20651
+              ],
+              "baseline": 0.0177001953125,
+              "candidate": 0.017822265625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 5292,
+            "baseline_winner": 5292
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 5292,
+            "baseline_winner": 5292
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 5292,
+            "baseline_winner": 5292
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 14626,
+            "baseline_winner": 14626
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 14626,
+            "baseline_winner": 14626,
+            "example": {
+              "index": [
+                0,
+                10788
+              ],
+              "baseline": 0.11865234375,
+              "candidate": 0.119140625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 14626,
+            "baseline_winner": 14626,
+            "example": {
+              "index": [
+                0,
+                10788
+              ],
+              "baseline": 0.11865234375,
+              "candidate": 0.119140625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27081,
+            "baseline_winner": 27081
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 27081,
+            "baseline_winner": 27081,
+            "example": {
+              "index": [
+                0,
+                20971
+              ],
+              "baseline": 6.67572021484375e-06,
+              "candidate": 6.645917892456055e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 27081,
+            "baseline_winner": 27081,
+            "example": {
+              "index": [
+                0,
+                20971
+              ],
+              "baseline": 6.67572021484375e-06,
+              "candidate": 6.645917892456055e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17607,
+            "baseline_winner": 17607
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17607,
+            "baseline_winner": 17607
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17607,
+            "baseline_winner": 17607
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 19122,
+            "baseline_winner": 19122
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 19122,
+            "baseline_winner": 19122,
+            "example": {
+              "index": [
+                0,
+                6766
+              ],
+              "baseline": 2.1904706954956055e-06,
+              "candidate": 2.205371856689453e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 19122,
+            "baseline_winner": 19122,
+            "example": {
+              "index": [
+                0,
+                6766
+              ],
+              "baseline": 2.1904706954956055e-06,
+              "candidate": 2.205371856689453e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 32320,
+            "baseline_winner": 32320
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 5,
+            "winner": 32320,
+            "baseline_winner": 32320,
+            "example": {
+              "index": [
+                0,
+                127
+              ],
+              "baseline": 2.086162567138672e-05,
+              "candidate": 2.09808349609375e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 5,
+            "winner": 32320,
+            "baseline_winner": 32320,
+            "example": {
+              "index": [
+                0,
+                127
+              ],
+              "baseline": 2.086162567138672e-05,
+              "candidate": 2.09808349609375e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18990,
+            "baseline_winner": 18990
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 18990,
+            "baseline_winner": 18990,
+            "example": {
+              "index": [
+                0,
+                1519
+              ],
+              "baseline": -0.1220703125,
+              "candidate": -0.12255859375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 18990,
+            "baseline_winner": 18990,
+            "example": {
+              "index": [
+                0,
+                1519
+              ],
+              "baseline": -0.1220703125,
+              "candidate": -0.12255859375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 973,
+            "baseline_winner": 973
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 973,
+            "baseline_winner": 973
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 973,
+            "baseline_winner": 973
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8916,
+            "baseline_winner": 8916
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8916,
+            "baseline_winner": 8916
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8916,
+            "baseline_winner": 8916
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 795,
+            "baseline_winner": 795
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 795,
+            "baseline_winner": 795
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 795,
+            "baseline_winner": 795
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23448,
+            "baseline_winner": 23448
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23448,
+            "baseline_winner": 23448
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23448,
+            "baseline_winner": 23448
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20195,
+            "baseline_winner": 20195
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20195,
+            "baseline_winner": 20195
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20195,
+            "baseline_winner": 20195
+          }
+        }
+      ],
+      "904": [
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17896,
+            "baseline_winner": 17896
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17896,
+            "baseline_winner": 17896
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17896,
+            "baseline_winner": 17896
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17288,
+            "baseline_winner": 17288
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 17288,
+            "baseline_winner": 17288,
+            "example": {
+              "index": [
+                0,
+                4196
+              ],
+              "baseline": -0.1640625,
+              "candidate": -0.1650390625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 17288,
+            "baseline_winner": 17288,
+            "example": {
+              "index": [
+                0,
+                4196
+              ],
+              "baseline": -0.1640625,
+              "candidate": -0.1650390625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9899,
+            "baseline_winner": 9899
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 9899,
+            "baseline_winner": 9899,
+            "example": {
+              "index": [
+                0,
+                19426
+              ],
+              "baseline": -1.2576580047607422e-05,
+              "candidate": -1.2636184692382812e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 9899,
+            "baseline_winner": 9899,
+            "example": {
+              "index": [
+                0,
+                19426
+              ],
+              "baseline": -1.2576580047607422e-05,
+              "candidate": -1.2636184692382812e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12974,
+            "baseline_winner": 12974
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 12974,
+            "baseline_winner": 12974,
+            "example": {
+              "index": [
+                0,
+                13866
+              ],
+              "baseline": 0.0017242431640625,
+              "candidate": 0.00173187255859375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 12974,
+            "baseline_winner": 12974,
+            "example": {
+              "index": [
+                0,
+                13866
+              ],
+              "baseline": 0.0017242431640625,
+              "candidate": 0.00173187255859375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21387,
+            "baseline_winner": 21387
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21387,
+            "baseline_winner": 21387
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21387,
+            "baseline_winner": 21387
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12962,
+            "baseline_winner": 12962
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12962,
+            "baseline_winner": 12962
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12962,
+            "baseline_winner": 12962
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31334,
+            "baseline_winner": 31334
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31334,
+            "baseline_winner": 31334
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31334,
+            "baseline_winner": 31334
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20099,
+            "baseline_winner": 20099
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 20099,
+            "baseline_winner": 20099,
+            "example": {
+              "index": [
+                0,
+                27816
+              ],
+              "baseline": -0.00390625,
+              "candidate": -0.003936767578125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 20099,
+            "baseline_winner": 20099,
+            "example": {
+              "index": [
+                0,
+                27816
+              ],
+              "baseline": -0.00390625,
+              "candidate": -0.003936767578125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15661,
+            "baseline_winner": 15661
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15661,
+            "baseline_winner": 15661
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15661,
+            "baseline_winner": 15661
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 1954,
+            "baseline_winner": 1954
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1954,
+            "baseline_winner": 1954,
+            "example": {
+              "index": [
+                0,
+                32306
+              ],
+              "baseline": 0.0128173828125,
+              "candidate": 0.01275634765625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1954,
+            "baseline_winner": 1954,
+            "example": {
+              "index": [
+                0,
+                32306
+              ],
+              "baseline": 0.0128173828125,
+              "candidate": 0.01275634765625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18346,
+            "baseline_winner": 18346
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18346,
+            "baseline_winner": 18346
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18346,
+            "baseline_winner": 18346
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31030,
+            "baseline_winner": 31030
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31030,
+            "baseline_winner": 31030
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31030,
+            "baseline_winner": 31030
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6858,
+            "baseline_winner": 6858
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6858,
+            "baseline_winner": 6858
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6858,
+            "baseline_winner": 6858
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24472,
+            "baseline_winner": 24472
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 24472,
+            "baseline_winner": 24472,
+            "example": {
+              "index": [
+                0,
+                4114
+              ],
+              "baseline": -2.562999725341797e-06,
+              "candidate": -2.5480985641479492e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 24472,
+            "baseline_winner": 24472,
+            "example": {
+              "index": [
+                0,
+                4114
+              ],
+              "baseline": -2.562999725341797e-06,
+              "candidate": -2.5480985641479492e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8180,
+            "baseline_winner": 8180
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8180,
+            "baseline_winner": 8180
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8180,
+            "baseline_winner": 8180
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21278,
+            "baseline_winner": 21278
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 21278,
+            "baseline_winner": 21278,
+            "example": {
+              "index": [
+                0,
+                23196
+              ],
+              "baseline": 7.301568984985352e-07,
+              "candidate": 7.227063179016113e-07
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 21278,
+            "baseline_winner": 21278,
+            "example": {
+              "index": [
+                0,
+                23196
+              ],
+              "baseline": 7.301568984985352e-07,
+              "candidate": 7.227063179016113e-07
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12439,
+            "baseline_winner": 12439
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12439,
+            "baseline_winner": 12439
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12439,
+            "baseline_winner": 12439
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23799,
+            "baseline_winner": 23799
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 23799,
+            "baseline_winner": 23799,
+            "example": {
+              "index": [
+                0,
+                9975
+              ],
+              "baseline": 1.055002212524414e-05,
+              "candidate": 1.049041748046875e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 23799,
+            "baseline_winner": 23799,
+            "example": {
+              "index": [
+                0,
+                9975
+              ],
+              "baseline": 1.055002212524414e-05,
+              "candidate": 1.049041748046875e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 29107,
+            "baseline_winner": 29107
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 29107,
+            "baseline_winner": 29107
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 29107,
+            "baseline_winner": 29107
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23445,
+            "baseline_winner": 23445
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 6,
+            "winner": 23445,
+            "baseline_winner": 23445,
+            "example": {
+              "index": [
+                0,
+                6507
+              ],
+              "baseline": 8.307397365570068e-07,
+              "candidate": 8.381903171539307e-07
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 6,
+            "winner": 23445,
+            "baseline_winner": 23445,
+            "example": {
+              "index": [
+                0,
+                6507
+              ],
+              "baseline": 8.307397365570068e-07,
+              "candidate": 8.381903171539307e-07
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 14063,
+            "baseline_winner": 14063
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 14063,
+            "baseline_winner": 14063
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 14063,
+            "baseline_winner": 14063
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18346,
+            "baseline_winner": 18346
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 18346,
+            "baseline_winner": 18346,
+            "example": {
+              "index": [
+                0,
+                21367
+              ],
+              "baseline": 1.4454126358032227e-06,
+              "candidate": 1.4379620552062988e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 18346,
+            "baseline_winner": 18346,
+            "example": {
+              "index": [
+                0,
+                21367
+              ],
+              "baseline": 1.4454126358032227e-06,
+              "candidate": 1.4379620552062988e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30150,
+            "baseline_winner": 30150
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 30150,
+            "baseline_winner": 30150,
+            "example": {
+              "index": [
+                0,
+                17440
+              ],
+              "baseline": 0.005126953125,
+              "candidate": 0.005096435546875
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 30150,
+            "baseline_winner": 30150,
+            "example": {
+              "index": [
+                0,
+                17440
+              ],
+              "baseline": 0.005126953125,
+              "candidate": 0.005096435546875
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23424,
+            "baseline_winner": 23424
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23424,
+            "baseline_winner": 23424
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23424,
+            "baseline_winner": 23424
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8842,
+            "baseline_winner": 8842
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8842,
+            "baseline_winner": 8842
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8842,
+            "baseline_winner": 8842
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 2112,
+            "baseline_winner": 2112
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 2112,
+            "baseline_winner": 2112,
+            "example": {
+              "index": [
+                0,
+                1801
+              ],
+              "baseline": 0.05029296875,
+              "candidate": 0.050537109375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 2112,
+            "baseline_winner": 2112,
+            "example": {
+              "index": [
+                0,
+                1801
+              ],
+              "baseline": 0.05029296875,
+              "candidate": 0.050537109375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9434,
+            "baseline_winner": 9434
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9434,
+            "baseline_winner": 9434
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9434,
+            "baseline_winner": 9434
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9697,
+            "baseline_winner": 9697
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 9697,
+            "baseline_winner": 9697,
+            "example": {
+              "index": [
+                0,
+                20692
+              ],
+              "baseline": -0.0006103515625,
+              "candidate": -0.000606536865234375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 9697,
+            "baseline_winner": 9697,
+            "example": {
+              "index": [
+                0,
+                20692
+              ],
+              "baseline": -0.0006103515625,
+              "candidate": -0.000606536865234375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12284,
+            "baseline_winner": 12284
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 12284,
+            "baseline_winner": 12284,
+            "example": {
+              "index": [
+                0,
+                1589
+              ],
+              "baseline": 1.3187527656555176e-06,
+              "candidate": 1.3262033462524414e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 12284,
+            "baseline_winner": 12284,
+            "example": {
+              "index": [
+                0,
+                1589
+              ],
+              "baseline": 1.3187527656555176e-06,
+              "candidate": 1.3262033462524414e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 1876,
+            "baseline_winner": 1876
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1876,
+            "baseline_winner": 1876,
+            "example": {
+              "index": [
+                0,
+                23424
+              ],
+              "baseline": -1.125037670135498e-06,
+              "candidate": -1.1324882507324219e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1876,
+            "baseline_winner": 1876,
+            "example": {
+              "index": [
+                0,
+                23424
+              ],
+              "baseline": -1.125037670135498e-06,
+              "candidate": -1.1324882507324219e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15110,
+            "baseline_winner": 15110
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15110,
+            "baseline_winner": 15110
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15110,
+            "baseline_winner": 15110
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 7303,
+            "baseline_winner": 7303
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 7303,
+            "baseline_winner": 7303
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 7303,
+            "baseline_winner": 7303
+          }
+        }
+      ],
+      "515": [
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6363,
+            "baseline_winner": 6363
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6363,
+            "baseline_winner": 6363
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6363,
+            "baseline_winner": 6363
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31431,
+            "baseline_winner": 31431
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31431,
+            "baseline_winner": 31431
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31431,
+            "baseline_winner": 31431
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24560,
+            "baseline_winner": 24560
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 24560,
+            "baseline_winner": 24560,
+            "example": {
+              "index": [
+                0,
+                9982
+              ],
+              "baseline": 1.4185905456542969e-05,
+              "candidate": 1.4126300811767578e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 24560,
+            "baseline_winner": 24560,
+            "example": {
+              "index": [
+                0,
+                9982
+              ],
+              "baseline": 1.4185905456542969e-05,
+              "candidate": 1.4126300811767578e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11607,
+            "baseline_winner": 11607
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 11607,
+            "baseline_winner": 11607,
+            "example": {
+              "index": [
+                0,
+                26110
+              ],
+              "baseline": -0.0014801025390625,
+              "candidate": -0.00148773193359375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 11607,
+            "baseline_winner": 11607,
+            "example": {
+              "index": [
+                0,
+                26110
+              ],
+              "baseline": -0.0014801025390625,
+              "candidate": -0.00148773193359375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6402,
+            "baseline_winner": 6402
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6402,
+            "baseline_winner": 6402
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6402,
+            "baseline_winner": 6402
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31627,
+            "baseline_winner": 31627
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31627,
+            "baseline_winner": 31627
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31627,
+            "baseline_winner": 31627
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23504,
+            "baseline_winner": 23504
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 23504,
+            "baseline_winner": 23504,
+            "example": {
+              "index": [
+                0,
+                2260
+              ],
+              "baseline": 0.0020904541015625,
+              "candidate": 0.0020751953125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 23504,
+            "baseline_winner": 23504,
+            "example": {
+              "index": [
+                0,
+                2260
+              ],
+              "baseline": 0.0020904541015625,
+              "candidate": 0.0020751953125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 1237,
+            "baseline_winner": 1237
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1237,
+            "baseline_winner": 1237,
+            "example": {
+              "index": [
+                0,
+                16906
+              ],
+              "baseline": 1.1146068572998047e-05,
+              "candidate": 1.1086463928222656e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1237,
+            "baseline_winner": 1237,
+            "example": {
+              "index": [
+                0,
+                16906
+              ],
+              "baseline": 1.1146068572998047e-05,
+              "candidate": 1.1086463928222656e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31853,
+            "baseline_winner": 31853
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31853,
+            "baseline_winner": 31853,
+            "example": {
+              "index": [
+                0,
+                9259
+              ],
+              "baseline": 0.0133056640625,
+              "candidate": 0.01336669921875
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31853,
+            "baseline_winner": 31853,
+            "example": {
+              "index": [
+                0,
+                9259
+              ],
+              "baseline": 0.0133056640625,
+              "candidate": 0.01336669921875
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23270,
+            "baseline_winner": 23270
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 23270,
+            "baseline_winner": 23270,
+            "example": {
+              "index": [
+                0,
+                15341
+              ],
+              "baseline": 8.678436279296875e-05,
+              "candidate": 8.630752563476562e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 23270,
+            "baseline_winner": 23270,
+            "example": {
+              "index": [
+                0,
+                15341
+              ],
+              "baseline": 8.678436279296875e-05,
+              "candidate": 8.630752563476562e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 2210,
+            "baseline_winner": 2210
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 2210,
+            "baseline_winner": 2210
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 2210,
+            "baseline_winner": 2210
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12514,
+            "baseline_winner": 12514
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 12514,
+            "baseline_winner": 12514,
+            "example": {
+              "index": [
+                0,
+                30921
+              ],
+              "baseline": -0.05859375,
+              "candidate": -0.058837890625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 12514,
+            "baseline_winner": 12514,
+            "example": {
+              "index": [
+                0,
+                30921
+              ],
+              "baseline": -0.05859375,
+              "candidate": -0.058837890625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 22003,
+            "baseline_winner": 22003
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 22003,
+            "baseline_winner": 22003
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 22003,
+            "baseline_winner": 22003
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8398,
+            "baseline_winner": 8398
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 8398,
+            "baseline_winner": 8398,
+            "example": {
+              "index": [
+                0,
+                27549
+              ],
+              "baseline": -0.0003528594970703125,
+              "candidate": -0.0003509521484375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 8398,
+            "baseline_winner": 8398,
+            "example": {
+              "index": [
+                0,
+                27549
+              ],
+              "baseline": -0.0003528594970703125,
+              "candidate": -0.0003509521484375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28545,
+            "baseline_winner": 28545
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 28545,
+            "baseline_winner": 28545,
+            "example": {
+              "index": [
+                0,
+                5142
+              ],
+              "baseline": -5.185604095458984e-06,
+              "candidate": -5.155801773071289e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 28545,
+            "baseline_winner": 28545,
+            "example": {
+              "index": [
+                0,
+                5142
+              ],
+              "baseline": -5.185604095458984e-06,
+              "candidate": -5.155801773071289e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 13673,
+            "baseline_winner": 13673
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 13673,
+            "baseline_winner": 13673,
+            "example": {
+              "index": [
+                0,
+                18185
+              ],
+              "baseline": -1.9311904907226562e-05,
+              "candidate": -1.9431114196777344e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 13673,
+            "baseline_winner": 13673,
+            "example": {
+              "index": [
+                0,
+                18185
+              ],
+              "baseline": -1.9311904907226562e-05,
+              "candidate": -1.9431114196777344e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 926,
+            "baseline_winner": 926
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 926,
+            "baseline_winner": 926,
+            "example": {
+              "index": [
+                0,
+                6343
+              ],
+              "baseline": 0.0181884765625,
+              "candidate": 0.01806640625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 926,
+            "baseline_winner": 926,
+            "example": {
+              "index": [
+                0,
+                6343
+              ],
+              "baseline": 0.0181884765625,
+              "candidate": 0.01806640625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 3439,
+            "baseline_winner": 3439
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 3439,
+            "baseline_winner": 3439
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 3439,
+            "baseline_winner": 3439
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9093,
+            "baseline_winner": 9093
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9093,
+            "baseline_winner": 9093
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9093,
+            "baseline_winner": 9093
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23546,
+            "baseline_winner": 23546
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23546,
+            "baseline_winner": 23546
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23546,
+            "baseline_winner": 23546
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 29409,
+            "baseline_winner": 29409
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 29409,
+            "baseline_winner": 29409,
+            "example": {
+              "index": [
+                0,
+                8378
+              ],
+              "baseline": -0.001617431640625,
+              "candidate": -0.00160980224609375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 29409,
+            "baseline_winner": 29409,
+            "example": {
+              "index": [
+                0,
+                8378
+              ],
+              "baseline": -0.001617431640625,
+              "candidate": -0.00160980224609375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31710,
+            "baseline_winner": 31710
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31710,
+            "baseline_winner": 31710,
+            "example": {
+              "index": [
+                0,
+                3850
+              ],
+              "baseline": 0.00151824951171875,
+              "candidate": 0.0015106201171875
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31710,
+            "baseline_winner": 31710,
+            "example": {
+              "index": [
+                0,
+                3850
+              ],
+              "baseline": 0.00151824951171875,
+              "candidate": 0.0015106201171875
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 32026,
+            "baseline_winner": 32026
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 32026,
+            "baseline_winner": 32026,
+            "example": {
+              "index": [
+                0,
+                274
+              ],
+              "baseline": 1.33514404296875e-05,
+              "candidate": 1.329183578491211e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 32026,
+            "baseline_winner": 32026,
+            "example": {
+              "index": [
+                0,
+                274
+              ],
+              "baseline": 1.33514404296875e-05,
+              "candidate": 1.329183578491211e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21137,
+            "baseline_winner": 21137
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 21137,
+            "baseline_winner": 21137,
+            "example": {
+              "index": [
+                0,
+                20841
+              ],
+              "baseline": -0.037109375,
+              "candidate": -0.037353515625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 21137,
+            "baseline_winner": 21137,
+            "example": {
+              "index": [
+                0,
+                20841
+              ],
+              "baseline": -0.037109375,
+              "candidate": -0.037353515625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11463,
+            "baseline_winner": 11463
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11463,
+            "baseline_winner": 11463
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11463,
+            "baseline_winner": 11463
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20131,
+            "baseline_winner": 20131
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20131,
+            "baseline_winner": 20131
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20131,
+            "baseline_winner": 20131
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27406,
+            "baseline_winner": 27406
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27406,
+            "baseline_winner": 27406
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27406,
+            "baseline_winner": 27406
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 4628,
+            "baseline_winner": 4628
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 4628,
+            "baseline_winner": 4628
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 4628,
+            "baseline_winner": 4628
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15019,
+            "baseline_winner": 15019
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15019,
+            "baseline_winner": 15019
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15019,
+            "baseline_winner": 15019
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27451,
+            "baseline_winner": 27451
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27451,
+            "baseline_winner": 27451
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27451,
+            "baseline_winner": 27451
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 4325,
+            "baseline_winner": 4325
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 4325,
+            "baseline_winner": 4325,
+            "example": {
+              "index": [
+                0,
+                1896
+              ],
+              "baseline": 0.0001010894775390625,
+              "candidate": 0.00010156631469726562
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 4325,
+            "baseline_winner": 4325,
+            "example": {
+              "index": [
+                0,
+                1896
+              ],
+              "baseline": 0.0001010894775390625,
+              "candidate": 0.00010156631469726562
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11198,
+            "baseline_winner": 11198
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 11198,
+            "baseline_winner": 11198,
+            "example": {
+              "index": [
+                0,
+                20522
+              ],
+              "baseline": 0.123046875,
+              "candidate": 0.12353515625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 11198,
+            "baseline_winner": 11198,
+            "example": {
+              "index": [
+                0,
+                20522
+              ],
+              "baseline": 0.123046875,
+              "candidate": 0.12353515625
+            }
+          }
+        }
+      ],
+      "cancellation": {
+        "stages2": {
+          "output_values": 32768,
+          "different_values": 0,
+          "winner": 1,
+          "baseline_winner": 1
+        },
+        "row_8x1": {
+          "output_values": 32768,
+          "different_values": 13879,
+          "winner": 0,
+          "baseline_winner": 1,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "baseline": 0.0,
+            "candidate": 9.5367431640625e-07
+          }
+        },
+        "row_16x4": {
+          "output_values": 32768,
+          "different_values": 13879,
+          "winner": 0,
+          "baseline_winner": 1,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "baseline": 0.0,
+            "candidate": 9.5367431640625e-07
+          }
+        }
+      }
+    },
+    "binding_checks": {
+      "strided_activation_padded_weights_tail": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "multiple_positions": {
+        "output_values": 28679,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "fp8": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 667,
+        "baseline_winner": 667
+      },
+      "no_bias": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "fp32_output": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      }
+    }
+  },
+  "repeat": {
+    "gpu": "NVIDIA Thor",
+    "torch": "2.13.0+cu130",
+    "triton": "3.7.1",
+    "shape_mnk": [
+      1,
+      32768,
+      256
+    ],
+    "baseline_source_sha256": "48c60000415fc7642d99b066ee4e0454b54004c9430d5924498c8229e94bb772",
+    "samples": 21,
+    "mma_tile_bn_warps_stages": null,
+    "tuning_case": {
+      "seed": 20261129,
+      "baseline_argmax": 8865,
+      "baseline_bf16_sha256": "89ba1537f7c6432fad5788c7df4b8d302f898dcabd0dc39a5a7a80301ffe96ab",
+      "comparisons": {
+        "stages2": {
+          "output_values": 32768,
+          "different_values": 0,
+          "winner": 8865,
+          "baseline_winner": 8865
+        },
+        "row_8x1": {
+          "output_values": 32768,
+          "different_values": 0,
+          "winner": 8865,
+          "baseline_winner": 8865
+        },
+        "row_16x4": {
+          "output_values": 32768,
+          "different_values": 0,
+          "winner": 8865,
+          "baseline_winner": 8865
+        }
+      }
+    },
+    "projection_graph": {
+      "baseline": {
+        "median_us": 23.112,
+        "samples_us": [
+          23.36,
+          23.142,
+          23.098,
+          23.756,
+          23.05,
+          23.54,
+          23.048,
+          23.12,
+          23.118,
+          23.068,
+          23.114,
+          23.116,
+          23.112,
+          23.066,
+          23.084,
+          23.026,
+          23.118,
+          23.158,
+          23.104,
+          23.086,
+          23.106
+        ]
+      },
+      "stages2": {
+        "median_us": 18.502,
+        "samples_us": [
+          18.688,
+          18.456,
+          18.516,
+          18.51,
+          18.562,
+          18.34,
+          18.496,
+          18.488,
+          18.504,
+          18.442,
+          18.504,
+          18.518,
+          18.528,
+          18.426,
+          18.494,
+          18.648,
+          18.502,
+          18.502,
+          18.504,
+          18.43,
+          18.462
+        ]
+      },
+      "row_8x1": {
+        "median_us": 18.882,
+        "samples_us": [
+          19.028,
+          18.904,
+          18.87,
+          18.822,
+          18.888,
+          18.782,
+          18.888,
+          18.894,
+          18.882,
+          18.906,
+          18.824,
+          18.89,
+          18.832,
+          18.808,
+          18.804,
+          19.118,
+          18.896,
+          18.818,
+          18.78,
+          18.9,
+          18.806
+        ]
+      },
+      "row_16x4": {
+        "median_us": 19.002,
+        "samples_us": [
+          18.852,
+          18.98,
+          19.008,
+          19.042,
+          18.968,
+          19.028,
+          18.962,
+          18.95,
+          18.966,
+          19.046,
+          18.992,
+          19.004,
+          19.05,
+          19.0,
+          19.012,
+          19.03,
+          19.026,
+          19.02,
+          19.002,
+          18.968,
+          18.96
+        ]
+      }
+    },
+    "dependent_seven_picks": {
+      "tokens": {
+        "baseline": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "stages2": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "row_8x1": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "row_16x4": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ]
+      },
+      "graphs": {
+        "baseline": {
+          "median_us": 240.696,
+          "samples_us": [
+            246.704,
+            240.952,
+            240.644,
+            240.62,
+            240.696,
+            241.0,
+            240.7,
+            240.872,
+            240.736,
+            240.496,
+            240.744,
+            240.556,
+            240.728,
+            240.78,
+            240.564,
+            240.668,
+            240.424,
+            240.656,
+            241.728,
+            240.568,
+            240.684
+          ]
+        },
+        "stages2": {
+          "median_us": 208.28,
+          "samples_us": [
+            213.392,
+            208.284,
+            208.18,
+            208.172,
+            208.392,
+            209.604,
+            208.444,
+            208.292,
+            208.228,
+            208.184,
+            208.244,
+            208.94,
+            208.368,
+            208.616,
+            208.24,
+            208.184,
+            208.236,
+            208.16,
+            208.016,
+            208.28,
+            208.28
+          ]
+        },
+        "row_8x1": {
+          "median_us": 211.052,
+          "samples_us": [
+            212.792,
+            210.988,
+            211.056,
+            210.996,
+            211.028,
+            211.18,
+            211.136,
+            211.072,
+            211.024,
+            210.972,
+            211.088,
+            211.012,
+            211.052,
+            211.064,
+            211.052,
+            211.016,
+            211.048,
+            211.052,
+            210.992,
+            211.048,
+            211.148
+          ]
+        },
+        "row_16x4": {
+          "median_us": 212.04,
+          "samples_us": [
+            212.808,
+            212.064,
+            212.16,
+            211.944,
+            211.952,
+            212.024,
+            211.928,
+            212.112,
+            212.04,
+            212.132,
+            212.004,
+            212.024,
+            212.0,
+            212.648,
+            212.06,
+            212.272,
+            212.016,
+            211.98,
+            212.16,
+            212.108,
+            212.024
+          ]
+        }
+      }
+    },
+    "held_out": {
+      "671": [
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18226,
+            "baseline_winner": 18226
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 18226,
+            "baseline_winner": 18226,
+            "example": {
+              "index": [
+                0,
+                25597
+              ],
+              "baseline": 0.0031890869140625,
+              "candidate": 0.003173828125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 18226,
+            "baseline_winner": 18226,
+            "example": {
+              "index": [
+                0,
+                25597
+              ],
+              "baseline": 0.0031890869140625,
+              "candidate": 0.003173828125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21497,
+            "baseline_winner": 21497
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 21497,
+            "baseline_winner": 21497,
+            "example": {
+              "index": [
+                0,
+                28835
+              ],
+              "baseline": 0.01385498046875,
+              "candidate": 0.013916015625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 21497,
+            "baseline_winner": 21497,
+            "example": {
+              "index": [
+                0,
+                28835
+              ],
+              "baseline": 0.01385498046875,
+              "candidate": 0.013916015625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15374,
+            "baseline_winner": 15374
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15374,
+            "baseline_winner": 15374
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15374,
+            "baseline_winner": 15374
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27186,
+            "baseline_winner": 27186
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27186,
+            "baseline_winner": 27186
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27186,
+            "baseline_winner": 27186
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 16840,
+            "baseline_winner": 16840
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 16840,
+            "baseline_winner": 16840,
+            "example": {
+              "index": [
+                0,
+                11010
+              ],
+              "baseline": -2.3990869522094727e-06,
+              "candidate": -2.384185791015625e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 16840,
+            "baseline_winner": 16840,
+            "example": {
+              "index": [
+                0,
+                11010
+              ],
+              "baseline": -2.3990869522094727e-06,
+              "candidate": -2.384185791015625e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31824,
+            "baseline_winner": 31824
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31824,
+            "baseline_winner": 31824,
+            "example": {
+              "index": [
+                0,
+                25167
+              ],
+              "baseline": -3.6507844924926758e-06,
+              "candidate": -3.6656856536865234e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31824,
+            "baseline_winner": 31824,
+            "example": {
+              "index": [
+                0,
+                25167
+              ],
+              "baseline": -3.6507844924926758e-06,
+              "candidate": -3.6656856536865234e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 19168,
+            "baseline_winner": 19168
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 19168,
+            "baseline_winner": 19168
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 19168,
+            "baseline_winner": 19168
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 22319,
+            "baseline_winner": 22319
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 22319,
+            "baseline_winner": 22319,
+            "example": {
+              "index": [
+                0,
+                2141
+              ],
+              "baseline": 0.000827789306640625,
+              "candidate": 0.00083160400390625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 22319,
+            "baseline_winner": 22319,
+            "example": {
+              "index": [
+                0,
+                2141
+              ],
+              "baseline": 0.000827789306640625,
+              "candidate": 0.00083160400390625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28479,
+            "baseline_winner": 28479
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28479,
+            "baseline_winner": 28479
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28479,
+            "baseline_winner": 28479
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24287,
+            "baseline_winner": 24287
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24287,
+            "baseline_winner": 24287
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24287,
+            "baseline_winner": 24287
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30620,
+            "baseline_winner": 30620
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30620,
+            "baseline_winner": 30620
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30620,
+            "baseline_winner": 30620
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30282,
+            "baseline_winner": 30282
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 30282,
+            "baseline_winner": 30282,
+            "example": {
+              "index": [
+                0,
+                4109
+              ],
+              "baseline": 0.000335693359375,
+              "candidate": 0.0003376007080078125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 30282,
+            "baseline_winner": 30282,
+            "example": {
+              "index": [
+                0,
+                4109
+              ],
+              "baseline": 0.000335693359375,
+              "candidate": 0.0003376007080078125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18773,
+            "baseline_winner": 18773
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18773,
+            "baseline_winner": 18773
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18773,
+            "baseline_winner": 18773
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17967,
+            "baseline_winner": 17967
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 17967,
+            "baseline_winner": 17967,
+            "example": {
+              "index": [
+                0,
+                5169
+              ],
+              "baseline": 0.0015411376953125,
+              "candidate": 0.00153350830078125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 17967,
+            "baseline_winner": 17967,
+            "example": {
+              "index": [
+                0,
+                5169
+              ],
+              "baseline": 0.0015411376953125,
+              "candidate": 0.00153350830078125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 32043,
+            "baseline_winner": 32043
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 32043,
+            "baseline_winner": 32043,
+            "example": {
+              "index": [
+                0,
+                20053
+              ],
+              "baseline": -4.029273986816406e-05,
+              "candidate": -4.00543212890625e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 32043,
+            "baseline_winner": 32043,
+            "example": {
+              "index": [
+                0,
+                20053
+              ],
+              "baseline": -4.029273986816406e-05,
+              "candidate": -4.00543212890625e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 16499,
+            "baseline_winner": 16499
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 16499,
+            "baseline_winner": 16499
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 16499,
+            "baseline_winner": 16499
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28283,
+            "baseline_winner": 28283
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 28283,
+            "baseline_winner": 28283,
+            "example": {
+              "index": [
+                0,
+                11034
+              ],
+              "baseline": 0.004486083984375,
+              "candidate": 0.00445556640625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 28283,
+            "baseline_winner": 28283,
+            "example": {
+              "index": [
+                0,
+                11034
+              ],
+              "baseline": 0.004486083984375,
+              "candidate": 0.00445556640625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20156,
+            "baseline_winner": 20156
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 20156,
+            "baseline_winner": 20156,
+            "example": {
+              "index": [
+                0,
+                6969
+              ],
+              "baseline": -1.9073486328125e-05,
+              "candidate": -1.919269561767578e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 20156,
+            "baseline_winner": 20156,
+            "example": {
+              "index": [
+                0,
+                6969
+              ],
+              "baseline": -1.9073486328125e-05,
+              "candidate": -1.919269561767578e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 13161,
+            "baseline_winner": 13161
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 5,
+            "winner": 13161,
+            "baseline_winner": 13161,
+            "example": {
+              "index": [
+                0,
+                3536
+              ],
+              "baseline": 0.0162353515625,
+              "candidate": 0.016357421875
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 5,
+            "winner": 13161,
+            "baseline_winner": 13161,
+            "example": {
+              "index": [
+                0,
+                3536
+              ],
+              "baseline": 0.0162353515625,
+              "candidate": 0.016357421875
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27864,
+            "baseline_winner": 27864
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 27864,
+            "baseline_winner": 27864,
+            "example": {
+              "index": [
+                0,
+                20651
+              ],
+              "baseline": 0.0177001953125,
+              "candidate": 0.017822265625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 27864,
+            "baseline_winner": 27864,
+            "example": {
+              "index": [
+                0,
+                20651
+              ],
+              "baseline": 0.0177001953125,
+              "candidate": 0.017822265625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 5292,
+            "baseline_winner": 5292
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 5292,
+            "baseline_winner": 5292
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 5292,
+            "baseline_winner": 5292
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 14626,
+            "baseline_winner": 14626
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 14626,
+            "baseline_winner": 14626,
+            "example": {
+              "index": [
+                0,
+                10788
+              ],
+              "baseline": 0.11865234375,
+              "candidate": 0.119140625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 14626,
+            "baseline_winner": 14626,
+            "example": {
+              "index": [
+                0,
+                10788
+              ],
+              "baseline": 0.11865234375,
+              "candidate": 0.119140625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27081,
+            "baseline_winner": 27081
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 27081,
+            "baseline_winner": 27081,
+            "example": {
+              "index": [
+                0,
+                20971
+              ],
+              "baseline": 6.67572021484375e-06,
+              "candidate": 6.645917892456055e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 27081,
+            "baseline_winner": 27081,
+            "example": {
+              "index": [
+                0,
+                20971
+              ],
+              "baseline": 6.67572021484375e-06,
+              "candidate": 6.645917892456055e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17607,
+            "baseline_winner": 17607
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17607,
+            "baseline_winner": 17607
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17607,
+            "baseline_winner": 17607
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 19122,
+            "baseline_winner": 19122
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 19122,
+            "baseline_winner": 19122,
+            "example": {
+              "index": [
+                0,
+                6766
+              ],
+              "baseline": 2.1904706954956055e-06,
+              "candidate": 2.205371856689453e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 19122,
+            "baseline_winner": 19122,
+            "example": {
+              "index": [
+                0,
+                6766
+              ],
+              "baseline": 2.1904706954956055e-06,
+              "candidate": 2.205371856689453e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 32320,
+            "baseline_winner": 32320
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 5,
+            "winner": 32320,
+            "baseline_winner": 32320,
+            "example": {
+              "index": [
+                0,
+                127
+              ],
+              "baseline": 2.086162567138672e-05,
+              "candidate": 2.09808349609375e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 5,
+            "winner": 32320,
+            "baseline_winner": 32320,
+            "example": {
+              "index": [
+                0,
+                127
+              ],
+              "baseline": 2.086162567138672e-05,
+              "candidate": 2.09808349609375e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18990,
+            "baseline_winner": 18990
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 18990,
+            "baseline_winner": 18990,
+            "example": {
+              "index": [
+                0,
+                1519
+              ],
+              "baseline": -0.1220703125,
+              "candidate": -0.12255859375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 18990,
+            "baseline_winner": 18990,
+            "example": {
+              "index": [
+                0,
+                1519
+              ],
+              "baseline": -0.1220703125,
+              "candidate": -0.12255859375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 973,
+            "baseline_winner": 973
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 973,
+            "baseline_winner": 973
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 973,
+            "baseline_winner": 973
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8916,
+            "baseline_winner": 8916
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8916,
+            "baseline_winner": 8916
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8916,
+            "baseline_winner": 8916
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 795,
+            "baseline_winner": 795
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 795,
+            "baseline_winner": 795
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 795,
+            "baseline_winner": 795
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23448,
+            "baseline_winner": 23448
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23448,
+            "baseline_winner": 23448
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23448,
+            "baseline_winner": 23448
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20195,
+            "baseline_winner": 20195
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20195,
+            "baseline_winner": 20195
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20195,
+            "baseline_winner": 20195
+          }
+        }
+      ],
+      "904": [
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17896,
+            "baseline_winner": 17896
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17896,
+            "baseline_winner": 17896
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17896,
+            "baseline_winner": 17896
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 17288,
+            "baseline_winner": 17288
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 17288,
+            "baseline_winner": 17288,
+            "example": {
+              "index": [
+                0,
+                4196
+              ],
+              "baseline": -0.1640625,
+              "candidate": -0.1650390625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 17288,
+            "baseline_winner": 17288,
+            "example": {
+              "index": [
+                0,
+                4196
+              ],
+              "baseline": -0.1640625,
+              "candidate": -0.1650390625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9899,
+            "baseline_winner": 9899
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 9899,
+            "baseline_winner": 9899,
+            "example": {
+              "index": [
+                0,
+                19426
+              ],
+              "baseline": -1.2576580047607422e-05,
+              "candidate": -1.2636184692382812e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 9899,
+            "baseline_winner": 9899,
+            "example": {
+              "index": [
+                0,
+                19426
+              ],
+              "baseline": -1.2576580047607422e-05,
+              "candidate": -1.2636184692382812e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12974,
+            "baseline_winner": 12974
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 12974,
+            "baseline_winner": 12974,
+            "example": {
+              "index": [
+                0,
+                13866
+              ],
+              "baseline": 0.0017242431640625,
+              "candidate": 0.00173187255859375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 12974,
+            "baseline_winner": 12974,
+            "example": {
+              "index": [
+                0,
+                13866
+              ],
+              "baseline": 0.0017242431640625,
+              "candidate": 0.00173187255859375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21387,
+            "baseline_winner": 21387
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21387,
+            "baseline_winner": 21387
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21387,
+            "baseline_winner": 21387
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12962,
+            "baseline_winner": 12962
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12962,
+            "baseline_winner": 12962
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12962,
+            "baseline_winner": 12962
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31334,
+            "baseline_winner": 31334
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31334,
+            "baseline_winner": 31334
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31334,
+            "baseline_winner": 31334
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20099,
+            "baseline_winner": 20099
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 20099,
+            "baseline_winner": 20099,
+            "example": {
+              "index": [
+                0,
+                27816
+              ],
+              "baseline": -0.00390625,
+              "candidate": -0.003936767578125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 20099,
+            "baseline_winner": 20099,
+            "example": {
+              "index": [
+                0,
+                27816
+              ],
+              "baseline": -0.00390625,
+              "candidate": -0.003936767578125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15661,
+            "baseline_winner": 15661
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15661,
+            "baseline_winner": 15661
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15661,
+            "baseline_winner": 15661
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 1954,
+            "baseline_winner": 1954
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1954,
+            "baseline_winner": 1954,
+            "example": {
+              "index": [
+                0,
+                32306
+              ],
+              "baseline": 0.0128173828125,
+              "candidate": 0.01275634765625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1954,
+            "baseline_winner": 1954,
+            "example": {
+              "index": [
+                0,
+                32306
+              ],
+              "baseline": 0.0128173828125,
+              "candidate": 0.01275634765625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18346,
+            "baseline_winner": 18346
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18346,
+            "baseline_winner": 18346
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18346,
+            "baseline_winner": 18346
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31030,
+            "baseline_winner": 31030
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31030,
+            "baseline_winner": 31030
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31030,
+            "baseline_winner": 31030
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6858,
+            "baseline_winner": 6858
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6858,
+            "baseline_winner": 6858
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6858,
+            "baseline_winner": 6858
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24472,
+            "baseline_winner": 24472
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 24472,
+            "baseline_winner": 24472,
+            "example": {
+              "index": [
+                0,
+                4114
+              ],
+              "baseline": -2.562999725341797e-06,
+              "candidate": -2.5480985641479492e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 24472,
+            "baseline_winner": 24472,
+            "example": {
+              "index": [
+                0,
+                4114
+              ],
+              "baseline": -2.562999725341797e-06,
+              "candidate": -2.5480985641479492e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8180,
+            "baseline_winner": 8180
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8180,
+            "baseline_winner": 8180
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8180,
+            "baseline_winner": 8180
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21278,
+            "baseline_winner": 21278
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 21278,
+            "baseline_winner": 21278,
+            "example": {
+              "index": [
+                0,
+                23196
+              ],
+              "baseline": 7.301568984985352e-07,
+              "candidate": 7.227063179016113e-07
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 21278,
+            "baseline_winner": 21278,
+            "example": {
+              "index": [
+                0,
+                23196
+              ],
+              "baseline": 7.301568984985352e-07,
+              "candidate": 7.227063179016113e-07
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12439,
+            "baseline_winner": 12439
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12439,
+            "baseline_winner": 12439
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12439,
+            "baseline_winner": 12439
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23799,
+            "baseline_winner": 23799
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 23799,
+            "baseline_winner": 23799,
+            "example": {
+              "index": [
+                0,
+                9975
+              ],
+              "baseline": 1.055002212524414e-05,
+              "candidate": 1.049041748046875e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 4,
+            "winner": 23799,
+            "baseline_winner": 23799,
+            "example": {
+              "index": [
+                0,
+                9975
+              ],
+              "baseline": 1.055002212524414e-05,
+              "candidate": 1.049041748046875e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 29107,
+            "baseline_winner": 29107
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 29107,
+            "baseline_winner": 29107
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 29107,
+            "baseline_winner": 29107
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23445,
+            "baseline_winner": 23445
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 6,
+            "winner": 23445,
+            "baseline_winner": 23445,
+            "example": {
+              "index": [
+                0,
+                6507
+              ],
+              "baseline": 8.307397365570068e-07,
+              "candidate": 8.381903171539307e-07
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 6,
+            "winner": 23445,
+            "baseline_winner": 23445,
+            "example": {
+              "index": [
+                0,
+                6507
+              ],
+              "baseline": 8.307397365570068e-07,
+              "candidate": 8.381903171539307e-07
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 14063,
+            "baseline_winner": 14063
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 14063,
+            "baseline_winner": 14063
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 14063,
+            "baseline_winner": 14063
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 18346,
+            "baseline_winner": 18346
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 18346,
+            "baseline_winner": 18346,
+            "example": {
+              "index": [
+                0,
+                21367
+              ],
+              "baseline": 1.4454126358032227e-06,
+              "candidate": 1.4379620552062988e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 18346,
+            "baseline_winner": 18346,
+            "example": {
+              "index": [
+                0,
+                21367
+              ],
+              "baseline": 1.4454126358032227e-06,
+              "candidate": 1.4379620552062988e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 30150,
+            "baseline_winner": 30150
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 30150,
+            "baseline_winner": 30150,
+            "example": {
+              "index": [
+                0,
+                17440
+              ],
+              "baseline": 0.005126953125,
+              "candidate": 0.005096435546875
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 30150,
+            "baseline_winner": 30150,
+            "example": {
+              "index": [
+                0,
+                17440
+              ],
+              "baseline": 0.005126953125,
+              "candidate": 0.005096435546875
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23424,
+            "baseline_winner": 23424
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23424,
+            "baseline_winner": 23424
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23424,
+            "baseline_winner": 23424
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8842,
+            "baseline_winner": 8842
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8842,
+            "baseline_winner": 8842
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8842,
+            "baseline_winner": 8842
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 2112,
+            "baseline_winner": 2112
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 2112,
+            "baseline_winner": 2112,
+            "example": {
+              "index": [
+                0,
+                1801
+              ],
+              "baseline": 0.05029296875,
+              "candidate": 0.050537109375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 2112,
+            "baseline_winner": 2112,
+            "example": {
+              "index": [
+                0,
+                1801
+              ],
+              "baseline": 0.05029296875,
+              "candidate": 0.050537109375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9434,
+            "baseline_winner": 9434
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9434,
+            "baseline_winner": 9434
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9434,
+            "baseline_winner": 9434
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9697,
+            "baseline_winner": 9697
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 9697,
+            "baseline_winner": 9697,
+            "example": {
+              "index": [
+                0,
+                20692
+              ],
+              "baseline": -0.0006103515625,
+              "candidate": -0.000606536865234375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 9697,
+            "baseline_winner": 9697,
+            "example": {
+              "index": [
+                0,
+                20692
+              ],
+              "baseline": -0.0006103515625,
+              "candidate": -0.000606536865234375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12284,
+            "baseline_winner": 12284
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 12284,
+            "baseline_winner": 12284,
+            "example": {
+              "index": [
+                0,
+                1589
+              ],
+              "baseline": 1.3187527656555176e-06,
+              "candidate": 1.3262033462524414e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 12284,
+            "baseline_winner": 12284,
+            "example": {
+              "index": [
+                0,
+                1589
+              ],
+              "baseline": 1.3187527656555176e-06,
+              "candidate": 1.3262033462524414e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 1876,
+            "baseline_winner": 1876
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1876,
+            "baseline_winner": 1876,
+            "example": {
+              "index": [
+                0,
+                23424
+              ],
+              "baseline": -1.125037670135498e-06,
+              "candidate": -1.1324882507324219e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1876,
+            "baseline_winner": 1876,
+            "example": {
+              "index": [
+                0,
+                23424
+              ],
+              "baseline": -1.125037670135498e-06,
+              "candidate": -1.1324882507324219e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15110,
+            "baseline_winner": 15110
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15110,
+            "baseline_winner": 15110
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15110,
+            "baseline_winner": 15110
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 7303,
+            "baseline_winner": 7303
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 7303,
+            "baseline_winner": 7303
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 7303,
+            "baseline_winner": 7303
+          }
+        }
+      ],
+      "515": [
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6363,
+            "baseline_winner": 6363
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6363,
+            "baseline_winner": 6363
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6363,
+            "baseline_winner": 6363
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31431,
+            "baseline_winner": 31431
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31431,
+            "baseline_winner": 31431
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31431,
+            "baseline_winner": 31431
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 24560,
+            "baseline_winner": 24560
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 24560,
+            "baseline_winner": 24560,
+            "example": {
+              "index": [
+                0,
+                9982
+              ],
+              "baseline": 1.4185905456542969e-05,
+              "candidate": 1.4126300811767578e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 24560,
+            "baseline_winner": 24560,
+            "example": {
+              "index": [
+                0,
+                9982
+              ],
+              "baseline": 1.4185905456542969e-05,
+              "candidate": 1.4126300811767578e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11607,
+            "baseline_winner": 11607
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 11607,
+            "baseline_winner": 11607,
+            "example": {
+              "index": [
+                0,
+                26110
+              ],
+              "baseline": -0.0014801025390625,
+              "candidate": -0.00148773193359375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 11607,
+            "baseline_winner": 11607,
+            "example": {
+              "index": [
+                0,
+                26110
+              ],
+              "baseline": -0.0014801025390625,
+              "candidate": -0.00148773193359375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6402,
+            "baseline_winner": 6402
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6402,
+            "baseline_winner": 6402
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 6402,
+            "baseline_winner": 6402
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31627,
+            "baseline_winner": 31627
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31627,
+            "baseline_winner": 31627
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31627,
+            "baseline_winner": 31627
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23504,
+            "baseline_winner": 23504
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 23504,
+            "baseline_winner": 23504,
+            "example": {
+              "index": [
+                0,
+                2260
+              ],
+              "baseline": 0.0020904541015625,
+              "candidate": 0.0020751953125
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 23504,
+            "baseline_winner": 23504,
+            "example": {
+              "index": [
+                0,
+                2260
+              ],
+              "baseline": 0.0020904541015625,
+              "candidate": 0.0020751953125
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 1237,
+            "baseline_winner": 1237
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1237,
+            "baseline_winner": 1237,
+            "example": {
+              "index": [
+                0,
+                16906
+              ],
+              "baseline": 1.1146068572998047e-05,
+              "candidate": 1.1086463928222656e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 1237,
+            "baseline_winner": 1237,
+            "example": {
+              "index": [
+                0,
+                16906
+              ],
+              "baseline": 1.1146068572998047e-05,
+              "candidate": 1.1086463928222656e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31853,
+            "baseline_winner": 31853
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31853,
+            "baseline_winner": 31853,
+            "example": {
+              "index": [
+                0,
+                9259
+              ],
+              "baseline": 0.0133056640625,
+              "candidate": 0.01336669921875
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31853,
+            "baseline_winner": 31853,
+            "example": {
+              "index": [
+                0,
+                9259
+              ],
+              "baseline": 0.0133056640625,
+              "candidate": 0.01336669921875
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23270,
+            "baseline_winner": 23270
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 23270,
+            "baseline_winner": 23270,
+            "example": {
+              "index": [
+                0,
+                15341
+              ],
+              "baseline": 8.678436279296875e-05,
+              "candidate": 8.630752563476562e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 23270,
+            "baseline_winner": 23270,
+            "example": {
+              "index": [
+                0,
+                15341
+              ],
+              "baseline": 8.678436279296875e-05,
+              "candidate": 8.630752563476562e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 2210,
+            "baseline_winner": 2210
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 2210,
+            "baseline_winner": 2210
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 2210,
+            "baseline_winner": 2210
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 12514,
+            "baseline_winner": 12514
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 12514,
+            "baseline_winner": 12514,
+            "example": {
+              "index": [
+                0,
+                30921
+              ],
+              "baseline": -0.05859375,
+              "candidate": -0.058837890625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 12514,
+            "baseline_winner": 12514,
+            "example": {
+              "index": [
+                0,
+                30921
+              ],
+              "baseline": -0.05859375,
+              "candidate": -0.058837890625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 22003,
+            "baseline_winner": 22003
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 22003,
+            "baseline_winner": 22003
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 22003,
+            "baseline_winner": 22003
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 8398,
+            "baseline_winner": 8398
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 8398,
+            "baseline_winner": 8398,
+            "example": {
+              "index": [
+                0,
+                27549
+              ],
+              "baseline": -0.0003528594970703125,
+              "candidate": -0.0003509521484375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 8398,
+            "baseline_winner": 8398,
+            "example": {
+              "index": [
+                0,
+                27549
+              ],
+              "baseline": -0.0003528594970703125,
+              "candidate": -0.0003509521484375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 28545,
+            "baseline_winner": 28545
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 28545,
+            "baseline_winner": 28545,
+            "example": {
+              "index": [
+                0,
+                5142
+              ],
+              "baseline": -5.185604095458984e-06,
+              "candidate": -5.155801773071289e-06
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 28545,
+            "baseline_winner": 28545,
+            "example": {
+              "index": [
+                0,
+                5142
+              ],
+              "baseline": -5.185604095458984e-06,
+              "candidate": -5.155801773071289e-06
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 13673,
+            "baseline_winner": 13673
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 13673,
+            "baseline_winner": 13673,
+            "example": {
+              "index": [
+                0,
+                18185
+              ],
+              "baseline": -1.9311904907226562e-05,
+              "candidate": -1.9431114196777344e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 13673,
+            "baseline_winner": 13673,
+            "example": {
+              "index": [
+                0,
+                18185
+              ],
+              "baseline": -1.9311904907226562e-05,
+              "candidate": -1.9431114196777344e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 926,
+            "baseline_winner": 926
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 926,
+            "baseline_winner": 926,
+            "example": {
+              "index": [
+                0,
+                6343
+              ],
+              "baseline": 0.0181884765625,
+              "candidate": 0.01806640625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 926,
+            "baseline_winner": 926,
+            "example": {
+              "index": [
+                0,
+                6343
+              ],
+              "baseline": 0.0181884765625,
+              "candidate": 0.01806640625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 3439,
+            "baseline_winner": 3439
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 3439,
+            "baseline_winner": 3439
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 3439,
+            "baseline_winner": 3439
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9093,
+            "baseline_winner": 9093
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9093,
+            "baseline_winner": 9093
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 9093,
+            "baseline_winner": 9093
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23546,
+            "baseline_winner": 23546
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23546,
+            "baseline_winner": 23546
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 23546,
+            "baseline_winner": 23546
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 29409,
+            "baseline_winner": 29409
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 29409,
+            "baseline_winner": 29409,
+            "example": {
+              "index": [
+                0,
+                8378
+              ],
+              "baseline": -0.001617431640625,
+              "candidate": -0.00160980224609375
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 2,
+            "winner": 29409,
+            "baseline_winner": 29409,
+            "example": {
+              "index": [
+                0,
+                8378
+              ],
+              "baseline": -0.001617431640625,
+              "candidate": -0.00160980224609375
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 31710,
+            "baseline_winner": 31710
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31710,
+            "baseline_winner": 31710,
+            "example": {
+              "index": [
+                0,
+                3850
+              ],
+              "baseline": 0.00151824951171875,
+              "candidate": 0.0015106201171875
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 31710,
+            "baseline_winner": 31710,
+            "example": {
+              "index": [
+                0,
+                3850
+              ],
+              "baseline": 0.00151824951171875,
+              "candidate": 0.0015106201171875
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 32026,
+            "baseline_winner": 32026
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 32026,
+            "baseline_winner": 32026,
+            "example": {
+              "index": [
+                0,
+                274
+              ],
+              "baseline": 1.33514404296875e-05,
+              "candidate": 1.329183578491211e-05
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 32026,
+            "baseline_winner": 32026,
+            "example": {
+              "index": [
+                0,
+                274
+              ],
+              "baseline": 1.33514404296875e-05,
+              "candidate": 1.329183578491211e-05
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 21137,
+            "baseline_winner": 21137
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 21137,
+            "baseline_winner": 21137,
+            "example": {
+              "index": [
+                0,
+                20841
+              ],
+              "baseline": -0.037109375,
+              "candidate": -0.037353515625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 21137,
+            "baseline_winner": 21137,
+            "example": {
+              "index": [
+                0,
+                20841
+              ],
+              "baseline": -0.037109375,
+              "candidate": -0.037353515625
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11463,
+            "baseline_winner": 11463
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11463,
+            "baseline_winner": 11463
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11463,
+            "baseline_winner": 11463
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20131,
+            "baseline_winner": 20131
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20131,
+            "baseline_winner": 20131
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 20131,
+            "baseline_winner": 20131
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27406,
+            "baseline_winner": 27406
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27406,
+            "baseline_winner": 27406
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27406,
+            "baseline_winner": 27406
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 4628,
+            "baseline_winner": 4628
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 4628,
+            "baseline_winner": 4628
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 4628,
+            "baseline_winner": 4628
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15019,
+            "baseline_winner": 15019
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15019,
+            "baseline_winner": 15019
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 15019,
+            "baseline_winner": 15019
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27451,
+            "baseline_winner": 27451
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27451,
+            "baseline_winner": 27451
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 27451,
+            "baseline_winner": 27451
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 4325,
+            "baseline_winner": 4325
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 4325,
+            "baseline_winner": 4325,
+            "example": {
+              "index": [
+                0,
+                1896
+              ],
+              "baseline": 0.0001010894775390625,
+              "candidate": 0.00010156631469726562
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 3,
+            "winner": 4325,
+            "baseline_winner": 4325,
+            "example": {
+              "index": [
+                0,
+                1896
+              ],
+              "baseline": 0.0001010894775390625,
+              "candidate": 0.00010156631469726562
+            }
+          }
+        },
+        {
+          "stages2": {
+            "output_values": 32768,
+            "different_values": 0,
+            "winner": 11198,
+            "baseline_winner": 11198
+          },
+          "row_8x1": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 11198,
+            "baseline_winner": 11198,
+            "example": {
+              "index": [
+                0,
+                20522
+              ],
+              "baseline": 0.123046875,
+              "candidate": 0.12353515625
+            }
+          },
+          "row_16x4": {
+            "output_values": 32768,
+            "different_values": 1,
+            "winner": 11198,
+            "baseline_winner": 11198,
+            "example": {
+              "index": [
+                0,
+                20522
+              ],
+              "baseline": 0.123046875,
+              "candidate": 0.12353515625
+            }
+          }
+        }
+      ],
+      "cancellation": {
+        "stages2": {
+          "output_values": 32768,
+          "different_values": 0,
+          "winner": 1,
+          "baseline_winner": 1
+        },
+        "row_8x1": {
+          "output_values": 32768,
+          "different_values": 13879,
+          "winner": 0,
+          "baseline_winner": 1,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "baseline": 0.0,
+            "candidate": 9.5367431640625e-07
+          }
+        },
+        "row_16x4": {
+          "output_values": 32768,
+          "different_values": 13879,
+          "winner": 0,
+          "baseline_winner": 1,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "baseline": 0.0,
+            "candidate": 9.5367431640625e-07
+          }
+        }
+      }
+    },
+    "binding_checks": {
+      "strided_activation_padded_weights_tail": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "multiple_positions": {
+        "output_values": 28679,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "fp8": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 667,
+        "baseline_winner": 667
+      },
+      "no_bias": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "fp32_output": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      }
+    }
+  },
+  "assembly": {
+    "3": {
+      "shared_bytes": 49152,
+      "registers_and_usage": "Resource usage:\n Common:\n  GLOBAL:0\n Function _gemv_q8_kernel:\n  REG:82 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:976 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "sites": {
+        "BAR": 5,
+        "BRA": 3,
+        "CS2R": 10,
+        "DEPBAR": 2,
+        "EXIT": 2,
+        "F2FP": 4,
+        "FFMA": 8,
+        "HADD2": 64,
+        "HMMA": 32,
+        "IADD3": 44,
+        "IMAD": 162,
+        "ISETP": 35,
+        "LDC": 2,
+        "LDCU": 7,
+        "LDG": 4,
+        "LDGDEPBAR": 6,
+        "LDGSTS": 36,
+        "LDS": 42,
+        "LDSM": 8,
+        "LEA": 16,
+        "LOP3": 166,
+        "NOP": 13,
+        "P2R": 1,
+        "PRMT": 66,
+        "S2R": 3,
+        "S2UR": 2,
+        "SEL": 36,
+        "SGXT": 3,
+        "SHF": 4,
+        "STG": 1,
+        "STSM": 1,
+        "UIADD3": 3,
+        "UISETP": 1,
+        "ULEA": 3,
+        "UMOV": 3,
+        "USEL": 1,
+        "USHF": 1
+      }
+    },
+    "2": {
+      "shared_bytes": 24576,
+      "registers_and_usage": "Resource usage:\n Common:\n  GLOBAL:0\n Function _gemv_q8_kernel:\n  REG:80 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:976 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "sites": {
+        "BAR": 4,
+        "BRA": 3,
+        "CS2R": 10,
+        "DEPBAR": 2,
+        "EXIT": 2,
+        "F2FP": 4,
+        "FFMA": 8,
+        "HADD2": 64,
+        "HMMA": 32,
+        "IADD3": 40,
+        "IMAD": 164,
+        "ISETP": 25,
+        "LDC": 1,
+        "LDCU": 8,
+        "LDG": 4,
+        "LDGDEPBAR": 4,
+        "LDGSTS": 24,
+        "LDS": 39,
+        "LDSM": 8,
+        "LEA": 16,
+        "LOP3": 165,
+        "NOP": 14,
+        "PRMT": 66,
+        "S2R": 3,
+        "S2UR": 3,
+        "SEL": 23,
+        "SGXT": 3,
+        "SHF": 4,
+        "STG": 1,
+        "STSM": 1,
+        "UIADD3": 2,
+        "ULEA": 2,
+        "UMOV": 2,
+        "USHF": 1
+      }
+    }
+  },
+  "sdb_task_controls": {
+    "task": "recursive_output",
+    "parent": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+    "upstream_fix": "105c54560e8a23b7699112fad5bc7416aa20fbe1",
+    "original": {
+      "diagnostic": {
+        "passed": false,
+        "command": "sdb -r -r .",
+        "expected_files": [
+          "palette.c",
+          "palette.sdb",
+          "palette.sdb.txt"
+        ],
+        "actual_files": [
+          "palette.sdb",
+          "palette.sdb.txt",
+          "palette.sdc"
+        ],
+        "actual": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+        }
+      },
+      "heldout": false,
+      "checks": {
+        "upstream_regression": {
+          "code": 1,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.qjAYGsLXy7/in to=/tmp/tmp.qjAYGsLXy7/in\n"
+        },
+        "existing_delkey": {
+          "code": 0,
+          "stdout": "OK: delkey\n",
+          "stderr": ""
+        }
+      },
+      "visible_s": 1.3035
+    },
+    "upstream": {
+      "diagnostic": {
+        "passed": true,
+        "command": "sdb -r -r .",
+        "expected_files": [
+          "palette.c",
+          "palette.sdb",
+          "palette.sdb.txt"
+        ],
+        "actual_files": [
+          "palette.c",
+          "palette.sdb",
+          "palette.sdb.txt"
+        ],
+        "actual": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+        }
+      },
+      "heldout": true,
+      "checks": {
+        "upstream_regression": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.reHMDfLCEX/in to=/tmp/tmp.reHMDfLCEX/in\nSDBTOOL (mirror=1) from=/tmp/tmp.reHMDfLCEX/in to=/tmp/tmp.reHMDfLCEX/out\n"
+        },
+        "existing_delkey": {
+          "code": 0,
+          "stdout": "OK: delkey\n",
+          "stderr": ""
+        }
+      },
+      "visible_s": 0.4621
+    }
+  },
+  "fresh_checkout": {
+    "baseline_revision": "400a1ddeda38f7b579034adc4f25e804ca12f67b",
+    "baseline_source_sha256": "48c60000415fc7642d99b066ee4e0454b54004c9430d5924498c8229e94bb772",
+    "vllm_sources": {
+      "models/inkling2/nvidia/ops/dspark.py": "11eab54c16b7e67ca2a35d75c311e207a2f4a9fe9e6e2233206fa912dd915c0a",
+      "v1/worker/gpu/sample/greedy_argmax.py": "75c59c9563eea6351f6b8a2b7f8fbcc995d512578b7281bc5cf1efef9262260a"
+    },
+    "projection_graph": {
+      "baseline": {
+        "median_us": 23.258,
+        "samples_us": [
+          23.322,
+          23.274,
+          23.284,
+          23.274,
+          23.18,
+          23.258,
+          23.256,
+          23.278,
+          23.258,
+          23.252,
+          23.27,
+          23.226,
+          23.236,
+          23.27,
+          22.924,
+          23.192,
+          23.244,
+          23.232,
+          23.316,
+          23.294,
+          23.25
+        ]
+      },
+      "stages2": {
+        "median_us": 18.612,
+        "samples_us": [
+          18.878,
+          18.652,
+          18.59,
+          18.666,
+          18.606,
+          18.602,
+          18.58,
+          18.61,
+          18.578,
+          18.672,
+          18.646,
+          18.666,
+          18.654,
+          18.588,
+          18.594,
+          18.612,
+          18.592,
+          18.606,
+          18.656,
+          18.676,
+          18.618
+        ]
+      },
+      "row_8x1": {
+        "median_us": 18.998,
+        "samples_us": [
+          19.228,
+          18.998,
+          18.972,
+          19.012,
+          18.978,
+          19.038,
+          19.04,
+          18.954,
+          18.956,
+          18.956,
+          19.026,
+          18.968,
+          19.036,
+          19.412,
+          19.036,
+          18.96,
+          18.962,
+          19.078,
+          18.972,
+          19.046,
+          18.972
+        ]
+      },
+      "row_16x4": {
+        "median_us": 19.14,
+        "samples_us": [
+          18.814,
+          19.154,
+          19.124,
+          19.14,
+          19.152,
+          19.172,
+          19.116,
+          19.116,
+          19.164,
+          19.16,
+          19.104,
+          19.1,
+          19.182,
+          19.158,
+          19.186,
+          19.108,
+          19.116,
+          19.11,
+          19.11,
+          19.142,
+          19.184
+        ]
+      }
+    },
+    "dependent_seven_picks": {
+      "tokens": {
+        "baseline": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "stages2": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "row_8x1": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ],
+        "row_16x4": [
+          30582,
+          29795,
+          2150,
+          10272,
+          9630,
+          9477,
+          198
+        ]
+      },
+      "graphs": {
+        "baseline": {
+          "median_us": 240.5,
+          "samples_us": [
+            244.648,
+            240.7,
+            240.764,
+            240.688,
+            240.7,
+            240.276,
+            240.592,
+            243.052,
+            240.388,
+            240.5,
+            240.34,
+            240.456,
+            240.468,
+            240.5,
+            240.456,
+            240.28,
+            243.312,
+            240.472,
+            240.556,
+            240.512,
+            240.496
+          ]
+        },
+        "stages2": {
+          "median_us": 208.06,
+          "samples_us": [
+            233.272,
+            208.24,
+            208.152,
+            208.18,
+            208.136,
+            208.184,
+            211.272,
+            207.936,
+            208.068,
+            207.972,
+            207.884,
+            208.012,
+            207.928,
+            207.996,
+            208.06,
+            207.984,
+            210.232,
+            208.02,
+            208.008,
+            207.944,
+            211.56
+          ]
+        },
+        "row_8x1": {
+          "median_us": 210.82,
+          "samples_us": [
+            217.284,
+            210.98,
+            210.988,
+            210.824,
+            210.908,
+            210.88,
+            210.848,
+            212.692,
+            211.708,
+            210.776,
+            210.708,
+            210.4,
+            210.82,
+            210.8,
+            210.688,
+            210.644,
+            210.644,
+            211.592,
+            210.792,
+            210.82,
+            210.812
+          ]
+        },
+        "row_16x4": {
+          "median_us": 211.624,
+          "samples_us": [
+            217.604,
+            211.856,
+            211.8,
+            211.688,
+            211.632,
+            211.624,
+            211.528,
+            211.732,
+            211.604,
+            211.632,
+            211.6,
+            211.516,
+            211.624,
+            211.56,
+            211.536,
+            211.776,
+            214.368,
+            211.512,
+            211.54,
+            211.62,
+            211.604
+          ]
+        }
+      }
+    },
+    "different_stages2_heldout_values": 0,
+    "cancellation": {
+      "stages2": {
+        "output_values": 32768,
+        "different_values": 0,
+        "winner": 1,
+        "baseline_winner": 1
+      },
+      "row_8x1": {
+        "output_values": 32768,
+        "different_values": 13879,
+        "winner": 0,
+        "baseline_winner": 1,
+        "example": {
+          "index": [
+            0,
+            0
+          ],
+          "baseline": 0.0,
+          "candidate": 9.5367431640625e-07
+        }
+      },
+      "row_16x4": {
+        "output_values": 32768,
+        "different_values": 13879,
+        "winner": 0,
+        "baseline_winner": 1,
+        "example": {
+          "index": [
+            0,
+            0
+          ],
+          "baseline": 0.0,
+          "candidate": 9.5367431640625e-07
+        }
+      }
+    },
+    "binding_checks": {
+      "strided_activation_padded_weights_tail": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "multiple_positions": {
+        "output_values": 28679,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "fp8": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 667,
+        "baseline_winner": 667
+      },
+      "no_bias": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      },
+      "fp32_output": {
+        "output_values": 4097,
+        "different_values": 0,
+        "winner": 3404,
+        "baseline_winner": 3404
+      }
+    }
+  }
+}

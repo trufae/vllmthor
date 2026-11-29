@@ -4,6 +4,8 @@ Light serves text and function calls on the Jetson AGX Thor with up to four conc
 
 The [production kernel and quality results](experiments/doc/experiment-production-selection.md) cover the measured defaults, the eight-block adaptive option for test-informed repairs, and the tradeoffs against stock vLLM.
 
+The [optimization review](optimizations/README.md) lists kernel changes by finding ID, with their measurements, rollout status and reproduction commands.
+
 **Checked Swift Pocket Mai** completed the standard `sumarize the readme` task in 9.08 s on the earlier single-request profile, including a directory listing and file read. Stock Inkling’s best repeat was 9.04 s. On a TOML edit, Light finished in 2.54 s versus 4.56 s for stock and reproduced every requested line. Full Inkling verifies proposed output and makes the tool decisions. [Swift timings and setup](doc/pmai.md) · [Source-copy and draft experiments](experiments/doc/sampling.md)
 
 **With Light alone on the Thor, the unchecked decoder emitted 2,024 tokens/s and one repair pass emitted 655 tokens/s** on warm 512-token requests. The optimized baseline ran alone at 54.3 tokens/s on the same inputs, giving 37.3× and 12.1× speedups for emitted text. Correctness was scored in separate natural-stop tests. Unchecked generation failed all five 256K-source tasks. With focused sources and full-answer checking, it passed four, including a Python function that passed ten cases. The native full target reused 262,144 input tokens across follow-ups, bringing latency down to 1.09–2.92 seconds after the initial cold read. [Throughput](experiments/doc/results.md) · [256K outcomes](experiments/doc/long-context.md)
@@ -39,6 +41,8 @@ curl -s http://127.0.0.1:8001/v1/chat/completions \
 The chat endpoint supports streaming and non-streaming greedy generation, text conversations, automatic and named function calls, and subsequent tool-result messages. The normal launch provides 256K (262,144 tokens) shared by the rendered input and the requested output. Chat uses the full available input window by default, including agent instructions and tool schemas. The GPU scheduler runs up to four requests together and queues additional work. `LIGHT_PORT`, `LIGHT_CONTAINER` and `LIGHT_IMAGE` override the host port, container name and image respectively. The launcher accepts `--revision SNAPSHOT` and `--context N`. The default target reserves 16 GiB for its shared KV cache. Use `./light/run-inkling-light.sh --context 4096` for a small test with a 2 GiB KV cache. To reproduce the experiment with 262,144 **source** tokens plus room for framing and the answer, use `--context 266240`. Stop this experiment with `docker stop inkling-light`. The long-context test suite defaults to 131,072 source tokens. Select `--tokens 262144` to repeat the original 256K experiment.
 
 Use `--batch-sessions 0` to run the single-request server for fitted decoding, unchecked drafts, or repair passes. Startup settings such as `--teacher eager` and `--adaptive-depth-window` select that mode automatically when capacity is omitted.
+
+Set `INKLING2_DRAFT_FOLD_KERNEL=stages2` with `--batch-sessions 0` to test the two-stage pipeline for the packed INT8 draft fold. The launcher forwards the setting into the container. [Scope and measured results](optimizations/gemv4-q8-fold.md)
 
 ### One server for coding and patch repairs
 

@@ -17,6 +17,7 @@ import triton
 import triton.language as tl
 
 MAX_M = 64
+_TWO_STAGE_FOLD = os.environ.get("INKLING2_DRAFT_FOLD_KERNEL") == "stages2"
 
 
 def draft_quant_mode() -> str | None:
@@ -134,6 +135,10 @@ def gemv_q8(
         mp = 16 if m <= 16 else 32 if m <= 32 else 64
         if mp > 16:
             bn, bk, warps, stages = 32, min(bk, 256), 4, 2
+        elif (_TWO_STAGE_FOLD and m == 1 and k == 256 and bias is not None
+              and q.dtype == torch.int8 and scale.dtype == torch.float32
+              and x.dtype == bias.dtype == out.dtype == torch.bfloat16):
+            stages = 2
         _gemv_q8_kernel[(triton.cdiv(n, bn), triton.cdiv(m, mp))](
             x2,
             q,
