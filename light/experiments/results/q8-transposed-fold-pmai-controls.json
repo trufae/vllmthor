@@ -1,0 +1,81 @@
+{
+  "case": "recursive_output",
+  "parent": "070d0bd5e3f78a15535a9e0aa602c8ff34a4067e",
+  "fix": "105c54560e8a23b7699112fad5bc7416aa20fbe1",
+  "files": [
+    "src/tool.c"
+  ],
+  "request": "Fix recursive C output filenames. Given a name.sdb.txt source, sdb -r -r must generate name.sdb and compilable name.c both alongside the input and when SDB_OUTPUT_DIR is set.",
+  "controls": {
+    "parent": {
+      "diagnostic": {
+        "passed": false,
+        "command": "sdb -r -r .",
+        "expected_files": [
+          "palette.c",
+          "palette.sdb",
+          "palette.sdb.txt"
+        ],
+        "actual_files": [
+          "palette.sdb",
+          "palette.sdb.txt",
+          "palette.sdc"
+        ],
+        "actual": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+        }
+      },
+      "heldout": false,
+      "checks": {
+        "upstream_regression": {
+          "code": 1,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.UZZldem12R/in to=/tmp/tmp.UZZldem12R/in\n"
+        },
+        "existing_delkey": {
+          "code": 0,
+          "stdout": "OK: delkey\n",
+          "stderr": ""
+        }
+      },
+      "visible_s": 1.3093
+    },
+    "upstream": {
+      "diagnostic": {
+        "passed": true,
+        "command": "sdb -r -r .",
+        "expected_files": [
+          "palette.c",
+          "palette.sdb",
+          "palette.sdb.txt"
+        ],
+        "actual_files": [
+          "palette.c",
+          "palette.sdb",
+          "palette.sdb.txt"
+        ],
+        "actual": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=. to=.\n"
+        }
+      },
+      "heldout": true,
+      "checks": {
+        "upstream_regression": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "SDBTOOL (mirror=1) from=/tmp/tmp.yOyJbjMRb4/in to=/tmp/tmp.yOyJbjMRb4/in\nSDBTOOL (mirror=1) from=/tmp/tmp.yOyJbjMRb4/in to=/tmp/tmp.yOyJbjMRb4/out\n"
+        },
+        "existing_delkey": {
+          "code": 0,
+          "stdout": "OK: delkey\n",
+          "stderr": ""
+        }
+      },
+      "visible_s": 1.3038
+    }
+  }
+}

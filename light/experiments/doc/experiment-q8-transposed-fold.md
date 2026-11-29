@@ -36,6 +36,38 @@ python light/experiments/check_q8_transposed_fold.py /tmp/q8-transposed-paired.j
 INKLING2_DRAFT_FOLD_KERNEL=transpose8 python -m unittest discover -s tests -p test_inkling_kernels.py
 ```
 
-## Pocket Mai comparison proposal
+## Pocket Mai comparison preparation
 
-The serving comparison is pending. Compare `stages2` and `transpose8` on separate fresh serial Light launches with the packed 32K shortlist, greedy seven-token DSpark and `--trace-chat-ids`. Use the pinned sdb recursive-output filename task with the same absolute workspace, model, cache conditions and client budgets. Check completion time through the independent regression grade, provider token counts and output traces. The standard kernel choice is pending this result. [Pinned task and launch settings](experiment-q8-single-row.md#pocket-mai-comparison) · [Task grader](../pmai_repo_benchmark.py)
+The serving comparison is pending. The existing Light container was serving on port 8001 during preparation.
+
+The task asks Pocket Mai to fix recursive C output filenames in `src/tool.c`. For `name.sdb.txt`, `sdb -r -r` must write `name.sdb` and compilable `name.c` alongside the input and under `SDB_OUTPUT_DIR`. The parent `070d0bd5e3f78a15535a9e0aa602c8ff34a4067e` emitted `palette.sdc` and failed the historical `test/recursive.sh` regression. The upstream fix `105c54560e8a23b7699112fad5bc7416aa20fbe1` emitted `palette.c` and passed. Both passed `test/delkey.sh`. The controls were built separately from any agent workspace. [Raw control grades](../results/q8-transposed-fold-pmai-controls.json) · [Task grader](../pmai_repo_benchmark.py)
+
+Start one fresh serial Light instance per arm. Use the same local image and model cache, a fresh kernel-cache volume with a distinct name per arm, the same 8,192-token context and 2 GiB KV reservation, and the same routing flags. The launch below illustrates the `stages2` arm. Use `transpose8` for the candidate and a fresh `cache_prefix` for each full comparison.
+
+```sh
+mode=stages2
+cache_prefix=q8-fold-pmai-trial
+LIGHT_PORT=8017 LIGHT_CONTAINER="inkling-q8-pmai-$mode" \
+LIGHT_KERNEL_CACHE="$cache_prefix-$mode" \
+INKLING2_DRAFT_FOLD_KERNEL="$mode" INKLING2_DRAFT_QUANT=int8 INKLING2_DRAFT_QUANT_LAYERS=1 \
+LIGHT_SMALL_ROUTE_SORT_ONCE=1 LIGHT_SMALL_ROUTE_PACKED_BOUNDARY=1 \
+INKLING_MOE_ALIGNMENT_SORT_CHUNKS=1 LIGHT_BATCH_WINNER_LOOKUP=fused LIGHT_INDEXED_FOLD_WARPS=2 \
+  ./light/run-inkling-light.sh --revision c9d028302cd0f035fdf8e7e91f089a4ce94d2195 \
+    --context 8192 --kv-cache-gib 2 --batch-sessions 0 --draft-vocab 32768 \
+    --teacher dspark --draft-sampling greedy --draft-depth 7 --decode-alignment small \
+    --draft-metrics --sampler native --trace-chat-ids
+```
+
+After each arm is healthy, verify the installed fold module's source and mode, then run the task twice using Pocket Mai 1.16.5. Reuse the same absolute workspace root for all four invocations. The runner recreates the case checkout and conversation and keeps the fixing revision outside the agent workspace.
+
+```sh
+mode=stages2
+for repeat in 1 2; do
+  python3 light/experiments/pmai_repo_benchmark.py "/tmp/q8-$mode-$repeat.json" \
+    --repo /path/to/sdb --workspace-root /tmp/q8-fold-pmai-workspace \
+    --url http://127.0.0.1:8017/v1 --diagnose-first --tasks recursive_output \
+    --effort low --max-tokens 2048 --timeout 180
+done
+```
+
+The runner allows seven turns and six tool calls per attempt and independently grades the on-disk patch. Compare success and wall time through the grade, provider token counts and tok/s over the recorded interval, and the rendered input, output ID and cache records for corresponding calls. Retain the baseline repeats so variation in stock timings and trajectories is visible.
