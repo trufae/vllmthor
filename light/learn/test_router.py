@@ -51,6 +51,7 @@ class Stub(BaseHTTPRequestHandler):
         if req.get("stream"):
             self.send_header("Content-Type", "text/event-stream")
             self.end_headers()
+            include_usage = (req.get("stream_options") or {}).get("include_usage")
             tools = reply.get("tool_calls")
             if tools:
                 call, = tools
@@ -64,7 +65,11 @@ class Stub(BaseHTTPRequestHandler):
                 deltas = [(dict(role="assistant"), None), (reply, None), ({}, "stop")]
             for delta, finish in deltas:
                 body = dict(messages, choices=[dict(index=0, delta=delta, finish_reason=finish)])
+                if include_usage:
+                    body["usage"] = None
                 self.wfile.write(("data: " + encode(body) + "\n\n").encode())
+            if include_usage:
+                self.wfile.write(("data: " + encode(dict(messages, choices=[], usage=usage)) + "\n\n").encode())
             self.wfile.write(b"data: [DONE]\n\n")
         else:
             body = dict(messages, choices=[dict(index=0, message=dict(role="assistant", **reply), finish_reason="stop")],
@@ -90,6 +95,42 @@ def request(url, payload, completion_id=None):
 
 
 class RouterTests(unittest.TestCase):
+    def test_throughput_logs_without_changing_stream_usage(self):
+        calls = []
+        output = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, listen(
+                Stub, answer=lambda req: dict(content="evidence"), pause=0, seen=calls) as upstream:
+            root = Path(tmp)
+            config = root / "router.toml"
+            config.write_text(f'default="light"\n[backends.light]\nurl="{upstream}"\nmodel="inkling-light"\n')
+            store = Store(root / "state")
+            with redirect_stdout(output), listen(QuietHandler, router=Router(config, store)) as endpoint:
+                with request(endpoint, body()) as response:
+                    self.assertEqual(json.load(response)["usage"]["completion_tokens"], 1)
+                with request(endpoint, body(stream=True)) as response:
+                    stream = response.read()
+                    self.assertNotIn(b'"usage"', stream)
+                    self.assertNotIn(b"\n\n\n", stream)
+                capture = body("learn-capture", stream=True, stream_options={"include_usage": False})
+                with request(endpoint, capture) as response:
+                    turn = response.headers["X-Learn-Turn"]
+                    stream = response.read()
+                    self.assertNotIn(b'"usage"', stream)
+                    self.assertIn(f'chatcmpl-{turn}'.encode(), stream)
+                    self.assertTrue(stream.endswith(b"data: [DONE]\n\n"))
+                with request(endpoint, {"metadata": {"rating": "good"}}, completion_id=f"chatcmpl-{turn}") as response:
+                    self.assertNotIn("usage", json.load(response))
+                with request(endpoint, body(stream=True, stream_options={"include_usage": True})) as response:
+                    events = [json.loads(line[6:]) for line in response if line.startswith(b"data: {")]
+                    self.assertEqual(events[-1]["usage"]["completion_tokens"], 1)
+
+        self.assertTrue(all(payload["stream_options"]["include_usage"] for payload, _ in calls[1:]))
+        logs = output.getvalue().splitlines()
+        self.assertEqual(len(logs), 4)
+        for line, mode in zip(logs, ("json", "stream", "stream", "stream")):
+            self.assertRegex(line, rf"^Learner backend='light' mode={mode} prompt_tokens=3 completion_tokens=1 "
+                                   r"elapsed_s=\d+\.\d{3} output=\d+\.\d{2} tok/s$")
+
     def test_capture_is_opt_in_and_requires_approval(self):
         calls = []
 
@@ -123,6 +164,7 @@ class RouterTests(unittest.TestCase):
                 self.assertTrue(store.discard(tool_turn))
                 self.assertEqual(store.pending(), [])
                 self.assertTrue(all(token is None for _, token in calls))
+                self.assertNotIn("stream_options", calls[1][0])
 
     def test_update_stored_completion_metadata(self):
         calls = []
@@ -233,11 +275,12 @@ class RouterTests(unittest.TestCase):
                 self.assertTrue(report["passed"])
                 store.activate(report["evaluation"])
 
-                with listen(QuietHandler, router=router) as endpoint:
+                with listen(QuietHandler, router=router) as endpoint, redirect_stdout(io.StringIO()) as output:
                     with request(endpoint, body(stream=True, stream_options={"include_usage": True})) as response:
                         data = response.read()
                     self.assertIn(b"candidate answer", data)
                     self.assertIn(b"total_tokens", data)
+                    self.assertIn("backend='special' mode=buffered prompt_tokens=3 completion_tokens=1", output.getvalue())
                     with request(endpoint, body(store=True)) as response:
                         turn = response.headers["X-Learn-Turn"]
                         routed = json.load(response)

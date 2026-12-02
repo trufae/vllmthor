@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from http.client import HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from time import perf_counter
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -330,6 +331,7 @@ class Handler(BaseHTTPRequestHandler):
         if stored and payload.get("n", 1) != 1:
             return self.error_json(400, "Stored completions and capture require exactly one choice")
         turn = uuid4().hex if stored else None
+        started = perf_counter()
 
         if alias == AUTO:
             backend = router.pick(payload)
@@ -339,6 +341,8 @@ class Handler(BaseHTTPRequestHandler):
                 except ERRORS:
                     self.log_message("Specialist %s unavailable or declined. Falling back.", backend.name)
                 else:
+                    self.log_throughput(backend, "buffered" if payload.get("stream") else "json",
+                                        result.get("usage"), started)
                     if stored:
                         result = self.record(backend, payload, turn, stored, metadata, result)
                     try:
@@ -352,7 +356,7 @@ class Handler(BaseHTTPRequestHandler):
         backend = router.primary if alias in (AUTO, CAPTURE) else router.backends.get(alias)
         if backend is None:
             return self.error_json(404, "Unknown model")
-        self.forward(backend, payload, turn, stored, metadata)
+        self.forward(backend, payload, turn, stored, metadata, started)
 
     def update_completion(self, turn, payload):
         if not isinstance(payload, dict) or set(payload) != {"metadata"}:
@@ -420,9 +424,33 @@ class Handler(BaseHTTPRequestHandler):
                 self.log_error("Capture %s could not be saved", turn)
         return completion if completion is not None else result
 
-    def forward(self, backend, payload, turn, stored, metadata):
+    def log_throughput(self, backend, mode, usage, started):
+        elapsed = perf_counter() - started
+        if not isinstance(usage, dict) or elapsed <= 0:
+            return
+        count = usage.get("completion_tokens")
+        if type(count) is not int or count < 0:
+            return
+        prompt = usage.get("prompt_tokens")
+        if type(prompt) is not int or prompt < 0:
+            prompt = "unknown"
         try:
-            response = backend.open(payload)
+            sys.stdout.write(f"Learner backend={backend.name!r} mode={mode} prompt_tokens={prompt} "
+                             f"completion_tokens={count} elapsed_s={elapsed:.3f} output={count / elapsed:.2f} tok/s\n")
+            sys.stdout.flush()
+        except OSError:
+            pass  # A closed log pipe should not interrupt the completion.
+
+    def forward(self, backend, payload, turn, stored, metadata, started):
+        stream_options = payload.get("stream_options")
+        # Light supports usage on demand. Other providers may reject this option.
+        hide_usage = (backend.model == "inkling-light" and payload.get("stream") is True
+                      and not {"stream", "stream_options"}.intersection(backend.drop_fields)
+                      and (stream_options is None or (isinstance(stream_options, dict)
+                           and stream_options.get("include_usage", False) is False)))
+        upstream = dict(payload, stream_options=dict(stream_options or {}, include_usage=True)) if hide_usage else payload
+        try:
+            response = backend.open(upstream)
         except HTTPError as error:
             with error:
                 try:
@@ -440,6 +468,8 @@ class Handler(BaseHTTPRequestHandler):
                     result = json.loads(response.read(MAX_BODY + 1))
                 except ERRORS:
                     return self.error_json(502, "Backend returned an unreadable completion")
+                if isinstance(result, dict):
+                    self.log_throughput(backend, "json", result.get("usage"), started)
                 if capture:
                     result = self.record(backend, payload, turn, stored, metadata, result)
                 try:
@@ -449,20 +479,42 @@ class Handler(BaseHTTPRequestHandler):
                 return
 
             self.sse_headers(turn)
+            usage = None
+            skip_separator = False
             try:
                 for line in response:
-                    if capture and line.startswith(b"data:"):
+                    if skip_separator:
+                        skip_separator = False
+                        if line in (b"\n", b"\r\n"):
+                            continue
+                    if line.startswith(b"data:"):
                         data = line[5:].strip()
                         if data == b"[DONE]":
-                            self.record(backend, payload, turn, stored, metadata, capture.completion(), capture)
-                            capture = None
+                            self.log_throughput(backend, "stream", usage, started)
+                            usage = None
+                            if capture:
+                                self.record(backend, payload, turn, stored, metadata, capture.completion(), capture)
+                                capture = None
                         else:
                             try:
                                 event = json.loads(data)
-                                capture.event(event)
-                                if stored and isinstance(event, dict) and "choices" in event:
-                                    event["id"] = f"chatcmpl-{turn}"
-                                    line = b"data: " + encode(event).encode() + b"\n"
+                                if isinstance(event, dict):
+                                    reported_usage = event.get("usage")
+                                    if isinstance(reported_usage, dict):
+                                        usage = reported_usage
+                                        if hide_usage and event.get("choices") == []:
+                                            skip_separator = True
+                                            continue
+                                    rewrite = hide_usage and "usage" in event
+                                    if rewrite:
+                                        del event["usage"]
+                                    if capture:
+                                        capture.event(event)
+                                        if stored and "choices" in event:
+                                            event["id"] = f"chatcmpl-{turn}"
+                                            rewrite = True
+                                    if rewrite:
+                                        line = b"data: " + encode(event).encode() + b"\n"
                             except (ValueError, TypeError, AttributeError):
                                 capture = None
                     self.wfile.write(line)

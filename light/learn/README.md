@@ -36,6 +36,8 @@ pmai --model learn-local::learn-capture --tool-agent - 'Summarize README.md.'
 
 The default backend forwards chat, streaming deltas, tool calls, and usage from Light. Pocket Mai still runs tools and sends the results. The router binds to loopback and uses one local review store. Set `LEARN_STATE` to use an isolated state directory. The default is `${XDG_STATE_HOME:-$HOME/.local/state}/light-learn`.
 
+The router logs one line to stdout for each completion with backend-reported token counts. It shows the backend, prompt and completion tokens, elapsed time from routing through completion, and output tok/s. The router requests usage for Light streams and exposes it to the client when requested.
+
 ## Learn from ordinary chat
 
 Keep using `learn` and configure `[learning] capture = "normal"` on the router. The [learning controls guide](doc/learning.md) covers capture filters, independent checks, background Pocket Mai and external teachers, and how evidence enters training.
