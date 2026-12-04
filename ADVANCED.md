@@ -31,7 +31,7 @@ variables override that profile's defaults:
 | `GPU_MEMORY_UTILIZATION` | `0.35` | Unified-memory fraction available to vLLM |
 | `MAX_CONCURRENT_REQUESTS` | `4` | Active generation slots (`--max-num-seqs`) |
 | `MAX_NUM_SEQS` | unset | Backwards-compatible alias for `MAX_CONCURRENT_REQUESTS` |
-| `MAX_NUM_BATCHED_TOKENS` | unset | Optional per-iteration token budget. Qwen4 defaults to `4096`, Ornith to `8192`, and Inkling to `2048`. |
+| `MAX_NUM_BATCHED_TOKENS` | unset | Optional per-iteration token budget. `run-qwen4.sh` and Ornith default to `8192`, and Inkling defaults to `2048`. |
 | `PORT` | `8000` | OpenAI-compatible API port |
 | `HF_CACHE` | `$HOME/.cache/huggingface` | Host model-cache directory |
 | `VLLM_CACHE` | `$HOME/.cache/vllm/<profile>` | Persistent vLLM compile cache |
@@ -290,9 +290,23 @@ tok/s peak.
 ```
 
 The `qwen4` API model uses the official FP8 checkpoint and the dedicated
-`vllm/vllm-openai:qwen4` ARM64 image. The checkpoint includes the MTP draft,
-which proposes three tokens. The profile uses Qwen4's reasoning and tool-call
-parsers. [vLLM Qwen4 serving recipe](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)
+`vllm/vllm-openai:qwen4` ARM64 image. The checkpoint includes a native MTP
+draft. The profile uses Qwen4's reasoning and tool-call parsers. [vLLM Qwen4 serving recipe](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)
+
+The launcher defaults to a 524,288-token context and an 8,192-token scheduling
+budget. Set `MAX_MODEL_LEN=1048576` to use the model's full 1M context.
+
+Set `QWEN4_MTP_TOKENS=2 ./run-qwen4.sh` to try two proposals per step or set
+`QWEN4_MTP_TOKENS=0` to disable speculative decoding. An explicitly set
+`QWEN4_SPECULATIVE_CONFIG` takes precedence.
+
+Set `QWEN4_KV_CACHE_BYTES` to reproduce a measured KV-cache reservation. vLLM
+uses the explicit byte budget for KV allocation when this setting is present.
+
+Run `./run-qwen4.sh --thor-tuned` to reproduce the measured serving profile.
+It loads the tuned expert tiles and reserves 28.21 GiB for KV at the default
+512K context. `--thor-fast` also loads the custom Python kernel overrides.
+[Thor benchmark results](kernels/qwen4/tuning/README.md)
 
 The release image ships with CUDA 13.2. If the NVIDIA container runtime
 rejects the official image on Thor because of its CUDA 13.2 requirement, the

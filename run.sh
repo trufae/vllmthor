@@ -130,7 +130,14 @@ case "$MODEL_PROFILE" in
 	qwen4)
 		# The launch image's NVFP4 QSA backend excludes Thor (SM110).
 		# BF16 uses the Triton sparse-attention path.
-		container_args+=(-e VLLM_GDN_DECODE_KERNEL=triton)
+		qwen4_gdn_decode="${QWEN4_GDN_DECODE_KERNEL:-triton}"
+		case "$qwen4_gdn_decode" in
+			triton|cuda) container_args+=(-e "VLLM_GDN_DECODE_KERNEL=$qwen4_gdn_decode") ;;
+			*)
+				echo "QWEN4_GDN_DECODE_KERNEL must be triton or cuda." >&2
+				exit 1
+				;;
+		esac
 		if [ -n "${QWEN4_PTX_OVERRIDES:-}" ]; then
 			if ! override_dir="$(cd -- "$QWEN4_PTX_OVERRIDES" && pwd -P)"; then
 				echo "QWEN4_PTX_OVERRIDES must point to a directory." >&2
@@ -181,7 +188,27 @@ case "$MODEL_PROFILE" in
 			--enable-auto-tool-choice
 			--tool-call-parser qwen4
 		)
-		qwen4_spec_config=${QWEN4_SPECULATIVE_CONFIG-'{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'}
+		if [ -n "${QWEN4_GDN_STATE_DTYPE:-}" ]; then
+			model_args+=(--mamba-ssm-cache-dtype "$QWEN4_GDN_STATE_DTYPE")
+		fi
+		if [ -n "${QWEN4_KV_CACHE_BYTES:-}" ]; then
+			if [[ ! "$QWEN4_KV_CACHE_BYTES" =~ ^[1-9][0-9]*$ ]]; then
+				echo "QWEN4_KV_CACHE_BYTES must be a positive integer." >&2
+				exit 1
+			fi
+			model_args+=(--kv-cache-memory-bytes "$QWEN4_KV_CACHE_BYTES")
+		fi
+		qwen4_spec_config="${QWEN4_SPECULATIVE_CONFIG-}"
+		if [[ ! -v QWEN4_SPECULATIVE_CONFIG ]]; then
+			qwen4_mtp_tokens="${QWEN4_MTP_TOKENS:-3}"
+			if [[ ! "$qwen4_mtp_tokens" =~ ^(0|[1-9][0-9]*)$ ]]; then
+				echo "QWEN4_MTP_TOKENS must be a non-negative integer, got: $qwen4_mtp_tokens" >&2
+				exit 1
+			fi
+			if [ "$qwen4_mtp_tokens" != 0 ]; then
+				printf -v qwen4_spec_config '{"method":"mtp","num_speculative_tokens":%s,"index_share_for_mtp_iteration":true}' "$qwen4_mtp_tokens"
+			fi
+		fi
 		if [ -n "$qwen4_spec_config" ]; then
 			model_args+=(--speculative-config "$qwen4_spec_config")
 		fi

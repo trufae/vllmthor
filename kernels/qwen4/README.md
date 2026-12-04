@@ -1,6 +1,6 @@
 # Qwen4 kernels on Jetson AGX Thor
 
-This snapshot comes from the running `qwen4-vllm` container for `Qwen/Qwen4-35B-A3B-FP8` on SM110. It uses Triton for FP8 sparse-attention indexing, BF16 QSA, Gated DeltaNet, vision attention, and the routed FP8 experts. The running profile uses the built-in three-token MTP drafter. [Kernel index](index.json) · [Launcher](../../run-qwen4.sh)
+This snapshot comes from the running `qwen4-vllm` container for `Qwen/Qwen4-35B-A3B-FP8` on SM110. It uses Triton for FP8 sparse-attention indexing, BF16 QSA, Gated DeltaNet, vision attention, and the routed FP8 experts. The capture used the built-in three-token MTP drafter. [Kernel index](index.json) · [Launcher](../../run-qwen4.sh) · [Thor benchmark results](tuning/README.md)
 
 | Files | Contents |
 | --- | --- |
@@ -36,7 +36,7 @@ Keep the kernel entry name, parameter ABI, block geometry, and shared-memory con
 
 | Method | Installed Qwen4 vLLM image |
 | --- | --- |
-| MTP | Native draft in the FP8 checkpoint. The launcher defaults to three proposals. |
+| MTP | Native draft in the FP8 checkpoint. The launcher defaults to two proposals. |
 | `ngram`, `ngram_gpu` | Allowed by the Qwen4 model validator. They propose tokens by matching repeated text and use no external draft weights. |
 | DSpark, EAGLE, EAGLE3, DFlash, DFlash2 | The Qwen4 validator rejects these methods. RadixArk publishes a Qwen4 DFlash2 draft for SGLang. Running it with this vLLM image requires Qwen4 target-side hidden-state integration. |
 
@@ -46,10 +46,10 @@ The running server accepted proposals at positions 1, 2, and 3 on **74.7%, 38.9%
 
 ```bash
 # Start one configuration at a time for the comparison.
-QWEN4_SPECULATIVE_CONFIG='{"method":"mtp","num_speculative_tokens":2,"index_share_for_mtp_iteration":true}' ./run-qwen4.sh
+QWEN4_MTP_TOKENS=2 ./run-qwen4.sh
 
 # Test without speculative decoding.
-QWEN4_SPECULATIVE_CONFIG= ./run-qwen4.sh
+QWEN4_MTP_TOKENS=0 ./run-qwen4.sh
 
 # Test GPU n-gram drafting for workloads with repeated text.
 QWEN4_SPECULATIVE_CONFIG='{"method":"ngram_gpu","num_speculative_tokens":3,"prompt_lookup_min":2,"prompt_lookup_max":4}' ./run-qwen4.sh
