@@ -4,6 +4,7 @@
 #
 # Select the same profile used to start the server:
 #   MODEL_PROFILE=qwen36 ./clean.sh
+#   MODEL_PROFILE=qwen4 ./clean.sh
 #   MODEL_PROFILE=ornith ./clean.sh
 #   MODEL_PROFILE=nemotron ./clean.sh
 #   MODEL_PROFILE=nemotron35 ./clean.sh

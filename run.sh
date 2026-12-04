@@ -5,6 +5,7 @@
 # Profiles:
 #   qwen       Qwen3.8-27B NVFP4 + DFlash2 (default)
 #   qwen36     Qwen3.6-35B-A3B NVFP4 + DFlash
+#   qwen4      Qwen4-35B-A3B FP8 (experimental on Thor)
 #   ornith     Ornith 1.5 35B-A3B NVFP4 + DFlash
 #   nemotron   NVIDIA Nemotron Nano 9B v2 NVFP4
 #   nemotron35 NVIDIA Nemotron 3.5 Lightning NVFP4 + DSpark
@@ -18,6 +19,7 @@
 # The profile wrappers are the easiest entry points:
 #   ./run.sh
 #   ./run-qwen36.sh
+#   ./run-qwen4.sh
 #   ./run-ornith.sh
 #   ./run-nemotron.sh
 #   ./run-nemotron-lightning.sh
@@ -123,6 +125,21 @@ case "$MODEL_PROFILE" in
 			--tool-call-parser qwen3_xml
 			--speculative-config
 			"{\"method\":\"dflash\",\"model\":\"$DRAFT_MODEL\",\"num_speculative_tokens\":12}"
+		)
+		;;
+	qwen4)
+		# The launch image's NVFP4 QSA backend excludes Thor (SM110).
+		# BF16 uses the Triton sparse-attention path.
+		container_args+=(-e VLLM_GDN_DECODE_KERNEL=triton)
+		model_args+=(
+			--disable-flashinfer-autotune
+			--kv-cache-dtype bfloat16
+			--attention-config.indexer_kv_dtype fp8
+			--reasoning-parser qwen4
+			--enable-auto-tool-choice
+			--tool-call-parser qwen4
+			--speculative-config
+			'{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
 		)
 		;;
 	ornith)
@@ -311,12 +328,10 @@ echo
 echo "==> Pulling $ENGINE server image $SERVER_IMAGE..."
 docker pull "$SERVER_IMAGE"
 
-echo
-if [ "$ENGINE" = "vllm" ]; then
-	echo "==> Checking CUDA from inside the vLLM container..."
-
+cuda_runtime_args=(--runtime nvidia)
+check_cuda() {
 	docker run --rm \
-		--runtime nvidia \
+		"${cuda_runtime_args[@]}" \
 		--network host \
 		--ipc=host \
 		--entrypoint python3 \
@@ -324,11 +339,41 @@ if [ "$ENGINE" = "vllm" ]; then
 		-c '
 import torch
 print("PyTorch:", torch.__version__)
-print("CUDA available:", torch.cuda.is_available())
-if torch.cuda.is_available():
-    print("CUDA:", torch.version.cuda)
-    print("GPU:", torch.cuda.get_device_name(0))
+cuda_available = torch.cuda.is_available()
+print("CUDA available:", cuda_available)
+if not cuda_available:
+    raise SystemExit("PyTorch could not initialize CUDA in the container.")
+print("CUDA:", torch.version.cuda)
+print("GPU:", torch.cuda.get_device_name(0))
+print("CUDA kernel check:", torch.ones(8, device="cuda").sum().item())
 '
+}
+
+echo
+if [ "$ENGINE" = "vllm" ]; then
+	echo "==> Checking CUDA from inside the vLLM container..."
+
+	cuda_check_status=0
+	cuda_check_output="$(check_cuda 2>&1)" || cuda_check_status=$?
+	if [ "$cuda_check_status" -eq 125 ] && [ "$MODEL_PROFILE" = qwen4 ] &&
+		[ "$SERVER_IMAGE" = "$DEFAULT_SERVER_IMAGE" ] &&
+		[[ "$cuda_check_output" == *"requirements not met: cuda>=13.2||"* ]] &&
+		grep -aqs 'Jetson AGX Thor' /proc/device-tree/model; then
+		echo "==> Retrying Qwen4 with CUDA 13.x minor-version compatibility on Thor..."
+		cuda_runtime_args+=(-e 'NVIDIA_REQUIRE_CUDA=cuda>=13.0')
+		cuda_check_status=0
+		cuda_check_output="$(check_cuda 2>&1)" || cuda_check_status=$?
+		if [ "$cuda_check_status" -ne 0 ]; then
+			echo "ERROR: Qwen4 CUDA compatibility check failed. Use JetPack 7.2 or later for native CUDA 13.2 support." >&2
+		fi
+		# The default FlashAttention vision kernel uses PTX the older driver cannot load.
+		model_args+=(--mm-encoder-attn-backend TRITON_ATTN)
+	fi
+	if [ "$cuda_check_status" -ne 0 ]; then
+		printf '%s\n' "$cuda_check_output" >&2
+		exit "$cuda_check_status"
+	fi
+	printf '%s\n' "$cuda_check_output"
 else
 	echo "==> Checking the llama.cpp build..."
 	docker run --rm \
@@ -341,13 +386,22 @@ fi
 download_model() {
 	local description="$1"
 	local model_id="$2"
+	local download_args=()
+
+	if [ "$MODEL_PROFILE" = qwen4 ]; then
+		download_args+=(-e "HF_HUB_DISABLE_XET=${HF_HUB_DISABLE_XET:-1}")
+		if [ -t 1 ]; then
+			download_args+=(--tty)
+		fi
+	fi
 
 	echo
 	echo "==> Downloading $description..."
 	echo "    $model_id"
 
 	docker run --rm \
-		--runtime nvidia \
+		"${cuda_runtime_args[@]}" \
+		"${download_args[@]}" \
 		--network host \
 		-v "$HF_CACHE:/root/.cache/huggingface" \
 		-e HF_TOKEN="${HF_TOKEN:-}" \
@@ -429,7 +483,7 @@ fi
 exec docker run --rm -it \
 	--name "$CONTAINER_NAME" \
 	--label "$SERVER_LABEL=$MODEL_PROFILE" \
-	--runtime nvidia \
+	"${cuda_runtime_args[@]}" \
 	--network host \
 	--ipc=host \
 	-v "$HF_CACHE:/root/.cache/huggingface" \

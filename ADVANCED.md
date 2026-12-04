@@ -31,7 +31,7 @@ variables override that profile's defaults:
 | `GPU_MEMORY_UTILIZATION` | `0.35` | Unified-memory fraction available to vLLM |
 | `MAX_CONCURRENT_REQUESTS` | `4` | Active generation slots (`--max-num-seqs`) |
 | `MAX_NUM_SEQS` | unset | Backwards-compatible alias for `MAX_CONCURRENT_REQUESTS` |
-| `MAX_NUM_BATCHED_TOKENS` | unset | Optional per-iteration token budget; Ornith defaults to `8192`, Inkling to `2048` |
+| `MAX_NUM_BATCHED_TOKENS` | unset | Optional per-iteration token budget. Qwen4 defaults to `4096`, Ornith to `8192`, and Inkling to `2048`. |
 | `PORT` | `8000` | OpenAI-compatible API port |
 | `HF_CACHE` | `$HOME/.cache/huggingface` | Host model-cache directory |
 | `VLLM_CACHE` | `$HOME/.cache/vllm/<profile>` | Persistent vLLM compile cache |
@@ -282,6 +282,40 @@ because quantized draft KV has caused compatibility failures in tested builds.
 It is configured for text-only serving. A community single-Thor configuration
 reported 116.5 output tok/s averaged across four coding workloads and a 139.1
 tok/s peak.
+
+### Qwen4-35B-A3B
+
+```bash
+./run-qwen4.sh
+```
+
+The `qwen4` API model uses the official FP8 checkpoint and the dedicated
+`vllm/vllm-openai:qwen4` ARM64 image. The checkpoint includes the MTP draft,
+which proposes three tokens. The profile uses Qwen4's reasoning and tool-call
+parsers. [vLLM Qwen4 serving recipe](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)
+
+The release image ships with CUDA 13.2. If the NVIDIA container runtime
+rejects the official image on Thor because of its CUDA 13.2 requirement, the
+launcher retries with a CUDA 13.0 minimum and runs a PyTorch kernel before
+proceeding. This uses the host driver through CUDA minor-version compatibility.
+The fallback uses Triton for vision attention because the default FlashAttention
+kernel depends on newer PTX support.
+Some newer CUDA features and PTX can still require a newer driver. JetPack 7.2
+or later provides native CUDA 13.2 or newer. [NVIDIA CUDA minor-version
+compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html)
+[Jetson AGX Thor setup](https://docs.nvidia.com/jetson/agx-thor-devkit/user-guide/latest/quick_start.html)
+
+The Thor profile uses a BF16 attention KV cache and an FP8 sparse indexer
+cache. The wrapper defaults to a 1,048,576-token context and four active
+requests. Set `MAX_MODEL_LEN` or `MAX_CONCURRENT_REQUESTS` to adjust them.
+It uses a 4,096-token batch budget and a 65% vLLM GPU memory budget. The 60.2 GB
+checkpoint includes a 20.5 GB N-gram table that vLLM places in host RAM by
+default. Allow space for both the checkpoint and the Docker image. [Qwen4 FP8
+checkpoint](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)
+
+The launcher downloads Qwen4 over HTTP by default. In a terminal, Hugging Face
+shows byte progress alongside the completed-file count. Set
+`HF_HUB_DISABLE_XET=0` to use Xet.
 
 ### Ornith 1.5 35B-A3B
 

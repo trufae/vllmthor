@@ -2,7 +2,7 @@
 # Shared profile defaults and overrides for the server management scripts.
 
 SERVER_LABEL="vllmqwen.profile"
-MODEL_PROFILES=(qwen qwen36 ornith nemotron nemotron35 glm45air gemma4 glm47flash lfm25 inkling muse)
+MODEL_PROFILES=(qwen qwen36 qwen4 ornith nemotron nemotron35 glm45air gemma4 glm47flash lfm25 inkling muse)
 
 load_profile() {
 	MODEL_PROFILE="${1:-qwen}"
@@ -31,6 +31,15 @@ load_profile() {
 			DEFAULT_MAX_MODEL_LEN="65536"
 			DEFAULT_GPU_MEMORY_UTILIZATION="0.78"
 			PROFILE_TITLE="Qwen3.6-35B-A3B NVFP4 + DFlash"
+			;;
+		qwen4)
+			DEFAULT_SERVER_IMAGE="vllm/vllm-openai:qwen4"
+			DEFAULT_MODEL="Qwen/Qwen4-35B-A3B-FP8"
+			DEFAULT_MAX_MODEL_LEN="32768"
+			DEFAULT_GPU_MEMORY_UTILIZATION="0.65"
+			DEFAULT_MAX_NUM_SEQS="2"
+			DEFAULT_MAX_NUM_BATCHED_TOKENS="4096"
+			PROFILE_TITLE="Qwen4-35B-A3B FP8 (experimental)"
 			;;
 		ornith)
 			DEFAULT_MODEL="ornith-ai/Ornith-1.5-35B-A3B-NVFP4"

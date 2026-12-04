@@ -90,6 +90,10 @@ else
 fi
 for source_file in /etc/apt/sources.list.d/nvidia-l4t-apt-source.{list,sources}; do
 	[ -f "$source_file" ] || continue
+	# A deb822 setup can leave a comment-only .list for the NVIDIA postinst.
+	if [[ "$source_file" == *.list ]] && ! grep -Eq '^[[:space:]]*[^[:space:]#]' "$source_file"; then
+		continue
+	fi
 	grep -q 'repo.download.nvidia.com/jetson/' "$source_file" || die "Unexpected NVIDIA repository file: $source_file"
 	grep -Eq '(^|[[:space:]])r38\.(2|4)([[:space:]]|$)' "$source_file" || die "Unexpected repository release in $source_file"
 	source_files+=("$source_file")
