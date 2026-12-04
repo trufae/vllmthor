@@ -1,0 +1,2990 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "model_revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+  "container_image": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+  "vllm_commit": "f247de72ba79b767ef778ec3b8ae042f77f56c13",
+  "target": "sm_110a",
+  "triton_version": "3.8.0",
+  "triton": {
+    "_apply_grammar_bitmask_kernel": [
+      {
+        "ptx": "ptx/triton/443882656bd7961341e1b79232669706a2db64259556e9b0cad026ecc7338409/_apply_grammar_bitmask_kernel.ptx",
+        "override_path": "b8b922c96e9d0ce6fa2be74ea9c0e1c93b74809830fd98c251347d63e3b51977/_apply_grammar_bitmask_kernel.ptx",
+        "sha256": "5a99fc862d969aef0fa36a75afb4f3ca883d92223567a9d6d9d842daadb78928",
+        "source": "py/vllm/v1/worker/gpu/structured_outputs.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 1024
+      }
+    ],
+    "_apply_write_kernel": [
+      {
+        "ptx": "ptx/triton/242e009bbdfea08f20869d1892e8771af7bfcfa915f993563eed3e56e633e82f/_apply_write_kernel.ptx",
+        "override_path": "30f2ac309347ef2a654ae1624fec70b8593b42468c1e7a54e2f713602e5cd5e5/_apply_write_kernel.ptx",
+        "sha256": "ef623ff8bf24ab7e20c881cd05aae0b902055ef8e12cd75222034dc57bc817f8",
+        "source": "py/vllm/v1/worker/gpu/buffer_utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/46128bd518f8e14a10c96621e57bab6f9230743404d4f9c4416d9f57a11e74df/_apply_write_kernel.ptx",
+        "override_path": "d102c3c7c22ef294e6de63b826228b64c1460a5b60bc9f0238733b8a74aa316c/_apply_write_kernel.ptx",
+        "sha256": "fabce8a694ccd227ac55d7b743d4cc89d2aabc32c396c03036b6f231f85f59f2",
+        "source": "py/vllm/v1/worker/gpu/buffer_utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/a3882e01457670eb433b548b6335f0f10ebe4ec1d356a25c089e392aa60fd824/_apply_write_kernel.ptx",
+        "override_path": "b7097ad717681076a70511804e45bf02630c7426c83d7e8aa26e6d5743ca0562/_apply_write_kernel.ptx",
+        "sha256": "ea3cde433ab556fb848844b77e15bed94a80f477f60262168bf521620099ddfe",
+        "source": "py/vllm/v1/worker/gpu/buffer_utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/b14aecff9844102eb37a06ff99850b9f86c7f1fc5deabdbd0bf7dbcf4f55a34f/_apply_write_kernel.ptx",
+        "override_path": "b7097ad717681076a70511804e45bf02630c7426c83d7e8aa26e6d5743ca0562/_apply_write_kernel.ptx",
+        "sha256": "ea3cde433ab556fb848844b77e15bed94a80f477f60262168bf521620099ddfe",
+        "source": "py/vllm/v1/worker/gpu/buffer_utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/c1b35074850d0b2f139df050f6011a94b22be74732f923820b1a76bdd00984bb/_apply_write_kernel.ptx",
+        "override_path": "b7097ad717681076a70511804e45bf02630c7426c83d7e8aa26e6d5743ca0562/_apply_write_kernel.ptx",
+        "sha256": "ea3cde433ab556fb848844b77e15bed94a80f477f60262168bf521620099ddfe",
+        "source": "py/vllm/v1/worker/gpu/buffer_utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_argmax_finish": [
+      {
+        "ptx": "ptx/triton/e26a236e2f827373ed36c9c11f307146836e2ea89cf40929aa83a50c56f6b80a/_argmax_finish.ptx",
+        "override_path": "0022b0c0f88d3b44aada3de1c60dd7838baefb27750e6e1257325b7e99925277/_argmax_finish.ptx",
+        "sha256": "d7b5980cf3faa42e9f050c0b78567784b54a514258d969c1c6e830b5599929c0",
+        "source": "py/vllm/v1/worker/gpu/sample/greedy_argmax.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_argmax_partial": [
+      {
+        "ptx": "ptx/triton/6c9645e5a0677fc9ddb937c9d7ddccdaa8322e7333161a82aa597537c1737291/_argmax_partial.ptx",
+        "override_path": "3bb09a782702f76218e905fe21ed84e21a69ba7b43871201b1c58fdd1681831f/_argmax_partial.ptx",
+        "sha256": "1884b2aefb5e7c57fdb9a3b48265e635dbdbb314442b1406a1d38658e50c7e79",
+        "source": "py/vllm/v1/worker/gpu/sample/greedy_argmax.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      }
+    ],
+    "_bad_words_kernel": [
+      {
+        "ptx": "ptx/triton/371ea408a7e66b1d0448fae6d837556942bf9080666187b35601df7b4e09a5e4/_bad_words_kernel.ptx",
+        "override_path": "bf6fc435a32827d9662a03a29ee7bbce2d4ee7e277d53a8a074bf8ea69904b14/_bad_words_kernel.ptx",
+        "sha256": "6c9f4ece5c93f643e3c3f72590d918dfa84d23fbca1b2799218d5e327596f6e0",
+        "source": "py/vllm/v1/worker/gpu/sample/bad_words.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_bias_kernel": [
+      {
+        "ptx": "ptx/triton/cb132efbb8a170455643ddccb41c04b5ff711e64a2b85fc3d3368906aa64c2c0/_bias_kernel.ptx",
+        "override_path": "1f01c5f2aaee28c76e3173e92217260bd5e1a2b91018de73e4c00408366bc60f/_bias_kernel.ptx",
+        "sha256": "c71479d2146c7fa83bcb9aa83fb406ec53a0360f66a2b325a060ed6cd37b03af",
+        "source": "py/vllm/v1/worker/gpu/sample/logit_bias.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 8192
+      }
+    ],
+    "_bilinear_pos_embed_kernel": [
+      {
+        "ptx": "ptx/triton/0e01fa8e63ca64c999ab718f0cd6bbdf6f8825370268bbabae2c251516ef6fbf/_bilinear_pos_embed_kernel.ptx",
+        "override_path": "e70f9e53d35a82e119729ba108598d420e8df9b5f70a907f26fc7319b7161306/_bilinear_pos_embed_kernel.ptx",
+        "sha256": "9632faab054bd6c31cea47db9329047e1cfdc72b91d3b1a00bd767af8500a0bb",
+        "source": "py/vllm/model_executor/models/qwen3_vl.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/27dbcb76208ee1aeab08fe5dcdceeb74c33fd2347d6f748b73557bb2d65f842f/_bilinear_pos_embed_kernel.ptx",
+        "override_path": "e70f9e53d35a82e119729ba108598d420e8df9b5f70a907f26fc7319b7161306/_bilinear_pos_embed_kernel.ptx",
+        "sha256": "9632faab054bd6c31cea47db9329047e1cfdc72b91d3b1a00bd767af8500a0bb",
+        "source": "py/vllm/model_executor/models/qwen3_vl.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/409d2bbf4d37b3b87906dfb9393360e76d56fcd754e1316daca6152eb46f80dd/_bilinear_pos_embed_kernel.ptx",
+        "override_path": "e70f9e53d35a82e119729ba108598d420e8df9b5f70a907f26fc7319b7161306/_bilinear_pos_embed_kernel.ptx",
+        "sha256": "9632faab054bd6c31cea47db9329047e1cfdc72b91d3b1a00bd767af8500a0bb",
+        "source": "py/vllm/model_executor/models/qwen3_vl.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/5d33bef0baafe5e6129f00f51b33ec4a81973212a185e73b8a7702198ef5988e/_bilinear_pos_embed_kernel.ptx",
+        "override_path": "e70f9e53d35a82e119729ba108598d420e8df9b5f70a907f26fc7319b7161306/_bilinear_pos_embed_kernel.ptx",
+        "sha256": "9632faab054bd6c31cea47db9329047e1cfdc72b91d3b1a00bd767af8500a0bb",
+        "source": "py/vllm/model_executor/models/qwen3_vl.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_bincount_kernel": [
+      {
+        "ptx": "ptx/triton/93511cc1079c62471bcf4cc89c6667dd860626a8bfcb801b876d4325659c73cf/_bincount_kernel.ptx",
+        "override_path": "1e9e2857c397dcd6830430e11895d5b4e07ec772b6517cdc667ea34de8e14b01/_bincount_kernel.ptx",
+        "sha256": "85fa3c15f4a0e23d71cae9739f4ca35bdd34bb74dc7d16eb4695d9d2ac246833",
+        "source": "py/vllm/v1/worker/gpu/sample/penalties.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 8192
+      }
+    ],
+    "_build_qsa_metadata_kernel": [
+      {
+        "ptx": "ptx/triton/4b1a145063a88c2efc4b5e4ff61c55889a9b28370afee197ab26e1f5dc331cb7/_build_qsa_metadata_kernel.ptx",
+        "override_path": "f14ece8ef104ffb0453ce15ba3614895962348e73846b646a4901446f1ded9d8/_build_qsa_metadata_kernel.ptx",
+        "sha256": "5689e0eeb1bc12762793a45e6523cb0c7c3ae201cc74677294cfad17351edbff",
+        "source": "py/vllm/models/qwen4_exp/common/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      },
+      {
+        "ptx": "ptx/triton/64dcd9a2be7cc2577b3a20e704394c52457e8b9d6b6151a095d840cd9ce4f2a3/_build_qsa_metadata_kernel.ptx",
+        "override_path": "c26755c562495487baedac3a9cb24b1500d315d1a864fb05e3eeccd9e55a8d3c/_build_qsa_metadata_kernel.ptx",
+        "sha256": "a3acce5fdf1af25f502be70a0ebf8636cfa13cd69c4b263ddbb8688dc3da859a",
+        "source": "py/vllm/models/qwen4_exp/common/qsa_indexer.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_causal_conv1d_fwd_kernel": [
+      {
+        "ptx": "ptx/triton/686298bbf0114a4ce0b228d583e16195270100022a774e115d984f66150815dc/_causal_conv1d_fwd_kernel.ptx",
+        "override_path": "6335116e1ebaec1a8146729bc119ffb6867843b5faf76f1af0942eab5fc47981/_causal_conv1d_fwd_kernel.ptx",
+        "sha256": "7e8cf0fcbeeb265c02ecadf3f4f1a2f97331f32dda9d78767d9ed7384deaa387",
+        "source": "py/vllm/model_executor/layers/mamba/ops/causal_conv1d.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 0
+      }
+    ],
+    "_causal_conv1d_update_kernel": [
+      {
+        "ptx": "ptx/triton/8dcdb55e82dabd4d5411233b703bef54acc70284193accd08c2087c2d1bcaf4c/_causal_conv1d_update_kernel.ptx",
+        "override_path": "c7a40565a0d96a29d2479691b7f423a1e8fd347d0de55688091a68565e0b1f9b/_causal_conv1d_update_kernel.ptx",
+        "sha256": "08958395ed048dc14a1c1e363cf64bea19d62a71a29bc523f96dce1806f979d2",
+        "source": "py/vllm/model_executor/layers/mamba/ops/causal_conv1d.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_combine_sampled_and_draft_tokens_kernel": [
+      {
+        "ptx": "ptx/triton/e860b00bda80d1e5acc2ce6cd43649c109b6501e20021ad63229156b6e28beaf/_combine_sampled_and_draft_tokens_kernel.ptx",
+        "override_path": "baa58d4d1dadf1c2a613c94668af6fc98cbd36108b94ac472ce7ab0ac4217579/_combine_sampled_and_draft_tokens_kernel.ptx",
+        "sha256": "b5ec26e61f7c12c2182ce781a79655f3ec4c59c1c2fcf8c4aab7025c65ceeb6f",
+        "source": "py/vllm/v1/worker/gpu/input_batch.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_compute_local_logits_stats_kernel": [
+      {
+        "ptx": "ptx/triton/54eadb815b2f241aabf8df3979f71c9e48f2834aaba02d1e03075e410773be60/_compute_local_logits_stats_kernel.ptx",
+        "override_path": "5f01c6c2b84d56b507ec8220c7dfdf89f38d92128cfa5867aabc1e13a810dc5e/_compute_local_logits_stats_kernel.ptx",
+        "sha256": "9ced3d2ad4dae44b4ab2d90cb6eca4d3bf605e579dcd6192ce7c7c16f8355a42",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      },
+      {
+        "ptx": "ptx/triton/c22b3f54b8c38f7df63b2e1595b65943c4cc77899e405fd594bb770ef4a10f62/_compute_local_logits_stats_kernel.ptx",
+        "override_path": "36e548bf3b89ab688ca396c07264f9eefa19fb7052a94b581ec73572cc90053b/_compute_local_logits_stats_kernel.ptx",
+        "sha256": "3ee10159552d187b5dc3a533e949b9222641e4f560cb5aa56b4ed405a7d286fe",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      }
+    ],
+    "_compute_slot_mappings_kernel": [
+      {
+        "ptx": "ptx/triton/ff83fd586a1fb8149ccb503719bb67e16445cb5ce6eca85c13fd65f8d0f82eb0/_compute_slot_mappings_kernel.ptx",
+        "override_path": "a716ca4454bd53881d9b1342ed31a8cf6974657f7f4448737c74c72749f7799e/_compute_slot_mappings_kernel.ptx",
+        "sha256": "ca62a9488c4db1ff43e8e49addc5557ef347cd26262b55ffc6d826ece4850b6e",
+        "source": "py/vllm/v1/worker/gpu/block_table.py",
+        "inlined_sources": [
+          "py/vllm/v1/worker/gpu/buffer_utils.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_copy_runs_kernel": [
+      {
+        "ptx": "ptx/triton/023ee9fdfedb8a265f22f2b33dd8ccc08a96622f75053ee3e4d45289ac2f6a5a/_copy_runs_kernel.ptx",
+        "override_path": "aad51dfb8d67e1058e862355b74758dd1099cc3a432be581f1332af9ddc7d6f5/_copy_runs_kernel.ptx",
+        "sha256": "22df312ad4db5ca59b7d006f8d5278e5296c7fc1d80b2d7b7918582cd3cd150c",
+        "source": "py/vllm/v1/worker/utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_expand_idx_mapping_kernel": [
+      {
+        "ptx": "ptx/triton/f11fc95f02bb832f2749f0a652182a95cf14ac7219aec6fe2f226d69e784dc73/_expand_idx_mapping_kernel.ptx",
+        "override_path": "42d23f6396b30da2d716101bf974005d832963eaf82f942631eee43938cf5d85/_expand_idx_mapping_kernel.ptx",
+        "sha256": "a7ea195a2e7a6b0927f920a69e1c767e39fb852f694f95d16eef4655b754466b",
+        "source": "py/vllm/v1/worker/gpu/input_batch.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_filter_kernel": [
+      {
+        "ptx": "ptx/triton/79440909c3cb357f87622969a37319d90a743330e379b76e1e81efcf0e228b16/_filter_kernel.ptx",
+        "override_path": "dca27e2947a503dba57266dc63cd12d6547efb13e4b46174170766a7c6c47c34/_filter_kernel.ptx",
+        "sha256": "9258e703e05d60f2b75b095c820c464ca0282958c0a510820e807f55eca52740",
+        "source": "py/vllm/v1/sample/ops/topk_topp_triton.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 16,
+        "num_stages": 3,
+        "shared_bytes": 32768
+      }
+    ],
+    "_flatten_sampled_kernel": [
+      {
+        "ptx": "ptx/triton/5f488db426728fcbc3a83cc0ba9437c66217f6ec080437828938496fafd5dc0c/_flatten_sampled_kernel.ptx",
+        "override_path": "9cde7d1ef3274f1ade52d9230f2cc9a6270e054448b7bf3a810c437e20bdc685/_flatten_sampled_kernel.ptx",
+        "sha256": "6aebfb3d60310eb1c7c2afd8a98c8a36fd231e7e7b648e35cd82586d896ac100",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+        "inlined_sources": [],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_fused_mm_input_norm_kernel": [
+      {
+        "ptx": "ptx/triton/ae6244ef4375b32a2b0b3546387c232b64329e2bff5036311ee53c55911e5552/_fused_mm_input_norm_kernel.ptx",
+        "override_path": "98c52a2fce7c8c0f9568334f2292a8d059fe2005e23e5ba0c8dbfb9556493254/_fused_mm_input_norm_kernel.ptx",
+        "sha256": "7b164af84be120a1992376ca221d020c10db4e4e0b65cf00e24ac15bb7550dbd",
+        "source": "py/vllm/model_executor/layers/fusion/mm_input_norm.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_fused_post_conv_kernel": [
+      {
+        "ptx": "ptx/triton/8c735c2853d64279a4263637fae3c92297ad46a152fa059b854cbc89e95d1628/_fused_post_conv_kernel.ptx",
+        "override_path": "6707d02bbfdecc00086a53802dedc74359fce12cadc47b1a2c9332d941b198db/_fused_post_conv_kernel.ptx",
+        "sha256": "9211e0ff0f953d8f39f8d573447589266b11e6b78d1ad8d1dec9b0eae3e02b07",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/9262a3672427ef82c2b00d901850b49267574a961ef369dcdec30ddc96bfc095/_fused_post_conv_kernel.ptx",
+        "override_path": "df9cd70914fc2713f82a32ad6ca9c10c70505b0d7edcb6daca8e2e3820d69f22/_fused_post_conv_kernel.ptx",
+        "sha256": "8d1eb5c3d646580a6d531f6982f630287d34d81f40505001dc6bdea41e51cc8f",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/a7b20bc2f915a47869c0b63aecaa577196a0e86002e1f4abe5a6fcc92270234b/_fused_post_conv_kernel.ptx",
+        "override_path": "0094dabe89dabd5af52f4f82fce68951c18689047fb30bab8c35ae53ea837202/_fused_post_conv_kernel.ptx",
+        "sha256": "e9060f55440a832b6d9a78a3bc517266003609e356134a4d9e507d4d209554d5",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 0
+      }
+    ],
+    "_fused_pre_fc_norms_split_kernel": [
+      {
+        "ptx": "ptx/triton/2e8e77997817da88101ee05c5ea52411e3447a65f331d62656d810878c86c7f2/_fused_pre_fc_norms_split_kernel.ptx",
+        "override_path": "b09961a382c87ab43512b093c81241ef268dbaddf3019579db9fc5f833dd6342/_fused_pre_fc_norms_split_kernel.ptx",
+        "sha256": "a7174a18c696a16538ed0c1dc113652ba9a65d34222ee48d99161b86c27eb32b",
+        "source": "py/vllm/kernels/triton/fused_pre_fc_norms.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 32
+      }
+    ],
+    "_fwd_kernel": [
+      {
+        "ptx": "ptx/triton/926b1fbbbb4614b04f8c0b0fd6787b302ab42d24d0165c17021338e8e5eb1c9f/_fwd_kernel.ptx",
+        "override_path": "4787128decf3f893d125cae9a40bcef1bd69a003447404d4202b03ee714d4cd8/_fwd_kernel.ptx",
+        "sha256": "65a3be8f232669ee455c160a0499f02dc0b509f8f789e4df0aa9440a6e2f5b04",
+        "source": "py/vllm/v1/attention/ops/triton_prefill_attention.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 1,
+        "shared_bytes": 69632
+      }
+    ],
+    "_gather_block_tables_kernel": [
+      {
+        "ptx": "ptx/triton/9fc877b13b96edd571f071f18c2a21260789e3be2ed3a77bcac49d25fec50b5d/_gather_block_tables_kernel.ptx",
+        "override_path": "1fe778d8b7aaed0f0c2975ceecf86165e0718da1328c5ea54bec58663b5363a3/_gather_block_tables_kernel.ptx",
+        "sha256": "a3eb5eb5499a737db5944e1fd7728dcc89cfc75d50dfa0d3c1ac59cfa0d57ac5",
+        "source": "py/vllm/v1/worker/gpu/block_table.py",
+        "inlined_sources": [
+          "py/vllm/v1/worker/gpu/buffer_utils.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_gather_draft_sampled_kernel": [
+      {
+        "ptx": "ptx/triton/01000e8c087f1172b7f61485b80bcc425848caf7c1131b4a3cfbbfeb48ce2d24/_gather_draft_sampled_kernel.ptx",
+        "override_path": "29551c4a6e55854e43e58878546f7dfe3f2858377c7e265b78b0f7668b796291/_gather_draft_sampled_kernel.ptx",
+        "sha256": "4fc7f760b39e53a9f5ad4c4e61075bdc8f0bf6569aad61a6ac3088fc7d5270b1",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 4096
+      }
+    ],
+    "_gather_initial_states_kernel": [
+      {
+        "ptx": "ptx/triton/3f5640d7878cbc195fc53e37aa3ff14f93d76316e39312dceb4b999f6d1d2850/_gather_initial_states_kernel.ptx",
+        "override_path": "7ae18ff74d4429930cabebc8e48ede0bb6185d761cfcb21b6909b004629841c0/_gather_initial_states_kernel.ptx",
+        "sha256": "8c2b0941d0c0e7305b708b812b2046cc9c97c944369ea6780ec2965bd7df3ba4",
+        "source": "py/vllm/model_executor/layers/mamba/ops/gather_initial_states.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/71c6670ee288d5a85f67560d8db11db06297c6d8d4f7444cd7404c5f623afd53/_gather_initial_states_kernel.ptx",
+        "override_path": "29ce2b447d6d733fa3d5c5ed2a3c005cc03e131d608723e0b782a6bb7afed90a/_gather_initial_states_kernel.ptx",
+        "sha256": "324f0b2f1bc65514972729963fe98e5ea3e19034a0cac4794686f53a79e4dfb1",
+        "source": "py/vllm/model_executor/layers/mamba/ops/gather_initial_states.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/c06f696abd12ac707674d74d1f50bcebba22b2ad49b6bbb1f306e6f5a38676f6/_gather_initial_states_kernel.ptx",
+        "override_path": "29ce2b447d6d733fa3d5c5ed2a3c005cc03e131d608723e0b782a6bb7afed90a/_gather_initial_states_kernel.ptx",
+        "sha256": "324f0b2f1bc65514972729963fe98e5ea3e19034a0cac4794686f53a79e4dfb1",
+        "source": "py/vllm/model_executor/layers/mamba/ops/gather_initial_states.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_get_num_sampled_and_rejected_kernel": [
+      {
+        "ptx": "ptx/triton/e955f062de7f53599fbf1a31e98c8c24778c7a95d539a563cda4f9a89984be26/_get_num_sampled_and_rejected_kernel.ptx",
+        "override_path": "585ca28c9131e27c718852a84da918d3675c9e81014a29cc20d9375a0f71c666/_get_num_sampled_and_rejected_kernel.ptx",
+        "sha256": "fc9fcade929325c69630024f21171968b7492da1ce035a4bc63b7f3c336bd8b0",
+        "source": "py/vllm/v1/worker/gpu/input_batch.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_grouped_gemma_rmsnorm_kernel": [
+      {
+        "ptx": "ptx/triton/79dd6dc80582d7991e4beb6bf5a295e62f1f1580ef718e2600d89c530ca13261/_grouped_gemma_rmsnorm_kernel.ptx",
+        "override_path": "d9b6d78d6e2d49aacebd3fd26c6ec24318635367ee33340ac5b41f4df8cf12dd/_grouped_gemma_rmsnorm_kernel.ptx",
+        "sha256": "628cf73fffd3bd83bc15e1a5a6f9a26ed44a6b2e66ef45c7289c010092ab69b2",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/hc.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      }
+    ],
+    "_gumbel_combine_kernel": [
+      {
+        "ptx": "ptx/triton/5d1daa5626530765aadc416a3d83dc97838c6766c56be249e39c4571711300cc/_gumbel_combine_kernel.ptx",
+        "override_path": "961e6e8df94f0c772bcc4e44cb009ddb50d9a4af793c5596db37be8fec465243/_gumbel_combine_kernel.ptx",
+        "sha256": "0072595a25e902b304c14fd712c165fbb49a7c1438b128683387d8db8fd15bb7",
+        "source": "py/vllm/v1/worker/gpu/sample/gumbel.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      }
+    ],
+    "_gumbel_sample_kernel": [
+      {
+        "ptx": "ptx/triton/ace9b0075240d1dbe117deeb9a9e756730028d07aaaf1a6668fd5f0edd3a7a52/_gumbel_sample_kernel.ptx",
+        "override_path": "d7c8c6a7f2e45a4720fa726703e12af80ee831373f40c9d3ec7ce4914289ece0/_gumbel_sample_kernel.ptx",
+        "sha256": "e113318734522875352b96bb89ece6ae001dfa937dc8c6edb3689ee52b4aee9b",
+        "source": "py/vllm/v1/worker/gpu/sample/gumbel.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      }
+    ],
+    "_hc_combine_kernel": [
+      {
+        "ptx": "ptx/triton/d686b8b83de3d940c100359fb9d6ee852c0f407f299cf126004288393dc91ba2/_hc_combine_kernel.ptx",
+        "override_path": "f292f5cafe2bb790271c7032f7ad23250bcdee425f7d0e28dfbbe26930dacf2d/_hc_combine_kernel.ptx",
+        "sha256": "ad5be9c51e8bd253517065e17c15c1671b505f21c961c1b289d17880715a3cde",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/hc.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 2048
+      }
+    ],
+    "_hc_combine_norm_kernel": [
+      {
+        "ptx": "ptx/triton/6d3d105cef19599cf8d50ef9e23e3622787fd39a624521685758ea493f93f5bc/_hc_combine_norm_kernel.ptx",
+        "override_path": "2170a77023c8ee14a9d146fd5adda6250a0a592f98bb98cf63503f12d1e296d7/_hc_combine_norm_kernel.ptx",
+        "sha256": "2cf3956c97b87c7de491ed604ac2b4bf1db95560325aeb58b2bfa0f1235d2cb9",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/hc.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      },
+      {
+        "ptx": "ptx/triton/9b85c4f0ce2d41e63e9bb22bd5955b573274ab0b383a7eb374dbca09cde69c0b/_hc_combine_norm_kernel.ptx",
+        "override_path": "e5f93917bf51d98609dd140f332e2ee64f9f2aa4c6a1c18632211b270a8e855c/_hc_combine_norm_kernel.ptx",
+        "sha256": "f99c5382f670d0c4aeaa2c6342867b49bffd1ce5331b17add01a9a31b9be4092",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/hc.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      },
+      {
+        "ptx": "ptx/triton/bdcb79db62f1939b5a005d3cb3acc34bfc4307df8fccce22603de3edbbd49fb6/_hc_combine_norm_kernel.ptx",
+        "override_path": "a278cf493c064c691cd6c297d9cbfd0616de0dbf46b4a11a84a29547471e864c/_hc_combine_norm_kernel.ptx",
+        "sha256": "21abad7e28c12e447bd6ab749b00c1ebee59bedb855e72271bb0f7321bd7083d",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/hc.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      }
+    ],
+    "_hc_gate_mix_kernel": [
+      {
+        "ptx": "ptx/triton/7443d9cda7e7029ccb4a04447e31080797c0722a32e6124b4ed9f26edfddc593/_hc_gate_mix_kernel.ptx",
+        "override_path": "045cd3117d34c32671cacf5ce55892d193b34da7219c05614f14ff41363de8d2/_hc_gate_mix_kernel.ptx",
+        "sha256": "7e13a1e675a53c4e3926147a30ff157c7a98c95363f38b7217e5a7daa5c3c5b8",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/hc.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_hc_silu_kernel": [
+      {
+        "ptx": "ptx/triton/743fbd6466256ba6c7e6d6ae82f02894cdf85a6a42fb56b86ee66c76a1211d80/_hc_silu_kernel.ptx",
+        "override_path": "e8fe9eb0742ad7b625e0d9f45206aaf1ceaeb687ed874b6458b7c1d834ab2ab7/_hc_silu_kernel.ptx",
+        "sha256": "6f368285aebc888babdc1e756b4b2f296250efc5f9c5ad9a935e8c8bab4aa797",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/hc.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_insert_resampled_kernel": [
+      {
+        "ptx": "ptx/triton/3e8815a3313e3f8cda189fbbef7f371ffebb8f99e578c9cbdd89eff9887a7de1/_insert_resampled_kernel.ptx",
+        "override_path": "2c7623c498774c0e87d5df0f328379df4c57e64ecdb628d1ce60ed9e31f10fff/_insert_resampled_kernel.ptx",
+        "sha256": "d71f52198795dcc218886781d9adb60a30de52cf913365e75e3a7ddcee65d2e5",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_levels_kernel": [
+      {
+        "ptx": "ptx/triton/fbaf564665620f73bc4bfaff878eeccd8d4d120c43fe2d5a1f4397220156fd9e/_levels_kernel.ptx",
+        "override_path": "23f13e9239cd5ada582ad00f4319db9d40ad9e7d977b8c463abda4aa2d1f44ca/_levels_kernel.ptx",
+        "sha256": "3bc101c32c35bbd6be14ba3fc1e212f49a1b45a3bd67efaaa1fc067bc36a4567",
+        "source": "py/vllm/v1/sample/ops/topk_topp_triton.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 1024
+      }
+    ],
+    "_lookup_ple_embedding_from_pinned_kernel": [
+      {
+        "ptx": "ptx/triton/dc13b49c373feeaa363e447ffec024c9b007585e07543215e175c5a26163ccf8/_lookup_ple_embedding_from_pinned_kernel.ptx",
+        "override_path": "3e512681521a7055b0b7f23685084ef60d73633f67b425e13dda5afac8922f38/_lookup_ple_embedding_from_pinned_kernel.ptx",
+        "sha256": "4bc3d4f441aeb24b0cb47f24c3fda078a506058d43964878135b285397da61bc",
+        "source": "py/vllm/models/qwen4_exp/common/ngram_embedding.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_mamba_align_block_table_kernel": [
+      {
+        "ptx": "ptx/triton/bb60d35217060969099cb12e82201909f422a3c0a4594b3d33e3fa2333758803/_mamba_align_block_table_kernel.ptx",
+        "override_path": "bcc36308d18e233a3cc6d8cba1b73c11cc1a757851d7c94a3279300e39087cf0/_mamba_align_block_table_kernel.ptx",
+        "sha256": "558012bf9292735147ad151d2dfe63097fcab243d74896b4bdb0056779f37375",
+        "source": "py/vllm/v1/attention/backends/utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_min_p_kernel": [
+      {
+        "ptx": "ptx/triton/bc06e6d9760c72c8004bf9ff5398ee88d9454c5f47fbd8a07239826fd967058f/_min_p_kernel.ptx",
+        "override_path": "8d236f5232471200cd0099df7b5d4a682b102f880f4d0870b7f2418990b59d60/_min_p_kernel.ptx",
+        "sha256": "a29c0b9600e17b10713e20acfe4f10c453ed983cea9faacf8658c516e1135a98",
+        "source": "py/vllm/v1/worker/gpu/sample/min_p.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      }
+    ],
+    "_penalties_kernel": [
+      {
+        "ptx": "ptx/triton/8addf6ca0d4396f65102886d53011f3ec3a91c6e10bb8f0cc73a9deeba7aa4c1/_penalties_kernel.ptx",
+        "override_path": "399f4db4418562cbae2ce7cf6a7788c6ee396c915507d0b1cadef8681a2e2057/_penalties_kernel.ptx",
+        "sha256": "651a05f5a4bc2db7e396432cd1c1e1af983241b1423ac771e408b81bc326e348",
+        "source": "py/vllm/v1/worker/gpu/sample/penalties.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 1024
+      }
+    ],
+    "_ple_conv_kernel": [
+      {
+        "ptx": "ptx/triton/d260540c15ef6b61366a05eed3fa2ccb723f14f3effbf4b54857464a2dbc6857/_ple_conv_kernel.ptx",
+        "override_path": "6d9b4db00f2595b2642dcfe0259244dfe5a195238b5ff8c733af6d79d426658c/_ple_conv_kernel.ptx",
+        "sha256": "af5095ff2953856938744a95b6c906541f98a463da5f18265627d3218f6f5fa1",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/55fc5362fa145d50e756b8971a48f00181549fb69d6b38ae9f51cbc6d9874e59/_ple_conv_kernel.ptx",
+        "override_path": "de7fe3a685b2061aba1938f20c50ff7e1ae2c351b53e02de240d66c7ce5fe91d/_ple_conv_kernel.ptx",
+        "sha256": "6aa51cc6518fdb72c9b528103d3ca40bad65ea93d2c8c66cfb8d1e9a25da9260",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/660e2e4e466be8ba8380f8944185a946daf1cf869113b4ab8e79890758912388/_ple_conv_kernel.ptx",
+        "override_path": "144f30221515e112b6d4232b53f035f549402a55d5ce8e3c89e578985af25cd1/_ple_conv_kernel.ptx",
+        "sha256": "f7f356619f61235d7643a27ac2ac862a08b03e286231ada1552f57789cc00000",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/abeccd41e738b528ecabf9f1d1a539d94ceaf6ceb3d177381695848261127451/_ple_conv_kernel.ptx",
+        "override_path": "b1838946c59498b34b5387d24f0a94c3b8897d0209daf1f9050790ee6355bc27/_ple_conv_kernel.ptx",
+        "sha256": "ff188a3b7ef09d8dcd3064621bd1ac233fcea990f03466dcc5903dbac6cdef3c",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_ple_conv_writeback_kernel": [
+      {
+        "ptx": "ptx/triton/dc8767650e7d7e4faf8efa3f803b246650a2688d6de16da3a7f7eb23d04dd324/_ple_conv_writeback_kernel.ptx",
+        "override_path": "cf691cf39a2804b9dddd1f2e6a16c8d679b7eec1463378333d310e0f4f328e28/_ple_conv_writeback_kernel.ptx",
+        "sha256": "8fc1e17668db4c3853918287d65d358d45d527735f7284271714bcd230db5ea8",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/f2bb777eb30b8c3c5fd141183b60176d9095cb8236a7bb64b2679461b06d14da/_ple_conv_writeback_kernel.ptx",
+        "override_path": "b2bfe814bf5fe5c0cd06255cdc5de748937c6c2e66a6442a8a953a36493b2336/_ple_conv_writeback_kernel.ptx",
+        "sha256": "e17ca0c077c62e4182178440287b8a1ce8de21ff18c34df917cac6a542dcc6b9",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/8dc522d471f403da27361ac94e66de172193c7b37166b1e66987fc3477d1efe1/_ple_conv_writeback_kernel.ptx",
+        "override_path": "98f0fea29f411a210ff499eed7968f52ae3d65b5181e22e18f1e4d2af67477ff/_ple_conv_writeback_kernel.ptx",
+        "sha256": "54889c4f7db3f92d68361964193759c66ba2040097d1626e541d0d536cef1ad1",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/be479f5a5ad961e9d7d61870a3040049960094ea6c3555cf1cf5b693bd671453/_ple_conv_writeback_kernel.ptx",
+        "override_path": "370782160fbb367c378a84866b238bdec8febefc29c9faaaff2eba7023e17abf/_ple_conv_writeback_kernel.ptx",
+        "sha256": "517a83d73ed6f055f774dacf369566355a30edbac3391995117d8e6202dc6f79",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_ple_gate_kernel": [
+      {
+        "ptx": "ptx/triton/d218dd7c15a95e9be35fc91c59e1388d211f00b0981b017f034f93ddb7908019/_ple_gate_kernel.ptx",
+        "override_path": "881202c5c09f266d3b2087cd2dc049414745729da68d26dc71f40d412a316b46/_ple_gate_kernel.ptx",
+        "sha256": "245aad9f614d9299f1f9e98a11f284bd92af6c91bcb9760ac4efb2cc6d903e44",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      }
+    ],
+    "_ple_ngram_ids_kernel": [
+      {
+        "ptx": "ptx/triton/731ac9d65ca1a52aa55c7d9928bbe6377916dea8871edb40c955fcd7a37dffd1/_ple_ngram_ids_kernel.ptx",
+        "override_path": "156823426112308664668e8eb858880f7a8635ebd2f81ca73ea0fa606cd9c986/_ple_ngram_ids_kernel.ptx",
+        "sha256": "c432f984c7ac4da445a8cab363eefc967ce060a63d58c0e61b069a185d787824",
+        "source": "py/vllm/models/qwen4_exp/common/ops/ple.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 64
+      }
+    ],
+    "_post_update_kernel": [
+      {
+        "ptx": "ptx/triton/fc4eefde73fcb6ca6da863f921004272501c6ab2c5fcf787b213366dea6d7d35/_post_update_kernel.ptx",
+        "override_path": "d621a72904a12fb2edba9dc44bad9faea6bed044cb7ad0a60a37e4611fc0d617/_post_update_kernel.ptx",
+        "sha256": "2c56aac4ec9ad8791cbff1ee09cd08aca0b60c27846c9980130a46b67431b308",
+        "source": "py/vllm/v1/worker/gpu/input_batch.py",
+        "inlined_sources": [],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/a6b46ac0d6bceda4f183b06996c042a1aeef3e0fb6dabc192e945fbff9612435/_post_update_kernel.ptx",
+        "override_path": "140792ad78c05720f571ebc72c73d6ee9f204eedd68aaa2698b83869e16fb4eb/_post_update_kernel.ptx",
+        "sha256": "46176860c36f9e8ae100984530a97b380c1c634a15afa33b7060a970b2e28e0f",
+        "source": "py/vllm/v1/worker/gpu/input_batch.py",
+        "inlined_sources": [],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_prepare_decode_inputs_kernel": [
+      {
+        "ptx": "ptx/triton/0c52e59c6e04640b5bb6d2398e2639cb4ae1a96783d3b319ec9514315e1f1b16/_prepare_decode_inputs_kernel.ptx",
+        "override_path": "467fa2694c72761ca95bd9c06a5c40c936df414618ee76405f6fbe3a63b50d03/_prepare_decode_inputs_kernel.ptx",
+        "sha256": "d5808ada09842b130a06ced9cb201b403f4b505538cdbabbabd34b6c71fdae70",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_prepare_pos_seq_lens_kernel": [
+      {
+        "ptx": "ptx/triton/2644ded9bf01f5aba4d806b7902d9db85e8ccf2ec6c7816dc49529a1c5749335/_prepare_pos_seq_lens_kernel.ptx",
+        "override_path": "c97a33f3fb623e00af8d2ca59d2e6ad400b3a0717cf009a0b5d211800782852f/_prepare_pos_seq_lens_kernel.ptx",
+        "sha256": "ed127ba6554c42288804fb414c17a96c76ac0efb6c84c0d70f04c38b35352e79",
+        "source": "py/vllm/v1/worker/gpu/input_batch.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_prepare_prefill_inputs_kernel": [
+      {
+        "ptx": "ptx/triton/2ae33cb00f921a0132cda95a3dd43ebc0b0a55beca125d21a09475e8c1e7f9da/_prepare_prefill_inputs_kernel.ptx",
+        "override_path": "532a415e98ff05b0ab247ee01eebb6ea874ff4d28d71716358d2b7bac8ccb3be/_prepare_prefill_inputs_kernel.ptx",
+        "sha256": "52068e0650c3a4a4173df11b3f4647ba9028d27d2a3ff85167a2e9be8a97bbae",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/363b79a4b9c43796643d25ed3bf407fe9df6e1d5eeac662fd1781c96ff590a4f/_prepare_prefill_inputs_kernel.ptx",
+        "override_path": "d968740e45f2927744bf16efcb8ad8c0616f6754e3bcc682534c9c316d5b7fe6/_prepare_prefill_inputs_kernel.ptx",
+        "sha256": "f447b0bee66fae2859d697d7facacd9c91a036ac9e35d02fc19a9ea7fe1fee04",
+        "source": "py/vllm/v1/worker/gpu/input_batch.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_prepare_rope_positions_kernel": [
+      {
+        "ptx": "ptx/triton/fe0c94924609b16b1dde9de8c17f3e399fd5af26ca17dc6b6c9d49c64bff46c1/_prepare_rope_positions_kernel.ptx",
+        "override_path": "61b7a6925486f037661ff842ac2be5582aed67714fdda91abb40dbb744bcb1c7/_prepare_rope_positions_kernel.ptx",
+        "sha256": "92ed0f2069db1544a4cbff1a54eeba23159be3d005bb637d4cd90a45b58cb5e7",
+        "source": "py/vllm/v1/worker/gpu/mm/rope.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_prompt_logprobs_token_ids_kernel": [
+      {
+        "ptx": "ptx/triton/b5017b85d62b9f9b620a0de57cf9a6a5692a2370f9a5ff60982caca50157b597/_prompt_logprobs_token_ids_kernel.ptx",
+        "override_path": "8da4efe4f72049b396985ff467a954907cdea1eac982836f7fac948ef53aa23a/_prompt_logprobs_token_ids_kernel.ptx",
+        "sha256": "c36eb00671584deebc722f220326bdac35fc9a5b126f392aa15dba084877e6fc",
+        "source": "py/vllm/v1/worker/gpu/sample/prompt_logprob.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_qsa_merge_splitk_kernel": [
+      {
+        "ptx": "ptx/triton/6d3baf7f7f801abb5e85799bb88d7b1d7f7769cc6ae33a72a2235c9a5ad94e7d/_qsa_merge_splitk_kernel.ptx",
+        "override_path": "d0fbad66dc19b5aa25620ea0f571d6a1040dd293894bec37540fd124a99de189/_qsa_merge_splitk_kernel.ptx",
+        "sha256": "5d51f728e5348bae82da2119967a9e67c85c74f57eb59d50f7ce0ca51db6263d",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 1,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/926402421f0f7597cd7b03794adc0041d6cfd01dafe1c8163773204a77e4c39b/_qsa_merge_splitk_kernel.ptx",
+        "override_path": "326cf18804442b0ba94c3ea772168e6d81c350b2819efe858a2f0ef84c58a564/_qsa_merge_splitk_kernel.ptx",
+        "sha256": "5bf5652095e7b88ad0d8aaf537946302c534d9ebc1883f1b500a239a5ff6e8dc",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 1,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/96693bdf971b44394e956cbf41f2b3e1651050f32691a365e89bbb89acca1bde/_qsa_merge_splitk_kernel.ptx",
+        "override_path": "b43c57b05cf72540e526f94357096641b9855156bde225911768c499071208d1/_qsa_merge_splitk_kernel.ptx",
+        "sha256": "706940c6f6d0b537361e9d8070d78e81fa0f2f907c2191dcec5da601a1e99040",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 1,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/cf0c4e6af1301fbf473a345810612f42e9fb856d252d08b4e5d2d219726b39be/_qsa_merge_splitk_kernel.ptx",
+        "override_path": "36c11cb9191e2c3b064d793c0841a2e3d033c3a32fd9faaeaee1332ff5602bb2/_qsa_merge_splitk_kernel.ptx",
+        "sha256": "99ea5d1fe55c5c46ec2cbcd492cc99a9f8e50de3bbc5b80f14a286202e6a1d10",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 1,
+        "shared_bytes": 256
+      }
+    ],
+    "_qsa_mqa_paged_prefill_kernel": [
+      {
+        "ptx": "ptx/triton/32d5e71fe822f50e8dc8aeff91358c739e3cc47403c3574420647356b288f9c3/_qsa_mqa_paged_prefill_kernel.ptx",
+        "override_path": "f65fa954dcb184a03e5dfc1bc594b54784595a39b4e790f2d5d2534926ba1d89/_qsa_mqa_paged_prefill_kernel.ptx",
+        "sha256": "053420b2858a7208d1bf7617430ee90ca7c5d988b4ba5e9e86ed4decf497db15",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 40976
+      }
+    ],
+    "_qsa_mqa_paged_uniform_kernel": [
+      {
+        "ptx": "ptx/triton/e2bf17db3e79f2218fb071d53e445736350961c633671192c1df06e2439f4e27/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "5b5792b302e9cf8acb5644df1c301486720d637dcfc0361fc4565bf8ad6ccad0/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "a3b3a57175ca8bb6cb2e60cfc03d64fec157a350d0b7d9a8af7c6f5736d87e92",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 13312
+      },
+      {
+        "ptx": "ptx/triton/e3903cb9dcf9cdcf7b347d56214500cd61edc60bbc72cd119f7e2b3036bd9c0b/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "36a4514d1297a411f9d54c8c62e6237080d1e7462730f7cb55ce8ccf60d58f4f/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "c7ce61f0bafb9e87e4c68a35897e69e51b33c6104c916f5270aac54b96bf2a23",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 9728
+      },
+      {
+        "ptx": "ptx/triton/e4b9ee6c382d093fcaf34006af17db6bcbe90d5875c05bc670b139433f967646/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "83e21898c49ba00e5f78f198d4f817aa7b3352d3ce1514c518297a2be29b2da4/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "1d4e2b49c2dde9db1133ba4a9e8c887778e9ecf08b5c959acb9a8e6622c6145b",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 9728
+      },
+      {
+        "ptx": "ptx/triton/f629c37f2d4da1599b57154b1ca8f26325d01c14f80a7dcb316bf795f47abd5a/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "ef493e3ce5a49d8c1dad2787eb07be4adf939d27a37d932643766e29568ff67a/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "b00d08cba929110d8dc6ae6eedd4da52186b573422135ce8ce9d1ba67ce46410",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 10752
+      },
+      {
+        "ptx": "ptx/triton/180bbc6fa25407e2f7599e6070d26b2b3bd51e5e54c5d904b9efac4bc067d932/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "95eca1b5fecf4432fd44fbdc5bfffa66a50eb691adc6915788e11b63f99545af/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "3fcef624cfc54a3716a167fbc89bb1cbc8e51cab825448adf9868e7e981770c3",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 10752
+      },
+      {
+        "ptx": "ptx/triton/1ab3073ba22abc5ffa5fd5e98074e9d4e3ef1f8c58200a4a995645a00faa2037/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "c446b203690d183cde27aee5fd97cc153b7fadfc67a7c1b8906d20a07f2dbd7c/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "37b62f158d22cb22c642db5b8f081603a37c242c5eda9b654a7a8ac6a5e27587",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 13312
+      },
+      {
+        "ptx": "ptx/triton/7cea1ad18dc2899b413c0d95e0bf9b73e422f95e1c2aa237d0d61a774ff337da/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "f888619a1fd603fe1e22e3c70379b2ac490f6154f60bc173ad9218267867c0a1/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "f8a4a3a6e060e6b841fe4459d81ad1109d75ce5fbd9368d2ae41df4ebe36375c",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 13312
+      },
+      {
+        "ptx": "ptx/triton/9cc3e44ab23f86c56229ba34ff825a282c0b745b4096453106796b725f0d533e/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "4ddbf2a1efaa36c04be11f2a7740b2d86348ce2ca605c01cc7bfc910b49d0979/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "81d76f9566478d13967cda5d39661086bb95e45d0cfd0014abc8966ea2dd6f86",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 9728
+      },
+      {
+        "ptx": "ptx/triton/aba74c97bcef2cf92a6fef944845ac8c751fdd463b144a424b8ccd437de8c522/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "f2f65f83dee286d6654bf24851fa2609b901a1cddadbe5034dca5ab03a83028c/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "576e6f60225620dd735feb3f83b3220750c54999633ab86089c149dd7e2b36cb",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 13312
+      },
+      {
+        "ptx": "ptx/triton/bf210397814ef4b6850f80e5b725920675d51ebe8124de5bdb1750ff1d95eeed/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "4be261c7f0e322ed3f5515b86b4e061d8c6a43476ab02a81497368f11bb3479f/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "075392c0e2dd8bb22b5d99574dee59325d197556c9404fac7b7cf3181304a385",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 10752
+      },
+      {
+        "ptx": "ptx/triton/bc64707a6e7e8dc15625d832f612fc00dc743d0843de231d0f7c28c3925b2cf2/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "e06d7e923acd0c78c0edea382b68490871ccb062234ad1f10456f415b0f5e7ba/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "4fc53d15a4ff61cefb402ff24c9d3b5f303222c70987bdfdfd0ea979858d06fe",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 13312
+      },
+      {
+        "ptx": "ptx/triton/bdf9924c8f529267285a947df0a4b242ad606a58d7f4ecdb1f1a283a6dac3ca7/_qsa_mqa_paged_uniform_kernel.ptx",
+        "override_path": "6efedf12b588a483b0ef2600376ef6c5f551ed04bd57998b122c92f46d1aeca3/_qsa_mqa_paged_uniform_kernel.ptx",
+        "sha256": "84938f8f91f97cb47d28d13ec516ab4f649db29348f2610c8dac420f2a97cc45",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 13312
+      }
+    ],
+    "_qsa_prepare_kernel": [
+      {
+        "ptx": "ptx/triton/035c1b39877cd2d95666de0000af4c3d41fdf0ac8d6770c1304dddebe79336c4/_qsa_prepare_kernel.ptx",
+        "override_path": "824b8f3e0eb0b594bbaba856c9e0951f7b498f4e75b26a78b04870da94dbac57/_qsa_prepare_kernel.ptx",
+        "sha256": "06d87aa6c483c5f075e25afb24570c333c93fd091a93f6c0da5c5c6ecf52d982",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 1024
+      },
+      {
+        "ptx": "ptx/triton/4d74f7af584c17ac8a2f9cfde001b953b48e61419495d94f1cb8de7e145c4fd1/_qsa_prepare_kernel.ptx",
+        "override_path": "ce294f62c767a524561fa85bc11ced55bb5ba5963b6237763088570bc2889648/_qsa_prepare_kernel.ptx",
+        "sha256": "f0e3f818a227f93c7bcf03430e521a780039cc12564b256a9e2ff1a1e22848d2",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 1024
+      },
+      {
+        "ptx": "ptx/triton/566499947edb22769f6596899adb303acc521537ff2f4d15f8369c81ff23b634/_qsa_prepare_kernel.ptx",
+        "override_path": "d75240863a9107024ebdad12d0f134db1c16741ce2c89a1d0ed911aa618cfb03/_qsa_prepare_kernel.ptx",
+        "sha256": "80ade2a82dbd83dd7129257137a15d49a6c9dd4caa59d205cf8d41bff89d2676",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 1024
+      },
+      {
+        "ptx": "ptx/triton/a2bc39ac47e0fa373614813843e1b5bc0449c0087aea2d438ded45288d3768f1/_qsa_prepare_kernel.ptx",
+        "override_path": "a3b5d8418cc9a8fddacde3cf87b9ebe4b94557a73636c10e3183e2fec456ced0/_qsa_prepare_kernel.ptx",
+        "sha256": "4b4dcb55eee292729f2b3735a9dcd92e73324d5a0c81c075760ef5dc938bf445",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 1024
+      }
+    ],
+    "_qsa_sparse_paged_gqa_splitk_kernel": [
+      {
+        "ptx": "ptx/triton/fb0a759cbc2f880b6dc77a01f1113b1303ff7e92d7d3d06d8beecdd2774be396/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "override_path": "57721ce871193f7c9cf8c71a29161c40cf0ad6b1fe872b426e7e739c4fe8c2f9/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "sha256": "b3f6a4d6cc3862f71ac012d70cf2b27cbdbe83cbe881b1f28da2737e5ab0b44e",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 37632
+      },
+      {
+        "ptx": "ptx/triton/1b70009e025e714d6ce8de8df16f86f6e947120c6ccc8ae9a4d9de0c8b1d7095/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "override_path": "64a953df5750eba8de30c7baffc5874622f9bba19296c714aac32e71fe78c318/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "sha256": "b3022b99f33e567f26c1b44f998b27bd1dccbf0f09192133704b3cbe53c783a8",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 2,
+        "shared_bytes": 37120
+      },
+      {
+        "ptx": "ptx/triton/396bb48fd84bc751700b631b5708ecf8d3b17c0e6180fbe9cd88844d1c29aeef/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "override_path": "7a18b55e5af28c1f69aa15ec8cc7d07b5fe37a444a8db8312bfdf719e16f5fca/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "sha256": "6c1cd6302783c729838c4c4852b60188e47bfcd2a34c10417502e91b5fd5f7ea",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 70656
+      },
+      {
+        "ptx": "ptx/triton/60ce7a18d576b80684c902caa64218c4cd3ebb4aed9de7e7254c5c5270cce217/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "override_path": "6389f91e4ca031f9a98076d59df35d3edcf860347a65fbfd36a0c57e22796555/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "sha256": "bfe1e135e12f4c8a7d629901a3d698d6ae28f55d7da5a3e61acc673497799574",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 2,
+        "shared_bytes": 37120
+      },
+      {
+        "ptx": "ptx/triton/6ce0bd76ea4306a63688c2fd906e7a93324bb7db3d5d86cd7038e0f70532c44d/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "override_path": "d0417bf16f0160ed7e0c64acb8a726d16c2d0e666d0212900b1aa60027554e3e/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "sha256": "2a80c841c80dea520f229e3f174265375890ca4c1e59b4ad83b515e770289344",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 70656
+      },
+      {
+        "ptx": "ptx/triton/75947f0e34a8d6b89a29718b8bac7921b7572b5b98ee17ced29d5a6867b068b1/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "override_path": "40c10eca2b05d93509743bb5b61017d4219671e18abc611b3b99980b6804695d/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "sha256": "22051c48f1e5f1f076a9192301bbfa814476f922f02fd5fff7d4f53dd3a7ed10",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 2,
+        "shared_bytes": 37120
+      },
+      {
+        "ptx": "ptx/triton/8595edea317f2e0258ce7061b86d023d06e275fc3c511c2282fd317eb030a04d/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "override_path": "f1f5e03a84bb159f049f7a491746252eb23560ef065b87515c5f9f0c235fd680/_qsa_sparse_paged_gqa_splitk_kernel.ptx",
+        "sha256": "332bc3ca09a5450661ec48dbe833094227245ee603b20d961fba05bad9b0af5e",
+        "source": "py/vllm/models/qwen4_exp/nvidia/ops/qsa.py",
+        "inlined_sources": [
+          "py/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 2,
+        "shared_bytes": 37120
+      }
+    ],
+    "_ranks_kernel": [
+      {
+        "ptx": "ptx/triton/1e21f9eba8054ba4cfafdedde1ae4b8fc130d805cf050a9420c86301460db819/_ranks_kernel.ptx",
+        "override_path": "d744f9e7949ab7f5a49a4a4ca44efd77ed3bae70c85ced790250b439d20c2cc4/_ranks_kernel.ptx",
+        "sha256": "dee717f73121034ce5edf9125d18dce6d956d0676b423a9db0a37f8487487715",
+        "source": "py/vllm/v1/worker/gpu/sample/logprob.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      }
+    ],
+    "_rejection_kernel": [
+      {
+        "ptx": "ptx/triton/169725bebe6c00242cd9248dae7db63b9291e9abcfa363b0efa6e997df3abd5a/_rejection_kernel.ptx",
+        "override_path": "74dffab8c7d177437243284c6df274aa7a9d70115a27ab5ea7686aaa640ae054/_rejection_kernel.ptx",
+        "sha256": "6f759034ea466ee66b38256d58dcdfdf31c7a09de4b2935c1def7ab517416628",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+        "inlined_sources": [
+          "py/vllm/v1/worker/gpu/sample/gumbel.py",
+          "py/triton/language/random.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/315144d773ded87f662c5937a8bc53d6eaa17ee0becd66b0d0c0b8477d8e3809/_rejection_kernel.ptx",
+        "override_path": "f82ac9987d5d7384c2a63c075a81f1f495afc8172d13c58ac0b38621b8a63892/_rejection_kernel.ptx",
+        "sha256": "f95167c9037d4b056dd132ca8dde7bc619420805f3a0a1e0d127a5f065aefda0",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+        "inlined_sources": [
+          "py/vllm/v1/worker/gpu/sample/gumbel.py",
+          "py/triton/language/random.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_resample_kernel": [
+      {
+        "ptx": "ptx/triton/dbd690894f5c2f27d6cb5f59925181552141221f29e6481bea25ea1344a447a2/_resample_kernel.ptx",
+        "override_path": "3215ed0b3220b1dd5567ca4c7f084e41c632ca71f7354becbfcd75668de0520c/_resample_kernel.ptx",
+        "sha256": "e94339a14ddf7ad773ad034384a63f41b5d8826bf329ad338a798b63ba875fe7",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py",
+          "py/vllm/v1/worker/gpu/sample/gumbel.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      },
+      {
+        "ptx": "ptx/triton/204196c58c713ee87aded14dc6f56fd501fa235d2f2439d276e7c33e6e26e258/_resample_kernel.ptx",
+        "override_path": "55718f16a5e5177d2e697e6442c811e84f52ff1493fd9684859adf8332d82df8/_resample_kernel.ptx",
+        "sha256": "4c950e1ea12692a0e67fe3c7f9c9090d4d58f1ee51f206191207eef5654f0005",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+        "inlined_sources": [
+          "py/vllm/v1/worker/gpu/sample/gumbel.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 32
+      }
+    ],
+    "_scatter_num_accepted_kernel": [
+      {
+        "ptx": "ptx/triton/8b520d76780aeff4e045b043f9b8cad383bd1c3b86afa06ed41b8fd480747468/_scatter_num_accepted_kernel.ptx",
+        "override_path": "18e9ba302eb2fb16775895e2e42d8c3b6007dbc3f0a91adab1b819d9862151a4/_scatter_num_accepted_kernel.ptx",
+        "sha256": "b832a703c6e3c6be23a12c7db458887c38b558e6740e7fb24d379ac097809851",
+        "source": "py/vllm/v1/worker/gpu/model_states/mamba_hybrid.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_scatter_states_kernel": [
+      {
+        "ptx": "ptx/triton/2c1e3f0beefb2079b1f4935a824cfecb06caf8e79300ab554b91067dbfe3cc8a/_scatter_states_kernel.ptx",
+        "override_path": "9323c22d3eda236f9e8f7d7126eb6dde70bf2e78401c9ba1e71667fe684f5dfe/_scatter_states_kernel.ptx",
+        "sha256": "29f504eff52c9b65cc891d5a1db8a6ec98ff03c7fa248d7e4b7ffc6479d86ddd",
+        "source": "py/vllm/model_executor/layers/mamba/ops/scatter_states.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/47a677dc1edfe739a2fbe3a460dbc8514561d6521f0cd18e4b7b76c6a019a0fe/_scatter_states_kernel.ptx",
+        "override_path": "a0eac331b31b5682c74628e627eacb353bbcb6cdd857083f754e6891c25259ac/_scatter_states_kernel.ptx",
+        "sha256": "c8289541fcf696488fc8e95f6bac2bd82e1432ece6a4fd89d41722cdbc644041",
+        "source": "py/vllm/model_executor/layers/mamba/ops/scatter_states.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_temperature_kernel": [
+      {
+        "ptx": "ptx/triton/2d35c290a33dddc87b9167a25d181527b3abae6d893f90c929671efc0d8cd9e1/_temperature_kernel.ptx",
+        "override_path": "9e110af0980dac838898717b562e36321737b5f15d0a97b76e951bbb1f29be52/_temperature_kernel.ptx",
+        "sha256": "0ccf669ffa91ea6a542d42e07b4332daed058d74677c104c7b4576038c1f2af2",
+        "source": "py/vllm/v1/worker/gpu/sample/gumbel.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_topk_log_softmax_kernel": [
+      {
+        "ptx": "ptx/triton/da765624a1008ca7d14296c7af510e913d7667dc7dd2d7a8821b39b845bc4512/_topk_log_softmax_kernel.ptx",
+        "override_path": "732f04e3b49fc4cb0f980a5e9e5f877eb3e32f6eebd3f5fbb3f311e0e6854886/_topk_log_softmax_kernel.ptx",
+        "sha256": "fa8bf0e1392f4e4ca75043df6a927712e8272aa7267d179343723d874b330662",
+        "source": "py/vllm/v1/worker/gpu/sample/logprob.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      },
+      {
+        "ptx": "ptx/triton/0ad5d6596608299f9e2c710a02915f46322b2eb6fe0cc39ec5dd8f03fb6e0412/_topk_log_softmax_kernel.ptx",
+        "override_path": "b0f0b8703fe1146ef939f5ffb81ac7e8bc924d218761149d12798a526ebaccaa/_topk_log_softmax_kernel.ptx",
+        "sha256": "9fc2ce1aeee28ac6d9fe415abd8783288b1879f2827d359a492ce7796c2fbc62",
+        "source": "py/vllm/v1/worker/gpu/sample/logprob.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      },
+      {
+        "ptx": "ptx/triton/60c220e7de3172362ca15d7e68fcb2bcc3ae15468f72b0ea0502ae2108e0adba/_topk_log_softmax_kernel.ptx",
+        "override_path": "e4f2be43a63315412307cde5105e0808268fde23845e3f9c3e700bab1aed699e/_topk_log_softmax_kernel.ptx",
+        "sha256": "0aadd92ba3108f05ac78af4b577bb6ba088810701a07ce01be9e5b7685d94c20",
+        "source": "py/vllm/v1/worker/gpu/sample/logprob.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16
+      }
+    ],
+    "_triton_mrope_forward": [
+      {
+        "ptx": "ptx/triton/d48280ae060805cd6272d35c29281bfe81cb1d01e64556ce2b1816646d4a0a05/_triton_mrope_forward.ptx",
+        "override_path": "1158cd96df381572739ee83b7cc718c3a3606840d50f2e730379454147f91142/_triton_mrope_forward.ptx",
+        "sha256": "9075b5f8e176fdec3ec254bb51e69b078b5e56b69381ee44afba8d2383b9977c",
+        "source": "py/vllm/model_executor/layers/rotary_embedding/mrope.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/dca75fe9d259959dd3eeff62f7884253ce10fcafabe83983dd5cb2997f870af2/_triton_mrope_forward.ptx",
+        "override_path": "901e58496ef3910581a86c9e6f1611b99936f5f335b48b5a4db504a090023079/_triton_mrope_forward.ptx",
+        "sha256": "3c732c5cb668bccb338fa5e6f9e36639eb4e2d1f88edd46753d94ba6e810a16f",
+        "source": "py/vllm/model_executor/layers/rotary_embedding/mrope.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/a4b46cb5399371d9f31485df5de7dd16e8da6adaec534fa6eb1e222fbff3f02c/_triton_mrope_forward.ptx",
+        "override_path": "901e58496ef3910581a86c9e6f1611b99936f5f335b48b5a4db504a090023079/_triton_mrope_forward.ptx",
+        "sha256": "3c732c5cb668bccb338fa5e6f9e36639eb4e2d1f88edd46753d94ba6e810a16f",
+        "source": "py/vllm/model_executor/layers/rotary_embedding/mrope.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_update_draft_inputs_kernel": [
+      {
+        "ptx": "ptx/triton/c5a43b113005417caa67685560796da09ed4f2f57417e0c4c31a15f66ba7e48a/_update_draft_inputs_kernel.ptx",
+        "override_path": "052a16ecc3fb868e0d3068923e151a27fa1e7e7aa84fbe84ea34ba2f0558759e/_update_draft_inputs_kernel.ptx",
+        "sha256": "21770542ca12e1086b43f65a563673ca63c069e369a8d018d59605c0d1a84158",
+        "source": "py/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "_zero_kv_blocks_kernel": [
+      {
+        "ptx": "ptx/triton/3337f70d05f105c398b8cc88c0e0c0fac6a8af9807edaf3fad44ecaf6c53d3c3/_zero_kv_blocks_kernel.ptx",
+        "override_path": "2b1faab8618b272a102ba7e1fe9ae08c79cd4897f9d6ee826d9f4e719c636c64/_zero_kv_blocks_kernel.ptx",
+        "sha256": "4a527a42046a0ed37a64523478fed7bbd778a3054cf486c4e465ed0eab372713",
+        "source": "py/vllm/v1/worker/utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "chunk_fwd_kernel_o": [
+      {
+        "ptx": "ptx/triton/df107b7375fd2f283e2973ffc5c728ae43d4e2caad58d4307e42eee77d5a1a22/chunk_fwd_kernel_o.ptx",
+        "override_path": "af3a51f8b5439a2b9a5a32fb9bdaab768115dbd9a5e0b4aab3c0c0f341867618/chunk_fwd_kernel_o.ptx",
+        "sha256": "818ff1503564b11ccd108381083f3a7dd5421aa1180cf9d5168e3758ccf1fa60",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 49160
+      },
+      {
+        "ptx": "ptx/triton/ddb8dc47bb7b4cb1a05b547428aae207e99bca1ee003af8ed269739bc4280126/chunk_fwd_kernel_o.ptx",
+        "override_path": "32b604d9046f67804df198dbe8e4e67bcb2ebb6cb20d2b01444f9028b9c1ec07/chunk_fwd_kernel_o.ptx",
+        "sha256": "ad46e91aa7bce1a8c1428ab81903c1793d3fa58fc8fb28b2410d5e84fd1e60ca",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 24576
+      },
+      {
+        "ptx": "ptx/triton/e2b92b4bcc0ef9e5169291d6c3eb414fdb468f464e729aee8b2130f1520712d6/chunk_fwd_kernel_o.ptx",
+        "override_path": "a1ab1d3d81ab6316f7892a15c9d04254ac6b1c41934557a3f609a2c7ba178ca8/chunk_fwd_kernel_o.ptx",
+        "sha256": "70aae50b556113737f6efcb568e56ba3682e93846a9819fa3c04349957d97d0c",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 32768
+      },
+      {
+        "ptx": "ptx/triton/e391f79017e605725262f2613ff2c0293a9f1363f8c07c298b3af86471751c84/chunk_fwd_kernel_o.ptx",
+        "override_path": "0083572d6acc3870854269f2c3e9386523d5ebf71fa1029fa2e0e22911e9535d/chunk_fwd_kernel_o.ptx",
+        "sha256": "6f4f76629e9ccf9a0d1499f1216eccf2392fcc0d2d5d16d6fa642ff40418352c",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 34816
+      },
+      {
+        "ptx": "ptx/triton/f043388730f9d256178b618bb611a2742fcc2c0ee38c4ddca79192058e2f1b49/chunk_fwd_kernel_o.ptx",
+        "override_path": "464cf193319af6da91e28da70e0a3465f2f0e1407c3353610b16f5ac5b9938b0/chunk_fwd_kernel_o.ptx",
+        "sha256": "09ad5965224ae25885178612faeda085eb0430b429c88abf162e41bbb54eb73e",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 49152
+      },
+      {
+        "ptx": "ptx/triton/1510ae5c1afe3caadacbac8ebee7d65b2897e39ede9ddac7873ed59144fe0727/chunk_fwd_kernel_o.ptx",
+        "override_path": "a7ee56c60cf8da0f33cd00c3c0d86919e59d70af901a6447c1acac6d4f23f776/chunk_fwd_kernel_o.ptx",
+        "sha256": "48f20fc2065e77bbe2e193b9979f8537930d933cc6f8b23cb8253007f668a6c8",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 73760
+      },
+      {
+        "ptx": "ptx/triton/23f7a8659a41e5a760bfff2e324e566263e16846fddb278c5f3f7448ef680b77/chunk_fwd_kernel_o.ptx",
+        "override_path": "8d040f633b71bfcc115a8a64ad83e86e9520056d4b5b6f571e101273db6234e1/chunk_fwd_kernel_o.ptx",
+        "sha256": "48ece9e28eb54da78f0c6f05f74940db20601cb2e9e51fb249c2473c1a7ee4b3",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 65568
+      },
+      {
+        "ptx": "ptx/triton/2c2cc24e633f034adbd34228a754fd39322f2a86e08dee8d79aa961852b5e5e5/chunk_fwd_kernel_o.ptx",
+        "override_path": "a011c138f160adb45b832d2a4670e833272c6c1bd22053c847e147a580894460/chunk_fwd_kernel_o.ptx",
+        "sha256": "b50c63cc9db9f757decdc33c60f76413b0de583c07c93c8edcbd23ec2ef57108",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 131104
+      },
+      {
+        "ptx": "ptx/triton/3c93fd967cf14abf68acf5de847d34c644ff1a038c680c7eb2b95181040b4770/chunk_fwd_kernel_o.ptx",
+        "override_path": "730abefcae3b040904f71e2fc273a1c7bd43e4e515261d6207317ce44abe68d4/chunk_fwd_kernel_o.ptx",
+        "sha256": "48c11f62a44e46e7b10f0484eccb293bf47d317ed4b6d3d7815b6278d63c2365",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 65536
+      },
+      {
+        "ptx": "ptx/triton/4ad39f8b09ab88a66133ca4debbe34069af08dbd353ced3bd0c6e14fc157ada1/chunk_fwd_kernel_o.ptx",
+        "override_path": "c7aa8b7ec6146211a3acbdcd833d9b767196a8d6c3d3ff82cda0e3fc4958a04e/chunk_fwd_kernel_o.ptx",
+        "sha256": "6ffa9b3438489c291530f0970d3b77efd9a35e817439ba76b472046c75b1de2d",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 65544
+      },
+      {
+        "ptx": "ptx/triton/4c90299cbaa071b3e83593d7733e88e428ba3b1cc854e964929be10a83d34b4f/chunk_fwd_kernel_o.ptx",
+        "override_path": "e99965891514a484edcc167ef3c8b9f138f2e0cf08d7ef9bb31baf35944b55c1/chunk_fwd_kernel_o.ptx",
+        "sha256": "6ffa9b3438489c291530f0970d3b77efd9a35e817439ba76b472046c75b1de2d",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 65544
+      },
+      {
+        "ptx": "ptx/triton/52c4d115bf82aa467a3e5b7050c4a7cb26a27500c7f4e498ead4fb339cd00d04/chunk_fwd_kernel_o.ptx",
+        "override_path": "dec7ef3063284c820e9795077a04be43de6f4ca78ce67f1654cd6c7d76037d8c/chunk_fwd_kernel_o.ptx",
+        "sha256": "16f93987b615d0e3767211ad5057d630e97bcd0d38eb50394fad67302a3f877f",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 36864
+      },
+      {
+        "ptx": "ptx/triton/5e0524fa0fccfd728ed7707a24ba394202e43deca8bfabefbb298d436ad74742/chunk_fwd_kernel_o.ptx",
+        "override_path": "b81796d33fc3a4281f7b2d67272c4f3b2ba35ceb129de8c76746b9337742ecd5/chunk_fwd_kernel_o.ptx",
+        "sha256": "ec9605af2e2fb35d0fdd99a1757c0f0e282d635f2993881926025c1afdc2d628",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 73728
+      },
+      {
+        "ptx": "ptx/triton/6dd48b99c781105676d2ed6b9c2c9d335c4d9963660680ffc27d501b85777104/chunk_fwd_kernel_o.ptx",
+        "override_path": "2854a18f3c503bbb6f8cb512b7265d38f5e1ef83c57d2c968680dd330c79d56d/chunk_fwd_kernel_o.ptx",
+        "sha256": "16f93987b615d0e3767211ad5057d630e97bcd0d38eb50394fad67302a3f877f",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 36864
+      },
+      {
+        "ptx": "ptx/triton/7578f73fdd740abc392e9cea8c73945ca65b19ffa45d641e9514bd4e808cc865/chunk_fwd_kernel_o.ptx",
+        "override_path": "5c8b5e26c6004fc0155db1c91dd8c39f4ccf5bd673c99a78a5ebf998d53d3ff4/chunk_fwd_kernel_o.ptx",
+        "sha256": "818ff1503564b11ccd108381083f3a7dd5421aa1180cf9d5168e3758ccf1fa60",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 49160
+      },
+      {
+        "ptx": "ptx/triton/986e135a745de467ee40c8de4da2a46df3ef9ed742ba06ab831b9e87211ba974/chunk_fwd_kernel_o.ptx",
+        "override_path": "e29377ade1bdacbd7dace8fc0f5856d4b66290e4558ce115c35ca1fc16a8f0af/chunk_fwd_kernel_o.ptx",
+        "sha256": "818ff1503564b11ccd108381083f3a7dd5421aa1180cf9d5168e3758ccf1fa60",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 49160
+      },
+      {
+        "ptx": "ptx/triton/a1c17063826b249b758b32e6754df8ffea701714d6947004bca1bed4591c04c6/chunk_fwd_kernel_o.ptx",
+        "override_path": "c4c17baaa361c9e415497241271fdcac02996c4016171d3c8072718a37d92beb/chunk_fwd_kernel_o.ptx",
+        "sha256": "72933b6daa491186e27ce491f074badd2f47c04f1f0ce688ae9abd866d266664",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 49184
+      },
+      {
+        "ptx": "ptx/triton/a3af021ff33174eade9e9876ee09d5f2c018588cd9524db96063bc825997f53b/chunk_fwd_kernel_o.ptx",
+        "override_path": "706bdd1619cacd73912f73635d24b186f844cb2db545b1d8603404cee4313439/chunk_fwd_kernel_o.ptx",
+        "sha256": "6ffa9b3438489c291530f0970d3b77efd9a35e817439ba76b472046c75b1de2d",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 65544
+      },
+      {
+        "ptx": "ptx/triton/adaae43746d08bf49d93f8810165b5bad627c65872339bfe2954183fc774e9b0/chunk_fwd_kernel_o.ptx",
+        "override_path": "8ffe82146e8ae12d7657f0c90c72a24664d103747f6a77f5f225f7ab0d87757b/chunk_fwd_kernel_o.ptx",
+        "sha256": "16f93987b615d0e3767211ad5057d630e97bcd0d38eb50394fad67302a3f877f",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 36864
+      },
+      {
+        "ptx": "ptx/triton/b73326677b37c687eb9a43966f5821c5fd0ed1924787b2921e7c958443fe49f5/chunk_fwd_kernel_o.ptx",
+        "override_path": "172609a5b5404a2870cc9676263cf8668249e51bebf1ff559b6a30edf8de2b0d/chunk_fwd_kernel_o.ptx",
+        "sha256": "6c7e456f8ade1dacc483b0929b201b7bfdfb13b6da652677df9c5e1df783ddeb",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 98304
+      },
+      {
+        "ptx": "ptx/triton/b798850c4f9bbc3e8cc8e69ac41381a20746c375c5749af1997e7e6d02999649/chunk_fwd_kernel_o.ptx",
+        "override_path": "a3461dea8dd94d29c6bd504c4fb80872c6d53378f7b0c4acb441926e2317e772/chunk_fwd_kernel_o.ptx",
+        "sha256": "6f4f76629e9ccf9a0d1499f1216eccf2392fcc0d2d5d16d6fa642ff40418352c",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 34816
+      },
+      {
+        "ptx": "ptx/triton/c15cde631799760dff337af3afdcbedcdfe796cf15ac31838b801406f14c307d/chunk_fwd_kernel_o.ptx",
+        "override_path": "cd86e625ce8520d9ef06d42a567ee4c7e516a3bdfc8a321ee7cbc0181bcf6a69/chunk_fwd_kernel_o.ptx",
+        "sha256": "989f4e3380ee9cf0ebabd9ab8f04118ed9cec952708197424997664d3d225975",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 98336
+      },
+      {
+        "ptx": "ptx/triton/cf692d2404c39412ecf96d56c81a389779336faa4b98510834ee81935de8351b/chunk_fwd_kernel_o.ptx",
+        "override_path": "4bf8cb5a853c8bac9f36ae71e8460ec391093c1ecfabc35a0d41e1db6d479b98/chunk_fwd_kernel_o.ptx",
+        "sha256": "48d1a067f9f78c954fd94d2d09a8dc18d27f77bad0a050570f400ea826110e96",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 98336
+      },
+      {
+        "ptx": "ptx/triton/cad91af59590ddab4b99820fc3601b3aa9ee46b12e314c1956be0424a61f0c7d/chunk_fwd_kernel_o.ptx",
+        "override_path": "0b29d97a0a2524e700999195d313c196fa52d0d5849f8fd19c4671bed7cb832b/chunk_fwd_kernel_o.ptx",
+        "sha256": "6f4f76629e9ccf9a0d1499f1216eccf2392fcc0d2d5d16d6fa642ff40418352c",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_o.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 34816
+      }
+    ],
+    "chunk_gated_delta_rule_fwd_kernel_h_blockdim64": [
+      {
+        "ptx": "ptx/triton/dbd7fa8d5719266eec90feb47d1d1ffc20fc1d8ff00b64f05883771ec62b507e/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "4fb93bc8af20ea178f9e47782c1dd0424d3708d2ca5043546dd54f14462e8499/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "fd1b25404103793932068e0810d0e570e9e5339b77375d352ee4ba89922296e8",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 41220
+      },
+      {
+        "ptx": "ptx/triton/e7c8ecae03980dfda1ffc7774148a002ad7261da0166469f0916e00fbf4f06f3/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "3f11a70032a04b9b47e3806af4b3b1ea0b91da3a5c7034291b1643dc075e5a04/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "ff52fe9815ca1ace482804cf7d8b7f464b9feeb9df258e8b640a722afac345eb",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 49428
+      },
+      {
+        "ptx": "ptx/triton/e89802fd776a0cb44bddbb1a6d6526bb3012a1c6b5349487bd0ca38088b551b7/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "79a498fd4725fdb4d79ddd8001372acfb88838673f632d894a3c795d7b538906/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "36fd4aa0f5acda2a004ef168b0159dc92011c5f56d6776f90e614e922493e0a6",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 90632
+      },
+      {
+        "ptx": "ptx/triton/f232caf538580d0608b7e562f9e373dc4129c0dfc97c4a89e4a5ab945e454bec/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "650424e47aaa800dfb4f17c639779bcf43afafdd330967fb0901c544767f469a/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "4b39b830bd11835a83220a0e8eedbe58d6e454e6839777f9a01d7f3c7f2316b1",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 49428
+      },
+      {
+        "ptx": "ptx/triton/fb2c571bf7ff5d7fce2e04f4d53904aca645103228c4d478fb9ed05bdd54debf/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "12a5628a956f0530016a619102efaf9197608662fd5513592b260324aa00b2e6/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "261d0004c7beb4e1a8305d5dff3a1ede2d8147d44e64f9677af720783bc15f40",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 78344
+      },
+      {
+        "ptx": "ptx/triton/056388263c704f8623a5d4268be6abb36ee2906d000e18449d114e35fba5e714/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "deae4ca792bd0e0ba7deb9ab9dc1c3d84c9d6bddd820ddf1fb501ca1f4ee36b3/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "bb3d2b4a2c4384bea489c75743acf259af99abb88c3b7646dc97baa7e85d8f63",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 45316
+      },
+      {
+        "ptx": "ptx/triton/1dbedda3ac3b1141c541aa3b39048c75639e5a1ed521c99e6d53536dad480e64/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "99df68e3c6ec58ef4fac00be6c1e75ec280a7bbfc4f78927b5d34c56c5be2257/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "96fff52efb3ef145774b4543fa556a33682f0ce0328fecd69e5fa0d5a407fb2f",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 78360
+      },
+      {
+        "ptx": "ptx/triton/3a6d3be93733dd8fd57d369354fc56ed37daa8d524b60fd219605721b47c3e5b/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "cad27fe059623d54298f25e49f9f683b95ef71cd1e0027363bc0a286d617f652/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "b45c6ffdcbecd8401db15cd40710ad7d6710338a8ad514401b47c4953a6c0419",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 41236
+      },
+      {
+        "ptx": "ptx/triton/519be4a70aa0c2ed43b669ebb6c2bd7159b419ead4a8c2f6e1aa45208f83b3ae/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "f367dc10e4e91f3c813d25eedba7587c300f11c3cb09e7a9409702cc0d82216d/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "54d6e600a34dd0f152e3787e9abc4cb45a592c52cf3938b2329790c4b51b2e64",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 131868
+      },
+      {
+        "ptx": "ptx/triton/58796f8b6ba6c806338145caffa3f925208c1278ed9ad6ed33e295a494fc0ffa/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "fa4b59746044160dc1f7a0697cf800e35ab22042c79d2e598d50199a15dc8d02/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "4d7a2025c9ee5c97b75b7f1d505935e647bdee9cb3c0793f17a194ebc4b93fb8",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 90648
+      },
+      {
+        "ptx": "ptx/triton/6fe020be04779ed06bcde3bc2761c7839d3486b2e5560365088d6d9cec098d5f/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "f75a9a52bad94561fc59e5dcb13fcfa330cc51861547104a16e59064a1d55ef5/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "7bd9b22d147074e5bd7ba77099ab922e41a71679e4804efba452f5c7690005e1",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 115468
+      },
+      {
+        "ptx": "ptx/triton/755e55b7e4d757f2be1f0f97ad9077fa984d8c2fabb5dff1c4fd144d446ca5bc/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "fee0355809cacd580508bd329583db737087ad3907b5d632e825697e6c03c53d/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "5d0e835a24ac3b6bf8e3c0b41df702a88aedf34342c13a0817c9b93626a10587",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 49412
+      },
+      {
+        "ptx": "ptx/triton/7817ff9f208c8e76dfcecc20f0b02448e5d8ecfd553489be6ffad856d35332be/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "cfcb1e4d29279f4c0eb933a5ad1005b46479aec74beddd430a997ffa5c62f38d/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "86ef711635399e5e9d39dbf85efbbfc0423be553b6c7046c84c63cdaafd138c6",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 90648
+      },
+      {
+        "ptx": "ptx/triton/799edb1d23c3dfc58f6885854e97a0453c8fb0a834c3171c655d3254f8028542/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "a8d4a462eaaf508b45c32c2ecbd3ac2eab5b737b34ea26bb666c1bd09912abfa/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "191af0be733cfe56767fecdb8ee7db349aeba5280da8f9c9e7efa1ed1be5a8c0",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 119564
+      },
+      {
+        "ptx": "ptx/triton/79e2d455ed847f665d0875bba49bce55e2f4be5f8daf83c632d904366e9fd16f/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "7dd2964062c12ca93a16f578c1738135c0b809122286d3a58359bfb009a97251/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "7b04d20b5e7e2bf28629d204cecf73c0a737c541203eb2120907b43c5506a746",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 78360
+      },
+      {
+        "ptx": "ptx/triton/7a03eaf16c2ea204a082f3fae2a2b2941fa4ad3b2694394410bf9e71ac0580ba/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "6c22e029d74208fdb691761d1320fc3c696ceb86bfcd796ce157a414bafd64e3/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "e4a3a93090d92743e620abe4747036231fd1fbdde9f86e5c83d9fde9f30b8ff3",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 49412
+      },
+      {
+        "ptx": "ptx/triton/82f77add4833c7536df491f93298aa72139a3b4075c2068a36b218246d7f99ba/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "e55951119da851319e19f47513af5b25f43460f01059f8219bf7f5fceb8629ea/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "75cbc06132d575bbcea3aadf07b28bf05592aeb146274f543968a842527bd174",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 131868
+      },
+      {
+        "ptx": "ptx/triton/843c35c7d73c4434a1c8ded3377cac49df4435abc8fc8c723b21cf29a04f0fce/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "d7191268f7f632372501725cfb3a279e52415ab059438a89a92d0b44551b59cb/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "781a635ef231a47ecd05f6b5d0fc9c8b2deca0935dedc1edc5efc37ee13e5e25",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 82440
+      },
+      {
+        "ptx": "ptx/triton/9270fda814b68ea1a6b90cf5122f09a84c112a99a98111271a415dadf88a3ff5/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "3795d17a23a226d8c82cc7cee9e2ad1aa0d2c260f6ee33f85aa018586a7b78b3/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "146690ca781fff6c04a9fd7bd5840e0960cb27527a407f2db763840f40e389b4",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 115484
+      },
+      {
+        "ptx": "ptx/triton/9b2330533e2aaff8afa5d515556504689bfc32e4da516b0ed4d68cec81e0e42b/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "d3b4d624a665e01ba2351361a4cff1f8b9c171d93e02de80cb3de657365cbe56/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "c7a7f0579a3141680f57a3841a6dd6b22d9f1c4500e535f9c2ef433a5aade30a",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 131852
+      },
+      {
+        "ptx": "ptx/triton/a203a80ad899a0bbd8625fdc79f30a8957a43173667365212dff325f2148bbb3/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "e87887658ae5bc5eda6309abe517c2ecf1d095a8dd6ffe60703ec55131141efa/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "11c879adfd8f74bba2616db49b4f1e606272a343abba41b0a2f51e248a084918",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 131852
+      },
+      {
+        "ptx": "ptx/triton/a288adc5b7d1c53b30a6cbffc76b383b0ffdf7ae133df2291f1afcde193fb278/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "02e687ae657ba816a7a2ddc218e51c46dd49e15b4011ce4f295ba780d0ac8779/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "ef01987fa528ad236a1444a8794eb0ef139c8bdd00a480dead1709528499be88",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 41236
+      },
+      {
+        "ptx": "ptx/triton/b7cd56efb3a97b59b19d7d6f18c030b9cf3340537629197d1a6ea75275fef1f3/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "caf338713e1ca9f31513110196463c77d1e6d6aca05812904efa8328f154bee3/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "3972c93be263adbd86e0df55f29f7962f0e4fde5fb0666ed77cd928f3a76b1ec",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 115484
+      },
+      {
+        "ptx": "ptx/triton/bd93aeee596222d6916cf076e345fe68633589b028341e4dcb036b2838f4ee62/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "override_path": "a313602e087927e14ee7d59c302b33bb05b11ee4fd53dbe87012f6e1dc3370c3/chunk_gated_delta_rule_fwd_kernel_h_blockdim64.ptx",
+        "sha256": "756ca354bb762a8c8c4d320b713e2e8560e3a22c451210703762e91decca927e",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 90632
+      }
+    ],
+    "chunk_local_cumsum_scalar_kernel": [
+      {
+        "ptx": "ptx/triton/ef742515c2de59f24a3c70c2fbf90154064693d0ae906fe03e260b72d49bf331/chunk_local_cumsum_scalar_kernel.ptx",
+        "override_path": "9ca0e1d174e01c853de39c956e869fefdda8d066fcde17c7d469b95ea8bfb067/chunk_local_cumsum_scalar_kernel.ptx",
+        "sha256": "429c2c1b43a4be20c04d3e68ddbbbbb71c390ff41740fcd93257de1d29383ebb",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/cumsum.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 8
+      },
+      {
+        "ptx": "ptx/triton/70dc1f477c7ccc4613f7bbc2afbab3c86fede70db284d8a313f057486fd112dc/chunk_local_cumsum_scalar_kernel.ptx",
+        "override_path": "f7d1428840d81becf23bdd994cc60f97dab2e0eb63bc5d8c9ed4148c060d534b/chunk_local_cumsum_scalar_kernel.ptx",
+        "sha256": "a114d0488b38a0fdda920769b884a4f80e5d71f230cc0a1d1e120cac0391cb4b",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/cumsum.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 8
+      },
+      {
+        "ptx": "ptx/triton/ab2a4a55c59ec07a4dbb56fc425406a2bf3e1321ef0129687193c3389358f65f/chunk_local_cumsum_scalar_kernel.ptx",
+        "override_path": "2efd762d734094cc80c81ae5b1cd30a05230c245717c3040baf22dd5d0d1f1f5/chunk_local_cumsum_scalar_kernel.ptx",
+        "sha256": "5ff31557ea6d89e4fd63349b0bc1275403b45186bbe4e0ebce4f15f5f63af359",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/cumsum.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/c1a7bc05dd339e15ba33487114e9189ec4a4d2feb9f3907feeeab8a42131fa5a/chunk_local_cumsum_scalar_kernel.ptx",
+        "override_path": "6df4d0df792d1c9726500e701c7f5b418cb756e28abbe53a6625499ad3c4ea20/chunk_local_cumsum_scalar_kernel.ptx",
+        "sha256": "0608c0cea149262f04cdc921e49728f1114c18587bb609b0b3fd58640f520674",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/cumsum.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 8
+      }
+    ],
+    "chunk_scaled_dot_kkt_fwd_kernel": [
+      {
+        "ptx": "ptx/triton/d0c628c70631edff9f2e896f87602ceae75eef0c66de8fd6e005c35d43618966/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "72e115548794938bb058b7d407e5b9465f05c79e70f0e0818597e958b5d00e3d/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "195dbe8c890de281287b21f647648de8598862f5b445d1e637e87b512c9b0e3e",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 8208
+      },
+      {
+        "ptx": "ptx/triton/d186fb0ec5ff7d99dafa00b192cfac1c7d2a47fad30b19b02e8a279acf9051f5/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "1ec9145c3092cb63d9cb73f7469b090421275b4b3de66789c081799179dd0853/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "107c0f735af175baef541db7b1160c75c223c1556a011a32115d97ead611fc82",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 4,
+        "shared_bytes": 32784
+      },
+      {
+        "ptx": "ptx/triton/d1e0f3c2b1d9416ef3b1080d9ac15e4f2952745852c3a5d77610d37827a6432b/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "3f599b5abd045ccbc8173aef84a9e043f4440d941c8a52e11ca60db43d5a638d/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "71e2df20b74558759315110b0fcbc45ce7181e1fce94132803d143b64bbcb246",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 20480
+      },
+      {
+        "ptx": "ptx/triton/fc939da768b4c67d78500304beda4672dd37975639a2b58356d347d829a94ffa/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "accc1a7deaa91b2ce2ba6d8c012813f4304cf15659727a60713d6c201a727b55/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "ed3859bf84ae1114618c22816f3c6984b77109533e7fdc769f3d74ade64afe94",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 24576
+      },
+      {
+        "ptx": "ptx/triton/007d363504f903fdefe56eeb7488ee6fe38c42825b95ea6bb75014315d39feb2/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "a417733d5d5172417d41b69656dc25fc94eba775810a29d2df2d19b96ce58c7f/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "71e2df20b74558759315110b0fcbc45ce7181e1fce94132803d143b64bbcb246",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 20480
+      },
+      {
+        "ptx": "ptx/triton/0bc86ea92ef92291ca0f0cced1bd617a59a88ecd27eab9e7b5ece37cb6fc2a9e/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "61772ae12d1fb258f575fd580b2aedfa44d9772bb5a04adc9095e358a28f21b7/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "51f00e94c8d9c55499b0a2a65c04eb120715bc5dcdc85c0279bbae71085095a7",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 4,
+        "shared_bytes": 16400
+      },
+      {
+        "ptx": "ptx/triton/1e0c99c8a1c2c3a9342e4fe25019bb0e102e022c781bf5d72b1e002c728950cf/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "9c5e2d78909eb9202cc32c9c7c27f31acaa5e163504fc740b40a1444ec2cee5c/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "80fa01570b993cd3ebd7f937f3f37dea1243f7695e2a0b3d0a7d1bed0d73430d",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 12304
+      },
+      {
+        "ptx": "ptx/triton/258c2cd82b59171f281acf72cd408edc917b3d1edc5f308d8a335af0546dcc4d/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "161fb67d1ebf5af89d534ed1d5ecdb87470802c81c9645f370c1b3368d1f44d9/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "00159c1fb5f6b879b2f4d7010826f1f50db8e03ee879354934ee2261919962a6",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 16400
+      },
+      {
+        "ptx": "ptx/triton/280456a3116135a0cf7a0210a2693de408c9e1f2dd7ece92f64007cad95646b4/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "123bd89ecd114189042ecfc1a5cf086f3c2f398afacb9f7fa021b28a08056087/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "442ab1885f242d67c16ae2ead6df8a5f37955593e790ca3fd8f47d6970e1ea2e",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 12304
+      },
+      {
+        "ptx": "ptx/triton/378c4798f23e91d9535999058adf0dfdf8921d7a734437efadc963500a450544/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "df1e3c0a782c1895466f481d3abf188c8e907daaca3244002f8110e078b3c5c3/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "5f5d9e754f140e6ba410a4fa8b9558b9bfaa09aab2364e848684fb65cbb8e675",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 24592
+      },
+      {
+        "ptx": "ptx/triton/38830a66efacc1788dc4e399d3b6b6c6bed0c8f6f238deb52194a6671c0af51b/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "748a98d3c16b6ee51e70ab2a15deec4b772382d335056b9874989e7101de9f46/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "3c5d646641c91f02c3784a7760ae1b2b587e58f14f5b22c6623e2df788a9368b",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 16392
+      },
+      {
+        "ptx": "ptx/triton/39f2802f4d0ff508640d072aad5e0c6871cb9df9758525bea7fd78e988f2fd69/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "95f663f7a5055ab2df9384166221c13133899f594b9fb77c88fa54ef020ad745/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "3c4c610807a964616c106cc7cd89e0565b70906191e84044a0e6890afff79ff1",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 8192
+      },
+      {
+        "ptx": "ptx/triton/406b04e4bccd7d9310f9bb6e19b538c750906242bdde947267fe23f3c7c9e50b/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "0c9563f5c6c60a6141aa4fe8929fcbb00f38bec11ecb19d4e27d0e111e3c112e/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "05c0c13b7f7f8f0556d0cd439c3e482887cd204fd320b5902fcd5d74bfb2bd7a",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 16400
+      },
+      {
+        "ptx": "ptx/triton/5e304499dc8377311208beedfabb4e8c68673f42ce5cf8a1027d24a2cf1a3724/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "090bb0d6c474d2f83cfa127f7f232d87713f6ca03aa4771040d4f2429dc5e454/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "f7872609fd92cd6932f092b761b628c126e24df9a4e7cebe4b9ba56fdeffdd2b",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 2,
+        "shared_bytes": 16392
+      },
+      {
+        "ptx": "ptx/triton/7e9afc2b681b49fb88f58961ec4da1579a2f0210478c8697e96dce432e470adf/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "abee283d510b5f2a9870e3eafff3b129c209ee0f2e11bc84c20db2b7447cec23/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "3370850fd3ecefba8dda6ba7a8487b8de909677bf5ed26bb0b82eb3099a50f4e",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 12288
+      },
+      {
+        "ptx": "ptx/triton/793e4a2df4feb167351a6eeebbb20efaedb22d2a3b38cb5059d4dbe4d7e8739e/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "b7762e77caaa929990774f80601dbfc74a85364ed8d8f071ae75be07230f56a4/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "71e2df20b74558759315110b0fcbc45ce7181e1fce94132803d143b64bbcb246",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 20480
+      },
+      {
+        "ptx": "ptx/triton/7981f159c2b7da290ed497b59ecb6d8f8c67bd7cddf20e07a08f13cfaead0f36/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "ac34fb6bd6f835b893c706dd9bece0b84ad985666ce059d78a42691dcc6c6e60/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "3c5d646641c91f02c3784a7760ae1b2b587e58f14f5b22c6623e2df788a9368b",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 16392
+      },
+      {
+        "ptx": "ptx/triton/8663afc0a7ceca0e330b33ca464f3e85c71b6300c13d944f41389fb9542a6748/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "aac9b5839d3aef0b0d3d84cdecc44ac556ea98db08f604d6e82afba37c677cfb/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "f71ccbccafb6127157c407eeb6a0ddcd6cdef581a851c150530899beea14ceb8",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 2,
+        "shared_bytes": 16400
+      },
+      {
+        "ptx": "ptx/triton/9e0af0d138b9eff719ea7c50de220a55c8791b370b0890db7341a158df1c7112/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "8ac17197422a88e8c628bb82c82da3560a5bd76b5b228f933af33a084e8847bb/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "15745de7cb719eea1a69548771e9aadba4955d90f48b54ee950d2c58a4b94e20",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 8192
+      },
+      {
+        "ptx": "ptx/triton/aa2ffca118248c0de29acb9c1d57c61719863c8c4b2338896b48e792d7f06bf1/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "3e2dbbcb256fe10c79100538b16957fec4ece335b469480feaa7867bd79d5ee9/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "f7872609fd92cd6932f092b761b628c126e24df9a4e7cebe4b9ba56fdeffdd2b",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 16392
+      },
+      {
+        "ptx": "ptx/triton/aa4e03f8dd0498d0990ae50d57186ab7150aaa296ea4b8909d0e034865b25ac8/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "c448cb5972337174bcee44bca542a060a9b96a33884044bd26ef17c31dedd58a/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "3c5d646641c91f02c3784a7760ae1b2b587e58f14f5b22c6623e2df788a9368b",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 16392
+      },
+      {
+        "ptx": "ptx/triton/ac2936dbc316a7ea5098957ced85abf9c4eeebd0b3cb8fa0d4224192553d4105/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "43eaeb782a2e5a3c51c55c7025c8df34afe6b7bf30e4ea0109115b53a1850c33/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "d8d04a0c8ca3b85452e364c97b908a484ee2a40d6d83f7ba89463bedc3bb73d9",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 24592
+      },
+      {
+        "ptx": "ptx/triton/adb2c5d8e661cd6e4027e3f82808e1a1820842ad5d23f28a33d1816d1e640cff/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "e0b690c4b3fb8039fe59e7e93dde4ce7ce9ebcfc67e5d50596f6ded435e0ebfd/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "7359c5b898f49af0a8dc4d021f06ad4824393f7380fd993627b4467b88e3a0a8",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 32784
+      },
+      {
+        "ptx": "ptx/triton/ba1fd73c633e6586d1a5dc994cecbb0619250f44a10875f1f91bde15d1d7acaf/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "baa591f8abcefab33191cd6b6264db6b12bc6f4e4839c73779a13c907dbc4378/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "f7872609fd92cd6932f092b761b628c126e24df9a4e7cebe4b9ba56fdeffdd2b",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 4,
+        "shared_bytes": 16392
+      },
+      {
+        "ptx": "ptx/triton/c05bae89ff0f73a57f052572c69bc3b1b368348308b56e0a49eac58d23232232/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "729a29633d1578c177ba2ddf164283924f76ac4ae03cbd5e8b42af1b935cc135/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "b3b1851c714155449241662d03d2c21e1fddd1446b1e1032a904844c95ecf67f",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 4096
+      },
+      {
+        "ptx": "ptx/triton/c2a8f80f63f4dc191985d2c47d776d41309b7351cc878b8d00ecb2b814ec55d4/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "4dbfd97012c136454971bd881ac00ca9f57ebbe21935be1b449b8cffed936c7c/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "3b9d7fdd4d47e27981d65926e27b28a96ecd5252211d01e12d5381fec6d96021",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 16384
+      },
+      {
+        "ptx": "ptx/triton/cab5036398f02d238179392ae6981ac8b1af0f8be54673b485bf44ecee21573b/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "override_path": "1dd262832a674129cc1fd2d7ba879cb2e4880c6ae1679a10ce88891384f0b13b/chunk_scaled_dot_kkt_fwd_kernel.ptx",
+        "sha256": "3e7b6fa8d6350011a512aa1183afec0f07b6a87175d8bce86b0026bff7edb39a",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/chunk_scaled_dot_kkt.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 2,
+        "shared_bytes": 8208
+      }
+    ],
+    "fused_moe_kernel": [
+      {
+        "ptx": "ptx/triton/dd584185d7f840fa343e96421bdc3de51b0405d37a40a806e1a6a333a6438ba0/fused_moe_kernel.ptx",
+        "override_path": "f5e37ac99f81da3e632d1636059266d359844118407d7413abc12ae6bfdc7733/fused_moe_kernel.ptx",
+        "sha256": "f1ebc60c12fd1c48b7df936f4c21cf58d8c3e6ec3a9dd7efd2d9d9af6726458b",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 36864
+      },
+      {
+        "ptx": "ptx/triton/f6c399aafc7262ebf120419494e5ca3b586de355909c0fff3b2dfa804061e7a3/fused_moe_kernel.ptx",
+        "override_path": "fa69b2ad31e20637d5f649f75c0edd74d2d9211a4015704dba323c04db59fde0/fused_moe_kernel.ptx",
+        "sha256": "04fd1e94908c8227a6d9a6a641b3ff4a3c3350bb926d340613d8fa9e0151d52d",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 30720
+      },
+      {
+        "ptx": "ptx/triton/11945ea9e02d66a20fa28ab920c38c76d32b28a1a137008bf80419fbed53d2ee/fused_moe_kernel.ptx",
+        "override_path": "aa0d93949c1d846897f24b84be6ac0d38f7f1b1232be578cb50c066db8ec9a77/fused_moe_kernel.ptx",
+        "sha256": "2adf439c1ee82133dbc589a230c507d221bb3bae6cfd06a6fcf2a2d1f1641869",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 30720
+      },
+      {
+        "ptx": "ptx/triton/27899f3624f94c1eca8b0a2e7e97b4ebb4e41d482765b4dd20305e146ef8151b/fused_moe_kernel.ptx",
+        "override_path": "921a25db94abc270f5c190f4e9994c47e28413e62b200a61f6355119dd69f930/fused_moe_kernel.ptx",
+        "sha256": "198da0424aca709907a72194ba26862e6bf10c9750e3bff9d73ab0326e1e7216",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 73748
+      },
+      {
+        "ptx": "ptx/triton/23996c5787717a51bfe7f2d551590bb9c4e00ba83bc0927044d8915054024378/fused_moe_kernel.ptx",
+        "override_path": "60e0b976a2839f2cc702fb9b1774bb944f6f1a20dbc3bb870b75eeda76d9980e/fused_moe_kernel.ptx",
+        "sha256": "ede6b3cb6e1afe6f0ce4116450eac870dec6b1422e0128fc8f9f3e869dd1da39",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 30720
+      },
+      {
+        "ptx": "ptx/triton/31bfdf65cde896a879059485ba48855718fbd05e1199d1b86a1f16aa1ddbce48/fused_moe_kernel.ptx",
+        "override_path": "aa0d93949c1d846897f24b84be6ac0d38f7f1b1232be578cb50c066db8ec9a77/fused_moe_kernel.ptx",
+        "sha256": "2adf439c1ee82133dbc589a230c507d221bb3bae6cfd06a6fcf2a2d1f1641869",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 30720
+      },
+      {
+        "ptx": "ptx/triton/3bf31239f9ed962d9d1bd00ab005bb0e526f92116e384326fb12cd84c20fd6b6/fused_moe_kernel.ptx",
+        "override_path": "14c196d2588b550dec5fff64e8419e1fcf8c2cfbc1dd3bc9558ff3cd5f6a8cd6/fused_moe_kernel.ptx",
+        "sha256": "7cfa789c8c6cc94bec664384fa1e259393ae04fb5f695023ca9e685c84ca8c7c",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 36864
+      },
+      {
+        "ptx": "ptx/triton/476d33ba49cefba039ade95b7331b1c5e87cc37bd19d71ecadd95af0be32dba5/fused_moe_kernel.ptx",
+        "override_path": "e51a7c5dde7c469eaaf4c6340b5098b21f8dbbb4d1e7f501ef0586e56c34394f/fused_moe_kernel.ptx",
+        "sha256": "a2fba899d00152320c756f474c6cc22c704ab791e6b36739622fe4537ab5c06a",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 20480
+      },
+      {
+        "ptx": "ptx/triton/41643a69155b116334942a5a934448f1b9beb81ef0e647a3cfd0c4392f68bfbc/fused_moe_kernel.ptx",
+        "override_path": "e058598713017587430d92d29c6217fcd6dd2c34386f6f3a4617e77dd3291049/fused_moe_kernel.ptx",
+        "sha256": "2e46b58a322e55ccb1512830189e7010d06a8fbd0a9216e843752fe83d10d2dc",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 30720
+      },
+      {
+        "ptx": "ptx/triton/49888f610215308e5055c9d48aea1fbcf78ee0e6e7051fee89019f261a6aa434/fused_moe_kernel.ptx",
+        "override_path": "bc09d07b20234f241c504f55a429d7a05c42c4598dbf2f7b5aaf29e77f7145b6/fused_moe_kernel.ptx",
+        "sha256": "4cc4eaf3e0060c848261e864e0a7b7b9aae54397a82d8b1a7f3025fbd94822a0",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 36864
+      },
+      {
+        "ptx": "ptx/triton/51894f922506b8741a1072788af32a113f06011d680447274ea45e6404e81fdc/fused_moe_kernel.ptx",
+        "override_path": "e058598713017587430d92d29c6217fcd6dd2c34386f6f3a4617e77dd3291049/fused_moe_kernel.ptx",
+        "sha256": "2e46b58a322e55ccb1512830189e7010d06a8fbd0a9216e843752fe83d10d2dc",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 30720
+      },
+      {
+        "ptx": "ptx/triton/74e91f74e6ccab19fb69cc819f9ea17b4b2f08d2bb8e77f604956bce41d9f2cb/fused_moe_kernel.ptx",
+        "override_path": "918e35b5b1f1eb5a650ded785356499b6ec1affef304251a9b7bc0157602c015/fused_moe_kernel.ptx",
+        "sha256": "ec7e580c705383d73c7c76f1c9d3feaa01678e20885a2c83a11a673d1bdfb999",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 73748
+      },
+      {
+        "ptx": "ptx/triton/857514c677f64c7b44cd32dc1acf9a93930a2dfd9b47b5390bd343328e8987d0/fused_moe_kernel.ptx",
+        "override_path": "4cb4678aaea4374689c6eac5791f0286b03871549996ad55d305e35f1f6d528e/fused_moe_kernel.ptx",
+        "sha256": "af41a432860cce351369c7f9799479dbdcc31506889fc16c81cbb83815b3fc22",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 36864
+      },
+      {
+        "ptx": "ptx/triton/8ad19965b08b0cb16d20172f3650ea8d939ed8f11c77df62d43b739bb15a050f/fused_moe_kernel.ptx",
+        "override_path": "fbc86e222464adb713fbdbaac814a068eda4f9f922faeea47c6885ab4c6346be/fused_moe_kernel.ptx",
+        "sha256": "d3f970c39f3abf31cd62843b86afc58a8b1fca2b6ee3df3d99be72aa1e4394e7",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 20480
+      },
+      {
+        "ptx": "ptx/triton/8dc542272431a5313ead3083f4cd9bf50167e5ad0dd3122eb241629fc2200af6/fused_moe_kernel.ptx",
+        "override_path": "918e35b5b1f1eb5a650ded785356499b6ec1affef304251a9b7bc0157602c015/fused_moe_kernel.ptx",
+        "sha256": "ec7e580c705383d73c7c76f1c9d3feaa01678e20885a2c83a11a673d1bdfb999",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 73748
+      },
+      {
+        "ptx": "ptx/triton/96cba25b3805bef6e7a78283300657c660678833cb5930b6d63aa18be490eaaf/fused_moe_kernel.ptx",
+        "override_path": "fbc86e222464adb713fbdbaac814a068eda4f9f922faeea47c6885ab4c6346be/fused_moe_kernel.ptx",
+        "sha256": "d3f970c39f3abf31cd62843b86afc58a8b1fca2b6ee3df3d99be72aa1e4394e7",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 20480
+      },
+      {
+        "ptx": "ptx/triton/9b19bd86a117097d6b7e99120e53b29533bd6e0744dce0fb386b568dbd754a40/fused_moe_kernel.ptx",
+        "override_path": "921a25db94abc270f5c190f4e9994c47e28413e62b200a61f6355119dd69f930/fused_moe_kernel.ptx",
+        "sha256": "198da0424aca709907a72194ba26862e6bf10c9750e3bff9d73ab0326e1e7216",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 73748
+      },
+      {
+        "ptx": "ptx/triton/c0150cb0bfab9588572f7ca5137a945bc51f88af37b33d815c77d3e325caef44/fused_moe_kernel.ptx",
+        "override_path": "e51a7c5dde7c469eaaf4c6340b5098b21f8dbbb4d1e7f501ef0586e56c34394f/fused_moe_kernel.ptx",
+        "sha256": "a2fba899d00152320c756f474c6cc22c704ab791e6b36739622fe4537ab5c06a",
+        "source": "py/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 20480
+      }
+    ],
+    "fused_sigmoid_gating_delta_rule_update_kernel": [
+      {
+        "ptx": "ptx/triton/46d55af78a622c3b2b716f43c129dc3aeaf2538399d704aaafe33f87435ff4b7/fused_sigmoid_gating_delta_rule_update_kernel.ptx",
+        "override_path": "fe5e84811b0b173f3cdc30d0d2d1e8f85a7b5a57297b2eeaf7ef6b717448706f/fused_sigmoid_gating_delta_rule_update_kernel.ptx",
+        "sha256": "45e5bba8a497908a651d35fb7f5ba13c1106aad1f65dfcf7b8c022fd0799aa2b",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/fused_sigmoid_gating.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 512
+      },
+      {
+        "ptx": "ptx/triton/4d10f3236e6b78d74564f3140adc4574e988309773ed08e74c1543350d1bd7c8/fused_sigmoid_gating_delta_rule_update_kernel.ptx",
+        "override_path": "3672aa371b8355b25ce251028b1d59d9a909df2357672f6237820fec63bdb5a4/fused_sigmoid_gating_delta_rule_update_kernel.ptx",
+        "sha256": "3fea41f9dc2965eea70c253dd02094adb6a660635886c4794575df871753d04c",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/fused_sigmoid_gating.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 512
+      }
+    ],
+    "get_aligned_state_indices_multi_group_kernel": [
+      {
+        "ptx": "ptx/triton/94233ea63fc24d2e4018b02338380e23c897be7ef49c971aab4e37d72d263ba6/get_aligned_state_indices_multi_group_kernel.ptx",
+        "override_path": "971f5db5cbc39e098b1f729642b587bc6953bfa4cf84b75710f444bc15bbc9f8/get_aligned_state_indices_multi_group_kernel.ptx",
+        "sha256": "04f60ff714067db7c247b691ec9dc9b437642a80b4f610a855622699a137f1b4",
+        "source": "py/vllm/v1/worker/mamba_utils.py",
+        "inlined_sources": [],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "layer_norm_fwd_kernel": [
+      {
+        "ptx": "ptx/triton/31161a57a9d0980d025fddb36fe4699d15a0cf4d2c083cb0e6fe0ab42d4ad80c/layer_norm_fwd_kernel.ptx",
+        "override_path": "e6783b66bf35e467407abf20ed61d1194a9161a4dbaf23bf1e75fea6b212665d/layer_norm_fwd_kernel.ptx",
+        "sha256": "19c6c077c2eaa10a811031d0d83be6d7712c0bac1c2376d433dc381f713b8f90",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/layernorm_guard.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/81748b9446576ec765731ca7ff50c976ccccd204ff28d280ce97742a252e6d2f/layer_norm_fwd_kernel.ptx",
+        "override_path": "ac2f3c95a505ecbd3caa2c70f71e76adbe7eb64301f30979e9922e4bd06129ea/layer_norm_fwd_kernel.ptx",
+        "sha256": "08bca342a353dee7cd4c052d0806b3279a73aea35a60edb817b3db0160b1abc5",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/layernorm_guard.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/959a7df0f5a6c4c96bdc0e774ce06601f9b6b8e3949c4c8761add4c1c04b7d35/layer_norm_fwd_kernel.ptx",
+        "override_path": "f385e89e5fef886aa189b2972118f556793d72c9747f7fe1fb2d922c0e6719c5/layer_norm_fwd_kernel.ptx",
+        "sha256": "f1f24eea6fda4abbe2d0fb0eb35d9897fbba0ce08aa18f311fe45aca8f9fd7ec",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/layernorm_guard.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 1,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "merge_16x16_to_64x64_inverse_kernel": [
+      {
+        "ptx": "ptx/triton/ecb696e66615cc12fae76aebe52f6b51baeb0957ea86cc4296625ee9fc5cd572/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "0659947a2970701e72a2890af2677b2f59f6d96b59e321cc1faa4ba01bf8e233/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "f56ead9093d87f5f56eb6214dc0ed9ea4a0a72bac6e3a53d5421b9f030ce9439",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/f35046d3146cbfd84080cf61ef2e211d20394d6371e32cba1677ddc28f056b79/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "98eef30950d546ba0b5841dd714a81c6b59b9aba354947d585b70b98d558d3e4/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "f56ead9093d87f5f56eb6214dc0ed9ea4a0a72bac6e3a53d5421b9f030ce9439",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 5,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/09601819e52c602fc17b149ea63792dec1fd107768e569496720f93590ce67bc/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "c252492362128d3c0c0f4ccf5a92122308a529f296124c752ed497576d454b1c/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "8481bb6f48e4b48cd800c21b3ffd2a23b2b15a4f68e8fd25248f19c6182e71dc",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/167877bb34fb095eb32b5ed40691c5b4ab904d2045049cdcbeab0dfb7ea70810/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "b63a63356d613af2a6fc9bcc17c060f357162e445f6c308c67799872596a0cc4/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "8481bb6f48e4b48cd800c21b3ffd2a23b2b15a4f68e8fd25248f19c6182e71dc",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/190ca49815e15f0a2460f9d1774bbf3fe1478bfe16bd0e724613c09e21e7fec2/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "76c54204f4366ce40dab11bf5e137bf7fb80b8c9a4c68a0cb845dd842b303435/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "b69c07ca7928d981810df45d5ddd8a98f7c66a1ada8e59aa72ba0c8b77c440c3",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 4,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/1d8da9477ffd5cbf3462fda107623e132c2af7c35da7f44c86c664bb0dbd668b/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "8cd734929e689b30c7ba54e221521b88535968da3e662c8afe04156d3623a2c1/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "f56ead9093d87f5f56eb6214dc0ed9ea4a0a72bac6e3a53d5421b9f030ce9439",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/55746200212f5f7f0dbd97d231f5e4429f9b6118d118fe6e3ecc321e8d214b10/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "da7c01a35f0e4b9f2a7cd767a81fda212e57162bc2a4d9d17aa2f3986a971857/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "b69c07ca7928d981810df45d5ddd8a98f7c66a1ada8e59aa72ba0c8b77c440c3",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/5e15387d2e984ee89161b530c4520da5692496e4db5f0916ca9a58b80c7afe63/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "fdb433c7369479aeadef0e68c93bb6175fb253de41d67097b5058fabc5551fea/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "8481bb6f48e4b48cd800c21b3ffd2a23b2b15a4f68e8fd25248f19c6182e71dc",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/6a46987a9df1ddbf6412aad6368c7ff165b2517fa0dec155725d19794adc4b3d/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "ec06de402681f93a66309a236183b486b37150acf34398b4381259c48278cb42/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "f56ead9093d87f5f56eb6214dc0ed9ea4a0a72bac6e3a53d5421b9f030ce9439",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/8c9586e53248e048b45b11f18333f435b00f06d031e0b6586d9c8c7b5d48153d/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "c378c4667199d2f5e691f1d02c2e502c929cd9458c510c96ee3f9c3611e4fa64/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "b69c07ca7928d981810df45d5ddd8a98f7c66a1ada8e59aa72ba0c8b77c440c3",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 2,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/b7c35e4dbadceff24d9d85c3afb46a0608fc724dd80edb6244590265d6c3e619/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "e8abb68c36436ca00676b6e2fb98f0b19305321167def465ad2539819e749e0c/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "8481bb6f48e4b48cd800c21b3ffd2a23b2b15a4f68e8fd25248f19c6182e71dc",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 5,
+        "shared_bytes": 10240
+      },
+      {
+        "ptx": "ptx/triton/bfb3e427bb2ca133503bb6ab00ac8a63f9923531dabce8dcfe9a21d3b89c557e/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "override_path": "1a1e21543b6ed9494f40dc751df8c9f986de965ebd17b21f0dedba47abc466a1/merge_16x16_to_64x64_inverse_kernel.ptx",
+        "sha256": "b69c07ca7928d981810df45d5ddd8a98f7c66a1ada8e59aa72ba0c8b77c440c3",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/solve_tril.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 8,
+        "num_stages": 5,
+        "shared_bytes": 10240
+      }
+    ],
+    "postprocess_mamba_fused_kernel": [
+      {
+        "ptx": "ptx/triton/5b174861eb02fe6568343c38286a5d8dcfa440552b7a2f3b7e8a539415cb5223/postprocess_mamba_fused_kernel.ptx",
+        "override_path": "97ea76b2447a2d02e49d099f780eeece12b301d799fac9f86adf16309ac37cbf/postprocess_mamba_fused_kernel.ptx",
+        "sha256": "86a4c5890279c10a6ea4ac8cb6b3d842e06b0494471a63e914b6825dd50f5725",
+        "source": "py/vllm/v1/worker/mamba_utils.py",
+        "inlined_sources": [
+          "py/vllm/v1/worker/replayssm_utils.py",
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "precopy_mamba_align_fused_kernel": [
+      {
+        "ptx": "ptx/triton/b75df459aec9793b542ff2ba73d61d2103d1f1c14dd498c7ec34c9c14b56cd9d/precopy_mamba_align_fused_kernel.ptx",
+        "override_path": "db76c25ff63415594d657c80144cac42fbdb9e4c0953feea430650835f840af4/precopy_mamba_align_fused_kernel.ptx",
+        "sha256": "8c78668c6a908c6011fbf75fa655187272568ef1aee7f39a728307339b7cfbd2",
+        "source": "py/vllm/v1/worker/mamba_utils.py",
+        "inlined_sources": [
+          "py/triton/language/standard.py"
+        ],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "preprocess_mamba_align_fused_kernel": [
+      {
+        "ptx": "ptx/triton/5cc045f81eb246aadfd00d458b5b3377c619c98922d4838c507d492b251f157b/preprocess_mamba_align_fused_kernel.ptx",
+        "override_path": "46381a17fa5763ba2954079d7f9a1674e77566093ddcf26bcf16bded61ece061/preprocess_mamba_align_fused_kernel.ptx",
+        "sha256": "3be7279c65675508f0c7d5e2e09fb6d31bf1228765488e3e3821a2d20c4f2390",
+        "source": "py/vllm/v1/worker/mamba_utils.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 2048
+      }
+    ],
+    "recompute_w_u_fwd_kernel": [
+      {
+        "ptx": "ptx/triton/117e74ec207df5eed7299877c0eb33ff98fb0c1ad0a394dff8765861d9162c24/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "37bb5559eade0b88ae85b1d9aca2807c6dea912de71ff40cf33fb904186c5e4a/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "d377b2c01b31886ca6003ed6ec4398f9160b09506f4339ecfcd1348e78bc1a2c",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 4,
+        "shared_bytes": 41984
+      },
+      {
+        "ptx": "ptx/triton/1c0cdccd30b06fdc560360530a3ad412f6f9120058a91360dd542557bef94feb/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "80ef76bb9d51985acb7c392cc4eef9cf086f7b633fda6c3f7f7f42a00bef967c/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "a1c6cea33e80d4797da5968cf64df268c628b3163f6326528f64471b19d22318",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 2,
+        "shared_bytes": 24584
+      },
+      {
+        "ptx": "ptx/triton/273883c35f1692bf6adce3a9e817562d73c756e806cd8257f9bf6c36dd9954b1/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "80c4fb251bea6832f61fea06190ed379d7ba9ea4f49e12dc30675476dad0cebb/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "b839fceeb1c0ac3b137d1577a76b760fbe3865181835ddb285658ddd614340b6",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 2,
+        "shared_bytes": 24584
+      },
+      {
+        "ptx": "ptx/triton/2f93361a438aac15f09f882fa4889f4fe96d605376f0cb421fb209e7d3a5694f/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "ed4336dc8de2d4ca97713892041da77c37fb73a877e4bd1d14bfb3106e913590/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "de71e7b7d4a2dc58dd488292408ffb26ca51c49e145ebbbdd0f940b7dff3eafc",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 4,
+        "shared_bytes": 41984
+      },
+      {
+        "ptx": "ptx/triton/3795046246e280ab471001e7bbd3aabd98f524a26da2d11c4f17b6897bf15b58/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "cc8655eecf36ff46bd06973b1bf9e4853221fb1d503a04c6bb3f61281bcca5bf/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "0938a758ec7dd298a112490ee321394908f446cea3a2a9c06e9d362f4e49756e",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 4,
+        "shared_bytes": 33792
+      },
+      {
+        "ptx": "ptx/triton/358cf1222c165df9e077043a4269c4878e0a0eea927bb904ae87cb1fcf29a37c/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "12124858b3042adea8f8b9b77a8cd2e708b4c5af01ba05ab38ad155996cbd5b6/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "bd8c355624b2449386b907d5d8e244406c47b7b4ca8f3d2cdde43c95babaad30",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 3,
+        "shared_bytes": 25600
+      },
+      {
+        "ptx": "ptx/triton/b77befc77aaadc9a4fb66ef8e64a4faf1394908afb96efd0d38035ace00d5a82/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "b8a01c243117d1d75a4b3acdbd5e691aec16f28738d668f9ac17a13996ac5408/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "d9a65fc305cb09f63afc4a5bf226c07273acb0a2936e808c981f1980a91e8bd7",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 8,
+        "num_stages": 3,
+        "shared_bytes": 33792
+      },
+      {
+        "ptx": "ptx/triton/bba91cb88789dfaad0453e902950bd919ac2d1a9d3c30781d970d092d07df23c/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "90b14bf37f703616a4c7b8f480face2e4131c6f23173c488a0cf5bc48ce82767/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "0bc967b54cbb5dde5dff06c0a74842b02751e1caf547415755d1f5170b6abee0",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 33792
+      },
+      {
+        "ptx": "ptx/triton/bdc86999080608683363aa3b0de957ddb6933ed1b0f8fff0cf6bda7fe91f31a2/recompute_w_u_fwd_kernel.ptx",
+        "override_path": "63091751d9890ea3f982aa0694203d469b32af378ccb942c606a4abb2a655579/recompute_w_u_fwd_kernel.ptx",
+        "sha256": "93539ec619aa6ac50ce4e0d058f2eaebf98b5b952aeb2240ab535dcb98a82093",
+        "source": "py/vllm/third_party/flash_linear_attention/ops/wy_fast.py",
+        "inlined_sources": [],
+        "num_warps": 2,
+        "num_stages": 2,
+        "shared_bytes": 17408
+      }
+    ],
+    "rotary_kernel": [
+      {
+        "ptx": "ptx/triton/0b2d8c016f3523c403e2e3d434a5ae612576dbfe6ef54da5fe8057f087cfc4ae/rotary_kernel.ptx",
+        "override_path": "735a83f173d0d57ec412b8ff425ce91aa45719d44c424d74b3018abc4b579ee1/rotary_kernel.ptx",
+        "sha256": "5e88b783f28df945adef1a7702be8107815f953417dd82865c337c91c5036651",
+        "source": "py/vllm/vllm_flash_attn/ops/triton/rotary.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      },
+      {
+        "ptx": "ptx/triton/243d52c7cb94b043b0e1c9394a1757959ae2a29b0a0356c8973871db2b9823a8/rotary_kernel.ptx",
+        "override_path": "e63536051d17f5f8071e32d8eded601d59f5ecaea5c1272adafa1cf315e878a0/rotary_kernel.ptx",
+        "sha256": "56ae804b584278fa9bdae2a8e787c206c87bbc2087aa1fd33b2332ba30363c7b",
+        "source": "py/vllm/vllm_flash_attn/ops/triton/rotary.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ],
+    "store_cache_checkpoints_kernel": [
+      {
+        "ptx": "ptx/triton/e9e3c9733db4cb5e7840151c2f689d1416befcb490ead9173584aff0c745f27e/store_cache_checkpoints_kernel.ptx",
+        "override_path": "79e66b0ea09cdf948324d46848256a18f94f68814cf2a50e654f9d1aecc87f52/store_cache_checkpoints_kernel.ptx",
+        "sha256": "35c14cdc3da21639f6473e07fc17260ef05fb24dbe0745c3e6fcf5a72fdf795d",
+        "source": "py/vllm/model_executor/layers/mamba/checkpoint.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 1024
+      },
+      {
+        "ptx": "ptx/triton/89bf73f5903b3f00ba6aa947b87323d193a9c6470c6c68440eb2075d998ac9db/store_cache_checkpoints_kernel.ptx",
+        "override_path": "3c8e4a7582b9ac59c694178fcd4fc1b63e1fbbfd66382856794a0bbf7c8a63ea/store_cache_checkpoints_kernel.ptx",
+        "sha256": "8f48a3d7cdd685017f64f89e4f279d63de3aecf6a13738845718c512872107b4",
+        "source": "py/vllm/model_executor/layers/mamba/checkpoint.py",
+        "inlined_sources": [],
+        "num_warps": 4,
+        "num_stages": 3,
+        "shared_bytes": 0
+      }
+    ]
+  },
+  "cute_recompiled": {
+    "ptx/cute/hc-down-silu-fma-1-8192-128.ptx": {
+      "source": "py/vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_fma.py",
+      "sha256": "eb81f794b7d4e354405a73368959e6ceb21b20df407eb9ac2425660ab9aae19d"
+    },
+    "ptx/cute/hc-down-silu-fma-2-8192-128.ptx": {
+      "source": "py/vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_fma.py",
+      "sha256": "a61c19569b3c0a7d7670cc332ccf4518ec6a3464686b63d7d0b4d36d3ce2cbd7"
+    },
+    "ptx/cute/hc-down-silu-fma-3-8192-128.ptx": {
+      "source": "py/vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_fma.py",
+      "sha256": "b48a21e705f44e7b7cf2f1de6c906477e7a67ec3345a537278579da7dc2f713e"
+    },
+    "ptx/cute/hc-down-silu-fma-4-8192-128.ptx": {
+      "source": "py/vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_fma.py",
+      "sha256": "8ce564acda564a1d8465565bfd1fbcd2c9b3372d66f72220f5c2822ad1412f73"
+    },
+    "ptx/cute/hc-down-silu-mma-6-4-16.ptx": {
+      "source": "py/vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_mma.py",
+      "sha256": "d94d0456d83e3c63f9101df2107ca6abf4bcba527e9f92ae9ecae251142d77c9"
+    },
+    "ptx/cute/hc-down-silu-mma-6-5-16.ptx": {
+      "source": "py/vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_mma.py",
+      "sha256": "928ef0a7e70827bf5905cb87f5dd48888d6d2c3992bbafd54c6c56780a99c5d6"
+    },
+    "ptx/cute/hc-down-silu-mma-6-5-8.ptx": {
+      "source": "py/vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_mma.py",
+      "sha256": "14505ba3663bf7487c7e31c11187ebdffbe21b914c1fac164047e1ee324b5b7e"
+    },
+    "ptx/cute/router-bf16-dotprod-1-2048-128.ptx": {
+      "source": "py/vllm/model_executor/kernels/linear/cute_dsl/_ll_bf16_dotprod.py",
+      "sha256": "958758f820e3ceabb0c3db76ade8f0dbdb2a4488f7088974259d46ee0962de4b"
+    },
+    "ptx/cute/router-bf16-dotprod-2-2048-128.ptx": {
+      "source": "py/vllm/model_executor/kernels/linear/cute_dsl/_ll_bf16_dotprod.py",
+      "sha256": "77eac314bf7cf35a2308f50db10b8e4d86692fa69ddbdda27a3ba0b4cca06407"
+    },
+    "ptx/cute/router-bf16-dotprod-3-2048-128.ptx": {
+      "source": "py/vllm/model_executor/kernels/linear/cute_dsl/_ll_bf16_dotprod.py",
+      "sha256": "fbf87506037a3eaf65ef4e00ccc19745b1bc1620811c451864213d416247d9c7"
+    },
+    "ptx/cute/router-bf16-dotprod-4-2048-128.ptx": {
+      "source": "py/vllm/model_executor/kernels/linear/cute_dsl/_ll_bf16_dotprod.py",
+      "sha256": "e984d6185dd5864be56359e914d027c7e2f2f49539ab7202f35ba138e63515b7"
+    },
+    "ptx/cute/router-bf16-splitk-6-4.ptx": {
+      "source": "py/vllm/model_executor/kernels/linear/cute_dsl/_ll_bf16_splitk.py",
+      "sha256": "90a7c48fa61ee5a1055d735e350859756d4bf4df98ff21bdda52dd30e5983364"
+    }
+  },
+  "flashinfer_version": "0.7.6",
+  "cutlass_dsl_version": "4.8.0",
+  "flashinfer_recompiled": {
+    "ptx/flashinfer/renorm.ptx": {
+      "source": "flashinfer/data/csrc/renorm.cu",
+      "binding": "py/flashinfer/sampling.py",
+      "sha256": "b084795936a0e47c0119434d2a97e16973657da25444204849b87a42bb0b1d9a"
+    },
+    "ptx/flashinfer/sampling.ptx": {
+      "source": "flashinfer/data/csrc/sampling.cu",
+      "binding": "py/flashinfer/sampling.py",
+      "sha256": "d8a8fe0675435d1f79bdb3dd2cc59ad9588d769e02c0d68cd4fc297023992368"
+    }
+  }
+}

@@ -131,6 +131,48 @@ case "$MODEL_PROFILE" in
 		# The launch image's NVFP4 QSA backend excludes Thor (SM110).
 		# BF16 uses the Triton sparse-attention path.
 		container_args+=(-e VLLM_GDN_DECODE_KERNEL=triton)
+		if [ -n "${QWEN4_PTX_OVERRIDES:-}" ]; then
+			if ! override_dir="$(cd -- "$QWEN4_PTX_OVERRIDES" && pwd -P)"; then
+				echo "QWEN4_PTX_OVERRIDES must point to a directory." >&2
+				exit 1
+			fi
+			container_args+=(
+				-v "$override_dir:/opt/vllmqwen/ptx-overrides:ro"
+				-v "$SCRIPT_DIR/kernels/qwen4/hook:/opt/vllmqwen/qwen4-hook:ro"
+				-e PYTHONPATH=/opt/vllmqwen/qwen4-hook
+				-e QWEN4_PTX_OVERRIDES=/opt/vllmqwen/ptx-overrides
+				-e TRITON_CACHE_DIR=/tmp/vllmqwen-qwen4-triton
+			)
+		fi
+		if [ -n "${QWEN4_PY_OVERRIDES:-}" ]; then
+			if ! override_dir="$(cd -- "$QWEN4_PY_OVERRIDES" && pwd -P)"; then
+				echo "QWEN4_PY_OVERRIDES must point to a directory." >&2
+				exit 1
+			fi
+			container_args+=(-e PYTHONPYCACHEPREFIX=/tmp/vllmqwen-qwen4-pycache)
+			while IFS= read -r -d '' source_file; do
+				relative_path="${source_file#"$override_dir"/}"
+				case "$relative_path" in
+					vllm/*|triton/*|flashinfer/*)
+						container_args+=(-v "$source_file:/usr/local/lib/python3.14/dist-packages/$relative_path:ro")
+						;;
+					*)
+						echo "Unexpected path in QWEN4_PY_OVERRIDES: $relative_path" >&2
+						exit 1
+						;;
+				esac
+			done < <(find "$override_dir" -type f -name '*.py' -print0)
+		fi
+		if [ -n "${QWEN4_MOE_CONFIG_DIR:-}" ]; then
+			if ! moe_config_dir="$(cd -- "$QWEN4_MOE_CONFIG_DIR" && pwd -P)"; then
+				echo "QWEN4_MOE_CONFIG_DIR must point to a directory." >&2
+				exit 1
+			fi
+			container_args+=(
+				-v "$moe_config_dir:/opt/vllmqwen/moe-config:ro"
+				-e VLLM_TUNED_CONFIG_FOLDER=/opt/vllmqwen/moe-config
+			)
+		fi
 		model_args+=(
 			--disable-flashinfer-autotune
 			--kv-cache-dtype bfloat16
@@ -138,9 +180,11 @@ case "$MODEL_PROFILE" in
 			--reasoning-parser qwen4
 			--enable-auto-tool-choice
 			--tool-call-parser qwen4
-			--speculative-config
-			'{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
 		)
+		qwen4_spec_config=${QWEN4_SPECULATIVE_CONFIG-'{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'}
+		if [ -n "$qwen4_spec_config" ]; then
+			model_args+=(--speculative-config "$qwen4_spec_config")
+		fi
 		;;
 	ornith)
 		# Ornith's official NVFP4 checkpoint is W4A16: its weights are FP4,
