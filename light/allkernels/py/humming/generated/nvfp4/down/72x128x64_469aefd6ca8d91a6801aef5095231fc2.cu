@@ -1,0 +1,334 @@
+
+
+#define HUMMING_SM_VERSION 110
+#define HUMMING_SHAPE_N 2304
+#define HUMMING_SHAPE_K 1152
+#define HUMMING_PAD_SHAPE_N 0
+#define HUMMING_PAD_SHAPE_K 0
+#define HUMMING_NUM_EXPERTS 128
+#define HUMMING_INPUT_SCALE_GROUP_SIZE 0
+#define HUMMING_WEIGHT_SCALE_GROUP_SIZE 16
+#define HUMMING_WEIGHT_SCALE_GROUP_SIZE_N 0
+#define HUMMING_USE_INT_WEIGHT_SCALE 0
+#define HUMMING_USE_FUSED_E8M0_SCALE 0
+#define HUMMING_HAS_ZERO_POINT 0
+#define HUMMING_IS_FP_ZERO_POINT 0
+#define HUMMING_HAS_BIAS 0
+#define HUMMING_USE_PACKED_K_LAYOUT 0
+#define HUMMING_IS_CHANNEL_WEIGHT_SCALE 0
+#define HUMMING_IS_BLOCK_WEIGHT_SCALE 0
+#define HUMMING_IS_GROUP_WEIGHT_SCALE 1
+#define HUMMING_IS_TENSOR_WEIGHT_SCALE 0
+#define HUMMING_IS_CHANNEL_WEIGHT_SCALE_2 0
+#define HUMMING_IS_TENSOR_WEIGHT_SCALE_2 1
+#define HUMMING_HAS_CHANNEL_WEIGHT_SCALE 0
+#define HUMMING_HAS_TENSOR_WEIGHT_SCALE 1
+#define HUMMING_HAS_INPUT_SCALE 0
+#define HUMMING_HAS_INPUT_SCALE_2 0
+#define HUMMING_IS_GROUP_INPUT_SCALE 0
+#define HUMMING_IS_TOKEN_INPUT_SCALE 0
+#define HUMMING_IS_TENSOR_INPUT_SCALE 0
+#define HUMMING_IS_TOKEN_INPUT_SCALE_2 0
+#define HUMMING_IS_TENSOR_INPUT_SCALE_2 0
+#define HUMMING_USE_RAW_WEIGHT 0
+#define HUMMING_USE_FLAT_WEIGHT 0
+#define HUMMING_USE_LDMATRIX_DEQUANT 0
+#define HUMMING_USE_NATIVE_DEQUANT 0
+#define HUMMING_USE_BLOCK_SCALED_MMA 0
+#define HUMMING_MMA_SCALE_GROUP_SIZE 16
+
+#define HUMMING_USE_F16_ACCUM 0
+#define HUMMING_USE_BATCH_INVARIANT 0
+#define HUMMING_USE_M_MAJOR_INPUT_SCALE 0
+#define HUMMING_GEMM_TYPE_ID 1
+#define HUMMING_IS_INDEXED_GEMM 1
+#define HUMMING_IS_GROUPED_GEMM 0
+#define HUMMING_IS_GROUPED_CONTIGUOUS_GEMM 0
+#define HUMMING_IS_GROUPED_MASKED_GEMM 0
+
+#define HUMMING_USE_STREAM_K 0
+#define HUMMING_WGMMA_USE_LATE_AS 0
+#define HUMMING_WGMMA_SPLIT_ISSUE_WAIT 0
+#define HUMMING_NUM_STAGES 4
+#define HUMMING_PRODUCER_STAGE_UNROLL 4
+#define HUMMING_CONSUMER_STAGE_UNROLL 4
+#define HUMMING_NUM_CTAS_PER_SM 2
+#define HUMMING_UMMA_NUM_DEQUANT_WARPGROUPS 1
+#define HUMMING_UMMA_CTA_GROUP_SIZE 1
+#define HUMMING_UMMA_SPLIT_ASYNC_LOADS 0
+#define HUMMING_OUTPUT_CHUNK_ROWS 32
+#define HUMMING_USE_WARP_SPEC 1
+#define HUMMING_USE_TMA 1
+#define HUMMING_USE_TMA_A 0
+#define HUMMING_USE_TMA_AS 0
+#define HUMMING_USE_TMA_AS2 0
+#define HUMMING_USE_TMA_B 1
+#define HUMMING_USE_TMA_C 0
+#define HUMMING_USE_TMA_BS 1
+#define HUMMING_USE_TMA_BS2 0
+#define HUMMING_USE_TMA_BZP 0
+#define HUMMING_USE_TMA_BIAS 0
+#define HUMMING_MULTI_CAST_SIZE_A 1
+#define HUMMING_MULTI_CAST_SIZE_B 1
+#define HUMMING_USE_PDL 0
+#define HUMMING_RASTER_GROUP_M 1
+#define HUMMING_EVICT_WEIGHTS_FIRST 0
+#define HUMMING_MMA_TYPE_ID 2
+#define HUMMING_USE_UMMA_SS 0
+#define HUMMING_NUM_THREADS 384
+#define HUMMING_NUM_MATH_THREADS 128
+#define HUMMING_NUM_LOAD_THREADS 64
+#define HUMMING_SMEM_REUSE_MODE_ID 0
+
+#define HUMMING_USE_UMMA_PIPELINE 1
+#define HUMMING_USE_NATIVE_LDMATRIX_DEQUANT 0
+#define HUMMING_BLOCK_SHAPE_M 72
+#define HUMMING_BLOCK_SHAPE_N 128
+#define HUMMING_BLOCK_SHAPE_K 64
+
+
+#include <humming/kernel/humming_umma.cuh>
+
+
+class MmaOpClass {
+public:
+using ElementB = FloatingPointType<16, 8, 7>;
+  static constexpr MmaType kMmaType = MmaType::UMMA;
+  using MmaShape = Shape<8, 8, 16>;
+
+  using ValTypeC = float;
+  using ValTypeD = float;
+
+  static constexpr uint32_t kATypeBits = 16;
+  static constexpr uint32_t kBTypeBits = 16;
+  static constexpr uint32_t kCTypeBits = 32;
+  static constexpr uint32_t kDTypeBits = 32;
+  static constexpr bool kNativeMixed = false;
+
+  using ARegisters = uint32_t[2];
+  using BRegisters = uint32_t[2];
+  using CRegisters = float[2];
+  using DRegisters = float[2];
+
+  CUDA_INLINE
+  static void fma(uint32_t *a, uint32_t *b, float *c, float *d) {
+    d[0] = c[0];
+    d[1] = c[1];
+
+  };
+  static constexpr bool kSFIsE4M3 = true;
+};
+
+class LayerConfig {
+public:
+  static constexpr auto kSmVersion = 110u;
+  static constexpr auto kShapeN = 2304u;
+  static constexpr auto kShapeK = 1152u;
+  static constexpr auto kPadShapeN = 0u;
+  static constexpr auto kPadShapeK = 0u;
+  static constexpr auto kNumExperts = 128u;
+  static constexpr auto kInputQuantMode = InputQuantizationMode::Disabled;
+  static constexpr auto kInputScaleGroupSize = 0u;
+  static constexpr auto kWeightScaleGroupSize = 16u;
+  static constexpr auto kWeightScaleGroupSizeN = 0u;
+  static constexpr auto kWeightScaleType = WeightScaleType::GROUP;
+  static constexpr auto kWeightScale2Type = WeightScale2Type::TENSOR;
+  static constexpr auto kUseIntWeightScale = false;
+  static constexpr auto kUseFusedE8m0Scale = false;
+  static constexpr auto kHasZeroPoint = false;
+  static constexpr auto kIsFpZeroPoint = false;
+  static constexpr auto kHasBias = false;
+  static constexpr auto kUsePackedKLayout = false;
+  static constexpr auto kIsChannelWeightScale = false;
+  static constexpr auto kIsBlockWeightScale = false;
+  static constexpr auto kIsGroupWeightScale = true;
+  static constexpr auto kIsTensorWeightScale = false;
+  static constexpr auto kIsChannelWeightScale2 = false;
+  static constexpr auto kIsTensorWeightScale2 = true;
+  static constexpr auto kHasChannelWeightScale = false;
+  static constexpr auto kHasTensorWeightScale = true;
+  static constexpr auto kHasInputScale = false;
+  static constexpr auto kHasInputScale2 = false;
+  static constexpr auto kIsGroupInputScale = false;
+  static constexpr auto kIsTokenInputScale = false;
+  static constexpr auto kIsTensorInputScale = false;
+  static constexpr auto kIsTokenInputScale2 = false;
+  static constexpr auto kIsTensorInputScale2 = false;
+  static constexpr auto kUseRawWeight = false;
+  static constexpr auto kUseFlatWeight = false;
+  static constexpr auto kUseLdmatrixDequant = false;
+  static constexpr auto kUseNativeDequant = false;
+  static constexpr auto kUseBlockScaledMma = false;
+  static constexpr auto kMmaScaleGroupSize = 16u;
+};
+
+class ComputeConfig {
+public:
+  static constexpr auto kUseF16Accum = false;
+  static constexpr auto kUseBatchInvariant = false;
+  static constexpr auto kUseMMajorInputScale = false;
+  static constexpr auto kGemmType = GemmType::INDEXED;
+  static constexpr auto kGemmTypeId = 1u;
+  static constexpr auto kIsIndexedGemm = true;
+  static constexpr auto kIsGroupedGemm = false;
+  static constexpr auto kIsGroupedContiguousGemm = false;
+  static constexpr auto kIsGroupedMaskedGemm = false;
+};
+
+class TuningConfig {
+public:
+  static constexpr auto kMmaType = MmaType::UMMA;
+  static constexpr auto kUseStreamK = false;
+  static constexpr auto kWgmmaUseLateAS = false;
+  static constexpr auto kWgmmaSplitIssueWait = false;
+  static constexpr auto kNumStages = 4u;
+  static constexpr auto kProducerStageUnroll = 4u;
+  static constexpr auto kConsumerStageUnroll = 4u;
+  static constexpr auto kNumCtasPerSm = 2u;
+  static constexpr auto kUmmaNumDequantWarpgroups = 1u;
+  static constexpr auto kUmmaCtaGroupSize = 1u;
+  static constexpr auto kUmmaSplitAsyncLoads = false;
+  static constexpr auto kOutputChunkRows = 32u;
+  static constexpr auto kUseWarpSpec = true;
+  static constexpr auto kUseTma = true;
+  static constexpr auto kUseTmaA = false;
+  static constexpr auto kUseTmaAS = false;
+  static constexpr auto kUseTmaAS2 = false;
+  static constexpr auto kUseTmaB = true;
+  static constexpr auto kUseTmaC = false;
+  static constexpr auto kUseTmaBS = true;
+  static constexpr auto kUseTmaBS2 = false;
+  static constexpr auto kUseTmaBZP = false;
+  static constexpr auto kUseTmaBias = false;
+  static constexpr auto kSmemReuseMode = SmemReuseMode::NONE;
+  static constexpr auto kMultiCastSizeA = 1u;
+  static constexpr auto kMultiCastSizeB = 1u;
+  static constexpr auto kUsePdl = false;
+  static constexpr auto kRasterGroupM = 1u;
+  static constexpr auto kEvictWeightsFirst = false;
+  static constexpr auto kMmaTypeId = 2u;
+  static constexpr auto kUseUmmaSs = false;
+  static constexpr auto kNumThreads = 384u;
+  static constexpr auto kNumMathThreads = 128u;
+  static constexpr auto kNumLoadThreads = 64u;
+  static constexpr auto kSmemReuseModeId = 0u;
+};
+
+using SharedStorageType = SharedStorage<
+    MmaOpClass,
+    Shape<72, 128, 64>,
+    Shape<72, 32, 64>,
+    FloatingPointType<16, 8, 7>,
+    FloatingPointType<4, 2, 1>,
+    FloatingPointType<8, 4, 3>,
+    LayerConfig,
+    ComputeConfig,
+    TuningConfig>;
+
+
+
+extern "C" __constant__ uint32_t SMEM_SIZE = sizeof(SharedStorageType);
+extern "C" __constant__ uint32_t OUTPUT_TILE_ROWS = SharedStorageType::kOutputTileRows;
+extern "C" __constant__ uint32_t OUTPUT_TILE_COLUMNS = SharedStorageType::kOutputTileColumns;
+extern "C" __constant__ uint32_t NUM_STREAM_K_LOCKS_PER_TILE = SharedStorageType::kNumStreamKLocksPerTile;
+extern "C" __constant__ uint32_t SMEM_SIZE_A = 
+    SharedStorageType::kNumStages * SharedStorageType::kStageSizeA * sizeof(int4);
+extern "C" __constant__ uint32_t SMEM_SIZE_B = 
+    SharedStorageType::kNumStages * SharedStorageType::kStageSizeB * sizeof(int4);
+extern "C" __constant__ uint32_t SMEM_SIZE_REDUCE = sizeof(SharedStorageType::reduce);
+
+extern "C" __constant__ uint32_t PROBLEM_SHAPE_N = 2304;
+extern "C" __constant__ uint32_t PROBLEM_SHAPE_K = 1152;
+
+extern "C" __constant__ uint32_t BLOCK_SHAPE_M = 72;
+extern "C" __constant__ uint32_t BLOCK_SHAPE_N = 128;
+extern "C" __constant__ uint32_t BLOCK_SHAPE_K = 64;
+
+extern "C" __constant__ uint32_t WARP_SHAPE_M = 72;
+extern "C" __constant__ uint32_t WARP_SHAPE_N = 32;
+extern "C" __constant__ uint32_t WARP_SHAPE_K = 64;
+
+extern "C" __constant__ uint32_t A_DTYPE_ID = FloatingPointType<16, 8, 7>::kId;
+extern "C" __constant__ uint32_t B_DTYPE_ID = FloatingPointType<4, 2, 1>::kId;
+extern "C" __constant__ uint32_t C_DTYPE_ID = FloatingPointType<16, 8, 7>::kId;
+extern "C" __constant__ uint32_t BS_DTYPE_ID = FloatingPointType<8, 4, 3>::kId;
+
+extern "C" __constant__ uint32_t SM_VERSION = 110;
+extern "C" __constant__ uint32_t SHAPE_N = 2304;
+extern "C" __constant__ uint32_t SHAPE_K = 1152;
+extern "C" __constant__ uint32_t PAD_SHAPE_N = 0;
+extern "C" __constant__ uint32_t PAD_SHAPE_K = 0;
+extern "C" __constant__ uint32_t NUM_EXPERTS = 128;
+extern "C" __constant__ uint32_t INPUT_SCALE_GROUP_SIZE = 0;
+extern "C" __constant__ uint32_t WEIGHT_SCALE_GROUP_SIZE = 16;
+extern "C" __constant__ uint32_t WEIGHT_SCALE_GROUP_SIZE_N = 0;
+extern "C" __constant__ uint32_t USE_INT_WEIGHT_SCALE = 0;
+extern "C" __constant__ uint32_t USE_FUSED_E8M0_SCALE = 0;
+extern "C" __constant__ uint32_t HAS_ZERO_POINT = 0;
+extern "C" __constant__ uint32_t IS_FP_ZERO_POINT = 0;
+extern "C" __constant__ uint32_t HAS_BIAS = 0;
+extern "C" __constant__ uint32_t USE_PACKED_K_LAYOUT = 0;
+extern "C" __constant__ uint32_t IS_CHANNEL_WEIGHT_SCALE = 0;
+extern "C" __constant__ uint32_t IS_BLOCK_WEIGHT_SCALE = 0;
+extern "C" __constant__ uint32_t IS_GROUP_WEIGHT_SCALE = 1;
+extern "C" __constant__ uint32_t IS_TENSOR_WEIGHT_SCALE = 0;
+extern "C" __constant__ uint32_t IS_CHANNEL_WEIGHT_SCALE_2 = 0;
+extern "C" __constant__ uint32_t IS_TENSOR_WEIGHT_SCALE_2 = 1;
+extern "C" __constant__ uint32_t HAS_CHANNEL_WEIGHT_SCALE = 0;
+extern "C" __constant__ uint32_t HAS_TENSOR_WEIGHT_SCALE = 1;
+extern "C" __constant__ uint32_t HAS_INPUT_SCALE = 0;
+extern "C" __constant__ uint32_t HAS_INPUT_SCALE_2 = 0;
+extern "C" __constant__ uint32_t IS_GROUP_INPUT_SCALE = 0;
+extern "C" __constant__ uint32_t IS_TOKEN_INPUT_SCALE = 0;
+extern "C" __constant__ uint32_t IS_TENSOR_INPUT_SCALE = 0;
+extern "C" __constant__ uint32_t IS_TOKEN_INPUT_SCALE_2 = 0;
+extern "C" __constant__ uint32_t IS_TENSOR_INPUT_SCALE_2 = 0;
+extern "C" __constant__ uint32_t USE_RAW_WEIGHT = 0;
+extern "C" __constant__ uint32_t USE_FLAT_WEIGHT = 0;
+extern "C" __constant__ uint32_t USE_LDMATRIX_DEQUANT = 0;
+extern "C" __constant__ uint32_t USE_NATIVE_DEQUANT = 0;
+extern "C" __constant__ uint32_t USE_BLOCK_SCALED_MMA = 0;
+extern "C" __constant__ uint32_t MMA_SCALE_GROUP_SIZE = 16;
+
+extern "C" __constant__ uint32_t USE_F16_ACCUM = 0;
+extern "C" __constant__ uint32_t USE_BATCH_INVARIANT = 0;
+extern "C" __constant__ uint32_t USE_M_MAJOR_INPUT_SCALE = 0;
+extern "C" __constant__ uint32_t GEMM_TYPE_ID = 1;
+extern "C" __constant__ uint32_t IS_INDEXED_GEMM = 1;
+extern "C" __constant__ uint32_t IS_GROUPED_GEMM = 0;
+extern "C" __constant__ uint32_t IS_GROUPED_CONTIGUOUS_GEMM = 0;
+extern "C" __constant__ uint32_t IS_GROUPED_MASKED_GEMM = 0;
+
+extern "C" __constant__ uint32_t USE_STREAM_K = 0;
+extern "C" __constant__ uint32_t WGMMA_USE_LATE_AS = 0;
+extern "C" __constant__ uint32_t WGMMA_SPLIT_ISSUE_WAIT = 0;
+extern "C" __constant__ uint32_t NUM_STAGES = 4;
+extern "C" __constant__ uint32_t PRODUCER_STAGE_UNROLL = 4;
+extern "C" __constant__ uint32_t CONSUMER_STAGE_UNROLL = 4;
+extern "C" __constant__ uint32_t NUM_CTAS_PER_SM = 2;
+extern "C" __constant__ uint32_t UMMA_NUM_DEQUANT_WARPGROUPS = 1;
+extern "C" __constant__ uint32_t UMMA_CTA_GROUP_SIZE = 1;
+extern "C" __constant__ uint32_t UMMA_SPLIT_ASYNC_LOADS = 0;
+extern "C" __constant__ uint32_t OUTPUT_CHUNK_ROWS = 32;
+extern "C" __constant__ uint32_t USE_WARP_SPEC = 1;
+extern "C" __constant__ uint32_t USE_TMA = 1;
+extern "C" __constant__ uint32_t USE_TMA_A = 0;
+extern "C" __constant__ uint32_t USE_TMA_AS = 0;
+extern "C" __constant__ uint32_t USE_TMA_AS2 = 0;
+extern "C" __constant__ uint32_t USE_TMA_B = 1;
+extern "C" __constant__ uint32_t USE_TMA_C = 0;
+extern "C" __constant__ uint32_t USE_TMA_BS = 1;
+extern "C" __constant__ uint32_t USE_TMA_BS2 = 0;
+extern "C" __constant__ uint32_t USE_TMA_BZP = 0;
+extern "C" __constant__ uint32_t USE_TMA_BIAS = 0;
+extern "C" __constant__ uint32_t MULTI_CAST_SIZE_A = 1;
+extern "C" __constant__ uint32_t MULTI_CAST_SIZE_B = 1;
+extern "C" __constant__ uint32_t USE_PDL = 0;
+extern "C" __constant__ uint32_t RASTER_GROUP_M = 1;
+extern "C" __constant__ uint32_t EVICT_WEIGHTS_FIRST = 0;
+extern "C" __constant__ uint32_t MMA_TYPE_ID = 2;
+extern "C" __constant__ uint32_t USE_UMMA_SS = 0;
+extern "C" __constant__ uint32_t NUM_THREADS = 384;
+extern "C" __constant__ uint32_t NUM_MATH_THREADS = 128;
+extern "C" __constant__ uint32_t NUM_LOAD_THREADS = 64;
+extern "C" __constant__ uint32_t SMEM_REUSE_MODE_ID = 0;

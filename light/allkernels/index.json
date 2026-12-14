@@ -1,0 +1,1886 @@
+{
+  "format": 1,
+  "image": "sha256:f95362fc89f98d28a429d7047caa9090ccab881e1c4ffd0385f643627211c6de",
+  "repository": "01c421793f76dfe12b7fa02b908246d828243107",
+  "packages": {
+    "vllm": "0.1.dev25855+g7cb5dae22.cu130",
+    "flashinfer-python": "0.7.4",
+    "humming-kernels": "0.1.20",
+    "torch": "2.14.0+cu130",
+    "nvidia-cublas": "13.1.1.3",
+    "nvidia-cuda-cccl": "13.0.85"
+  },
+  "torch_git": "08187d9e0fba026dc8217405802ab5381dc88d90",
+  "traces": {
+    "D": "../experiments/results/sm110-decode-kernel-profile.json",
+    "S": "../experiments/results/sm110-copy-kernel-profile.json",
+    "R": "../experiments/results/sm110-copy-repeat-kernel-profile.json",
+    "T": "../experiments/results/sm110-copy-repeat-tile-kernel-profile.json"
+  },
+  "kernels": [
+    {
+      "name": "_add_softcap_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/dspark.py"
+      ],
+      "traces": {
+        "D": 36
+      }
+    },
+    {
+      "name": "_apply_grammar_bitmask_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/structured_outputs.py"
+      ]
+    },
+    {
+      "name": "_apply_write_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/buffer_utils.py"
+      ],
+      "traces": {
+        "D": 80,
+        "S": 39,
+        "R": 77,
+        "T": 77
+      }
+    },
+    {
+      "name": "_argmax_finish",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/sample/greedy_argmax.py"
+      ],
+      "traces": {
+        "D": 46
+      }
+    },
+    {
+      "name": "_argmax_partial",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/sample/greedy_argmax.py"
+      ],
+      "traces": {
+        "D": 40
+      }
+    },
+    {
+      "name": "_attn_prologue_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/sconv.py"
+      ],
+      "traces": {
+        "D": 15,
+        "S": 11,
+        "R": 15,
+        "T": 15
+      }
+    },
+    {
+      "name": "_attn_res_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/attn_res.py"
+      ],
+      "traces": {
+        "S": 23,
+        "R": 6,
+        "T": 7
+      }
+    },
+    {
+      "name": "_attn_res_row_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/attn_res.py"
+      ],
+      "traces": {
+        "D": 13,
+        "S": 16,
+        "R": 43,
+        "T": 43
+      }
+    },
+    {
+      "name": "_blend_rms_norm_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/loop.py"
+      ],
+      "traces": {
+        "D": 17,
+        "S": 17,
+        "R": 8,
+        "T": 8
+      }
+    },
+    {
+      "name": "_choose",
+      "kind": "python",
+      "files": [
+        "py/light/kernels/shortlist.py"
+      ]
+    },
+    {
+      "name": "_combine_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/moe.py"
+      ],
+      "traces": {
+        "D": 1,
+        "S": 1,
+        "R": 3,
+        "T": 4
+      }
+    },
+    {
+      "name": "_combine_sampled_and_draft_tokens_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/input_batch.py"
+      ],
+      "traces": {
+        "D": 66,
+        "S": 49,
+        "R": 97,
+        "T": 98
+      }
+    },
+    {
+      "name": "_complete",
+      "kind": "python",
+      "files": [
+        "py/light/experiments/runtime/kernels/consensus.py"
+      ]
+    },
+    {
+      "name": "_compute_local_logits_stats_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py"
+      ],
+      "traces": {
+        "D": 44
+      }
+    },
+    {
+      "name": "_compute_slot_mappings_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/block_table.py"
+      ],
+      "traces": {
+        "D": 65,
+        "S": 65,
+        "R": 86,
+        "T": 85
+      }
+    },
+    {
+      "name": "_count_routes",
+      "kind": "python",
+      "files": [
+        "py/inkling_kernels/alignment.py"
+      ],
+      "traces": {
+        "S": 33,
+        "R": 36,
+        "T": 35
+      }
+    },
+    {
+      "name": "_expand_idx_mapping_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/input_batch.py"
+      ],
+      "traces": {
+        "D": 76
+      }
+    },
+    {
+      "name": "_finish_decode",
+      "kind": "python",
+      "files": [
+        "py/inkling_kernels/alignment.py"
+      ]
+    },
+    {
+      "name": "_gate_sink_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/attention.py"
+      ],
+      "traces": {
+        "S": 29,
+        "R": 20,
+        "T": 21
+      }
+    },
+    {
+      "name": "_gather_block_tables_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/block_table.py"
+      ],
+      "traces": {
+        "D": 63,
+        "S": 44,
+        "R": 91,
+        "T": 89
+      }
+    },
+    {
+      "name": "_gather_draft_sampled_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py"
+      ],
+      "traces": {
+        "D": 68
+      }
+    },
+    {
+      "name": "_gemv_q8_kernel",
+      "kind": "python",
+      "files": [
+        "py/inkling_kernels/gemv_q8.py"
+      ],
+      "traces": {
+        "D": 9
+      }
+    },
+    {
+      "name": "_get_num_sampled_and_rejected_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/input_batch.py"
+      ],
+      "traces": {
+        "D": 77,
+        "S": 71,
+        "R": 93,
+        "T": 97
+      }
+    },
+    {
+      "name": "_gumbel_combine_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/sample/gumbel.py"
+      ],
+      "traces": {
+        "S": 72,
+        "R": 96,
+        "T": 95
+      }
+    },
+    {
+      "name": "_gumbel_sample_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/sample/gumbel.py"
+      ],
+      "traces": {
+        "S": 45,
+        "R": 81,
+        "T": 82
+      }
+    },
+    {
+      "name": "_indexed_q8",
+      "kind": "python",
+      "files": [
+        "py/light/experiments/runtime/kernels/batch_vocab.py"
+      ]
+    },
+    {
+      "name": "_insert_resampled_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py"
+      ],
+      "traces": {
+        "D": 75
+      }
+    },
+    {
+      "name": "_k_group_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/linear.py"
+      ],
+      "traces": {
+        "D": 16,
+        "S": 26,
+        "R": 45,
+        "T": 45
+      }
+    },
+    {
+      "name": "_k_group_tma_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/linear.py"
+      ],
+      "traces": {
+        "R": 40,
+        "T": 39
+      }
+    },
+    {
+      "name": "_local_winners",
+      "kind": "python",
+      "files": [
+        "py/light/experiments/runtime/kernels/selection.py"
+      ]
+    },
+    {
+      "name": "_log_scaling_tau_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/attention.py"
+      ],
+      "traces": {
+        "D": 81,
+        "S": 76,
+        "R": 101,
+        "T": 93
+      }
+    },
+    {
+      "name": "_markov_gate_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/dspark.py"
+      ],
+      "traces": {
+        "D": 42
+      }
+    },
+    {
+      "name": "_mix_rmsnorm_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/dspark.py"
+      ],
+      "traces": {
+        "D": 45,
+        "S": 41,
+        "R": 46,
+        "T": 46
+      }
+    },
+    {
+      "name": "_pair_rms_norm_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/loop.py"
+      ],
+      "traces": {
+        "D": 24,
+        "S": 24,
+        "R": 11,
+        "T": 12
+      }
+    },
+    {
+      "name": "_post_update_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/input_batch.py"
+      ],
+      "traces": {
+        "D": 53,
+        "S": 61,
+        "R": 88,
+        "T": 88
+      }
+    },
+    {
+      "name": "_prefix_chunks",
+      "kind": "python",
+      "files": [
+        "py/inkling_kernels/alignment.py"
+      ],
+      "traces": {
+        "S": 38,
+        "R": 54,
+        "T": 55
+      }
+    },
+    {
+      "name": "_prepare_dflash_inputs_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py"
+      ],
+      "traces": {
+        "D": 48,
+        "S": 55,
+        "R": 82,
+        "T": 81
+      }
+    },
+    {
+      "name": "_prepare_pos_seq_lens_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/input_batch.py"
+      ],
+      "traces": {
+        "D": 79,
+        "S": 74,
+        "R": 98,
+        "T": 99
+      }
+    },
+    {
+      "name": "_prepare_prefill_inputs_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/input_batch.py"
+      ],
+      "traces": {
+        "S": 58,
+        "R": 89,
+        "T": 87
+      }
+    },
+    {
+      "name": "_prompt_logprobs_token_ids_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/sample/prompt_logprob.py"
+      ],
+      "traces": {
+        "S": 63,
+        "R": 100,
+        "T": 100
+      }
+    },
+    {
+      "name": "_qk_norm_rope_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/dspark.py"
+      ],
+      "traces": {
+        "D": 37,
+        "S": 43,
+        "R": 63,
+        "T": 64
+      }
+    },
+    {
+      "name": "_qr_rel_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/sconv.py"
+      ],
+      "traces": {
+        "R": 7,
+        "T": 6
+      }
+    },
+    {
+      "name": "_ranks_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/sample/logprob.py"
+      ],
+      "traces": {
+        "S": 27,
+        "R": 57,
+        "T": 58
+      }
+    },
+    {
+      "name": "_rejection_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py"
+      ],
+      "traces": {
+        "D": 54
+      }
+    },
+    {
+      "name": "_rel_attention_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/attention_sm90.py"
+      ],
+      "traces": {
+        "D": 8,
+        "S": 3,
+        "R": 2,
+        "T": 2
+      }
+    },
+    {
+      "name": "_rel_decode_combine_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/attention.py"
+      ],
+      "traces": {
+        "D": 14
+      }
+    },
+    {
+      "name": "_replace_rows",
+      "kind": "python",
+      "files": [
+        "py/light/experiments/runtime/kernels/vocab_rows.py"
+      ]
+    },
+    {
+      "name": "_resample_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py"
+      ],
+      "traces": {
+        "D": 59
+      }
+    },
+    {
+      "name": "_rms_norm_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/norm.py"
+      ],
+      "traces": {
+        "D": 52,
+        "S": 53,
+        "R": 70,
+        "T": 69
+      }
+    },
+    {
+      "name": "_scatter_routes",
+      "kind": "python",
+      "files": [
+        "py/inkling_kernels/alignment.py"
+      ],
+      "traces": {
+        "S": 35,
+        "R": 60,
+        "T": 61
+      }
+    },
+    {
+      "name": "_sconv_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/sconv.py"
+      ],
+      "traces": {
+        "D": 12,
+        "S": 13,
+        "R": 14,
+        "T": 14
+      }
+    },
+    {
+      "name": "_score",
+      "kind": "python",
+      "files": [
+        "py/light/kernels/shortlist.py"
+      ]
+    },
+    {
+      "name": "_select_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/moe_sm90.py"
+      ],
+      "traces": {
+        "D": 21,
+        "S": 30,
+        "R": 38,
+        "T": 38
+      }
+    },
+    {
+      "name": "_seq_metadata_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling/nvidia/ops/sconv.py"
+      ],
+      "traces": {
+        "D": 50,
+        "S": 51,
+        "R": 78,
+        "T": 78
+      }
+    },
+    {
+      "name": "_silu_and_mul_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/dspark.py"
+      ],
+      "traces": {
+        "D": 51
+      }
+    },
+    {
+      "name": "_small_routes",
+      "kind": "python",
+      "files": [
+        "py/light/kernels/routes.py"
+      ],
+      "traces": {
+        "D": 22
+      }
+    },
+    {
+      "name": "_swiglu_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/models/inkling2/nvidia/ops/moe_sm90.py"
+      ],
+      "traces": {
+        "D": 20,
+        "S": 15,
+        "R": 9,
+        "T": 9
+      }
+    },
+    {
+      "name": "_target_winner",
+      "kind": "python",
+      "files": [
+        "py/light/experiments/runtime/kernels/selection.py"
+      ]
+    },
+    {
+      "name": "_topk_log_softmax_kernel",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/worker/gpu/sample/logprob.py"
+      ],
+      "traces": {
+        "S": 20,
+        "R": 50,
+        "T": 49
+      }
+    },
+    {
+      "name": "at::native::mbtopk::computeDigitCumSum(short *, unsigned int *, unsigned int)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorTopK.cu"
+      ],
+      "traces": {
+        "S": 40,
+        "R": 84,
+        "T": 83
+      }
+    },
+    {
+      "name": "extend_draft",
+      "kind": "python",
+      "files": [
+        "py/light/experiments/runtime/kernels/draft_extension.py"
+      ]
+    },
+    {
+      "name": "kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64230423041_tensorptrbf16gmemalign128oi64230423041_tensorptrbf16gme_0",
+      "kind": "Python CuTe DSL",
+      "files": [
+        "py/flashinfer/norm/kernels/fused_add_rmsnorm.py"
+      ],
+      "traces": {
+        "D": 35
+      }
+    },
+    {
+      "name": "kernel_cutlass_kernel_flashinfernormkernelsrmsnormRMSNormKernel_object_at__tensorptrbf16gmemalign128oi641281281_tensorptrbf16gmemalign16o1281_tensorptrbf16gmemalign128oi641281281___True_8_0",
+      "kind": "Python CuTe DSL",
+      "files": [
+        "py/flashinfer/norm/kernels/rmsnorm.py"
+      ],
+      "traces": {
+        "D": 60,
+        "S": 59,
+        "R": 74,
+        "T": 75
+      }
+    },
+    {
+      "name": "kernel_cutlass_kernel_flashinfernormkernelsrmsnormRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64230423041_tensorptrbf16gmemalign16o23041_tensorptrbf16gmemalign128oi64230423041___T_0",
+      "kind": "Python CuTe DSL",
+      "files": [
+        "py/flashinfer/norm/kernels/rmsnorm.py"
+      ],
+      "traces": {
+        "D": 71
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_128x168_64x5_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 44,
+        "T": 44
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_128x8_64x12_2x1_v_bx_splitK_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 29
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_192x256_64x5_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 19,
+        "T": 20
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_256x104_64x4_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 66,
+        "T": 66
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_256x112_64x5_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 6,
+        "R": 31,
+        "T": 30
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_256x192_64x4_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 29,
+        "T": 29
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_256x8_64x6_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 25
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_384x104_64x3_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 53,
+        "T": 54
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_384x112_64x3_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 25
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_512x32_64x3_1x1_h_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 59,
+        "T": 59
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_512x8_64x3_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 3,
+        "S": 8,
+        "R": 22,
+        "T": 22
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_64x8_64x16_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 19
+      }
+    },
+    {
+      "name": "nvjet_sm110_tss_64x8_64x16_4x1_v_badd_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 33
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_112x128_64x7_2x1_v_bz_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 34,
+        "R": 69,
+        "T": 70
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_128x104_64x7_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 35,
+        "T": 34
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_128x112_64x9_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 10
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_128x168_64x5_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 34,
+        "T": 36
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_128x192_64x7_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 21,
+        "T": 19
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 17,
+        "T": 18
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_128x8_64x12_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 6
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_160x192_64x4_1x1_h_bz_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 23,
+        "T": 23
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_168x128_64x5_1x1_h_bz_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 71,
+        "T": 71
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_168x128_64x5_2x1_v_bz_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 5,
+        "R": 27,
+        "T": 27
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_16x64_64x16_4x1_v_bz_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 18
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_216x128_64x5_2x1_v_bz_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 9,
+        "R": 33,
+        "T": 33
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_24x64_64x16_1x2_h_bz_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 28,
+        "R": 58,
+        "T": 60
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_256x128_64x5_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 30,
+        "T": 28
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_256x168_64x3_1x2_h_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 37,
+        "T": 37
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_256x256_64x4_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 16,
+        "T": 16
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_256x72_64x5_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 41,
+        "T": 41
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_32x128_64x10_1x4_h_bz_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 55,
+        "T": 56
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_32x64_64x16_2x1_v_bz_splitK_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 23
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_32x64_64x16_2x2_2cta_h_bz_splitK_TNN",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 32
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_384x8_64x4_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 4
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x104_64x10_4x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 42,
+        "T": 42
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x112_64x14_2x1_2cta_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 14
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x128_64x9_1x4_h_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 49,
+        "T": 52
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x160_64x7_1x1_h_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 24,
+        "T": 24
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x16_64x16_1x4_h_bz_splitK_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "S": 37,
+        "R": 73,
+        "T": 74
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x24_64x16_1x1_h_bz_splitK_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 62,
+        "T": 63
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x40_64x16_1x2_h_bz_splitK_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 76,
+        "T": 76
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x56_64x14_1x2_h_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 61,
+        "T": 62
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x72_64x13_1x1_h_bz_splitK_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "R": 67,
+        "T": 67
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x8_64x16_2x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 5
+      }
+    },
+    {
+      "name": "nvjet_sm110_tst_64x8_64x16_4x1_v_bz_TNT",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 11
+      }
+    },
+    {
+      "name": "reshape_and_cache_kernel_flash",
+      "kind": "python",
+      "files": [
+        "py/vllm/v1/attention/ops/triton_reshape_and_cache_flash.py"
+      ],
+      "traces": {
+        "D": 39,
+        "S": 42,
+        "R": 64,
+        "T": 65
+      }
+    },
+    {
+      "name": "void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tensor &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(long) (instance 1)]>(T1, T2, function_traits<T2>::result_type *)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/RangeFactories.cu"
+      ],
+      "traces": {
+        "S": 75,
+        "R": 103,
+        "T": 103
+      }
+    },
+    {
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy<at::native::<unnamed>::OpaqueType<(unsigned int)2>, unsigned int, (int)3, (int)64, (int)64>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorShape.cu"
+      ],
+      "traces": {
+        "D": 62
+      }
+    },
+    {
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy_alignedK_contig<at::native::<unnamed>::OpaqueType<(unsigned int)8>, unsigned int, (int)2, (int)128, (int)1, (int)16>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorShape.cu"
+      ],
+      "traces": {
+        "S": 69,
+        "R": 104,
+        "T": 105
+      }
+    },
+    {
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy_vectorized<at::native::<unnamed>::OpaqueType<(unsigned int)2>, unsigned int, (int)2, (int)128, (int)1, (int)16, (int)8>(char *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorShape.cu"
+      ],
+      "traces": {
+        "D": 41,
+        "S": 46,
+        "R": 56,
+        "T": 57
+      }
+    },
+    {
+      "name": "void at::native::<unnamed>::indexSelectSmallIndex<c10::BFloat16, int, unsigned int, (int)2, (int)2, (int)-2>(at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<const T1, T3>, at::cuda::detail::TensorInfo<const T2, T3>, int, int, T3, long)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/Indexing.cu"
+      ],
+      "traces": {
+        "D": 67
+      }
+    },
+    {
+      "name": "void at::native::<unnamed>::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, (int)2, (int)2, (int)-2>(at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<const T1, T3>, at::cuda::detail::TensorInfo<const T2, T3>, int, int, T3, long)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/Indexing.cu"
+      ],
+      "traces": {
+        "D": 31
+      }
+    },
+    {
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/BinaryMulKernel.cu",
+        "py/torch/aten/src/ATen/native/cuda/BinaryInternal.h"
+      ],
+      "traces": {
+        "D": 28,
+        "S": 19,
+        "R": 48,
+        "T": 48
+      }
+    },
+    {
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/Copy.cu",
+        "py/torch/aten/src/ATen/native/cuda/CUDALoops.cuh"
+      ],
+      "traces": {
+        "D": 74
+      }
+    },
+    {
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 12)]::operator ()() const::[lambda(c10::BFloat16) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/Copy.cu",
+        "py/torch/aten/src/ATen/native/cuda/CUDALoops.cuh"
+      ],
+      "traces": {
+        "D": 47,
+        "S": 47,
+        "R": 68,
+        "T": 68
+      }
+    },
+    {
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/IndexKernel.cu"
+      ],
+      "traces": {
+        "D": 43,
+        "S": 50,
+        "R": 79,
+        "T": 79
+      }
+    },
+    {
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/IndexKernel.cu"
+      ],
+      "traces": {
+        "D": 64,
+        "S": 57,
+        "R": 83,
+        "T": 91
+      }
+    },
+    {
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/IndexKernel.cu"
+      ],
+      "traces": {
+        "D": 32,
+        "S": 54,
+        "R": 80,
+        "T": 80
+      }
+    },
+    {
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_put_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIterator &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/IndexKernel.cu"
+      ],
+      "traces": {
+        "D": 57,
+        "S": 62,
+        "R": 87,
+        "T": 86
+      }
+    },
+    {
+      "name": "void at::native::mbtopk::computeBlockDigitCounts<float, unsigned int, unsigned int, (int)2>(at::cuda::detail::TensorInfo<const T1, T2>, unsigned int, unsigned int *, unsigned int, T2, int, int, unsigned int, T3, T3 *, short *)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorTopK.cu"
+      ],
+      "traces": {
+        "S": 12,
+        "R": 39,
+        "T": 40
+      }
+    },
+    {
+      "name": "void at::native::mbtopk::computeBlockwiseKthCounts<unsigned int>(T1 *, short *, unsigned int, unsigned int, unsigned int *)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorTopK.cu"
+      ],
+      "traces": {
+        "S": 66,
+        "R": 102,
+        "T": 102
+      }
+    },
+    {
+      "name": "void at::native::mbtopk::computeBlockwiseWithinKCounts<unsigned int, float>(T1 *, short *, unsigned int *, unsigned int *, unsigned int, int, bool, unsigned int *, T2 *, unsigned int *, T1 *, unsigned int)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorTopK.cu"
+      ],
+      "traces": {
+        "S": 36,
+        "R": 72,
+        "T": 72
+      }
+    },
+    {
+      "name": "void at::native::mbtopk::fill<unsigned int, unsigned int>(T1 *, T1, T2)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorTopK.cu"
+      ],
+      "traces": {
+        "S": 73,
+        "R": 107,
+        "T": 107
+      }
+    },
+    {
+      "name": "void at::native::mbtopk::gatherTopK<float, unsigned int, (int)2>(at::cuda::detail::TensorInfo<const T1, T2>, T2, T2, bool, unsigned int, T2, at::cuda::detail::TensorInfo<T1, T2>, T2, at::cuda::detail::TensorInfo<long, T2>, T2, unsigned int, unsigned int, T1 *, unsigned int *, unsigned int *, unsigned int)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorTopK.cu"
+      ],
+      "traces": {
+        "S": 18,
+        "R": 47,
+        "T": 47
+      }
+    },
+    {
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::sum_functor<long, long, long>::operator ()(at::TensorIterator &)::[lambda(long, long) (instance 1)]>, unsigned int, long, (int)4, (int)4>>(T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/ReduceSumProdKernel.cu",
+        "py/torch/aten/src/ATen/native/cuda/Reduce.cuh"
+      ],
+      "traces": {
+        "D": 70
+      }
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::BinaryFunctor<long, long, long, at::native::minimum_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long, long) (instance 1)]>, std::array<char *, (unsigned long)3>, (int)4, TrivialOffsetCalculator<(int)2, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)2>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/MaxMinElementwiseKernel.cu"
+      ],
+      "traces": {
+        "D": 73
+      }
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<int>, std::array<char *, (unsigned long)3>, (int)4, TrivialOffsetCalculator<(int)2, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, T1, T2, T4, T5, T6, T7)",
+      "kind": "generated CUDA functor",
+      "files": [
+        "py/torch/aten/src/ATen/native/ufunc/add.h",
+        "py/torch/torchgen/dest/ufunc.py",
+        "py/torch/aten/src/ATen/native/cuda/CUDALoops.cuh"
+      ],
+      "traces": {
+        "D": 69
+      }
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/Copy.cu",
+        "py/torch/aten/src/ATen/native/cuda/CUDALoops.cuh"
+      ],
+      "traces": {
+        "S": 67,
+        "R": 105,
+        "T": 104
+      }
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/Copy.cu",
+        "py/torch/aten/src/ATen/native/cuda/CUDALoops.cuh"
+      ],
+      "traces": {
+        "D": 49,
+        "S": 60,
+        "R": 90,
+        "T": 90
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)2, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/FillKernel.cu"
+      ],
+      "traces": {
+        "S": 64,
+        "R": 95,
+        "T": 94
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::launch_clamp_scalar(at::TensorIteratorBase &, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int) (instance 1)], std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/TensorCompare.cu"
+      ],
+      "traces": {
+        "D": 78
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/BinaryMulKernel.cu",
+        "py/torch/aten/src/ATen/native/cuda/BinaryInternal.h"
+      ],
+      "traces": {
+        "D": 34,
+        "S": 21,
+        "R": 52,
+        "T": 51
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<long, long, bool, at::native::<unnamed>::CompareEqFunctor<long>>, std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/CompareEQKernel.cu"
+      ],
+      "traces": {
+        "D": 72
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/BinaryMulKernel.cu",
+        "py/torch/aten/src/ATen/native/cuda/BinaryInternal.h"
+      ],
+      "traces": {
+        "S": 52,
+        "R": 85,
+        "T": 84
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)",
+      "kind": "generated CUDA functor",
+      "files": [
+        "py/torch/aten/src/ATen/native/ufunc/add.h",
+        "py/torch/torchgen/dest/ufunc.py",
+        "py/torch/aten/src/ATen/native/cuda/CUDALoops.cuh"
+      ],
+      "traces": {
+        "D": 56
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<bool>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/FillKernel.cu"
+      ],
+      "traces": {
+        "D": 82,
+        "S": 77,
+        "R": 99,
+        "T": 101
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/FillKernel.cu"
+      ],
+      "traces": {
+        "D": 61
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/FillKernel.cu"
+      ],
+      "traces": {
+        "S": 70,
+        "R": 94,
+        "T": 96
+      }
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::tanh_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/UnaryGeometricTanhKernel.cu"
+      ],
+      "traces": {
+        "D": 38,
+        "S": 22,
+        "R": 51,
+        "T": 53
+      }
+    },
+    {
+      "name": "void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, long, long, bool)",
+      "kind": "CUDA",
+      "files": [
+        "py/torch/aten/src/ATen/native/cuda/IndexKernelUtils.cu"
+      ],
+      "traces": {
+        "D": 58,
+        "S": 56,
+        "R": 75,
+        "T": 73
+      }
+    },
+    {
+      "name": "void at_cuda_detail::cub::detail::scan_by_key::DeviceScanByKeyInitKernel<at_cuda_detail::cub::ReduceByKeyScanTileState<unsigned int, int, (bool)1>, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::transform_iterator<at::native::mbtopk::BlockIdxToKey, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::counting_iterator<unsigned int, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default>, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default>, unsigned long long>(T1, T2, cuda::std::__4::iterator_traits<T2>::value_type *, T3, int)",
+      "kind": "CUDA template",
+      "files": [
+        "py/cccl/cub/device/dispatch/dispatch_scan_by_key.cuh"
+      ],
+      "traces": {
+        "S": 68,
+        "R": 106,
+        "T": 106
+      }
+    },
+    {
+      "name": "void at_cuda_detail::cub::detail::scan_by_key::DeviceScanByKeyKernel<at_cuda_detail::cub::detail::scan_by_key::policy_hub<thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::transform_iterator<at::native::mbtopk::BlockIdxToKey, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::counting_iterator<unsigned int, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default>, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default>, unsigned int, unsigned int, cuda::std::__4::plus<void>>::Policy1000, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::transform_iterator<at::native::mbtopk::BlockIdxToKey, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::counting_iterator<unsigned int, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default>, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default, thrust::THRUST_300001_SM_800_900_1000_1100_1200_NS::use_default>, unsigned int *, unsigned int *, at_cuda_detail::cub::ReduceByKeyScanTileState<unsigned int, int, (bool)1>, cuda::std::__4::equal_to<void>, cuda::std::__4::plus<void>, at_cuda_detail::cub::NullType, unsigned long long, unsigned int, unsigned int>(T2, T11 *, T3, T4, T5, int, T6, T7, T8, T9)",
+      "kind": "CUDA template",
+      "files": [
+        "py/cccl/cub/device/dispatch/dispatch_scan_by_key.cuh"
+      ],
+      "traces": {
+        "S": 48,
+        "R": 92,
+        "T": 92
+      }
+    },
+    {
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __nv_bfloat16, float, __nv_bfloat16, (bool)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 30
+      }
+    },
+    {
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __nv_bfloat16, float, __nv_bfloat16, (bool)0, float, __nv_bfloat16, __nv_bfloat16, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 26,
+        "S": 31,
+        "R": 65,
+        "T": 50
+      }
+    },
+    {
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, float, float, float, (bool)0, float, float, float, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+      "kind": "vendor library",
+      "files": [
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 55
+      }
+    },
+    {
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_64x64_64x6_tn_align8>(T1::Params)",
+      "kind": "CUDA template and vendor library",
+      "files": [
+        "py/cutlass/include/cutlass/device_kernel.h",
+        "py/nvidia/cublaslt/libcublasLt.so.13"
+      ],
+      "traces": {
+        "D": 27
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)1152>, Shape<(unsigned int)144, (unsigned int)128, (unsigned int)64>, Shape<(unsigned int)144, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)4, (unsigned int)2, (unsigned int)1>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/nvfp4/down/144x128x64_82f625fb0c2bb9abcd96f0c5afce65b7.cu"
+      ],
+      "traces": {
+        "R": 1,
+        "T": 1
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)1152>, Shape<(unsigned int)152, (unsigned int)128, (unsigned int)64>, Shape<(unsigned int)152, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)8, (unsigned int)0>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/mxfp8/down/152x128x64_bd8b8d08fe8d2da432ec64b02c98385c.cu"
+      ],
+      "traces": {
+        "R": 18,
+        "T": 17
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)1152>, Shape<(unsigned int)32, (unsigned int)256, (unsigned int)64>, Shape<(unsigned int)32, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)4, (unsigned int)2, (unsigned int)1>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/nvfp4/down/32x256x64_380e48d6b604718166e903b2c0ce1c53.cu"
+      ],
+      "traces": {
+        "R": 10,
+        "T": 10
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)1152>, Shape<(unsigned int)32, (unsigned int)256, (unsigned int)64>, Shape<(unsigned int)32, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)8, (unsigned int)0>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/mxfp8/down/32x256x64_9e984e07b251a5eda8bda3f8f33ef1f2.cu"
+      ],
+      "traces": {
+        "R": 32,
+        "T": 32
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)1152>, Shape<(unsigned int)8, (unsigned int)128, (unsigned int)128>, Shape<(unsigned int)8, (unsigned int)64, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)8, (unsigned int)0>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/mxfp8/down/8x128x128_bc8ecfb34234f6684a2aeb09656d0393.cu",
+        "py/humming/generated/mxfp8/down/8x128x128_f7fccc72c809647167812d5f9612ce3a.cu"
+      ],
+      "traces": {
+        "D": 10,
+        "S": 7,
+        "R": 28,
+        "T": 31
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)1152>, Shape<(unsigned int)8, (unsigned int)256, (unsigned int)64>, Shape<(unsigned int)8, (unsigned int)64, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)4, (unsigned int)2, (unsigned int)1>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/nvfp4/down/8x256x64_dff1e25807c7d06ab6d7de6f887ea0e0.cu"
+      ],
+      "traces": {
+        "D": 2,
+        "S": 2,
+        "R": 13,
+        "T": 13
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)2304>, Shape<(unsigned int)144, (unsigned int)128, (unsigned int)64>, Shape<(unsigned int)144, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)4, (unsigned int)2, (unsigned int)1>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/nvfp4/gate_up/144x128x64_ccb1633fd0df4e8a91cc3605ef0b49c1.cu"
+      ],
+      "traces": {
+        "R": 0,
+        "T": 0
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)2304>, Shape<(unsigned int)152, (unsigned int)128, (unsigned int)64>, Shape<(unsigned int)152, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)8, (unsigned int)0>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/mxfp8/gate_up/152x128x64_238e2b8bd43adda8b95c5f3e3733b22b.cu"
+      ],
+      "traces": {
+        "R": 12,
+        "T": 11
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)2304>, Shape<(unsigned int)32, (unsigned int)256, (unsigned int)64>, Shape<(unsigned int)32, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)4, (unsigned int)2, (unsigned int)1>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/nvfp4/gate_up/32x256x64_d2cabd005a3f4fc2736b181fa26292cf.cu"
+      ],
+      "traces": {
+        "R": 5,
+        "T": 5
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)2304>, Shape<(unsigned int)32, (unsigned int)256, (unsigned int)64>, Shape<(unsigned int)32, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)8, (unsigned int)0>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/mxfp8/gate_up/32x256x64_e604b36e978a6954439c989033b24d47.cu"
+      ],
+      "traces": {
+        "R": 26,
+        "T": 26
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)2304>, Shape<(unsigned int)8, (unsigned int)128, (unsigned int)128>, Shape<(unsigned int)8, (unsigned int)64, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)8, (unsigned int)0>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/mxfp8/gate_up/8x128x128_a1f874fb35287b85b4a44a5fc6d504ad.cu"
+      ],
+      "traces": {
+        "D": 7,
+        "S": 4,
+        "R": 25,
+        "T": 25
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)2304>, Shape<(unsigned int)8, (unsigned int)128, (unsigned int)64>, Shape<(unsigned int)8, (unsigned int)32, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)4, (unsigned int)2, (unsigned int)1>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/nvfp4/gate_up/8x128x64_source_gate_candidate.cu"
+      ],
+      "traces": {
+        "T": 3
+      }
+    },
+    {
+      "name": "void humming<MmaOpClass, Shape<(unsigned int)0, (unsigned int)2304, (unsigned int)2304>, Shape<(unsigned int)8, (unsigned int)256, (unsigned int)64>, Shape<(unsigned int)8, (unsigned int)64, (unsigned int)64>, Shape<(unsigned int)0, (unsigned int)0, (unsigned int)0>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)4, (unsigned int)2, (unsigned int)1>, FloatingPointType<(unsigned int)16, (unsigned int)8, (unsigned int)7>, FloatingPointType<(unsigned int)8, (unsigned int)4, (unsigned int)3>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<T12::kUseTmaA>::Type, KernelTensorParamType<T12::kUseTmaB>::Type, KernelTensorParamType<T12::kUseTmaC>::Type, KernelTensorParamType<T12::kUseTmaAS>::Type, KernelTensorParamType<T12::kUseTmaAS2>::Type, KernelTensorParamType<T12::kUseTmaBS>::Type, KernelTensorParamType<T12::kUseTmaBZP>::Type, KernelTensorParamType<T12::kUseTmaBias>::Type, KernelTensorParamType<T12::kUseTmaBS2>::Type, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, CUtensorMap_st *, int *, unsigned int, unsigned int, bool)",
+      "kind": "generated CUDA",
+      "files": [
+        "py/humming/generated/nvfp4/gate_up/8x256x64_1473888167fc9035aa892a2f8b1fdc81.cu"
+      ],
+      "traces": {
+        "D": 0,
+        "S": 0,
+        "R": 4
+      }
+    },
+    {
+      "name": "FlashAttention 2 variable-length forward (bootstrap, BF16, head dimension 64)",
+      "kind": "PTX module and Python binding",
+      "files": [
+        "py/vllm/vllm_flash_attn/ptx/flash_fwd_hdim64_bf16.sm80.ptx",
+        "py/vllm/vllm_flash_attn/flash_attn_interface.py"
+      ]
+    }
+  ],
+  "cuBLASLt": {
+    "file": "py/nvidia/cublaslt/libcublasLt.so.13",
+    "bytes": 629945952,
+    "sha256": "930418840b747413584867cb7167dd5911dcf4184135589e0334527e9abbac9f",
+    "in_container": "/usr/local/lib/python3.14/dist-packages/nvidia/cu13/lib/libcublasLt.so.13"
+  },
+  "additional_dispatch": {
+    "torch.linalg.solve": [
+      "py/light/draft.py",
+      "py/torch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebra.cpp",
+      "py/torch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp"
+    ],
+    "torch.nn.functional.scaled_dot_product_attention": [
+      "py/light/draft.py",
+      "py/torch/aten/src/ATen/native/transformers/attention.cpp",
+      "py/torch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp"
+    ]
+  }
+}
