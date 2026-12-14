@@ -1,0 +1,1185 @@
+{
+  "scenarios": {
+    "decode": [
+      {
+        "prompt_tokens": 31,
+        "total_tokens": 287,
+        "completion_tokens": 256,
+        "ttft_s": 0.08531337300155428,
+        "elapsed_s": 6.1767065599997295,
+        "decode_tok_s": 41.86339376706801,
+        "p95_stream_gap_ms": 57.96284700045362,
+        "output_sha256": "21db865e0fd59b00eb0438195edbe6ca2270dd829b27436d0356eb5d30a23420"
+      },
+      {
+        "prompt_tokens": 31,
+        "total_tokens": 287,
+        "completion_tokens": 256,
+        "ttft_s": 0.08090087399978074,
+        "elapsed_s": 6.170588381999551,
+        "decode_tok_s": 41.874795807925246,
+        "p95_stream_gap_ms": 59.251218001008965,
+        "output_sha256": "21db865e0fd59b00eb0438195edbe6ca2270dd829b27436d0356eb5d30a23420"
+      },
+      {
+        "prompt_tokens": 31,
+        "total_tokens": 287,
+        "completion_tokens": 256,
+        "ttft_s": 0.08258481300072162,
+        "elapsed_s": 6.097254664000502,
+        "decode_tok_s": 42.423717079971226,
+        "p95_stream_gap_ms": 57.89846699917689,
+        "output_sha256": "21db865e0fd59b00eb0438195edbe6ca2270dd829b27436d0356eb5d30a23420"
+      }
+    ],
+    "prefill_cold": [
+      {
+        "prompt_tokens": 64047,
+        "total_tokens": 64143,
+        "completion_tokens": 96,
+        "ttft_s": 21.35502139500022,
+        "elapsed_s": 23.65340112099875,
+        "decode_tok_s": 41.33877549523643,
+        "p95_stream_gap_ms": 59.17863400100032,
+        "output_sha256": "8d9c81659936114c94913f797243ea5bdb19ee87758bb11a1c3937e31ed952eb"
+      },
+      {
+        "prompt_tokens": 64047,
+        "total_tokens": 64143,
+        "completion_tokens": 96,
+        "ttft_s": 55.29377127399857,
+        "elapsed_s": 58.132649442999536,
+        "decode_tok_s": 33.46604979965972,
+        "p95_stream_gap_ms": 57.83730799885234,
+        "output_sha256": "2e86f9deed4aa30f37345ea831b28c48a32e8b480c624b5b9aee776d19e7078f"
+      }
+    ],
+    "prefill_warm": [
+      {
+        "prompt_tokens": 64047,
+        "total_tokens": 64143,
+        "completion_tokens": 96,
+        "ttft_s": 0.3523474490029912,
+        "elapsed_s": 2.7833419060007145,
+        "decode_tok_s": 39.0813634911126,
+        "p95_stream_gap_ms": 56.706317998759914,
+        "output_sha256": "6b83903579f67200ca91d5ad2c2e15ee7de2f48ad9e5f8e5315e5dc190b8c5c0"
+      },
+      {
+        "prompt_tokens": 64047,
+        "total_tokens": 64143,
+        "completion_tokens": 96,
+        "ttft_s": 0.3160256720002508,
+        "elapsed_s": 2.8983877760001633,
+        "decode_tok_s": 36.78985294278975,
+        "p95_stream_gap_ms": 57.529482000973076,
+        "output_sha256": "2a006f4932e92ab4fab60125f2a6971340a2560a923adb1601afa98bd9ddd6aa"
+      }
+    ],
+    "mixed_decode": [
+      {
+        "prompt_tokens": 31,
+        "total_tokens": 415,
+        "completion_tokens": 384,
+        "ttft_s": 0.075768627000798,
+        "elapsed_s": 40.090779062000365,
+        "decode_tok_s": 9.571455626331545,
+        "p95_stream_gap_ms": 800.567818001582,
+        "output_sha256": "7a603a705c4ff5fadd8d004b5cbe1b6e574110451defb36342a1d4f8f6f8fd70"
+      }
+    ],
+    "mixed_prefill": [
+      {
+        "prompt_tokens": 64048,
+        "total_tokens": 64144,
+        "completion_tokens": 96,
+        "ttft_s": 30.627207353001722,
+        "elapsed_s": 34.39986535400021,
+        "decode_tok_s": 25.182438429723653,
+        "p95_stream_gap_ms": 71.95516299907467,
+        "output_sha256": "a0a7f436cd07d5b02b2357c2ad17a22763706d85ca02a628d965a688cadf8ec6"
+      }
+    ]
+  },
+  "summary": {
+    "decode": {
+      "ttft_s": 0.08258481300072162,
+      "decode_tok_s": 41.874795807925246,
+      "p95_stream_gap_ms": 57.96284700045362
+    },
+    "prefill_cold": {
+      "ttft_s": 38.3243963344994,
+      "decode_tok_s": 37.402412647448074,
+      "p95_stream_gap_ms": 58.50797099992633
+    },
+    "prefill_warm": {
+      "ttft_s": 0.334186560501621,
+      "decode_tok_s": 37.935608216951174,
+      "p95_stream_gap_ms": 57.117899999866495
+    },
+    "mixed_decode": {
+      "ttft_s": 0.075768627000798,
+      "decode_tok_s": 9.571455626331545,
+      "p95_stream_gap_ms": 800.567818001582
+    },
+    "mixed_prefill": {
+      "ttft_s": 30.627207353001722,
+      "decode_tok_s": 25.182438429723653,
+      "p95_stream_gap_ms": 71.95516299907467
+    }
+  },
+  "metrics_before": {
+    "spec_decode_num_drafts_total": 0.0,
+    "spec_decode_num_accepted_tokens_total": 0.0,
+    "num_requests_running": 0.0,
+    "num_requests_waiting": 0.0,
+    "kv_cache_usage_perc": 0.0,
+    "prefix_cache_queries_total": 0.0,
+    "prefix_cache_hits_total": 0.0,
+    "num_preemptions_total": 0.0,
+    "generation_tokens_total": 0.0
+  },
+  "metrics_after": {
+    "spec_decode_num_drafts_total": 778.0,
+    "spec_decode_num_accepted_tokens_total": 902.0,
+    "num_requests_running": 0.0,
+    "num_requests_waiting": 0.0,
+    "kv_cache_usage_perc": 0.0,
+    "prefix_cache_queries_total": 320391.0,
+    "prefix_cache_hits_total": 126208.0,
+    "num_preemptions_total": 0.0,
+    "generation_tokens_total": 1680.0
+  },
+  "board_samples": [
+    {
+      "epoch_s": 1796404225.4711776,
+      "temp_c": 62.812,
+      "gpu_mhz": 315.0,
+      "mem_available_mib": 3662.17578125,
+      "swap_used_mib": 2027.5
+    },
+    {
+      "epoch_s": 1796404226.472136,
+      "temp_c": 66.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 3250.875,
+      "swap_used_mib": 2026.25
+    },
+    {
+      "epoch_s": 1796404227.4737396,
+      "temp_c": 66.593,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 3253.859375,
+      "swap_used_mib": 2026.25
+    },
+    {
+      "epoch_s": 1796404228.4748213,
+      "temp_c": 67.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 3223.24609375,
+      "swap_used_mib": 2026.0
+    },
+    {
+      "epoch_s": 1796404229.4755838,
+      "temp_c": 67.406,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 3145.3203125,
+      "swap_used_mib": 2026.0
+    },
+    {
+      "epoch_s": 1796404230.4762402,
+      "temp_c": 67.718,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 3083.7265625,
+      "swap_used_mib": 2025.75
+    },
+    {
+      "epoch_s": 1796404231.4798732,
+      "temp_c": 68.031,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 3033.38671875,
+      "swap_used_mib": 2026.0
+    },
+    {
+      "epoch_s": 1796404232.481597,
+      "temp_c": 68.25,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2979.3203125,
+      "swap_used_mib": 2027.25
+    },
+    {
+      "epoch_s": 1796404233.4829032,
+      "temp_c": 68.343,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2967.2265625,
+      "swap_used_mib": 2027.5
+    },
+    {
+      "epoch_s": 1796404234.4835908,
+      "temp_c": 68.687,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2935.9765625,
+      "swap_used_mib": 2028.0
+    },
+    {
+      "epoch_s": 1796404235.4843748,
+      "temp_c": 68.75,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2906.6015625,
+      "swap_used_mib": 2028.0
+    },
+    {
+      "epoch_s": 1796404236.4852211,
+      "temp_c": 69.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2894.296875,
+      "swap_used_mib": 2028.0
+    },
+    {
+      "epoch_s": 1796404237.486015,
+      "temp_c": 69.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2852.44921875,
+      "swap_used_mib": 2028.0
+    },
+    {
+      "epoch_s": 1796404238.4879167,
+      "temp_c": 69.343,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2841.38671875,
+      "swap_used_mib": 2028.25
+    },
+    {
+      "epoch_s": 1796404239.4884963,
+      "temp_c": 69.25,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2796.828125,
+      "swap_used_mib": 2028.25
+    },
+    {
+      "epoch_s": 1796404240.4892368,
+      "temp_c": 69.687,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2783.28515625,
+      "swap_used_mib": 2028.25
+    },
+    {
+      "epoch_s": 1796404241.4900317,
+      "temp_c": 69.937,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2731.8125,
+      "swap_used_mib": 2028.25
+    },
+    {
+      "epoch_s": 1796404242.4908388,
+      "temp_c": 70.156,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2655.62890625,
+      "swap_used_mib": 2033.0
+    },
+    {
+      "epoch_s": 1796404243.4918473,
+      "temp_c": 70.0,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2611.14453125,
+      "swap_used_mib": 2033.0
+    },
+    {
+      "epoch_s": 1796404244.4928625,
+      "temp_c": 70.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2597.00390625,
+      "swap_used_mib": 2032.5
+    },
+    {
+      "epoch_s": 1796404245.4936466,
+      "temp_c": 70.343,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2590.55078125,
+      "swap_used_mib": 2032.5
+    },
+    {
+      "epoch_s": 1796404247.6612682,
+      "temp_c": 67.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2149.640625,
+      "swap_used_mib": 2053.25
+    },
+    {
+      "epoch_s": 1796404248.66181,
+      "temp_c": 67.0,
+      "gpu_mhz": 1530.0,
+      "mem_available_mib": 2146.5546875,
+      "swap_used_mib": 2055.25
+    },
+    {
+      "epoch_s": 1796404249.664033,
+      "temp_c": 70.562,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2157.61328125,
+      "swap_used_mib": 2058.5
+    },
+    {
+      "epoch_s": 1796404250.6645708,
+      "temp_c": 70.812,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2159.39453125,
+      "swap_used_mib": 2058.5
+    },
+    {
+      "epoch_s": 1796404251.6651807,
+      "temp_c": 68.718,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2159.7890625,
+      "swap_used_mib": 2058.5
+    },
+    {
+      "epoch_s": 1796404252.6674554,
+      "temp_c": 68.906,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2159.375,
+      "swap_used_mib": 2058.5
+    },
+    {
+      "epoch_s": 1796404253.6681168,
+      "temp_c": 69.031,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2743.5703125,
+      "swap_used_mib": 2059.25
+    },
+    {
+      "epoch_s": 1796404254.6689842,
+      "temp_c": 72.718,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2822.5078125,
+      "swap_used_mib": 2061.25
+    },
+    {
+      "epoch_s": 1796404255.6698458,
+      "temp_c": 76.031,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2822.40625,
+      "swap_used_mib": 2061.25
+    },
+    {
+      "epoch_s": 1796404256.6706893,
+      "temp_c": 76.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2811.76953125,
+      "swap_used_mib": 2061.25
+    },
+    {
+      "epoch_s": 1796404257.6722198,
+      "temp_c": 76.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2810.80078125,
+      "swap_used_mib": 2061.25
+    },
+    {
+      "epoch_s": 1796404258.6730647,
+      "temp_c": 77.75,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2810.6796875,
+      "swap_used_mib": 2061.25
+    },
+    {
+      "epoch_s": 1796404259.67394,
+      "temp_c": 76.593,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2811.78515625,
+      "swap_used_mib": 2061.25
+    },
+    {
+      "epoch_s": 1796404260.6756299,
+      "temp_c": 77.593,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2811.02734375,
+      "swap_used_mib": 2061.25
+    },
+    {
+      "epoch_s": 1796404261.6766138,
+      "temp_c": 77.812,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2811.484375,
+      "swap_used_mib": 2061.0
+    },
+    {
+      "epoch_s": 1796404262.677418,
+      "temp_c": 78.625,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2799.72265625,
+      "swap_used_mib": 2061.0
+    },
+    {
+      "epoch_s": 1796404263.6782541,
+      "temp_c": 78.062,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2801.5078125,
+      "swap_used_mib": 2061.0
+    },
+    {
+      "epoch_s": 1796404264.6790473,
+      "temp_c": 78.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2801.28125,
+      "swap_used_mib": 2061.0
+    },
+    {
+      "epoch_s": 1796404265.6798837,
+      "temp_c": 79.468,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2795.19140625,
+      "swap_used_mib": 2061.0
+    },
+    {
+      "epoch_s": 1796404266.6807158,
+      "temp_c": 79.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2765.84375,
+      "swap_used_mib": 2061.0
+    },
+    {
+      "epoch_s": 1796404267.6814845,
+      "temp_c": 74.406,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2768.0703125,
+      "swap_used_mib": 2061.0
+    },
+    {
+      "epoch_s": 1796404268.6822474,
+      "temp_c": 74.062,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2768.1640625,
+      "swap_used_mib": 2061.0
+    },
+    {
+      "epoch_s": 1796404269.6830285,
+      "temp_c": 74.312,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2769.4765625,
+      "swap_used_mib": 2060.75
+    },
+    {
+      "epoch_s": 1796404270.6837628,
+      "temp_c": 73.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2769.49609375,
+      "swap_used_mib": 2060.75
+    },
+    {
+      "epoch_s": 1796404271.6845655,
+      "temp_c": 73.75,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2767.94140625,
+      "swap_used_mib": 2060.75
+    },
+    {
+      "epoch_s": 1796404272.6855652,
+      "temp_c": 78.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2764.91015625,
+      "swap_used_mib": 2060.75
+    },
+    {
+      "epoch_s": 1796404273.6863637,
+      "temp_c": 80.0,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2760.67578125,
+      "swap_used_mib": 2060.75
+    },
+    {
+      "epoch_s": 1796404274.6871727,
+      "temp_c": 80.093,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2760.859375,
+      "swap_used_mib": 2060.75
+    },
+    {
+      "epoch_s": 1796404275.688004,
+      "temp_c": 79.843,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2750.796875,
+      "swap_used_mib": 2060.5
+    },
+    {
+      "epoch_s": 1796404276.6888332,
+      "temp_c": 81.718,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2753.6640625,
+      "swap_used_mib": 2060.5
+    },
+    {
+      "epoch_s": 1796404277.689704,
+      "temp_c": 81.437,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2741.96484375,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404278.6906734,
+      "temp_c": 73.562,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2738.8359375,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404279.691766,
+      "temp_c": 72.843,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2731.0703125,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404280.6924684,
+      "temp_c": 72.343,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2738.76171875,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404281.6931784,
+      "temp_c": 71.781,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2738.76171875,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404282.693851,
+      "temp_c": 71.625,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2738.578125,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404283.6945708,
+      "temp_c": 73.687,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2736.16796875,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404284.6953762,
+      "temp_c": 72.125,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2741.6484375,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404285.6974232,
+      "temp_c": 71.437,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2734.82421875,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404286.6981597,
+      "temp_c": 70.75,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2737.86328125,
+      "swap_used_mib": 2055.25
+    },
+    {
+      "epoch_s": 1796404287.6988778,
+      "temp_c": 70.781,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2735.59765625,
+      "swap_used_mib": 2055.25
+    },
+    {
+      "epoch_s": 1796404288.6996946,
+      "temp_c": 70.406,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2736.82421875,
+      "swap_used_mib": 2055.25
+    },
+    {
+      "epoch_s": 1796404289.7004397,
+      "temp_c": 70.437,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2736.58984375,
+      "swap_used_mib": 2055.25
+    },
+    {
+      "epoch_s": 1796404290.7012055,
+      "temp_c": 72.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2731.5703125,
+      "swap_used_mib": 2054.5
+    },
+    {
+      "epoch_s": 1796404291.7019637,
+      "temp_c": 73.781,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2733.74609375,
+      "swap_used_mib": 2054.5
+    },
+    {
+      "epoch_s": 1796404292.703389,
+      "temp_c": 72.062,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2729.44921875,
+      "swap_used_mib": 2054.5
+    },
+    {
+      "epoch_s": 1796404293.7043042,
+      "temp_c": 71.656,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2733.65234375,
+      "swap_used_mib": 2054.5
+    },
+    {
+      "epoch_s": 1796404294.7050207,
+      "temp_c": 70.125,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2733.49609375,
+      "swap_used_mib": 2054.5
+    },
+    {
+      "epoch_s": 1796404295.7057033,
+      "temp_c": 70.25,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2733.52734375,
+      "swap_used_mib": 2054.5
+    },
+    {
+      "epoch_s": 1796404296.7070203,
+      "temp_c": 70.0,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2721.94921875,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404297.7076948,
+      "temp_c": 70.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2721.26953125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404298.7084548,
+      "temp_c": 75.156,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2728.05078125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404299.7108471,
+      "temp_c": 70.156,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2726.05859375,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404300.7115397,
+      "temp_c": 69.906,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2718.3828125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404301.7122443,
+      "temp_c": 69.656,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2722.44140625,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404302.7129488,
+      "temp_c": 69.562,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2722.19921875,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404303.7136483,
+      "temp_c": 69.468,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2719.25390625,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404304.714384,
+      "temp_c": 69.656,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2716.703125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404305.7150567,
+      "temp_c": 69.375,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2716.703125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404306.7157156,
+      "temp_c": 69.093,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2712.30859375,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404307.7163844,
+      "temp_c": 69.093,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2720.41796875,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404308.7170742,
+      "temp_c": 69.343,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2720.42578125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404309.717775,
+      "temp_c": 70.0,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2720.41796875,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404310.7191176,
+      "temp_c": 69.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2731.7578125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404311.7197866,
+      "temp_c": 68.906,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2731.53125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404312.720417,
+      "temp_c": 69.0,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2732.7890625,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404313.7211087,
+      "temp_c": 69.593,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2734.703125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404314.7217886,
+      "temp_c": 68.937,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2735.859375,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404315.7224796,
+      "temp_c": 70.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2735.67578125,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404316.7231593,
+      "temp_c": 68.812,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2735.9921875,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404317.723817,
+      "temp_c": 70.0,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2735.3359375,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404318.7243984,
+      "temp_c": 68.687,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2697.81640625,
+      "swap_used_mib": 2053.75
+    },
+    {
+      "epoch_s": 1796404319.7249813,
+      "temp_c": 70.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2668.4921875,
+      "swap_used_mib": 2053.5
+    },
+    {
+      "epoch_s": 1796404320.7255692,
+      "temp_c": 72.937,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2688.23046875,
+      "swap_used_mib": 2053.5
+    },
+    {
+      "epoch_s": 1796404321.7263772,
+      "temp_c": 69.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2751.75390625,
+      "swap_used_mib": 2053.75
+    },
+    {
+      "epoch_s": 1796404322.7270973,
+      "temp_c": 69.031,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2768.77734375,
+      "swap_used_mib": 2054.25
+    },
+    {
+      "epoch_s": 1796404323.7278523,
+      "temp_c": 69.968,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2769.58984375,
+      "swap_used_mib": 2055.25
+    },
+    {
+      "epoch_s": 1796404324.7299461,
+      "temp_c": 69.093,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2769.12109375,
+      "swap_used_mib": 2055.25
+    },
+    {
+      "epoch_s": 1796404325.7306197,
+      "temp_c": 69.062,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2772.47265625,
+      "swap_used_mib": 2057.0
+    },
+    {
+      "epoch_s": 1796404326.7314553,
+      "temp_c": 68.812,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2772.94140625,
+      "swap_used_mib": 2057.0
+    },
+    {
+      "epoch_s": 1796404327.7321513,
+      "temp_c": 68.718,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2772.9453125,
+      "swap_used_mib": 2057.0
+    },
+    {
+      "epoch_s": 1796404328.7329695,
+      "temp_c": 70.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2775.7421875,
+      "swap_used_mib": 2058.75
+    },
+    {
+      "epoch_s": 1796404329.7361944,
+      "temp_c": 71.25,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2777.1796875,
+      "swap_used_mib": 2060.25
+    },
+    {
+      "epoch_s": 1796404330.7370212,
+      "temp_c": 71.593,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2776.48828125,
+      "swap_used_mib": 2060.25
+    },
+    {
+      "epoch_s": 1796404331.7409513,
+      "temp_c": 71.562,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2714.01171875,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404332.7417254,
+      "temp_c": 71.812,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2744.57421875,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404333.742585,
+      "temp_c": 76.218,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2692.8828125,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404334.7433643,
+      "temp_c": 77.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2689.30078125,
+      "swap_used_mib": 2059.75
+    },
+    {
+      "epoch_s": 1796404335.744075,
+      "temp_c": 72.593,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2690.43359375,
+      "swap_used_mib": 2059.75
+    },
+    {
+      "epoch_s": 1796404336.7455175,
+      "temp_c": 73.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2697.1875,
+      "swap_used_mib": 2060.0
+    },
+    {
+      "epoch_s": 1796404337.746333,
+      "temp_c": 71.5,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2701.765625,
+      "swap_used_mib": 2061.25
+    },
+    {
+      "epoch_s": 1796404338.7475114,
+      "temp_c": 72.812,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2715.12109375,
+      "swap_used_mib": 2060.75
+    },
+    {
+      "epoch_s": 1796404339.7482772,
+      "temp_c": 70.375,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2715.0703125,
+      "swap_used_mib": 2062.5
+    },
+    {
+      "epoch_s": 1796404340.7504973,
+      "temp_c": 71.531,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2722.94921875,
+      "swap_used_mib": 2064.5
+    },
+    {
+      "epoch_s": 1796404341.7512288,
+      "temp_c": 70.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2717.5,
+      "swap_used_mib": 2064.5
+    },
+    {
+      "epoch_s": 1796404342.7519436,
+      "temp_c": 70.312,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2729.34375,
+      "swap_used_mib": 2066.25
+    },
+    {
+      "epoch_s": 1796404343.7526362,
+      "temp_c": 70.531,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2728.44140625,
+      "swap_used_mib": 2066.0
+    },
+    {
+      "epoch_s": 1796404344.7534182,
+      "temp_c": 77.75,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2732.0625,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404345.754258,
+      "temp_c": 78.531,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2731.29296875,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404346.7570782,
+      "temp_c": 77.218,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2731.203125,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404347.7579482,
+      "temp_c": 77.937,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2730.0546875,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404348.7587426,
+      "temp_c": 79.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2740.13671875,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404349.7595708,
+      "temp_c": 80.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2739.52734375,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404350.7604465,
+      "temp_c": 81.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2739.91015625,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404351.7616587,
+      "temp_c": 78.968,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2739.96875,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404352.762424,
+      "temp_c": 79.937,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2740.25,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404353.7632236,
+      "temp_c": 81.343,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2739.7890625,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404354.764018,
+      "temp_c": 75.25,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2737.23828125,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404355.7649925,
+      "temp_c": 74.406,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2719.1484375,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404356.7664325,
+      "temp_c": 72.375,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2718.640625,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404357.7673483,
+      "temp_c": 72.406,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2709.890625,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404358.7680428,
+      "temp_c": 71.968,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2709.52734375,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404359.7694352,
+      "temp_c": 71.656,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2711.890625,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404360.7702684,
+      "temp_c": 72.406,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2556.10546875,
+      "swap_used_mib": 2067.0
+    },
+    {
+      "epoch_s": 1796404361.7709763,
+      "temp_c": 71.625,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2514.66015625,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404362.7720299,
+      "temp_c": 74.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2494.02734375,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404363.7739754,
+      "temp_c": 71.5,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2450.125,
+      "swap_used_mib": 2067.25
+    },
+    {
+      "epoch_s": 1796404364.7749527,
+      "temp_c": 73.187,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2414.65234375,
+      "swap_used_mib": 2067.5
+    },
+    {
+      "epoch_s": 1796404365.7762167,
+      "temp_c": 73.281,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2384.8515625,
+      "swap_used_mib": 2070.0
+    },
+    {
+      "epoch_s": 1796404366.7787461,
+      "temp_c": 73.375,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2380.0,
+      "swap_used_mib": 2070.0
+    },
+    {
+      "epoch_s": 1796404367.7797935,
+      "temp_c": 73.531,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2346.0703125,
+      "swap_used_mib": 2072.25
+    },
+    {
+      "epoch_s": 1796404368.7808168,
+      "temp_c": 73.531,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2314.23828125,
+      "swap_used_mib": 2072.25
+    },
+    {
+      "epoch_s": 1796404369.7815933,
+      "temp_c": 73.625,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2275.73046875,
+      "swap_used_mib": 2072.25
+    },
+    {
+      "epoch_s": 1796404370.7835703,
+      "temp_c": 73.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2266.92578125,
+      "swap_used_mib": 2072.25
+    },
+    {
+      "epoch_s": 1796404371.7847085,
+      "temp_c": 73.875,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2259.98828125,
+      "swap_used_mib": 2072.25
+    },
+    {
+      "epoch_s": 1796404372.7857115,
+      "temp_c": 74.0,
+      "gpu_mhz": 1575.0,
+      "mem_available_mib": 2252.79296875,
+      "swap_used_mib": 2072.5
+    }
+  ],
+  "unrelated_generation_tokens": 0
+}

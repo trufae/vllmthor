@@ -1,0 +1,297 @@
+{
+  "_build_qsa_metadata_kernel": {
+    "summary": "Builds token-to-request IDs, logical positions, compressed visibility and cache slots. The compressed owner also emits (request, work-in-request) pairs for fused K prepare.",
+    "lines": {
+      "243": "Read the live terminal token offset from the device so captured graphs can replay a smaller batch.",
+      "253": "Binary-search request boundaries. Each iteration depends on the request index selected by the previous load.",
+      "278": "Convert logical positions and sequence lengths to compressed-block visibility.",
+      "289": "Select the ring or compressed cache slot rule at compile time.",
+      "337": "Optional work-item path. Every work CTA repeats the request-count prefix scan.",
+      "355": "Prefix sum of work contributed by each request, with dummy requests masked.",
+      "364": "Search the prefix array for each output work item. Cross-warp dynamic gather can lower to shared memory and CTA barriers.",
+      "380": "Write work owner and offset, or sentinel values for capacity padding."
+    }
+  },
+  "_qsa_prepare_kernel": {
+    "summary": "One launch partitions CTAs into main-attention Q/KV preparation, indexer Q preparation, and K compression plus raw-state ring updates.",
+    "lines": {
+      "188": "The program ID selects the main-attention, indexer Q, or compressor branch. Main Q/KV uses one CTA per token and head.",
+      "207": "Read full RMSNorm weights and reload rotated halves under the rotary layout. Main source values are likewise loaded twice at lines 223–227.",
+      "224": "Reduce the squared input and compute reciprocal RMS. Preserve BF16 rounding on the rotated inputs.",
+      "232": "KV branch writes the paged K/V row, including optional NVFP4 quantization. Q branch emits normalized, rotated Q and copies output-gate activations.",
+      "266": "Indexer Q CTAs tile tokens and heads so they can reuse position-table values within a CTA.",
+      "324": "Compressor work CTA looks up its request and group; inactive metadata entries return.",
+      "385": "Only the first completed group can span old ring rows and current activations. Select pointers before the vector load.",
+      "398": "Average one complete group, round the pooled input to BF16, then RMSNorm and rotate it before storing compressed K.",
+      "479": "Work item zero synchronizes after reading history and serially writes the retained raw-state ring suffix."
+    }
+  },
+  "_qsa_mqa_paged_uniform_kernel": {
+    "summary": "Scores visible compressed keys for uniformly sized decode or verification queries with a paged QK dot, ReLU and head reduction. A separate top-k kernel reads the FP32 logits.",
+    "lines": {
+      "55": "Each rectangular-grid CTA reads query visibility and exits if its column tile starts beyond the live prefix.",
+      "73": "Load a query tile padded to powers of two in query rows and heads.",
+      "82": "Loop over one or more live key tiles, reusing Q within the CTA.",
+      "85": "Map columns through the logical page and physical page table before reading key rows.",
+      "101": "Tensor-core QK dot. The archived SM110 one-warp E4M3 path converts both operands to FP16 for HMMA.",
+      "102": "Apply the scoring ReLU and reduce across indexer heads.",
+      "108": "Write visible FP32 logits to the workspace for top-k."
+    }
+  },
+  "_qsa_mqa_paged_prefill_kernel": {
+    "summary": "Scores paged compressed keys for request-local ragged query tiles. The captured FP8 path uses Blackwell tcgen05 tensor memory and writes FP32 logits for a later top-k launch.",
+    "lines": {
+      "125": "Compiler-inserted tensor-memory allocation and synchronization can precede the ragged-grid early return.",
+      "153": "Clip request bounds to the current prefill workspace chunk. Empty or exhausted request tiles return.",
+      "170": "Reduce per-query visibility to limit the shared K loop; rows still have distinct causal write masks.",
+      "187": "Stage the request's tiled Q rows and indexer heads for reuse across K tiles.",
+      "198": "Loop over up to 16 key tiles per program, including page-table lookup and gathered key loads.",
+      "220": "FP8 QK dot, then ReLU and indexer head reduction. The captured code runs UTCQMMA and waits on barriers before consuming results.",
+      "228": "Store the visible FP32 scores. Top-k reads this materialized workspace."
+    }
+  },
+  "_qsa_sparse_paged_gqa_splitk_kernel": {
+    "summary": "Runs score and value tensor-core dots over paged selected tokens using per-head online softmax, then either applies the output gate locally or emits FP32 split partials and log-normalizers.",
+    "lines": {
+      "141": "Resolve request and live selected-token count. Physical-selection and logical-selection specializations have different addressing.",
+      "154": "Read one grouped query per split. This load precedes the tile loop even when a split has no live tiles.",
+      "174": "Bound the tile loop from runtime visibility. The launch still covers the static TOPK split count.",
+      "185": "Expand selected compressed IDs and append the current causal tail. Resolve logical tokens through the block table.",
+      "213": "Read K, then V, at selected physical addresses. Permuted addresses, shared-layout staging and wide accumulators increase resource pressure.",
+      "241": "Compute QK with tensor cores and update max, scale and exponentials for online softmax.",
+      "252": "Compute PV with tensor cores and rescale the accumulated values using the new running maximum.",
+      "272": "A one-split specialization rounds the normalized value, applies the sigmoid gate and writes final attention.",
+      "294": "Multi-split specializations store FP32 partial values plus log2 normalizers for a second launch. Empty splits emit neutral partials."
+    }
+  },
+  "_qsa_merge_splitk_kernel": {
+    "summary": "Combines FP32 split partials using softmax weights computed from their log2 normalizers, then rounds the merged value and applies the output gate.",
+    "lines": {
+      "334": "One CTA per output token and query head, with splits laid out as a reduction axis.",
+      "342": "Read split log-normalizers, subtract the maximum, and compute normalized relative weights.",
+      "352": "Read every statically configured partial vector, including splits with zero weight. The 64-split archived path spills with this full-tile reduction.",
+      "359": "Reduce weighted outputs over splits and divide by the summed weights.",
+      "361": "Preserve the unfused path's BF16 rounding before multiplying by the sigmoid gate and storing."
+    }
+  },
+  "_store_qsa_rows_kernel": {
+    "summary": "Copies one row per CTA to its paged cache slot. The unfused QSA path uses this for compressed K, raw ring K and optional positions.",
+    "lines": {
+      "395": "Read one slot for the row and mask out invalid or unassigned slots.",
+      "399": "Divide the slot into cache page and offset. A non-power-of-two page size needs extra integer address arithmetic.",
+      "401": "Load only live row elements, then scatter them to the destination selected by the page and offset.",
+      "406": "The wrapper uses four warps even for three-element position rows, which leaves almost all lanes without useful copy work."
+    }
+  },
+  "_compress_qsa_groups_kernel": {
+    "summary": "The unfused QSA path pools a complete raw-key group across activations and the history ring and emits the first token's rotary position.",
+    "lines": {
+      "455": "Resolve request, current chunk, ring block and whether this row has a completed compressed slot.",
+      "485": "Loop serially over the compression ratio. Each member has separate masked raw and ring load sites followed by a select.",
+      "515": "Store pooled rows across the full launch, including rows that cannot write a compressed cache slot.",
+      "521": "Return the first member's three rotary coordinates from the current chunk or history ring."
+    }
+  },
+  "_ple_ngram_ids_kernel": {
+    "summary": "One CTA hashes up to eight tokens. Search cumulative request boundaries, then pick predecessor IDs from the current chunk or saved context.",
+    "lines": {
+      "54": "One CTA hashes up to eight tokens. Search cumulative request boundaries, then pick predecessor IDs from the current chunk or saved context.",
+      "92": "Mask history after EOS and combine int64 products with XOR for each n-gram order.",
+      "103": "Reduce into per-head vocabulary partitions. The captured signed remainder calls __cuda_sm20_rem_s64, then adjusts negatives before adding the partition offset."
+    }
+  },
+  "_ple_gate_kernel": {
+    "summary": "One CTA gates a single token and hyperconnection stream. It reduces key/query squares and applies separate Gemma-style RMSNorm weights.",
+    "lines": {
+      "212": "One CTA gates a single token and hyperconnection stream. It reduces key/query squares and applies separate Gemma-style RMSNorm weights.",
+      "221": "A reduction of the rounded normalized products feeds the signed square root and sigmoid. Shuffle, shared memory and barrier instructions implement the reductions.",
+      "234": "The final RMS reduction normalizes the gated value for convolution. Store both gated value and normalized convolution input with the source dtype boundaries."
+    }
+  },
+  "_ple_conv_kernel": {
+    "summary": "One CTA handles one token and 512 channels. Prefill/spec find the request by cumulative-boundary search and derive the state address; decode maps directly.",
+    "lines": {
+      "337": "One CTA handles one token and 512 channels. Prefill/spec find the request by cumulative-boundary search and derive the state address; decode maps directly.",
+      "404": "Four dilated BF16 taps read saved state or current inputs, depending on token position. The FP32 accumulation is rounded before SiLU and optional residual adds.",
+      "440": "Ordinary decode shifts its own state slice after computing the output. Prefill and spec use a separate launch for writeback."
+    }
+  },
+  "_ple_conv_writeback_kernel": {
+    "summary": "One CTA maps a request to its channel state tile and skips missing slots.",
+    "lines": {
+      "480": "One CTA maps a request to its channel state tile and skips missing slots.",
+      "511": "Choose old-window entries or new input entries. Spec rolls back to the last accepted token and masks off unused tail positions.",
+      "533": "The separate launch puts writeback after the output kernel's reads."
+    }
+  },
+  "_lookup_ple_embedding_from_pinned_kernel": {
+    "summary": "One CTA handles one hash ID and loads it before forming the owned shard's byte address.",
+    "lines": {
+      "675": "One CTA handles one hash ID and loads it before forming the owned shard's byte address.",
+      "681": "The SM110a capture executes byte-width global load/store. A remote ID masks off the UVA read while the output row still receives zeros.",
+      "686": "128-byte FP8 rows use one byte per lane in a four-warp CTA. The raw copy preserves the embedding's bit pattern."
+    }
+  },
+  "_lookup_nvfp4_ple_embedding_kernel": {
+    "summary": "Each CTA loads one hash ID and range-checks shard ownership, then selects the low or high nibble for each output coordinate.",
+    "lines": {
+      "602": "Each CTA loads one hash ID and range-checks shard ownership, then selects the low or high nibble for each output coordinate.",
+      "615": "Decode E2M1 and the corresponding E4M3 scale byte. Sixteen values share a scale byte and all rows share the global scale.",
+      "624": "Store the scaled activation row. A miss masks both table loads and emits zero values."
+    }
+  },
+  "_grouped_gemma_rmsnorm_kernel": {
+    "summary": "Map CTA to token and HC stream and load contiguous BF16 input and shared/per-stream weights. Shuffle and shared-memory exchange reduce the squared values. MUFU.RSQ produces inv-RMS, then FMA applies the Gemma affine before the BF16 global store.",
+    "lines": {
+      "46": "Compute the row and stream offsets. Weights can be stream-local or shared.",
+      "55": "Load the activation and affine weights with vectorized accesses.",
+      "58": "Reduce x squared across the CTA and compute reciprocal RMS.",
+      "61": "Apply the scale using an FMA and store the normalized row."
+    }
+  },
+  "_hc_silu_kernel": {
+    "summary": "Map CTA to one token and vector lanes to low-rank features. LDG reads the projection, MUFU.EX2 and reciprocal form SiLU after the compile-time 1/HC scale, and STG writes the transformed BF16 output.",
+    "lines": {
+      "113": "Read the per-token projection and scale by one quarter in FP32.",
+      "114": "Compute sigmoid with the exponential and reciprocal sequence.",
+      "118": "Round to the output type and write the projection for the next launch."
+    }
+  },
+  "_hc_gate_mix_kernel": {
+    "summary": "Map CTA to a token and a 512-feature tile. Four unrolled LDG pairs read activation and gate streams. MUFU.EX2 and reciprocal plus FMA compute sigmoid-weighted contributions. Scale by 1/HC and store once per feature. The mixer is a separate launch after the upstream GEMM.",
+    "lines": {
+      "155": "Each CTA handles one 512-feature tile for a token.",
+      "166": "Read one stream of gates and activations at a time.",
+      "168": "Unroll four sigmoid/multiply-accumulate steps in stream order.",
+      "173": "Write the averaged BF16 tile."
+    }
+  },
+  "_hc_combine_kernel": {
+    "summary": "Map CTA to a token and feature tile. Load routed block and residual. Optional scalar shared-expert and vector injection sigmoid branches feed the broadcast cross-stream combine. A shared exchange supports layout conversion before BF16 global stores.",
+    "lines": {
+      "436": "Read four injection gates and tile the routed result plus existing residual.",
+      "443": "Optionally apply the shared-expert sigmoid and add its output to the routed tile.",
+      "450": "Apply the per-stream gate, then add the residual.",
+      "456": "Store all stream results in one CTA tile."
+    }
+  },
+  "_hc_combine_norm_kernel": {
+    "summary": "Map CTA to token and HC stream. Optional expert/injection sigmoid precedes the rounded BF16 residual store. SHFL/STS/LDS/BAR reduce squared rounded values, MUFU.RSQ computes inverse RMS, and a second group of stores writes the normalized row.",
+    "lines": {
+      "545": "One CTA per token and stream. More than one CTA consumes the same block result.",
+      "563": "Load the stream residual and the shared block tile. Optional MoE data are read in this phase.",
+      "579": "Compute injection sigmoids and select the value for this stream.",
+      "586": "Store the rounded combined residual. The normalization uses that same rounded value in registers.",
+      "589": "Reduce the whole stream and compute its reciprocal RMS.",
+      "598": "Store the normalized stream for the next layer."
+    }
+  },
+  "_hc_up_gate_mix_triton_kernel": {
+    "summary": "Map CTA to grouped M/feature tiles and accumulate an up GEMM from BF16 low-rank activations and four stream weight blocks. Round the gate to BF16 before the sigmoid, rearrange matching stream features, then reduce four gated values and write the mixed output.",
+    "lines": {
+      "275": "Map stream-major gate weights into matching 32-feature groups.",
+      "279": "Accumulate a masked 64-row BF16 projection over the rank in chunks of 32.",
+      "296": "Round the projected gate to the output dtype before applying sigmoid.",
+      "310": "Rearrange gate/X fragments and accumulate the four streams in defined order.",
+      "312": "Store only live token rows. On a skinny batch the dot still uses the tile shape.",
+      "304": "Move the gate and activation fragments through shared memory to group matching stream features. The two layout-conversion lines account for 35 static CTA-barrier instructions."
+    }
+  },
+  "hc-down-silu-fma-1-8192-128": {
+    "summary": "One 128-thread CTA per output column. LDG.E.128 fetches vector operands. M=1 has eight weight loads ahead of ACQBULK. FHFMA.BF16 forms per-token dot products. SHFL plus shared-memory/CTA barrier joins partials, then thread zero rounds the dot product, applies MUFU.EX2/RCP for low-rank columns and stores BF16. Injection columns bypass SiLU.",
+    "offsets": {
+      "00e0": "Load a 16-byte vector of eight BF16 operand elements. M=1 fetches the complete static weight row contribution ahead of the PDL wait.",
+      "0160": "Wait for the upstream kernel before reading its activations.",
+      "0240": "Start scalar BF16-input products with FP32 accumulation. The K=8192 variant emits one 64-step chain per token and thread.",
+      "0640": "Combine lane-local partial sums through a warp shuffle tree.",
+      "0710": "Synchronize the CTA so thread zero can read the four warp partials and run the output epilogue.",
+      "0890": "Evaluate the exponential for SiLU on rank columns. Injection-logit columns bypass this path.",
+      "0970": "Store the final BF16 output."
+    },
+    "lines": {}
+  },
+  "hc-down-silu-fma-2-8192-128": {
+    "summary": "One 128-thread CTA per output column. LDG.E.128 fetches vector operands. FHFMA.BF16 forms per-token dot products. SHFL plus shared-memory/CTA barrier joins partials, then thread zero rounds the dot product, applies MUFU.EX2/RCP for low-rank columns and stores BF16. Injection columns bypass SiLU.",
+    "offsets": {
+      "00f0": "Load a vector of eight BF16 operand elements after the upstream dependency wait.",
+      "0050": "Wait for the upstream kernel before reading its activations.",
+      "02a0": "Start scalar BF16-input products with FP32 accumulation. The K=8192 variant emits one 64-step chain per token and thread.",
+      "0aa0": "Combine lane-local partial sums through a warp shuffle tree.",
+      "0c60": "Synchronize the CTA so thread zero can read the four warp partials and run the output epilogue.",
+      "0df0": "Evaluate the exponential for SiLU on rank columns. Injection-logit columns bypass this path.",
+      "0ed0": "Store the final BF16 output."
+    },
+    "lines": {}
+  },
+  "hc-down-silu-fma-3-8192-128": {
+    "summary": "One 128-thread CTA per output column. LDG.E.128 fetches vector operands. FHFMA.BF16 forms per-token dot products. SHFL plus shared-memory/CTA barrier joins partials, then thread zero rounds the dot product, applies MUFU.EX2/RCP for low-rank columns and stores BF16. Injection columns bypass SiLU.",
+    "offsets": {
+      "0100": "Load a vector of eight BF16 operand elements after the upstream dependency wait.",
+      "0050": "Wait for the upstream kernel before reading its activations.",
+      "0360": "Start scalar BF16-input products with FP32 accumulation. The K=8192 variant emits one 64-step chain per token and thread.",
+      "0f60": "Combine lane-local partial sums through a warp shuffle tree.",
+      "11d0": "Synchronize the CTA so thread zero can read the four warp partials and run the output epilogue.",
+      "1360": "Evaluate the exponential for SiLU on rank columns. Injection-logit columns bypass this path.",
+      "1440": "Store the final BF16 output."
+    },
+    "lines": {}
+  },
+  "hc-down-silu-fma-4-8192-128": {
+    "summary": "One 128-thread CTA per output column. LDG.E.128 fetches vector operands. FHFMA.BF16 forms per-token dot products. SHFL plus shared-memory/CTA barrier joins partials, then thread zero rounds the dot product, applies MUFU.EX2/RCP for low-rank columns and stores BF16. Injection columns bypass SiLU.",
+    "offsets": {
+      "0100": "Load a vector of eight BF16 operand elements after the upstream dependency wait.",
+      "0050": "Wait for the upstream kernel before reading its activations.",
+      "0400": "Start scalar BF16-input products with FP32 accumulation. The K=8192 variant emits one 64-step chain per token and thread.",
+      "1400": "Combine lane-local partial sums through a warp shuffle tree.",
+      "1720": "Synchronize the CTA so thread zero can read the four warp partials and run the output epilogue.",
+      "18b0": "Evaluate the exponential for SiLU on rank columns. Injection-logit columns bypass this path.",
+      "1990": "Store the final BF16 output."
+    },
+    "lines": {}
+  },
+  "hc-down-silu-mma-6-4-16": {
+    "summary": "Six split-K CTAs per output tile. LDGSTS feeds staged shared storage, LDSM reads operands and HMMA.16816.F32.BF16 accumulates. Warp partials are reduced locally, then every CTA broadcasts to remote shared memory and waits on UCGABAR. Each CTA runs the same split reduction and SiLU and writes the same BF16 tile. Bounds predicates protect the M/N tail.",
+    "offsets": {
+      "0900": "The copy warps move 16-byte BF16 vectors from global memory into staged shared memory.",
+      "0b00": "Wait for activation readiness, after issuing the initial static weight copy.",
+      "1b30": "The compute warps load packed operands from shared-memory tiles into MMA registers.",
+      "1bb0": "Accumulate m16n8k16 tensor-core products with FP32 partials.",
+      "2060": "Send a split-K partial to a peer CTA in DSMEM. Every CTA broadcasts to all six ranks, including itself.",
+      "2410": "Arrive at the cluster barrier after all DSMEM sends.",
+      "2450": "Wait for all six CTA partials to become visible.",
+      "2760": "Apply SiLU to the rounded low-rank result. The launch has no split-rank leader predicate here.",
+      "2860": "Store BF16 output. Each cluster CTA performs the epilogue and writes the same valid output elements."
+    },
+    "lines": {}
+  },
+  "hc-down-silu-mma-6-5-16": {
+    "summary": "Six split-K CTAs per output tile. LDGSTS feeds staged shared storage, LDSM reads operands and HMMA.16816.F32.BF16 accumulates. Warp partials are reduced locally, then every CTA broadcasts to remote shared memory and waits on UCGABAR. Each CTA runs the same split reduction and SiLU and writes the same BF16 tile. Bounds predicates protect the M/N tail.",
+    "offsets": {
+      "0920": "The copy warps move 16-byte BF16 vectors from global memory into staged shared memory.",
+      "0b20": "Wait for activation readiness, after issuing the initial static weight copy.",
+      "1be0": "The compute warps load packed operands from shared-memory tiles into MMA registers.",
+      "1c60": "Accumulate m16n8k16 tensor-core products with FP32 partials.",
+      "2110": "Send a split-K partial to a peer CTA in DSMEM. Every CTA broadcasts to all six ranks, including itself.",
+      "24c0": "Arrive at the cluster barrier after all DSMEM sends.",
+      "2500": "Wait for all six CTA partials to become visible.",
+      "2810": "Apply SiLU to the rounded low-rank result. The launch has no split-rank leader predicate here.",
+      "2910": "Store BF16 output. Each cluster CTA performs the epilogue and writes the same valid output elements."
+    },
+    "lines": {}
+  },
+  "hc-down-silu-mma-6-5-8": {
+    "summary": "Six split-K CTAs per output tile. LDGSTS feeds staged shared storage, LDSM reads operands and HMMA.16816.F32.BF16 accumulates. Warp partials are reduced locally, then every CTA broadcasts to remote shared memory and waits on UCGABAR. Each CTA runs the same split reduction and SiLU and writes the same BF16 tile. Bounds predicates protect the M/N tail.",
+    "offsets": {
+      "08b0": "The copy warps move 16-byte BF16 vectors from global memory into staged shared memory.",
+      "0900": "Wait for activation readiness, after issuing the initial static weight copy.",
+      "17f0": "The compute warps load packed operands from shared-memory tiles into MMA registers.",
+      "1870": "Accumulate m16n8k16 tensor-core products with FP32 partials.",
+      "2420": "Send a split-K partial to a peer CTA in DSMEM. Every CTA broadcasts to all six ranks, including itself.",
+      "25f0": "Arrive at the cluster barrier after all DSMEM sends.",
+      "2630": "Wait for all six CTA partials to become visible.",
+      "2950": "Apply SiLU to the rounded low-rank result. The launch has no split-rank leader predicate here.",
+      "2a40": "Store BF16 output. Each cluster CTA performs the epilogue and writes the same valid output elements."
+    },
+    "lines": {}
+  }
+}
