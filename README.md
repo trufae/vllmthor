@@ -40,7 +40,9 @@ sampling requests try `QWEN4_DFLASH_TUNING=batch ./run-qwen4-good.sh`.
 It uses three drafts and can slow down predictable output such as JSONL.
 For Latin text and code, try the [experimental Latin draft](kernels/qwen4/tuning/README.md#experimental-latin-draft-on-thor)
 with `QWEN4_DFLASH_TUNING=latin ./run-qwen4-good.sh`. It trims only the draft
-vocabulary and uses FP8 draft MLPs. Speed varies by prompt.
+vocabulary and uses FP8 draft MLPs. Speed varies by prompt. See the
+[memory and timing breakdown](kernels/qwen4/tuning/THOR_MEMORY.md) for what
+the smaller draft saves and where the GPU still waits.
 Use `QWEN4_DFLASH_TUNING=stock` to restore the original NVFP4 recipe.
 [Local 512K test results](kernels/qwen4/tuning/README.md#local-512k-performance-on-thor)
 show total and per-request rates.

@@ -1,6 +1,8 @@
 # Qwen4 tuning results on Jetson AGX Thor
 
 For `run-qwen4-good.sh`, see [local NVFP4 results](#local-512k-performance-on-thor).
+The [memory and timing breakdown](THOR_MEMORY.md) separates draft weight
+traffic, resident memory and synchronization costs on Thor.
 
 ## Earlier FP8 and MTP tests
 
@@ -239,6 +241,9 @@ separately from throughput measurements.
 ```bash
 QWEN4_DFLASH_TUNING=latin ./run-qwen4-good.sh
 ```
+
+See [where Latin saves memory](THOR_MEMORY.md#where-latin-saves-memory)
+for the byte counts, CUDA trace measurements and proposed follow-up tests.
 
 This opt-in profile starts from balanced with seven DFlash2 proposals. It
 keeps the NVFP4 target, its full input and output vocabulary, KV and recurrent
