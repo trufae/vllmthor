@@ -293,16 +293,23 @@ widths. Mixed prefills and shorter drafts can bypass the padding mask.
 Weight reuse across rows and kernel tile padding also affect memory
 traffic. The test did not measure physical DRAM bytes.
 
+The gain did not carry over to a separate six-run llama-benchy check at
+concurrency four. With the 0.12 cutoff for sampled batches of at least
+three, that check averaged 154.0 ± 7.4 tok/s against 159.5 ± 5.4 in the
+original Latin run (mean ± run standard deviation). The launcher keeps
+0.03. Under three requests the trial and the launcher used the same policy.
+
 ## Long-context profiling
 
-Run [bench_context.py](bench_context.py) against an idle server. The
+Run `./run-qwen4-good.sh --bench-long` against an idle server. The
 default workload generates deterministic incident records, inserts a
 verification code at the midpoint and asks for Python to analyze the
 records. It measures the first request with a fresh prefix, repeats with
 the same prefix and then asks for the code. Each timed request samples
 128 tokens with temperature 1, top-k 20 and top-p 0.95. Cache hits come
 from the engine counters. Time to first token includes transport of the
-token IDs, scheduling, prefill and initial decoding.
+token IDs, scheduling, prefill and initial decoding. To save timings, use
+[bench_context.py](bench_context.py) directly.
 
 ```bash
 python3 -B kernels/qwen4/tuning/bench_context.py --out /tmp/contexts.json
@@ -328,3 +335,60 @@ QSA prefill kernel. It counts only complete intervals between target screens
 with both draft preparation and draft gathering. Kernel groups use name
 matches and report percentages of summed kernel time. Cache hits and time
 to first token should be checked alongside those timings.
+
+### Long prompts on Thor
+
+[Per-request timings and CUDA kernel groups](results/dec15-thor-context.json)
+cover one active request on the four-slot server. Each row uses one
+uncached generation and two repeats. Repeats used different sampling seeds.
+The repeated first-token time is their median. Decode rates exclude the
+first token and pool the remaining tokens over elapsed generation time.
+The 100K source workload used Python from the pinned image's vLLM GPU
+worker, asking for scheduling tests. The two profiles used separately
+tagged prefixes. Each timed prompt contained exactly the indicated number
+of token IDs. These tests exclude the time to tokenize the corpus.
+
+| Profile and workload | Input | Cold first token | Repeated first token | Reused tokens | Cold decode tok/s | Repeat decode tok/s | Pooled tok/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Latin, incident logs | 8,192 | 1.51 s | 0.245 s | 7,296 | 82.1 | 111.3 | 99.5 |
+| Latin, incident logs | 32,768 | 6.23 s | 0.270 s | 31,616 | 82.4 | 106.3 | 96.9 |
+| Latin, incident logs | 102,400 | 18.32 s | 0.271 s | 102,144 | 92.2 | 90.9 | 91.3 |
+| Latin, Python | 102,400 | 18.29 s | 0.256 s | 102,144 | 68.7 | 91.9 | 82.6 |
+| Compact, Python | 102,400 | 18.24 s | 0.252 s | 102,144 | 85.8 | 85.9 | 85.9 |
+
+**Time to first token dominates a new 100K request.** Keeping the shared
+prefix byte-for-byte stable can save about 18 seconds on the next turn if
+its KV blocks remain cached. Changes early in the prompt or cache eviction
+can erase that benefit. Throughput varied with accepted proposals.
+Neither the cold nor repeated columns isolate a cache effect on generation.
+
+The separate Latin profiles used zero cached prompt tokens. Sparse
+attention grew from 16.1% to 19.1% of prefill kernel time on the log
+archive. At 102,400 tokens, GDN prefill and convolution accounted for
+18.3%, hyperconnection mixing and normalization for 17.3%, and activation
+quantization for 7.1%. Python gave a similar breakdown. A good prefill
+experiment would combine normalization and activation quantization on
+eligible projections and measure writes avoided. The QSA index scoring
+kernel alone accounted for 1.7% of 100K log prefill.
+
+Once generation began on the two 100K inputs, routed expert and small FP8
+matrix kernels still accounted for 54–56% of summed GPU kernel time. Sparse
+attention took about 4.3%, top-512 selection about 3% and QSA index scoring
+about 1%. A faster output head has little leverage on cold prefill because
+the target screen takes under 0.2% of those kernel times.
+
+**Retrieval depends on the request.** For the raw completion follow-up,
+Latin emitted the code at 8K but missed it at 32K and on both 100K inputs.
+Compact emitted the code on the 100K source follow-up. For a separate chat
+check we placed the marker into the generated logs and asked for only the
+code in a single user message. At 32,813 and 102,445 total input tokens,
+Latin returned exactly the requested value with both low and default
+reasoning, at temperature zero. The chat framing, prompt layout and
+generation budget differ from the raw completion. Four successful replies
+cannot establish general long-context recall. To run both kinds of check
+on an idle server, use
+
+```bash
+python3 -B kernels/qwen4/tuning/bench_context.py --lengths 32768 102400 \
+  --chat-check --out /tmp/long-chat.json
+```

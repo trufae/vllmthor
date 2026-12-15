@@ -45,6 +45,44 @@ def run(args, inputs, seed, tokens):
     return sample
 
 
+def chat_retrieval(args, records, length, marker, key):
+    """Run separate chat requests with a complete tagged archive in the user turn."""
+    middle = length // 2
+    tokens = records[:middle] + marker + records[middle : length - len(marker)]
+    with post(
+        args.url, "detokenize", dict(model=args.model, tokens=tokens)
+    ) as response:
+        archive_text = json.load(response)["prompt"]
+    if archive_text.count(key) != 1:
+        raise ValueError("The verification code must appear exactly once")
+    prompt = (
+        "Read the following incident archive.\n"
+        + archive_text
+        + "\nWhat is the sole archival verification code? Reply with only the exact code."
+    )
+    results = {}
+    for mode in ("low", "default"):
+        idle_metrics(args.url)
+        params = dict(
+            model=args.model,
+            messages=[dict(role="user", content=prompt)],
+            max_tokens=512,
+            temperature=0,
+        )
+        if mode == "low":
+            params["chat_template_kwargs"] = {"reasoning_effort": "low"}
+        with post(args.url, "v1/chat/completions", params) as response:
+            data = json.load(response)
+        text = data["choices"][0]["message"]["content"] or ""
+        exact = text.strip() == key
+        results[mode] = dict(prompt_tokens=data["usage"]["prompt_tokens"], exact=exact)
+        print(
+            f"Chat retrieval at {length} tokens, {mode} effort, exact={exact}",
+            flush=True,
+        )
+    return results
+
+
 def experiment(args, records, length, tag):
     def encode(text):
         return tokenize(args.url, args.model, text)
@@ -85,7 +123,10 @@ def experiment(args, records, length, tag):
         ),
     ) as response:
         answer = json.load(response)["choices"][0]["text"]
-    print(f"Midpoint code retrieved at {length} tokens: {key in answer}", flush=True)
+    print(
+        f"Raw completion at {length} tokens, midpoint code found={key in answer}",
+        flush=True,
+    )
     if args.profile:
         # Change the first token so the trace includes cold prefill, then decode.
         # Keep profiling overhead out of all the rates above.
@@ -103,6 +144,9 @@ def experiment(args, records, length, tag):
         prompt=length,
         samples=rows,
         retrieved=key in answer,
+        chat=chat_retrieval(args, records, length, marker, key)
+        if args.chat_check
+        else None,
         profile_cached_tokens=trace["cached_tokens"] if args.profile else None,
     )
 
@@ -111,7 +155,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--model", default="qwen4")
-    parser.add_argument("--out", type=Path, help="Also save per-request timings as JSON")
+    parser.add_argument(
+        "--out", type=Path, help="Also save per-request timings as JSON"
+    )
     parser.add_argument(
         "--source",
         type=Path,
@@ -121,11 +167,18 @@ def main():
     parser.add_argument("--tokens", type=int, default=128)
     parser.add_argument("--warm-runs", type=int, default=2)
     parser.add_argument(
+        "--chat-check",
+        action="store_true",
+        help="Also test low and default reasoning on the incident archive in chat",
+    )
+    parser.add_argument(
         "--profile",
         action="store_true",
         help="Requires a server with Torch profiling enabled",
     )
     args = parser.parse_args()
+    if args.chat_check and args.source:
+        parser.error("--chat-check uses the generated incident archive")
     args.url = args.url.rstrip("/")
     if args.tokens < 16 or args.warm_runs < 0 or min(args.lengths) < 1024:
         parser.error(

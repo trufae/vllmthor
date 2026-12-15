@@ -19,8 +19,26 @@ def group(name):
         return "Small FP8 GEMMs and reductions"
     if "gdn_decode" in name:
         return "GDN decode"
+    if name.startswith(
+        (
+            "chunk_gated_delta_rule",
+            "chunk_fwd_kernel_o",
+            "recompute_w_u_fwd",
+            "merge_16x16_to_64x64",
+            "chunk_scaled_dot_kkt",
+            "_fused_post_conv",
+            "_causal_conv1d_fwd",
+        )
+    ):
+        return "GDN prefill and convolution"
+    if name.startswith("_hc_"):
+        return "Hyperconnection mixing and norm"
+    if "per_token_group_quant" in name:
+        return "Activation quantization"
     if name.startswith("_qsa_mqa_paged_"):
         return "QSA index scores"
+    if name.startswith(("_qsa_sparse_paged_", "_qsa_merge_splitk_")):
+        return "QSA sparse attention"
     if "qsa" in name:
         return "Other QSA"
     if "persistent_topk_kernel<512" in name or "gvr2" in name:
