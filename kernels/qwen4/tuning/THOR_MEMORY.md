@@ -1,5 +1,9 @@
 # Qwen4 memory traffic and decode time on Thor
 
+For the current launcher, start with the [100K edit results](#editing-long-prompts)
+and [lessons from the Thor experiments](THOR_LESSONS.md). The earlier
+traces below explain which operations motivated the changes.
+
 The Latin draft cuts the weight data for one pass through its vocabulary
 projection and MLPs from **845 to 372 MiB**. It also retains the BF16 MLP
 weights for fallback, so the corresponding resident buffers shrink by
@@ -238,7 +242,8 @@ small test set does not establish quality parity.
 
 ## Current bottlenecks
 
-These percentages use summed kernel time inside complete default Latin
+These measurements predate the fused prefill and wide FP8 changes in
+`e60eada`. Percentages use summed kernel time inside complete Latin
 decode steps. They exclude the initial prefill and the final incomplete
 step. The four-request trace includes the tail as requests finish. Times
 on separate CUDA streams can overlap. They do not measure achieved memory
@@ -255,7 +260,7 @@ bandwidth or guarantee a particular end-to-end speedup.
 | Draft vocabulary screen | 2.3% | 2.0% | 1.6% |
 | Draft attention | 1.2% | 0.1% | 0.1% |
 
-The new default had no pageable reads during draft preparation in all 50
+The Latin profile had no pageable reads during draft preparation in all 50
 complete intervals. The fraction of step time without a recorded kernel,
 copy or memset was 0.7–1.2%. The board reported MAXN mode 0. Its clocks
 still scale with demand. The GPU ran at its 1,575 MHz ceiling in 23 of 24
@@ -306,14 +311,15 @@ Run `./run-qwen4-good.sh --bench-long` against an idle server. The
 default workload generates deterministic incident records, inserts a
 verification code at the midpoint and asks for Python to analyze the
 records. It measures the first request with a fresh prefix, repeats with
-the same prefix and then asks for the code. Each timed request samples
-128 tokens with temperature 1, top-k 20 and top-p 0.95. Cache hits come
+the same prefix and then asks for the code. The launcher also tests an
+edit at 80% of the prompt. Regular timed requests sample 128 tokens
+and edits sample 64 with temperature 1, top-k 20 and top-p 0.95. Cache hits come
 from the engine counters. Time to first token includes transport of the
 token IDs, scheduling, prefill and initial decoding. To save timings, use
 [bench_context.py](bench_context.py) directly.
 
 ```bash
-python3 -B kernels/qwen4/tuning/bench_context.py --out /tmp/contexts.json
+python3 -B kernels/qwen4/tuning/bench_context.py --edit --out /tmp/contexts.json
 ```
 
 For source review, pass `--source path/to/corpus.py --lengths 102400`.
@@ -340,7 +346,7 @@ to first token should be checked alongside those timings.
 ### Long prompts on Thor
 
 [Per-request timings and CUDA kernel groups](results/dec15-thor-context.json)
-cover one active request on the four-slot server. Each row uses one
+cover one active request on the four-slot server before `e60eada`. Each row uses one
 uncached generation and two repeats. Repeats used different sampling seeds.
 The repeated first-token time is their median. Decode rates exclude the
 first token and pool the remaining tokens over elapsed generation time.
@@ -369,8 +375,7 @@ archive. At 102,400 tokens, GDN prefill and convolution accounted for
 18.3%, hyperconnection mixing and normalization for 17.3%, and activation
 quantization for 7.1%. Python gave a similar breakdown. These traces
 motivated the [fused prefill path](#what-changes-on-the-gpu).
-The QSA index scoring
-kernel alone accounted for 1.7% of 100K log prefill.
+The QSA index scoring kernel alone accounted for 1.7% of 100K log prefill.
 
 Once generation began on the two 100K inputs, routed expert and small FP8
 matrix kernels still accounted for 54–56% of summed GPU kernel time. Sparse
@@ -399,7 +404,9 @@ python3 -B kernels/qwen4/tuning/bench_context.py --lengths 32768 102400 \
 The largest gain in [the paired runs](results/dec15-thor-edits.json) came
 from keeping intermediate cache checkpoints. When the prompt changed at
 token 82,000, vLLM reused 80,256 tokens from the earlier request. The
-previous Latin server had to compute the whole prompt again.
+previous Latin server had to compute the whole prompt again. See
+[time through the last token](THOR_LESSONS.md#what-the-user-waits-for)
+for the effect on a complete request.
 
 | One connection, 102,400 input tokens | Previous Latin | Updated Latin | Previous settings rerun |
 | --- | ---: | ---: | ---: |
@@ -558,7 +565,9 @@ python3 -B kernels/qwen4/tuning/bench_context.py --lengths 524160 \
     --tokens 128 --warm-runs 1 --edit --out /tmp/full-window.json
 ```
 
-The standard long test edits the prompt at 80% of its length. Adding
+The [paired study procedure](THOR_LESSONS.md#how-to-compare-the-next-change)
+includes the exact source corpus and the edit at token 82,000. The
+standard long test edits the prompt at 80% of its length. Adding
 `--chat-check` also substitutes a new verification code halfway through
 the conversation and checks that the server answers with the new value.
 Run the numerical checks separately on an idle GPU. These need the pinned

@@ -40,7 +40,11 @@ uses seven proposals, an FP8 draft and Triton draft attention. Its 98,304-ID
 shortlist affects proposals only. The main model keeps the complete vocabulary.
 Latin also retains intermediate prefix checkpoints, fuses normalization with
 FP8 quantization for long prompts and tunes the small decode matrices.
-See the [100K edit benchmark](kernels/qwen4/tuning/THOR_MEMORY.md#editing-long-prompts).
+The [100K edit benchmark](kernels/qwen4/tuning/THOR_MEMORY.md#editing-long-prompts)
+showed the first token arriving in about 3.9 seconds after a late edit,
+down from 18–21 seconds. Generation speed varied across runs.
+The [Thor tuning lessons](kernels/qwen4/tuning/THOR_LESSONS.md) explain
+how to check cache reuse, kernel selection and answer quality.
 Use `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh` to compare with the previous Latin setup.
 Set `QWEN4_DFLASH_TUNING=balanced` for the previous default or `batch` for
 three proposals per step. Shorter drafts can slow down predictable JSONL.

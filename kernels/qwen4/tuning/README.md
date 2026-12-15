@@ -1,6 +1,7 @@
 # Qwen4 tuning results on Jetson AGX Thor
 
-For `run-qwen4-good.sh`, see [local NVFP4 results](#local-512k-performance-on-thor).
+For `run-qwen4-good.sh`, start with the [Thor tuning lessons](THOR_LESSONS.md)
+and [local NVFP4 results](#local-512k-performance-on-thor).
 The [memory and timing breakdown](THOR_MEMORY.md) separates draft weight
 traffic, resident memory and synchronization costs on Thor.
 
@@ -217,7 +218,10 @@ overall quality parity.
 the changes in the disposable container. An unknown source revision keeps
 the original recipe and logs a warning. The base image, checkout and model
 files stay unchanged. These are targeted ports to the current kernels.
-The original PTX hook remains off.
+The original PTX hook remains off. The Latin profile also installs
+[the long-prompt changes](THOR_MEMORY.md#what-changes-on-the-gpu).
+See the [audit examples](THOR_LESSONS.md#check-a-running-server) to
+distinguish the requested profile from the kernels that initialized.
 
 - **DFlash2 candidate selection** uses a BF16 batched matrix multiply to
   rescore the 32 FP8 candidates. The original FP32 rescore failed 8 of 35
@@ -507,13 +511,21 @@ zero while the new kernels are active.
 | Hyperconnections | Mjolnir selected its small-batch FP8 kernels for 81 down and 81 up projections. |
 | Sparse attention | The main QSA KV cache uses FP8. The paged decode indexer uses BF16 compressed keys. The bounded scoring loop remains applicable. |
 
-**Draft projection.** Although the recipe requests an FP8 shortlist, the
+**Stock draft projection.** Although the recipe requests an FP8 shortlist, the
 DFlash2 self-check logged 0.984 top-16 overlap and a maximum shared-score
-difference of 0.125. The image requires overlap above 0.95 and a difference
-below 0.05. It retained the full BF16 projection over a 248,320 by 2,048
-weight matrix (1.017 GB). The new profiles use the batched BF16 rescore.
+difference of 0.125. The full-vocabulary FP8 check requires overlap above
+0.95 and a difference below 0.05. The stock server therefore retained
+the full BF16 projection over a 248,320 by 2,048 weight matrix (1.017 GB).
+The new profiles use the batched BF16 rescore.
 The probe below compares it with a second BF16 method and the image's FP32
 rescore at the existing thresholds.
+
+The Latin `vt` shortlist intentionally omits IDs from the probe vocabulary.
+The pinned image checks shared-score differences in this mode and applies
+the 0.95 overlap threshold only to the full-vocabulary FP8 mode. The
+[updated audit](results/dec15-thor-probes.json) reported 0.480 overlap
+and zero shared-score difference with the 98,304-row shortlist active.
+Use actual acceptance counters and answer checks to evaluate that draft.
 
 **Target projection.** The target FP8 screen initialized independently.
 It supports eligible greedy and limited top-k batches. Sampling options,
