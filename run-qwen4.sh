@@ -64,7 +64,7 @@ DFlash2 options
                            CUDA 13.2 image to use CUDA minor-version compatibility.
   QWEN4EXP_LM_HEAD_SCREEN_STATS
                            Seconds between target head usage logs. Default off.
-  QWEN4_DFLASH_TUNING      NVFP4 only. Select stock (default), balanced, batch or latin.
+  QWEN4_DFLASH_TUNING      NVFP4 only. Select stock (default), balanced, batch, latin, wide or compact.
   DFlash2 uses Mjolnir's kernels. It ignores the original image's Python,
   PTX and MoE tile overrides. Use ./run-qwen4-good.sh --audit to inspect it.
   The DFlash2 recipes default to 256K context, four slots, FP8 KV, and localhost.
@@ -147,14 +147,17 @@ run_dflash2() {
 		engine_args+=(--disable-flashinfer-autotune)
 		case "${QWEN4_DFLASH_TUNING:-stock}" in
 			stock) ;;
-			balanced|batch|latin)
+			balanced|batch|latin|wide|compact)
 				runtime_args+=(-v "$SCRIPT_DIR/kernels/qwen4/tuning/thor_dflash2.py:/opt/thor_dflash2.py:ro")
-				if [[ "$QWEN4_DFLASH_TUNING" == latin ]]; then
+				if [[ "$QWEN4_DFLASH_TUNING" =~ ^(latin|wide|compact)$ ]]; then
 					runtime_args+=(-v "$SCRIPT_DIR/kernels/qwen4/tuning/thor_latin.py:/opt/thor_latin.py:ro")
+				fi
+				if [[ "$QWEN4_DFLASH_TUNING" =~ ^(latin|compact)$ ]]; then
+					runtime_args+=(-v "$SCRIPT_DIR/kernels/qwen4/tuning/thor_verify.py:/opt/thor_verify.py:ro")
 				fi
 				server=(python3 "$image" /opt/thor_dflash2.py "$QWEN4_DFLASH_TUNING")
 				;;
-			*) echo "QWEN4_DFLASH_TUNING must be stock, balanced, batch or latin." >&2; exit 2 ;;
+			*) echo "QWEN4_DFLASH_TUNING must be latin, wide, compact, balanced, batch or stock." >&2; exit 2 ;;
 		esac
 	fi
 	exec docker run --pull=never --rm "${tty_args[@]}" \

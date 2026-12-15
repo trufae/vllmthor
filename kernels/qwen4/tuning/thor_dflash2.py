@@ -12,7 +12,13 @@ SIDE = "mjolnir/qwen4exp/skinny_gemm.py"
 HEAD = "mjolnir/dflash2_head.py"
 SCREEN = "mjolnir/qwen4exp/screened_head.py"
 INDEXER = "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py"
+RUNNER = "vllm/v1/worker/gpu/model_runner.py"
+STATES = "vllm/v1/worker/gpu/sample/states.py"
+DRAFT_ATTN = "vllm/v1/attention/backends/triton_attn.py"
+DRAFT_ATTN_SHA = "f24fc19fe3c731fc1cecff1f76b9d2c178a96920b08557aca31847f328f28011"
+STATES_SHA = "59099c6053c45b8299235eb4777a6427920cc5ca38ab3bedcc44fc6da85e83b4"
 DIGESTS = {
+    RUNNER: "5bf579a34d72d60d3852ce8283807f7c9e80abeac0e2c7e32e7e44ec89caace8",
     SIDE: "1d6dd5ad2f868e7f7330dc3ed969c745244a01c1850fec70dd8309a89ba43db3",
     HEAD: "2f0dbf1e9fac6cbb0c0fa4651b2c348f332a680cb03d746bfd04e64b4aa160c1",
     SCREEN: "61c9612270bd5213f63c7e5887a48a045bd64552c646f1ad4e459a1e2708c0e6",
@@ -20,7 +26,7 @@ DIGESTS = {
 }
 
 
-def transform(source, module, budget="512", *, latin=False):
+def transform(source, module, budget="512", *, latin=False, compact=False):
     if sha256(source).hexdigest() != DIGESTS[module]:
         raise ValueError(f"unrecognized {module}")
     text = source.decode()
@@ -43,6 +49,14 @@ def transform(source, module, budget="512", *, latin=False):
                  "    install_draft_mlp(draft)\n"
                  "    draft.compute_candidates = head"),
             )
+    elif module == RUNNER:
+        replacements = ((
+            "    idx = input_batch.idx_mapping[:n].long()",
+            """    from mjolnir.thor_verify import try_policy
+    if try_policy(runner, input_batch, draft_tokens, st["policyL"], _AVW_TH0, _AVW_TH1):
+        return
+    idx = input_batch.idx_mapping[:n].long()""",
+        ),)
     elif module == SIDE:
         # (M ceiling, N tile, K splits, stages, warps), measured per (N, K).
         # The existing dispatch falls back to CUTLASS above the final M ceiling.
@@ -113,6 +127,10 @@ def transform(source, module, budget="512", *, latin=False):
              "    grid = (\n        num_requests,\n"
              f"        min(triton.cdiv(columns, _DECODE_BLOCK_N), max(1, {budget} // num_requests)),"),
         )
+    if compact:
+        from thor_latin import compact_edits
+
+        replacements += compact_edits(module)
     for before, after in replacements:
         if text.count(before) != 1:
             raise ValueError(f"unexpected match count in {module} for {before!r}")
@@ -121,21 +139,25 @@ def transform(source, module, budget="512", *, latin=False):
     return text
 
 
-def batch_config(args):
+def profile_config(args, mode):
     """Keep the original recipe read-only and preserve the remaining draft settings."""
     i = args.index("--config") + 1
     recipe = Path(args[i]).read_text()
-    original = "  num_speculative_tokens: 7\n"
+    if mode == "batch":
+        original, new = "  num_speculative_tokens: 7\n", "  num_speculative_tokens: 3\n"
+    else:
+        original, new = "  attention_backend: FLASHINFER\n", "  attention_backend: TRITON_ATTN\n"
     if recipe.count(original) != 1:
         raise ValueError("unexpected DFlash2 recipe")
     with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as config:
-        config.write(recipe.replace(original, "  num_speculative_tokens: 3\n"))
+        config.write(recipe.replace(original, new))
     args[i] = config.name
 
 
 def main():
     if not Path("/.dockerenv").is_file() or sys.argv[1:3] not in (
-        ["balanced", "serve"], ["batch", "serve"], ["latin", "serve"]
+        ["balanced", "serve"], ["batch", "serve"], ["latin", "serve"],
+        ["wide", "serve"], ["compact", "serve"]
     ):
         sys.exit("Use run-qwen4-good.sh to start the disposable Thor container.")
     mode, args = sys.argv[1], sys.argv[2:]
@@ -143,20 +165,38 @@ def main():
     base = Path(sysconfig.get_path("purelib"))
     try:
         # Verify all sources before writing any. The shell launcher always uses --rm.
+        fp8_draft = mode in ("wide", "latin", "compact")
+        trimmed = mode in ("latin", "compact")
+        if trimmed:
+            modules += (RUNNER,)
+            if sha256((base / DRAFT_ATTN).read_bytes()).hexdigest() != DRAFT_ATTN_SHA:
+                raise ValueError(f"unrecognized {DRAFT_ATTN}")
+        if mode == "compact" and sha256((base / STATES).read_bytes()).hexdigest() != STATES_SHA:
+            raise ValueError(f"unrecognized {STATES}")
         updates = {
-            name: transform((base / name).read_bytes(), name, latin=mode == "latin")
+            name: transform((base / name).read_bytes(), name, latin=fp8_draft, compact=mode == "compact")
             for name in modules
         }
-        if mode == "batch":
-            batch_config(args)
-        if mode == "latin":
+        if fp8_draft:
             import thor_latin
 
             updates["mjolnir/thor_latin.py"] = Path(thor_latin.__file__).read_text()
-            thor_latin.configure_latin()
+        if trimmed:
+            updates["mjolnir/thor_verify.py"] = Path(__file__).with_name("thor_verify.py").read_text()
+        if mode == "batch" or trimmed:
+            custom_args = args.copy()
+            profile_config(custom_args, mode)
+            if trimmed:
+                thor_latin.configure_latin(compact=mode == "compact")
+            args = custom_args
     except (ValueError, FileNotFoundError) as error:
         print(f"Qwen4 Thor tuning skipped ({error}). Using the original image kernels.", flush=True)
     else:
+        if trimmed:
+            # The image's forced tensor descriptors fail compilation in
+            # triton_unified_attention on sm110a. Leave the target QSA intact.
+            os.environ["VLLM_TRITON_USE_TD"] = "0"
+            print("Thor DFlash2 draft attention TRITON_ATTN, tensor descriptors off", flush=True)
         for name, text in updates.items():
             (base / name).write_text(text)
             print(f"Qwen4 Thor tuning applied to {name}", flush=True)

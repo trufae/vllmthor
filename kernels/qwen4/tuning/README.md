@@ -150,7 +150,8 @@ one. The greedy completion tests below use different prompts and sampling.
 
 ### Local 512K performance on Thor
 
-`./run-qwen4-good.sh` uses the balanced profile. Set
+`./run-qwen4-good.sh` uses the [Latin profile](#latin-draft-on-thor).
+Set `QWEN4_DFLASH_TUNING=balanced` to restore the previous default,
 `QWEN4_DFLASH_TUNING=batch` for several concurrent sampling requests or
 `QWEN4_DFLASH_TUNING=stock` to restore the original NVFP4 recipe.
 The direct `./run-qwen4.sh --thor-dflash2-nvfp4` command still defaults to
@@ -174,6 +175,19 @@ guide, and JSONL for repeated event records.
 | Head and indexer changes, K=3 | 70.5 | 109.6 | 175.2 | 92.4 | 69.6 | 115.8 |
 | Balanced, K=7 | 71.8 | 113.2 | 168.7 | 128.6 | 68.5 | 186.9 |
 | Batch, K=3 | 72.3 | 105.9 | 180.1 | 98.8 | 67.6 | 114.8 |
+| Latin, K=7 | 79.3 | 116.8 | 159.5 | 133.9 | 62.9 | 209.3 |
+| Compact, K=7, restricted target | 82.1 | 117.5 | 191.2 | 187.0 | 90.5 | 254.6 |
+
+The [follow-up runs](results/dec15-thor-followup.json) include the last
+two rows. For compact, four-request totals ranged from 182.9 to 204.8
+tokens/s. One-request standard deviations were 4.4 for Latin and 10.5
+for compact. The difference between their single-request means is small
+relative to that spread. Compact changes the output distribution. Greedy
+Python and prose completions also varied between runs. On a separate
+seven-prompt mix compact delivered 84.7 pooled tok/s and Latin 85.7.
+See the [long-context measurements](THOR_MEMORY.md#long-context-profiling)
+for large requests and [GPU bottlenecks](THOR_MEMORY.md#current-bottlenecks)
+for the kernel breakdown.
 
 [Serving samples and profile summaries](results/dec15-thor-serving.json)
 include both per-request and aggregate means. At four requests, stock averaged
@@ -183,8 +197,8 @@ show the effects of changing draft depth before adding the FP8 matrix
 kernels. Sampling variance is substantial, and some differences between
 tuned rows are smaller than the run-to-run standard deviations. The published
 197.7 tokens/s result uses a separate run and a 256K recipe. The tests here
-measure short prompts on a 512K server. Only the indexer microbenchmark
-exercised a full 512K context.
+measure short prompts on a 512K server. The indexer and draft attention probes exercise positions up to 512K
+using synthetic inputs.
 
 All tested servers passed an automatic stock-lookup tool call and exact
 retrieval of a code from a 36,144-token input with a JSON schema. JSONL
@@ -236,16 +250,16 @@ tokens per request. NVFP4 experts accounted for 34.45% of summed GPU kernel
 time and GDN decode for 7.4%. Kernel durations can overlap. Profiling ran
 separately from throughput measurements.
 
-### Experimental Latin draft on Thor
+### Latin draft on Thor
 
 ```bash
-QWEN4_DFLASH_TUNING=latin ./run-qwen4-good.sh
+./run-qwen4-good.sh
 ```
 
 See [where Latin saves memory](THOR_MEMORY.md#where-latin-saves-memory)
 for the byte counts, CUDA trace measurements and proposed follow-up tests.
 
-This opt-in profile starts from balanced with seven DFlash2 proposals. It
+The default `latin` profile starts from balanced with seven DFlash2 proposals. It
 keeps the NVFP4 target, its full input and output vocabulary, KV and recurrent
 state precision, and rejection sampler. Both adaptive verification cutoffs
 are 0.03. This allows more positions to be checked when the draft is less
@@ -261,7 +275,32 @@ projections. At up to 32 rows, Mjolnir's block FP8 kernel uses 128×128 weight
 scales and quantizes each activation row in groups of 128. Larger batches
 use the original method. No new checkpoint or persistent vocabulary file is
 needed. Changed proposals and rounding can change generated text. Use
-`./run-qwen4-good.sh` without the override to return to balanced.
+`QWEN4_DFLASH_TUNING=balanced ./run-qwen4-good.sh` for the previous default.
+
+The five draft attention layers now use `TRITON_ATTN` with tensor descriptors
+off. This removes a per-step CPU wait for sequence lengths. Draft KV stays
+BF16 and the target keeps QSA. [thor_verify.py](thor_verify.py) computes
+the adaptive verification width for each request in one GPU kernel. It
+uses the realized candidate probabilities, the request's temperature and
+the same 0.03 cutoffs. The original implementation handles sharded draft
+caches and other shapes. Target verification and rejection still run.
+
+| Set `QWEN4_DFLASH_TUNING` to | Draft | Target screen | Draft attention |
+| --- | --- | --- | --- |
+| `latin` (default) | 98,304 IDs, FP8 MLP | Full | Triton |
+| `compact` (experimental) | 140,360 IDs, FP8 MLP | 140,360 IDs on eligible batches | Triton |
+| `wide` | All IDs, FP8 MLP | Full | FlashInfer |
+| `balanced` | All IDs, BF16 MLP | Full | FlashInfer |
+| `batch` | Balanced with three proposals | Full | FlashInfer |
+| `stock` | Unmodified Mjolnir recipe | Full | FlashInfer |
+
+Use `wide` to isolate the FP8 MLP change from balanced. For an explicit
+speed versus quality experiment, start with
+`QWEN4_DFLASH_TUNING=compact ./run-qwen4-good.sh`. This also reduces the
+target output matrix used in greedy and ordinary top-k sampling. The
+[compact projection](THOR_MEMORY.md#compact-output-projection) changes
+the target distribution, including on English text. Input tokenization
+stays intact. The optimization cannot enforce a language policy.
 
 Check `./run-qwen4-good.sh --audit` for `vt shortlist 98304 x 2048` and
 `FP8 draft MLP enabled for 10 projections`. The VT startup probe draws from
@@ -294,7 +333,15 @@ projection checks was 3.74% against BF16 on random inputs. All ten BF16
 fallbacks matched exactly. These are projection checks, separate from the
 answer tests below.
 
+To test the fused policy, paged draft attention and compact target with
+the installed weights, repeat the Docker command above with
+`/bench/check_compact.py` in place of `/bench/check_latin.py`.
+
 #### Draft profiling on December 15
+
+The following comparisons predate Triton draft attention and fused
+verification. See the [follow-up trials](THOR_MEMORY.md#follow-up-trials)
+for the current launcher.
 
 [Profile summaries and measured runs](results/dec15-thor-draft.json) use
 the same NVFP4 target, four slots, K=7 and 512K limit. The seven-workload
@@ -311,7 +358,7 @@ Different outputs and request order make these timing estimates noisy.
 In separate CUDA traces of 48-token JSONL requests, the ten draft MLP
 matrix multiplies per step fell from a median 2.22 to 1.08 ms. The draft
 vocabulary scan fell from 2.07 to 0.82 ms. These timings compare balanced
-to the final Latin profile and exclude the split-K
+to the earlier Latin profile and exclude the split-K
 reduction and selection overhead. The baseline trace spent 37.6% of summed
 kernel time on routed experts and 24.2% on the skinny FP8 projections.
 The corresponding shares on the 8K event log were 22.7% and 25.8%.
@@ -347,7 +394,7 @@ The balanced row comes from the earlier run on this board.
 | Latin, original cutoffs | 72.4 | 106.2 | 167.3 | 113.6 | 60.5 | 178.6 |
 | Latin, both cutoffs 0.03 | 71.6 | 103.9 | 176.7 | 123.3 | 70.1 | 211.1 |
 
-The launcher uses both cutoffs at 0.03 for `latin`. It had the best four-request
+The earlier Latin draft with both cutoffs at 0.03 had the best four-request
 throughput of the two Latin variants and the faster Python runs. Standard
 single-request performance was within the observed variation of balanced.
 The 211.1 tok/s result applies to predictable JSONL with identical output
@@ -358,13 +405,13 @@ retrieval at 36,144 input tokens, and six minimum-length masking checks.
 
 With thinking disabled and temperature zero, balanced matched 7 of 8
 short English, Spanish and Python answers exactly. The Latin draft with
-original cutoffs matched 6 of 8. The shipped Latin profile matched 5 of 8.
-Balanced got the set size wrong and the shipped Latin profile got the slice
+original cutoffs matched 6 of 8. Latin with 0.03 cutoffs matched 5 of 8.
+Balanced got the set size wrong and Latin with 0.03 cutoffs got the slice
 wrong. The latter also added extra text to the correct set size and ID.
 The JSON includes these prompts, expected answers and up to 60 characters
 of each reply. This small check cannot establish general quality parity.
 Keep balanced for exact-format tasks and validate against your own prompts
-before relying on the experimental profile. The next section repeats the
+before relying on the shortlist. The next section repeats the
 comparison with a larger output budget and thinking enabled.
 
 ### Chat quality and reasoning effort
@@ -404,7 +451,7 @@ prompt prefixes.
 | --- | ---: | ---: | ---: |
 | Stock | 10/16, 0.18 s | 14/16, 0.57 s | 14/16, 0.41 s |
 | Balanced | 10/16, 0.18 s | 13/16, 0.77 s | 15/16, 0.42 s |
-| Latin | 9/16, 0.20 s | 14/16, 0.71 s | 16/16, 0.42 s |
+| Latin with FlashInfer | 9/16, 0.20 s | 14/16, 0.71 s | 16/16, 0.42 s |
 
 Stock made arithmetic and slicing mistakes with thinking off. Its two
 default-mode misses were both correct strings wrapped in Markdown. Low
@@ -416,7 +463,7 @@ equal-budget comparison above.
 On balanced, the three default-mode misses contained the correct value plus
 extra text or Markdown. The only low-effort miss was backticks around the
 correct string. With thinking off the model also computed wrong values.
-The Latin profile had two format misses at high effort and none at low
+The earlier Latin profile had two format misses at high effort and none at low
 effort. For these short tasks, try low effort before disabling thinking.
 The tests cover one run of each question. They cannot establish which
 effort is best for harder problems or isolate checkpoint quantization from

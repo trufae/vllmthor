@@ -3,15 +3,15 @@
 The Latin draft cuts the weight data for one pass through its vocabulary
 projection and MLPs from **845 to 372 MiB**. It also retains the BF16 MLP
 weights for fallback, so the corresponding resident buffers shrink by
-**about 113 MiB**. A separate cost remains in both profiles. Every complete
-decode step in four CUDA traces included a CPU read of four bytes during
-draft preparation.
+**about 113 MiB**. The current launcher also removes the draft's
+per-step CPU read of sequence lengths. An optional [compact target](#compact-output-projection)
+removes another 403 MiB of FP8 vocabulary weights.
 
 ## What that means for serving
 
-Use `./run-qwen4-good.sh` for the balanced default. To try the smaller
-draft on code and Latin text, start a new server with
-`QWEN4_DFLASH_TUNING=latin ./run-qwen4-good.sh`. The main model can still
+Use `./run-qwen4-good.sh` for the default Latin draft. For the previous
+default use `QWEN4_DFLASH_TUNING=balanced ./run-qwen4-good.sh`. In both
+profiles the main model can still
 read and generate the entire vocabulary. Other scripts and rare identifiers
 can require more work from the verifier.
 
@@ -19,7 +19,9 @@ can require more work from the verifier.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Balanced | 71.8 | 113.2 | 168.7 | 128.6 | 186.9 |
 | Batch | 72.3 | 105.9 | 180.1 | 98.8 | 114.8 |
-| Latin | 71.6 | 103.9 | 176.7 | 123.3 | 211.1 |
+| Earlier Latin with FlashInfer | 71.6 | 103.9 | 176.7 | 123.3 | 211.1 |
+| Latin, current default | 79.3 | 116.8 | 159.5 | 133.9 | 209.3 |
+| Compact, 140,360 IDs | 82.1 | 117.5 | 191.2 | 187.0 | 254.6 |
 
 Rates are output tokens/s. The concurrency columns are six-run mean totals
 for 2,048 input and 128 generated tokens. The last two columns are median
@@ -29,7 +31,7 @@ See the [serving setup](README.md#local-512k-performance-on-thor) and
 [Latin trials](README.md#draft-profiling-on-december-15).
 
 On the seven-prompt mix, balanced measured 74.7 and 79.5 tok/s in two runs.
-Latin measured 77.4. The clearest gain came on predictable JSONL with
+The earlier Latin run measured 77.4. The clearest gain came on predictable JSONL with
 matching output hashes. Smaller draft projections alone do not establish a
 general speedup. The number of proposals the target accepts also matters.
 
@@ -93,8 +95,8 @@ unprofiled comparison can show how much time a change recovers.
 
 The pinned FlashInfer backend in
 `vllm/v1/attention/backends/flashinfer.py` reads `seq_lens.cpu()` when
-native paged attention needs exact lengths. The observed sequence fits
-that path. The CUDA-only trace does not identify a Python call site.
+native paged attention needs exact lengths. A separate one-time stack
+trace at the read confirmed the DFlash speculator as the caller.
 The recipe already skips building draft metadata during the target pass
 with `MJOLNIR_SKIP_TARGET_DRAFT_METADATA=1`. The draft pass still needs
 correct lengths after rejected proposals.
@@ -130,18 +132,199 @@ in a Chrome trace viewer or from the JSON events, use the following procedure.
    spans before subtracting their duration from the interval. Take the
    median of each metric across complete steps. Raw times are in µs.
 
-## Experiments to run next
+## Compact output projection
 
-| Question | Controlled change | What to check |
-| --- | --- | --- |
-| Can the draft avoid waiting on the CPU? | Confirm the call site, then test GPU-resident page indices and final-page lengths for uniform decode. Keep native planning for unsupported batches. | Compare exact page tables, lengths and draft outputs across rejections, page boundaries and reused slots. Recheck the gap and unprofiled throughput. |
-| Can full-vocabulary drafting keep the MLP savings? | Enable only the draft FP8 MLPs on balanced. Retain all 248,320 IDs and the original verification cutoffs. | Compare accepted tokens/step and step duration on Python, Spanish, prose and JSONL. Expect about 180 MiB of extra resident weights. |
-| Can expert traffic fall further? | Profile the current four-request path before changing routing, padding or the NVFP4 kernels. Earlier traces put routed experts at 23–38% of summed GPU kernel time. | Count live rows, expert assignments and bytes per accepted token. Validate routing and outputs at one, two and four active requests. |
-| Which proposals justify their cost? | Vary verification cutoffs independently of vocabulary and precision. Compare fixed K=3 and K=7 before testing adaptive depth. | Measure accepted tokens per millisecond and request latency. The earlier threshold winner beat the control on only 13 of 21 pairs. |
-| Can screening avoid another full score pass? | Test passing a compact candidate set to sampling for eligible top-k requests. | Preserve global token IDs, ordering, stop masks, probabilities and fallback for logprobs and unsupported processors. |
+Use `QWEN4_DFLASH_TUNING=compact ./run-qwen4-good.sh` to trade output
+coverage for a smaller target matrix. The startup code constructs the
+restricted FP8 projection directly from the BF16 head. It leaves the
+NVFP4 checkpoint, tokenizer and on-disk size unchanged.
 
-For each trial, keep the target, context limit and reasoning setting fixed.
-Run `./run-qwen4-good.sh --bench` and `./run-qwen4-good.sh --quality`
-separately. Check the [reasoning comparison](README.md#chat-quality-and-reasoning-effort)
-before attributing an answer change to a kernel. Use short prompts and
-long inputs, and keep CUDA profiling outside throughput measurements.
+The target has separate 248,320 × 2,048 BF16 matrices for token embeddings
+and the language-model head. Reducing the input table alone would save
+little decode traffic because each input looks up a single row. The
+experts and the hashed n-gram embedding table serve many languages.
+A different quantization bit width cannot remove a language from those
+shared weights.
+
+1. For the target screen, quantize only the selected 140,360 rows. This
+   removes 43.5% of the dot products in that projection. The draft reuses
+   its FP8 weights and row scales after checking the source pointer and
+   the complete ID map. The two FP8 matrices total 677 MiB in Latin and
+   274.14 MiB in compact, before scales and workspace. Both computations
+   still read the matrix separately because their hidden states differ.
+2. Keep the error bounds and BF16 rescore. The selector converts surviving
+   rows to original token IDs before reading BF16 weights. Exact scores
+   go directly into the original vocabulary layout. All other entries
+   start at negative infinity.
+3. Apply temperature and stop masks on original IDs. Eligible top-k/top-p
+   filtering gathers the compact scores, runs the existing sampler, then
+   scatters back for rejection. The step still allocates full-width logits.
+   The scope ends with the sample call, including on exceptions.
+
+**Coverage matters.** The first trial applied the draft's 98,304-ID cap
+to the target too. That cut 42,056 ASCII merges, including ID 184368
+(`JET`). All four tool tests returned a wrong SKU, either `JETS` or
+`JETSOM-42` for `JETSON-42`. The shipped compact list restores every
+ASCII merge. It can still change English output and some Latin scripts
+extend beyond the included Unicode ranges. All 256 byte tokens and control tokens stay
+available, so even compact can spell other scripts. Input still uses the
+original tokenizer. Unsupported batches use the full target, including
+requests for logprobs, structured outputs, token restrictions or penalties,
+and sampled requests without a supported top-k. A single such request can
+change the distribution of another request in the same batch. This option
+cannot guarantee that non-Latin text will never appear.
+
+In the rejected 98K target trial with FlashInfer held fixed, the
+median target screen kernel fell from 2.725 to 1.109 ms and top-k/top-p
+from 1.064 to 0.376 ms. The latter timings exclude gather and scatter.
+The seven-prompt rate barely moved. The average accepted proposals per
+step fell from 2.46 to 2.35. Only restrict the target after testing your
+workload. To confirm sharing, look for `Thor compact draft reuses target
+FP8 rows` and `lm_head 140360 x 2048` in the audit.
+
+## Follow-up trials
+
+The [December 15 measurements](results/dec15-thor-followup.json) use a
+fresh server per row and the same four slots and 512K limit. Timings
+precede CUDA profiling. Each run of `bench_draft.py --tokens 128 --runs 2`
+sends 14 sequential requests across seven prompts. Pooled throughput
+divides the 1,778 tokens following the first tokens by total decode time.
+Step time and accepted proposals are arithmetic means across requests.
+
+| Draft and target | Pooled tok/s | ms/step | Accepted/step |
+| --- | ---: | ---: | ---: |
+| Earlier Latin, FlashInfer | 78.5 | 36.69 | 2.46 |
+| Wide, FlashInfer and original cutoffs | 78.8 | 34.84 | 2.34 |
+| Earlier Latin with 98K target trial | 79.3 | 35.61 | 2.35 |
+| Latin with Triton draft attention | 85.8 | 32.80 | 2.46 |
+| Latin with Triton and fused policy | 85.7 | 32.85 | 2.53 |
+| 98K target trial with Triton and fused policy | 87.6 | 31.30 | 2.30 |
+| Compact, 140,360 IDs | 84.7 | 31.82 | 2.36 |
+
+The most consistent change was the shorter draft preparation. The
+FlashInfer control had a pageable read in 49 of 50 complete decode
+intervals. With Triton draft attention there were zero in 46 intervals.
+The median gap from draft preparation to the first matrix multiply fell
+from 1.34–1.85 ms to 5–6 µs across the 8K, JSONL and four-request traces.
+The default profile uses the image's existing Triton attention with tensor
+descriptors disabled. Forcing descriptors triggered a compiler error in
+`triton_unified_attention.py` on this Thor.
+
+The fused verification policy also removes intermediate tensors and
+multiple kernel launches. In a separate four-request microbenchmark, 500
+calls averaged 220 µs for eager operations and 14 µs for the fused version.
+It matched all 8,206 tested widths with permuted slots, greedy and sampled
+requests and missing candidates. Floating-point rounding close to a cutoff
+can still change the chosen width. The serving experiment above did not
+resolve a gain from fusion alone.
+
+The 140,360-row screen retained the restricted BF16 reference's entire
+top-k on random inputs at (rows, k) of (1, 1), (8, 20), (16, 22) and
+(32, 32). The GPU test compared every finite score with a tolerance of
+1% relative plus 0.0001 absolute. The sampler mask matched the full-layout
+reference at k=20 and p=0.95. Direct causal FP32 attention and the paged
+BF16 draft kernel differed by at most 0.20% in relative L2 norm across
+the tested layouts, including page boundaries and positions through 512K.
+
+**Answer quality.** The default Latin profile matched 11/16 answers with
+thinking disabled, 14/16 on high and 16/16 on low. Compact scored 6/16,
+14/16 and 14/16 respectively. The compact low-effort misses added extra
+text or Markdown. With thinking disabled it also got Python slices wrong.
+Both profiles passed the 36,144-token schema retrieval, six minimum-length
+tests and concurrent requests with changing sampling constraints. Compact
+passed all four tool calls after the ASCII merges were restored. The
+small test set does not establish quality parity.
+
+## Current bottlenecks
+
+These percentages use summed kernel time inside complete default Latin
+decode steps. They exclude the initial prefill and the final incomplete
+step. The four-request trace includes the tail as requests finish. Times
+on separate CUDA streams can overlap. They do not measure achieved memory
+bandwidth or guarantee a particular end-to-end speedup.
+
+| Kernel group | Single, 8K event log | Single, JSONL | Four sampled requests |
+| --- | ---: | ---: | ---: |
+| Routed NVFP4 expert GEMMs | 28.2% | 43.8% | 38.7% |
+| Small FP8 matrix kernels and split reductions | 31.7% | 27.8% | 9.4% |
+| CUTLASS FP8 | <0.1% | <0.1% | 14.2% |
+| Gated DeltaNet decode | 2.8% | 2.0% | 8.3% |
+| Target screen, selection and exact rescore | 6.5% | 5.1% | 6.9% |
+| QSA kernels | 4.1% | 2.2% | 0.7% |
+| Draft vocabulary screen | 2.3% | 2.0% | 1.6% |
+| Draft attention | 1.2% | 0.1% | 0.1% |
+
+The new default had no pageable reads during draft preparation in all 50
+complete intervals. The fraction of step time without a recorded kernel,
+copy or memset was 0.7–1.2%. The board reported MAXN mode 0. Its clocks
+still scale with demand. The GPU ran at its 1,575 MHz ceiling in 23 of 24
+one-second samples during greedy completions. Clock frequency alone
+cannot identify a memory bandwidth limit.
+
+The most promising levers are expert traffic and the cost per accepted
+proposal. Across the six-run serving benchmark at all three concurrencies,
+the default accepted 1,551 of 2,370 first proposals, then 983, 625, 369,
+215, 123 and 68 at subsequent positions. A seventh token helped on only
+2.9% of those steps. Repeated JSONL accepted nearly seven proposals per
+step, so a fixed short draft would sacrifice much of that gain.
+
+### Testing whether fewer verifications help
+
+In an isolated Latin trial we changed the sampled cutoff only while three
+or four requests were active. The server recorded a histogram of proposed
+widths on the GPU. Each width includes one target position. Eight seeds
+each ran all three cutoffs in randomized order. Each run generated 128
+tokens for four simultaneous 2,048-token prompts with a common event log
+and four different tasks. These custom streaming rates use the time from
+the first emitted chunk to the last completion. The llama-benchy numbers
+above use a different client and workload.
+
+| Cutoff | Mean planned width at 3+ requests | Accepted per draft, all requests | Total tok/s | Pairs faster than 0.03 |
+| --- | ---: | ---: | ---: | ---: |
+| 0.03 | 4.29 | 1.40 | 145.6 | — |
+| 0.12 | 3.45 | 1.43 | 163.6 | 6/8 |
+| 0.30 | 2.57 | 1.14 | 149.4 | 4/8 |
+
+The middle cutoff reduced planned width by 19.5%. The model routes each
+live row to eight of 256 experts in each of 40 layers. A reduction of
+0.835 rows corresponds to roughly 267 fewer expert assignments per
+eligible request step if every plan is applied. These are predicted
+widths. Mixed prefills and shorter drafts can bypass the padding mask.
+Weight reuse across rows and kernel tile padding also affect memory
+traffic. The test did not measure physical DRAM bytes.
+
+## Long-context profiling
+
+Run [bench_context.py](bench_context.py) against an idle server. The
+default workload generates deterministic incident records, inserts a
+verification code at the midpoint and asks for Python to analyze the
+records. It measures the first request with a fresh prefix, repeats with
+the same prefix and then asks for the code. Each timed request samples
+128 tokens with temperature 1, top-k 20 and top-p 0.95. Cache hits come
+from the engine counters. Time to first token includes transport of the
+token IDs, scheduling, prefill and initial decoding.
+
+```bash
+python3 -B kernels/qwen4/tuning/bench_context.py --out /tmp/contexts.json
+```
+
+For source review, pass `--source path/to/corpus.py --lengths 102400`.
+The file must tokenize to at least the requested context less the short
+task and marker. The benchmark sends the source to the configured endpoint.
+The source workload asks for tests of the scheduling code.
+
+On a private server with Torch CUDA profiling enabled, add `--profile`.
+After all timings for each prompt length, a separate 48-token generation
+changes the first input token to measure cold prefill and steady decode.
+Profiled rates are excluded from the timing results. Summarize the
+server's compressed or uncompressed traces with
+
+```bash
+python3 -B kernels/qwen4/tuning/trace_context.py /path/to/ctx*.pt.trace.json.gz
+```
+
+The analyzer separates prefill at the first target screen after the last
+QSA prefill kernel. It counts only complete intervals between target screens
+with both draft preparation and draft gathering. Kernel groups use name
+matches and report percentages of summed kernel time. Cache hits and time
+to first token should be checked alongside those timings.

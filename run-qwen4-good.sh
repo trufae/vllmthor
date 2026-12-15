@@ -13,7 +13,7 @@ export MAX_CONCURRENT_REQUESTS="${MAX_CONCURRENT_REQUESTS:-4}"
 export CONTAINER_NAME="${CONTAINER_NAME:-qwen4-vllm}"
 export SERVER_IMAGE="${SERVER_IMAGE:-${VLLM_IMAGE:-vllmqwen-mjolnir:qwen4-pr92}}"
 export HF_CACHE="${HF_CACHE:-$HOME/.cache/huggingface}"
-export QWEN4_DFLASH_TUNING="${QWEN4_DFLASH_TUNING:-balanced}"
+export QWEN4_DFLASH_TUNING="${QWEN4_DFLASH_TUNING:-latin}"
 
 hub="$HF_CACHE/hub"
 target=RadixArk/Qwen4-35B-A3B-NVFP4
@@ -24,12 +24,13 @@ tokenizer="$hub/models--${target/\//--}/snapshots/$target_rev/tokenizer-compat"
 
 usage() {
 	cat <<'EOF'
-Usage: ./run-qwen4-good.sh [--audit | --bench | --quality | --help]
+Usage: ./run-qwen4-good.sh [--audit | --bench | --bench-long | --quality | --help]
   No flag   Download missing weights, stop the old Qwen4 server, reclaim
             memory with sudo, and serve on 0.0.0.0:8000 with four slots.
   --audit   Inspect the running server's kernels and draft acceptance without
             sending inference requests or restarting the server.
   --bench   Benchmark the running API at concurrency 1, 2 and 4.
+  --bench-long  Measure cold and cached requests at 8K, 32K and 100K on an idle API.
   --quality Check 16 exact answers per reasoning setting on the running API.
 
 Run as your normal user. The API has no authentication by default.
@@ -37,10 +38,11 @@ MAX_MODEL_LEN defaults to 524288 tokens (512K) per request, including output.
 Set QWEN4_HOST=127.0.0.1 for local access only. PORT defaults to 8000.
 Set QWEN4EXP_LM_HEAD_SCREEN_STATS=30 at launch to log target head usage
 and fallback reasons during traffic every 30 seconds.
-QWEN4_DFLASH_TUNING selects balanced (default, seven draft tokens), batch
-(three draft tokens for concurrent sampling), latin (experimental FP8 draft
-MLPs and a smaller draft vocabulary for Latin text and code), or stock
-(original Mjolnir). The target vocabulary stays complete in all profiles.
+QWEN4_DFLASH_TUNING selects latin (default, FP8 draft MLPs and 98,304 draft
+IDs), wide (FP8 draft MLPs, full vocabulary), balanced (previous default),
+batch (three proposals), or stock (original Mjolnir). Experimental compact
+shares a 140,360-ID draft and target screen on eligible requests. Other
+requests, including structured outputs, retain the full target projection.
 EOF
 }
 
@@ -53,6 +55,10 @@ case "${1:-}" in
 		;;
 	--quality)
 		exec python3 -B "$SCRIPT_DIR/kernels/qwen4/tuning/check_answers.py" \
+			--url "http://127.0.0.1:$PORT" --model "${SERVED_MODEL:-qwen4}"
+		;;
+	--bench-long)
+		exec python3 -B "$SCRIPT_DIR/kernels/qwen4/tuning/bench_context.py" \
 			--url "http://127.0.0.1:$PORT" --model "${SERVED_MODEL:-qwen4}"
 		;;
 	--bench)
@@ -78,17 +84,21 @@ fi
 
 case "$QWEN4_DFLASH_TUNING" in
 	stock) ;;
-	balanced|batch|latin)
+	balanced|batch|latin|wide|compact)
 		if [[ ! -r "$SCRIPT_DIR/kernels/qwen4/tuning/thor_dflash2.py" ]]; then
 			echo "Missing Thor tuning module. Use QWEN4_DFLASH_TUNING=stock for the original recipe." >&2
 			exit 1
 		fi
-		if [[ "$QWEN4_DFLASH_TUNING" == latin && ! -r "$SCRIPT_DIR/kernels/qwen4/tuning/thor_latin.py" ]]; then
+		if [[ "$QWEN4_DFLASH_TUNING" =~ ^(latin|wide|compact)$ && ! -r "$SCRIPT_DIR/kernels/qwen4/tuning/thor_latin.py" ]]; then
 			echo "Missing Thor Latin draft module." >&2
 			exit 1
 		fi
+		if [[ "$QWEN4_DFLASH_TUNING" =~ ^(latin|compact)$ && ! -r "$SCRIPT_DIR/kernels/qwen4/tuning/thor_verify.py" ]]; then
+			echo "Missing Thor verification module." >&2
+			exit 1
+		fi
 		;;
-	*) echo "QWEN4_DFLASH_TUNING must be stock, balanced, batch or latin." >&2; exit 2 ;;
+	*) echo "QWEN4_DFLASH_TUNING must be latin, wide, compact, balanced, batch or stock." >&2; exit 2 ;;
 esac
 
 recipe="${QWEN4_MJOLNIR_DIR:-$HOME/.cache/vllmqwen/mjolnir}/configs/Qwen/Qwen4-35B-A3B/NVFP4_SFP8_DFLASH2_FG"
