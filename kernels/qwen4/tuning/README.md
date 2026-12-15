@@ -175,9 +175,12 @@ guide, and JSONL for repeated event records.
 | Head and indexer changes, K=3 | 70.5 | 109.6 | 175.2 | 92.4 | 69.6 | 115.8 |
 | Balanced, K=7 | 71.8 | 113.2 | 168.7 | 128.6 | 68.5 | 186.9 |
 | Batch, K=3 | 72.3 | 105.9 | 180.1 | 98.8 | 67.6 | 114.8 |
-| Latin, K=7 | 79.3 | 116.8 | 159.5 | 133.9 | 62.9 | 209.3 |
+| Previous Latin, K=7 | 79.3 | 116.8 | 159.5 | 133.9 | 62.9 | 209.3 |
 | Compact, K=7, restricted target | 82.1 | 117.5 | 191.2 | 187.0 | 90.5 | 254.6 |
 
+The [updated Latin default](THOR_MEMORY.md#editing-long-prompts) measured
+92.0, 136.6 and 181.1 total tokens/s at C1, C2 and C4 with the same client
+seed. That section includes a second comparison and the 100K edit results.
 The [follow-up runs](results/dec15-thor-followup.json) include the last
 two rows. For compact, four-request totals ranged from 182.9 to 204.8
 tokens/s. One-request standard deviations were 4.4 for Latin and 10.5
@@ -251,6 +254,11 @@ time and GDN decode for 7.4%. Kernel durations can overlap. Profiling ran
 separately from throughput measurements.
 
 ### Latin draft on Thor
+
+The default launcher includes [long-prompt optimizations](THOR_MEMORY.md#editing-long-prompts)
+on the pinned NVFP4 image. `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh`
+keeps the Latin draft and switches off the new cache and kernel changes
+for an A/B test. The other tuning profiles retain their previous behavior.
 
 ```bash
 ./run-qwen4-good.sh
@@ -470,6 +478,12 @@ effort is best for harder problems or isolate checkpoint quantization from
 other model behavior.
 
 ### Audit the running NVFP4 server
+
+The summary reports reused and queried tokens since startup. This ratio
+is weighted by tokens across all requests. A low rate may simply mean
+that your requests have different prefixes. The startup events show which
+kernels ran during initialization or capture. Use a request trace for
+attribution on a particular prompt.
 
 Run `./run-qwen4-good.sh --audit` while serving traffic. It uses container
 metadata, file hashes, filtered log entries, compiler cache files and

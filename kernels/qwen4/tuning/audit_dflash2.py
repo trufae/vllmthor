@@ -26,9 +26,12 @@ QWEN4_PTX_OVERRIDES QWEN4_PY_OVERRIDES QWEN4EXP_DFLASH2 VLLM_THOR_DRAFT_CG_MIN_B
 MJOLNIR_DFLASH2_CANDIDATE_HEAD MJOLNIR_SKIP_TARGET_DRAFT_METADATA MJOLNIR_ADAPTIVE_VERIFY
 VLLM_MOE_SKIP_PADDING QWEN4EXP_LM_HEAD_SCREENED QWEN4EXP_LM_HEAD_SCREEN_STATS
 QWEN4EXP_SIDE_FP8 QWEN4EXP_SIDE_FP8_SKIP QWEN4EXP_HC_FP8 MJOLNIR_MXFP8_TACTIC
-QWEN4EXP_SKINNY_GEMM TRITON_CACHE_DIR
+QWEN4EXP_SKINNY_GEMM TRITON_CACHE_DIR QWEN4_THOR_LONG
 """.split()
 EVENTS = (
+    r"Thor prefix checkpoints retained at aligned prefill boundaries",
+    r"Thor fused HC prefill active, FP8 down and BF16 gate",
+    r"Thor FP8 wide projections active",
     r"Qwen4 Thor tuning applied to mjolnir/dflash2_head\.py",
     r"Qwen4 Thor tuning applied to vllm/models/qwen4_exp/nvidia/ops/qsa_indexer\.py",
     r"Qwen4 Thor tuning applied to mjolnir/qwen4exp/screened_head\.py",
@@ -146,6 +149,20 @@ def acceptance(lines):
     }
 
 
+def prefix_usage(lines):
+    tokens = Counter()
+    for line in lines:
+        match = re.match(r'^vllm:prefix_cache_(queries|hits)_total\{[^}]*\}\s+(\S+)', line)
+        if match:
+            tokens[match[1]] += int(float(match[2]))
+    if "queries" not in tokens or "hits" not in tokens:
+        return None
+    return {
+        "queried_tokens": tokens["queries"], "reused_tokens": tokens["hits"],
+        "fraction": tokens["hits"] / tokens["queries"] if tokens["queries"] else None,
+    }
+
+
 def report(container, url):
     info = json.loads(docker("inspect", "--type", "container", container))[0]
     cmd = info["Config"]["Cmd"]
@@ -167,9 +184,12 @@ def report(container, url):
     }
     try:
         with urlopen(url.rstrip("/") + "/metrics", timeout=5) as response:
-            result["speculation_since_start"] = acceptance(response.read().decode().splitlines())
+            lines = response.read().decode().splitlines()
+            result["speculation_since_start"] = acceptance(lines)
+            result["prefix_since_start"] = prefix_usage(lines)
     except (URLError, TimeoutError):
         result["speculation_since_start"] = None
+        result["prefix_since_start"] = None
     if env.get("TRITON_CACHE_DIR") == "/cache/triton" and "/cache" in mounts:
         cache = Path(mounts["/cache"]) / "triton"
         if cache.is_dir():
@@ -195,6 +215,12 @@ def summarize(result):
         else:
             print("  " + event)
     print(result["latest_target_screen_stats"] or "No recent target head usage counters in logs.")
+    prefix = result.get("prefix_since_start")
+    if prefix and prefix["queried_tokens"]:
+        print(f"Prefix cache since startup reused {prefix['reused_tokens']:,} of "
+              f"{prefix['queried_tokens']:,} queried tokens ({prefix['fraction']:.1%})")
+    else:
+        print("No prefix cache queries reported yet.")
     stats = result["speculation_since_start"]
     if stats and stats.get("drafts"):
         print(f"{stats['drafts']:,} drafts since startup, {stats['accepted_per_draft']:.3f} accepted tokens/draft")

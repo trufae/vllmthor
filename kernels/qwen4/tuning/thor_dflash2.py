@@ -12,12 +12,16 @@ SIDE = "mjolnir/qwen4exp/skinny_gemm.py"
 HEAD = "mjolnir/dflash2_head.py"
 SCREEN = "mjolnir/qwen4exp/screened_head.py"
 INDEXER = "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py"
+HC = "vllm/models/qwen4_exp/nvidia/hyperconnection.py"
+HC_OPS = "vllm/models/qwen4_exp/nvidia/ops/hc.py"
+HC_OPS_SHA = "f784b61ee19acaca620d4bd2b008d4dadd4be4f954f0ee2d8a01bf64e33c1fe1"
 RUNNER = "vllm/v1/worker/gpu/model_runner.py"
 STATES = "vllm/v1/worker/gpu/sample/states.py"
 DRAFT_ATTN = "vllm/v1/attention/backends/triton_attn.py"
 DRAFT_ATTN_SHA = "f24fc19fe3c731fc1cecff1f76b9d2c178a96920b08557aca31847f328f28011"
 STATES_SHA = "59099c6053c45b8299235eb4777a6427920cc5ca38ab3bedcc44fc6da85e83b4"
 DIGESTS = {
+    HC: "986dd7497eae366bc703db4bcbcfe1b6fd4a061a979d0eca89b70889dcfe768b",
     RUNNER: "5bf579a34d72d60d3852ce8283807f7c9e80abeac0e2c7e32e7e44ec89caace8",
     SIDE: "1d6dd5ad2f868e7f7330dc3ed969c745244a01c1850fec70dd8309a89ba43db3",
     HEAD: "2f0dbf1e9fac6cbb0c0fa4651b2c348f332a680cb03d746bfd04e64b4aa160c1",
@@ -26,7 +30,7 @@ DIGESTS = {
 }
 
 
-def transform(source, module, budget="512", *, latin=False, compact=False):
+def transform(source, module, budget="512", *, latin=False, compact=False, decode=False):
     if sha256(source).hexdigest() != DIGESTS[module]:
         raise ValueError(f"unrecognized {module}")
     text = source.decode()
@@ -49,6 +53,16 @@ def transform(source, module, budget="512", *, latin=False, compact=False):
                  "    install_draft_mlp(draft)\n"
                  "    draft.compute_candidates = head"),
             )
+    elif module == HC:
+        replacements = ((
+            "        hidden_states, xn = hc_combine_norm(",
+            """        if hidden_states.shape[0] >= 512:
+            from mjolnir.thor_prefill import try_prefill
+            result = try_prefill(self, hidden_states, prev_block_output, prev_injection)
+            if result is not None:
+                return result
+        hidden_states, xn = hc_combine_norm(""",
+        ),)
     elif module == RUNNER:
         replacements = ((
             "    idx = input_batch.idx_mapping[:n].long()",
@@ -73,6 +87,15 @@ def transform(source, module, budget="512", *, latin=False, compact=False):
             ("(8, 64, 2, 3, 4), (16, 64, 8, 3, 4), (32, 64, 2, 3, 4)",
              "(16, 64, 4, 3, 4)"),
         )
+        if decode:
+            replacements += ((
+                "    per, split_k = split_k_blocks(k, split_k)",
+                """    if (1 <= m <= 16 and k == 2048 and n in (9216, 12288) and split_k == 1
+            and weight.is_contiguous() and x.is_contiguous() and weight_scale.shape == (n // 128, 16)):
+        from mjolnir.thor_decode import wide_fp8
+        return wide_fp8(x, weight, weight_scale)
+    per, split_k = split_k_blocks(k, split_k)""",
+            ),)
     elif module == SCREEN:
         # A min_tokens processor can only remove its stop IDs. Certifying
         # k + count raw logits therefore covers every post-mask top-k token.
@@ -167,6 +190,11 @@ def main():
         # Verify all sources before writing any. The shell launcher always uses --rm.
         fp8_draft = mode in ("wide", "latin", "compact")
         trimmed = mode in ("latin", "compact")
+        long_context = mode == "latin" and os.environ.get("QWEN4_THOR_LONG") == "1"
+        if long_context:
+            modules += (HC,)
+            if sha256((base / HC_OPS).read_bytes()).hexdigest() != HC_OPS_SHA:
+                raise ValueError(f"unrecognized {HC_OPS}")
         if trimmed:
             modules += (RUNNER,)
             if sha256((base / DRAFT_ATTN).read_bytes()).hexdigest() != DRAFT_ATTN_SHA:
@@ -174,7 +202,8 @@ def main():
         if mode == "compact" and sha256((base / STATES).read_bytes()).hexdigest() != STATES_SHA:
             raise ValueError(f"unrecognized {STATES}")
         updates = {
-            name: transform((base / name).read_bytes(), name, latin=fp8_draft, compact=mode == "compact")
+            name: transform((base / name).read_bytes(), name, latin=fp8_draft,
+                            compact=mode == "compact", decode=long_context)
             for name in modules
         }
         if fp8_draft:
@@ -183,6 +212,9 @@ def main():
             updates["mjolnir/thor_latin.py"] = Path(thor_latin.__file__).read_text()
         if trimmed:
             updates["mjolnir/thor_verify.py"] = Path(__file__).with_name("thor_verify.py").read_text()
+        if long_context:
+            updates["mjolnir/thor_prefill.py"] = Path(__file__).with_name("thor_prefill.py").read_text()
+            updates["mjolnir/thor_decode.py"] = Path(__file__).with_name("thor_decode.py").read_text()
         if mode == "batch" or trimmed:
             custom_args = args.copy()
             profile_config(custom_args, mode)
@@ -192,6 +224,12 @@ def main():
     except (ValueError, FileNotFoundError) as error:
         print(f"Qwen4 Thor tuning skipped ({error}). Using the original image kernels.", flush=True)
     else:
+        if long_context and "--mamba-ssm-cache-dtype" not in args:
+            # One physical block for the pinned BF16 GDN / FP8 QSA recipe.
+            # Retain aligned chunk boundaries even when the suffix changes.
+            # A user-specified recurrent state precision can change the alignment.
+            args.extend(["--prefix-cache-retention-interval", "1216"])
+            print("Thor prefix checkpoints retained at aligned prefill boundaries", flush=True)
         if trimmed:
             # The image's forced tensor descriptors fail compilation in
             # triton_unified_attention on sm110a. Leave the target QSA intact.

@@ -15,7 +15,7 @@ def group(name):
         return "NVFP4 experts"
     if "cutlass_3x_gemm_fp8" in name:
         return "CUTLASS FP8"
-    if name in {"_skinny_fp8_block_kernel", "_split_k_sum_kernel"}:
+    if name in {"_skinny_fp8_block_kernel", "_thor_wide_fp8_kernel", "_split_k_sum_kernel"}:
         return "Small FP8 GEMMs and reductions"
     if "gdn_decode" in name:
         return "GDN decode"

@@ -20,14 +20,15 @@ can require more work from the verifier.
 | Balanced | 71.8 | 113.2 | 168.7 | 128.6 | 186.9 |
 | Batch | 72.3 | 105.9 | 180.1 | 98.8 | 114.8 |
 | Earlier Latin with FlashInfer | 71.6 | 103.9 | 176.7 | 123.3 | 211.1 |
-| Latin, current default | 79.3 | 116.8 | 159.5 | 133.9 | 209.3 |
+| Previous Latin | 79.3 | 116.8 | 159.5 | 133.9 | 209.3 |
 | Compact, 140,360 IDs | 82.1 | 117.5 | 191.2 | 187.0 | 254.6 |
 
 Rates are output tokens/s. The concurrency columns are six-run mean totals
 for 2,048 input and 128 generated tokens. The last two columns are median
 single-request rates on separate 256-token greedy completions. All used a
 524,288-token limit. The benchmark prompts were much shorter than that limit.
-See the [serving setup](README.md#local-512k-performance-on-thor) and
+See the [updated Latin default](#editing-long-prompts), the
+[serving setup](README.md#local-512k-performance-on-thor) and the
 [Latin trials](README.md#draft-profiling-on-december-15).
 
 On the seven-prompt mix, balanced measured 74.7 and 79.5 tok/s in two runs.
@@ -366,9 +367,9 @@ The separate Latin profiles used zero cached prompt tokens. Sparse
 attention grew from 16.1% to 19.1% of prefill kernel time on the log
 archive. At 102,400 tokens, GDN prefill and convolution accounted for
 18.3%, hyperconnection mixing and normalization for 17.3%, and activation
-quantization for 7.1%. Python gave a similar breakdown. A good prefill
-experiment would combine normalization and activation quantization on
-eligible projections and measure writes avoided. The QSA index scoring
+quantization for 7.1%. Python gave a similar breakdown. These traces
+motivated the [fused prefill path](#what-changes-on-the-gpu).
+The QSA index scoring
 kernel alone accounted for 1.7% of 100K log prefill.
 
 Once generation began on the two 100K inputs, routed expert and small FP8
@@ -391,4 +392,185 @@ on an idle server, use
 ```bash
 python3 -B kernels/qwen4/tuning/bench_context.py --lengths 32768 102400 \
   --chat-check --out /tmp/long-chat.json
+```
+
+## Editing long prompts
+
+The largest gain in [the paired runs](results/dec15-thor-edits.json) came
+from keeping intermediate cache checkpoints. When the prompt changed at
+token 82,000, vLLM reused 80,256 tokens from the earlier request. The
+previous Latin server had to compute the whole prompt again.
+
+| One connection, 102,400 input tokens | Previous Latin | Updated Latin | Previous settings rerun |
+| --- | ---: | ---: | ---: |
+| First token after editing logs | 20.19 s | 3.85 s | 18.15 s |
+| First token after editing Python | 20.61 s | 3.90 s | 18.35 s |
+| Mean first token on new prompts | 19.74 s | 17.42 s | 18.21 s |
+| Mean first token on identical repeats | 0.261 s | 0.243 s | 0.239 s |
+| Generation on logs | 79.0 tok/s | 90.7 tok/s | 112.2 tok/s |
+| Generation on Python | 79.9 tok/s | 88.7 tok/s | 79.6 tok/s |
+| Generation across both workloads | 79.4 tok/s | 89.7 tok/s | 93.1 tok/s |
+
+After repeating the original settings with `QWEN4_THOR_LONG=0`, both
+edits still saved over 14 seconds with the update. Time to first token
+on new prompts improved by 4–12% compared with the two controls. The
+three runs do not establish an overall generation speedup.
+
+Each launcher served two new prompts per workload and two repeats per
+prompt on an idle Thor. Each generated 192 tokens with seeds 851, 852
+and 853. The first round also changed eight input tokens and generated
+64 more tokens per workload. The edit timings are individual observations.
+The generation rates pool tokens after the first over generation time for
+the 12 regular requests. The tests used the same input IDs between versions
+and excluded tokenization. They used separate server starts and dynamic
+clocks. Estimated verification step times in table order were 32.46,
+30.53 and 30.12 ms. Accepted tokens per draft were 1.61, 1.76 and
+1.84. Despite matching seeds, the 12 sampled outputs all differed
+between the two control runs and between each control and the update.
+These tests cannot separate clock changes, acceptance variation and
+kernel gains.
+
+### Full 512K window
+
+A separate check filled the 524,288-token window with 524,160 incident
+archive tokens and 128 generated tokens. Time to first token was 98.90 s
+on the new prompt and 0.378 s on the repeat, which reused 524,096 tokens.
+An edit after token 419,328 reused 415,872 tokens and took 23.45 s to
+first token. The raw retrieval check found the code in the middle.
+This was one client on the updated server. Four simultaneous full windows
+were not tested.
+
+### Short requests and answer checks
+
+The six-run means below measure total output tokens/s during generation.
+Each request has 2,048 input tokens and 128 generated tokens. The standard
+`--bench` chooses random prompt offsets. The fixed client uses seed 42 for
+prompt offsets and UUIDs. Server sampling and board clocks still vary.
+
+| Short requests | One client | Two clients | Four clients |
+| --- | ---: | ---: | ---: |
+| Previous Latin, standard | 89.30 | 132.24 | 187.90 |
+| Updated Latin, standard | 95.55 | 139.95 | 182.34 |
+| Previous Latin, earlier fixed client | 79.27 | 116.80 | 159.46 |
+| Updated Latin, fixed client | 91.97 | 136.57 | 181.05 |
+| Previous settings rerun, fixed client | 95.87 | 132.71 | 183.84 |
+
+The fixed-client rerun used the same rollback as the long tests.
+With four clients the update was 2.79 tok/s slower than the rerun.
+The standard deviations were 7.80 and 3.72 tok/s respectively. These
+measurements show no consistent gain for short requests.
+
+At 32,768 and 102,400 tokens, chat returned the exact verification code
+with both low and default reasoning. Replacing the code at the midpoint
+produced the new answer in both cases while reusing 14,592 and 51,072
+tokens respectively. Both raw completions contained their codes in this
+run. Earlier raw completion tests sometimes missed the 100K code.
+
+On the 16 short questions, default and low reasoning each got 14 exact
+answers. Both default misses included the right answer with extra formatting
+or explanation. Low reasoning made one substantive error. With reasoning
+off only eight answers matched. No response was truncated. These checks
+cover a small sample and cannot establish general quality parity.
+
+### Cache behavior
+
+For the pinned BF16 recurrent state and FP8 attention cache, vLLM
+aligns blocks to 1,216 tokens. Its usual 8,192-token budget fits six
+blocks per long prefill chunk. The previous retention interval of zero
+preserved the final replay boundary but could drop earlier recurrent
+states. Setting the retention interval to one block keeps the aligned
+checkpoints that prefill actually produces. An 80,256-token hit is
+eleven 7,296-token chunks. Exact repeats reused 102,144 tokens in both
+versions. DFlash sliding-window attention requires block-aligned lookup,
+so the launcher leaves the hash unit alone. An explicit recurrent state
+dtype override leaves retention to vLLM because the alignment can change.
+
+Reuse still requires an identical token prefix and resident cache blocks.
+Additional checkpoints take space in the existing cache and can be
+evicted under pressure. When building requests, keep the system message,
+tool definitions and unchanged source text stable if their meaning allows
+it. A changing timestamp at the start can invalidate everything after it.
+The launcher preserves message order, tool semantics and all user content.
+
+### What changes on the GPU
+
+* [Hyperconnections](thor_prefill.py) combine the residual, normalize
+  each stream and quantize the result in one kernel for eligible batches
+  of at least 512 rows. The FP8 down projection consumes the quantized
+  values and column-major scales directly. The gate reconstructs the
+  rounded BF16 values from the residual, inverse RMS and norm weights.
+  This saves a separate read and write of 114 MiB each per 7,296-row
+  invocation. Across 79 projections and 14 such chunks this avoids about
+  246 GiB of logical BF16 buffer traffic. Actual DRAM savings depend on
+  caching, extra norm weight reads and other traffic.
+* [Wide FP8 projections](thor_decode.py) quantize the 2,048 input
+  channels once per row and share those values across output tiles.
+  The kernel covers 9,216 and 12,288 output channels at up to 16 rows.
+  Smaller projections retain the existing kernel with quantization
+  inside the multiply.
+
+The [prefill check](check_prefill.py) compared residuals, activation bytes,
+scales and gated outputs at five row counts, with both shared and separate
+norm weights and with and without injection. All 20 cases matched byte
+for byte. The median time for the tested operations on 7,296 rows went
+from 3.31 to 2.35 ms. The two projections between normalization and gate
+mixing were excluded from this isolated timing.
+
+The [decode check](check_decode.py) compared 24 wide FP8 projections
+against the previous small-batch path. All BF16 outputs matched exactly.
+At eight rows the median fell from 70 to 29 µs for 9,216 outputs and
+from 111 to 58 µs for 12,288 outputs. At 16 rows the corresponding
+timings went from 74 to 31 µs and from 63 to 51 µs.
+The timing loop reuses weights and can benefit from hardware caches.
+Layer-to-layer speedups in the server can be smaller.
+
+### Trials left out of the default
+
+The original FlashInfer NVFP4 expert kernels remain active. Matching
+256 by 128 tiles across two thread blocks initially looked promising.
+In a shuffled sweep of 16 tactics and two alternate output clearing
+settings, the two-block version took 1.25 ms versus 1.21 ms for the
+original 128 by 128 tiles at 32 rows. It also lost on all three
+eight-row trials. Other choices varied with the routing sample. The
+deterministic finalize check matched exactly at six batch sizes. The
+usual atomic sums had similar rounding error for both versions.
+
+For sparse attention, a separate physical-slot lookup kept the tested
+outputs exact but failed to consistently improve long prefill. The
+alternative paired FP8 loads regrouped floating-point sums and changed
+outputs. The launcher retains the original sparse attention kernel.
+No checkpoint, vocabulary, routing or speculative threshold changes
+were needed for this round.
+
+### Reproducing the checks
+
+Use the default launcher for the new settings. For a comparison restart
+with `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh`. With each server idle run
+
+```bash
+./run-qwen4-good.sh --audit
+./run-qwen4-good.sh --bench-long
+./run-qwen4-good.sh --bench
+./run-qwen4-good.sh --quality
+python3 -B kernels/qwen4/tuning/bench_context.py --lengths 32768 102400 \
+    --edit --chat-check --out /tmp/edited-chat.json
+python3 -B kernels/qwen4/tuning/bench_context.py --lengths 524160 \
+    --tokens 128 --warm-runs 1 --edit --out /tmp/full-window.json
+```
+
+The standard long test edits the prompt at 80% of its length. Adding
+`--chat-check` also substitutes a new verification code halfway through
+the conversation and checks that the server answers with the new value.
+Run the numerical checks separately on an idle GPU. These need the pinned
+image and no model weights.
+
+```bash
+docker run --rm --pull=never --runtime runc --network none \
+    -v "$PWD:/repo:ro" -w /repo --entrypoint python3 vllmqwen-mjolnir:qwen4-pr92 \
+    -B -m unittest discover -s tests -p test_qwen4_long.py -v
+docker run --rm --pull=never --runtime nvidia \
+    -e 'NVIDIA_REQUIRE_CUDA=cuda>=13.0' -e CUTE_DSL_ARCH=sm_110a \
+    -e VLLM_TRITON_USE_TD=0 -v "$PWD/kernels/qwen4/tuning:/t:ro" \
+    --entrypoint bash vllmqwen-mjolnir:qwen4-pr92 \
+    -c 'python3 -Bu /t/check_prefill.py && python3 -Bu /t/check_decode.py --time'
 ```

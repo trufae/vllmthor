@@ -65,6 +65,7 @@ DFlash2 options
   QWEN4EXP_LM_HEAD_SCREEN_STATS
                            Seconds between target head usage logs. Default off.
   QWEN4_DFLASH_TUNING      NVFP4 only. Select stock (default), balanced, batch, latin, wide or compact.
+  QWEN4_THOR_LONG          Set 0 to restore the previous Latin kernels and cache policy.
   DFlash2 uses Mjolnir's kernels. It ignores the original image's Python,
   PTX and MoE tile overrides. Use ./run-qwen4-good.sh --audit to inspect it.
   The DFlash2 recipes default to 256K context, four slots, FP8 KV, and localhost.
@@ -154,6 +155,11 @@ run_dflash2() {
 				fi
 				if [[ "$QWEN4_DFLASH_TUNING" =~ ^(latin|compact)$ ]]; then
 					runtime_args+=(-v "$SCRIPT_DIR/kernels/qwen4/tuning/thor_verify.py:/opt/thor_verify.py:ro")
+				fi
+				if [[ "$QWEN4_DFLASH_TUNING" == latin && "${QWEN4_THOR_LONG:-1}" == 1 ]]; then
+					runtime_args+=(-e QWEN4_THOR_LONG=1
+						-v "$SCRIPT_DIR/kernels/qwen4/tuning/thor_decode.py:/opt/thor_decode.py:ro"
+						-v "$SCRIPT_DIR/kernels/qwen4/tuning/thor_prefill.py:/opt/thor_prefill.py:ro")
 				fi
 				server=(python3 "$image" /opt/thor_dflash2.py "$QWEN4_DFLASH_TUNING")
 				;;

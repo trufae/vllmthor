@@ -18,7 +18,7 @@ dedicated `qwen4` and `inkling-2-mini` image tags.
 | `./run-qwen36.sh` | Qwen3.6-35B-A3B NVFP4 + DFlash | **24.3 GB** | **116.5 average; 139.1 peak tok/s** |
 | `./run-qwen4.sh` | Qwen4-35B-A3B FP8 + MTP | **60.2 GB** | Not published for Thor |
 | `./run-qwen4.sh --thor-dflash2` | Qwen4-35B-A3B FP8 + DFlash2, Mjolnir vLLM | **~61 GB** | **83.9–109.0 tok/s** c1 locally |
-| `./run-qwen4-good.sh` | Qwen4-35B-A3B NVFP4 + DFlash2, Mjolnir vLLM | **~48 GB** | [**79.3 tok/s** Latin, one request, **180.1 tok/s** batch, four requests](kernels/qwen4/tuning/README.md#local-512k-performance-on-thor) |
+| `./run-qwen4-good.sh` | Qwen4-35B-A3B NVFP4 + DFlash2, Mjolnir vLLM | **~48 GB** | [**89.7 tok/s** at 100K, one request, **181.1 tok/s** total at 2K, four requests](kernels/qwen4/tuning/THOR_MEMORY.md#editing-long-prompts) |
 | `./run-ornith.sh` | Ornith 1.5 35B-A3B NVFP4 + DFlash | **24.2 GB** | Not published for Thor |
 | `./run-nemotron.sh` | Nemotron Nano 9B v2 NVFP4 | **7.85 GB** | **30 tok/s** |
 | `./run-nemotron-lightning.sh` | Nemotron 3.5 Lightning NVFP4 + DSpark | **23.0 GB** | **123.01–138.02 tok/s** |
@@ -38,6 +38,10 @@ Use `QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh` for local access only.
 The [default Latin profile](kernels/qwen4/tuning/README.md#latin-draft-on-thor)
 uses seven proposals, an FP8 draft and Triton draft attention. Its 98,304-ID
 shortlist affects proposals only. The main model keeps the complete vocabulary.
+Latin also retains intermediate prefix checkpoints, fuses normalization with
+FP8 quantization for long prompts and tunes the small decode matrices.
+See the [100K edit benchmark](kernels/qwen4/tuning/THOR_MEMORY.md#editing-long-prompts).
+Use `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh` to compare with the previous Latin setup.
 Set `QWEN4_DFLASH_TUNING=balanced` for the previous default or `batch` for
 three proposals per step. Shorter drafts can slow down predictable JSONL.
 
@@ -50,9 +54,9 @@ Use `QWEN4_DFLASH_TUNING=stock` to restore the original NVFP4 recipe.
 [Local 512K test results](kernels/qwen4/tuning/README.md#local-512k-performance-on-thor)
 show total and per-request rates.
 Use `./run-qwen4-good.sh --audit` during traffic to check the running context
-limit, kernel choices, and draft acceptance. See the [DFlash2 audit](kernels/qwen4/tuning/README.md#audit-the-running-nvfp4-server)
+limit, kernel choices, prefix reuse and draft acceptance. See the [DFlash2 audit](kernels/qwen4/tuning/README.md#audit-the-running-nvfp4-server)
 for the PTX comparison. Run `./run-qwen4-good.sh --bench` when the server is idle.
-Use `./run-qwen4-good.sh --bench-long` to compare [cold and cached requests](kernels/qwen4/tuning/THOR_MEMORY.md#long-context-profiling)
+Use `./run-qwen4-good.sh --bench-long` to compare [cold, repeated and edited prompts](kernels/qwen4/tuning/THOR_MEMORY.md#editing-long-prompts)
 with 8,192, 32,768 and 102,400 input tokens.
 Use `./run-qwen4-good.sh --quality` to compare [short-answer accuracy and
 latency](kernels/qwen4/tuning/README.md#chat-quality-and-reasoning-effort)

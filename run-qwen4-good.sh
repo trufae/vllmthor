@@ -27,10 +27,10 @@ usage() {
 Usage: ./run-qwen4-good.sh [--audit | --bench | --bench-long | --quality | --help]
   No flag   Download missing weights, stop the old Qwen4 server, reclaim
             memory with sudo, and serve on 0.0.0.0:8000 with four slots.
-  --audit   Inspect the running server's kernels and draft acceptance without
+  --audit   Inspect prefix reuse, kernels and draft acceptance without
             sending inference requests or restarting the server.
   --bench   Benchmark the running API at concurrency 1, 2 and 4.
-  --bench-long  Measure cold and cached requests at 8K, 32K and 100K on an idle API.
+  --bench-long  Measure cold, repeated and edited prompts at 8K, 32K and 100K on an idle API.
   --quality Check 16 exact answers per reasoning setting on the running API.
 
 Run as your normal user. The API has no authentication by default.
@@ -43,6 +43,7 @@ IDs), wide (FP8 draft MLPs, full vocabulary), balanced (previous default),
 batch (three proposals), or stock (original Mjolnir). Experimental compact
 shares a 140,360-ID draft and target screen on eligible requests. Other
 requests, including structured outputs, retain the full target projection.
+QWEN4_THOR_LONG=0 restores the previous Latin kernels and cache policy.
 EOF
 }
 
@@ -59,7 +60,7 @@ case "${1:-}" in
 		;;
 	--bench-long)
 		exec python3 -B "$SCRIPT_DIR/kernels/qwen4/tuning/bench_context.py" \
-			--url "http://127.0.0.1:$PORT" --model "${SERVED_MODEL:-qwen4}"
+			--url "http://127.0.0.1:$PORT" --model "${SERVED_MODEL:-qwen4}" --edit
 		;;
 	--bench)
 		exec uvx llama-benchy@0.4.0 --base-url "http://127.0.0.1:$PORT/v1" \
@@ -96,6 +97,17 @@ case "$QWEN4_DFLASH_TUNING" in
 		if [[ "$QWEN4_DFLASH_TUNING" =~ ^(latin|compact)$ && ! -r "$SCRIPT_DIR/kernels/qwen4/tuning/thor_verify.py" ]]; then
 			echo "Missing Thor verification module." >&2
 			exit 1
+		fi
+		if [[ "$QWEN4_DFLASH_TUNING" == latin ]]; then
+			if [[ ! "${QWEN4_THOR_LONG:-1}" =~ ^[01]$ ]]; then
+				echo "QWEN4_THOR_LONG must be 0 or 1." >&2
+				exit 2
+			fi
+			if [[ "${QWEN4_THOR_LONG:-1}" == 1 && ( ! -f "$SCRIPT_DIR/kernels/qwen4/tuning/thor_prefill.py" ||
+				! -f "$SCRIPT_DIR/kernels/qwen4/tuning/thor_decode.py" ) ]]; then
+				echo "Missing Thor prefill or decode module." >&2
+				exit 1
+			fi
 		fi
 		;;
 	*) echo "QWEN4_DFLASH_TUNING must be latin, wide, compact, balanced, batch or stock." >&2; exit 2 ;;

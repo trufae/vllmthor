@@ -61,11 +61,16 @@ def chat_retrieval(args, records, length, marker, key):
         + "\nWhat is the sole archival verification code? Reply with only the exact code."
     )
     results = {}
-    for mode in ("low", "default"):
-        idle_metrics(args.url)
+    modes = ["low", "default"]
+    if args.edit:
+        modes.append("edited")
+    for mode in modes:
+        # A changed value must invalidate its block and every later block.
+        expected = key if mode != "edited" else "ARCHIVE-999-999"
+        before = idle_metrics(args.url)
         params = dict(
             model=args.model,
-            messages=[dict(role="user", content=prompt)],
+            messages=[dict(role="user", content=prompt.replace(key, expected))],
             max_tokens=512,
             temperature=0,
         )
@@ -74,10 +79,16 @@ def chat_retrieval(args, records, length, marker, key):
         with post(args.url, "v1/chat/completions", params) as response:
             data = json.load(response)
         text = data["choices"][0]["message"]["content"] or ""
-        exact = text.strip() == key
-        results[mode] = dict(prompt_tokens=data["usage"]["prompt_tokens"], exact=exact)
+        exact = text.strip() == expected
+        after = idle_metrics(args.url)
+        hits = int(after["prefix_cache_hits_total"] - before["prefix_cache_hits_total"])
+        results[mode] = {
+            "prompt_tokens": data["usage"]["prompt_tokens"],
+            "exact": exact,
+            "cached_tokens": hits,
+        }
         print(
-            f"Chat retrieval at {length} tokens, {mode} effort, exact={exact}",
+            f"Chat retrieval at {length} tokens, {mode}, {hits:,} reused, exact={exact}",
             flush=True,
         )
     return results
@@ -127,6 +138,22 @@ def experiment(args, records, length, tag):
         f"Raw completion at {length} tokens, midpoint code found={key in answer}",
         flush=True,
     )
+    edited = None
+    if args.edit:
+        # A late edit invalidates all later blocks, even when the tail is identical.
+        offset = length * 4 // 5
+        changed = prompt.copy()
+        replacement = encode(" Updated log record with a different service and status.\n")[:8]
+        if replacement[0] == prompt[offset]:
+            replacement[0] = encode("X")[0]
+        changed[offset : offset + len(replacement)] = replacement
+        edited = run(args, changed, 917, min(64, args.tokens))
+        edited["unchanged_prefix"] = offset
+        print(
+            f"Edit after {offset:,} tokens, {edited['cached_tokens']:,} reused, "
+            f"{edited['ttft']:.3f}s TTFT",
+            flush=True,
+        )
     if args.profile:
         # Change the first token so the trace includes cold prefill, then decode.
         # Keep profiling overhead out of all the rates above.
@@ -143,6 +170,7 @@ def experiment(args, records, length, tag):
         workload=title,
         prompt=length,
         samples=rows,
+        edited=edited,
         retrieved=key in answer,
         chat=chat_retrieval(args, records, length, marker, key)
         if args.chat_check
@@ -166,6 +194,10 @@ def main():
     parser.add_argument("--lengths", type=int, nargs="+", default=[8192, 32768, 102400])
     parser.add_argument("--tokens", type=int, default=128)
     parser.add_argument("--warm-runs", type=int, default=2)
+    parser.add_argument(
+        "--edit", action="store_true",
+        help="Change the prompt 80%% of the way through and measure reuse",
+    )
     parser.add_argument(
         "--chat-check",
         action="store_true",
