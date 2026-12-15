@@ -38,12 +38,18 @@ Use `QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh` for local access only.
 The default balanced profile uses seven draft tokens. For several simultaneous
 sampling requests try `QWEN4_DFLASH_TUNING=batch ./run-qwen4-good.sh`.
 It uses three drafts and can slow down predictable output such as JSONL.
+For Latin text and code, try the [experimental Latin draft](kernels/qwen4/tuning/README.md#experimental-latin-draft-on-thor)
+with `QWEN4_DFLASH_TUNING=latin ./run-qwen4-good.sh`. It trims only the draft
+vocabulary and uses FP8 draft MLPs. Speed varies by prompt.
 Use `QWEN4_DFLASH_TUNING=stock` to restore the original NVFP4 recipe.
 [Local 512K test results](kernels/qwen4/tuning/README.md#local-512k-performance-on-thor)
 show total and per-request rates.
 Use `./run-qwen4-good.sh --audit` during traffic to check the running context
 limit, kernel choices, and draft acceptance. See the [DFlash2 audit](kernels/qwen4/tuning/README.md#audit-the-running-nvfp4-server)
 for the PTX comparison. Run `./run-qwen4-good.sh --bench` when the server is idle.
+Use `./run-qwen4-good.sh --quality` to compare [short-answer accuracy and
+latency](kernels/qwen4/tuning/README.md#chat-quality-and-reasoning-effort)
+with thinking disabled, the default high effort, and low effort.
 
 The Ornith, LFM2.5, Inkling, and GLM profiles remain experimental. The throughput
 figures in the table come from different workloads.

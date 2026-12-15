@@ -24,12 +24,13 @@ tokenizer="$hub/models--${target/\//--}/snapshots/$target_rev/tokenizer-compat"
 
 usage() {
 	cat <<'EOF'
-Usage: ./run-qwen4-good.sh [--audit | --bench | --help]
+Usage: ./run-qwen4-good.sh [--audit | --bench | --quality | --help]
   No flag   Download missing weights, stop the old Qwen4 server, reclaim
             memory with sudo, and serve on 0.0.0.0:8000 with four slots.
   --audit   Inspect the running server's kernels and draft acceptance without
             sending inference requests or restarting the server.
   --bench   Benchmark the running API at concurrency 1, 2 and 4.
+  --quality Check 16 exact answers per reasoning setting on the running API.
 
 Run as your normal user. The API has no authentication by default.
 MAX_MODEL_LEN defaults to 524288 tokens (512K) per request, including output.
@@ -37,7 +38,9 @@ Set QWEN4_HOST=127.0.0.1 for local access only. PORT defaults to 8000.
 Set QWEN4EXP_LM_HEAD_SCREEN_STATS=30 at launch to log target head usage
 and fallback reasons during traffic every 30 seconds.
 QWEN4_DFLASH_TUNING selects balanced (default, seven draft tokens), batch
-(three draft tokens for concurrent sampling), or stock (original Mjolnir).
+(three draft tokens for concurrent sampling), latin (experimental FP8 draft
+MLPs and a smaller draft vocabulary for Latin text and code), or stock
+(original Mjolnir). The target vocabulary stays complete in all profiles.
 EOF
 }
 
@@ -47,6 +50,10 @@ case "${1:-}" in
 	--audit)
 		exec python3 -B "$SCRIPT_DIR/kernels/qwen4/tuning/audit_dflash2.py" \
 			--container "$CONTAINER_NAME" --summary
+		;;
+	--quality)
+		exec python3 -B "$SCRIPT_DIR/kernels/qwen4/tuning/check_answers.py" \
+			--url "http://127.0.0.1:$PORT" --model "${SERVED_MODEL:-qwen4}"
 		;;
 	--bench)
 		exec uvx llama-benchy@0.4.0 --base-url "http://127.0.0.1:$PORT/v1" \
@@ -71,13 +78,17 @@ fi
 
 case "$QWEN4_DFLASH_TUNING" in
 	stock) ;;
-	balanced|batch)
+	balanced|batch|latin)
 		if [[ ! -r "$SCRIPT_DIR/kernels/qwen4/tuning/thor_dflash2.py" ]]; then
 			echo "Missing Thor tuning module. Use QWEN4_DFLASH_TUNING=stock for the original recipe." >&2
 			exit 1
 		fi
+		if [[ "$QWEN4_DFLASH_TUNING" == latin && ! -r "$SCRIPT_DIR/kernels/qwen4/tuning/thor_latin.py" ]]; then
+			echo "Missing Thor Latin draft module." >&2
+			exit 1
+		fi
 		;;
-	*) echo "QWEN4_DFLASH_TUNING must be stock, balanced or batch." >&2; exit 2 ;;
+	*) echo "QWEN4_DFLASH_TUNING must be stock, balanced, batch or latin." >&2; exit 2 ;;
 esac
 
 recipe="${QWEN4_MJOLNIR_DIR:-$HOME/.cache/vllmqwen/mjolnir}/configs/Qwen/Qwen4-35B-A3B/NVFP4_SFP8_DFLASH2_FG"

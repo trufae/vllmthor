@@ -1,0 +1,1374 @@
+{
+  "balanced": {
+    "stream": {
+      "all": {
+        "n": 21,
+        "decode_tps": 74.72,
+        "ms_per_draft": 36.05,
+        "accepted_per_draft": 1.714
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 93.64,
+        "ms_per_draft": 35.236,
+        "accepted_per_draft": 2.334
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 64.89,
+        "ms_per_draft": 36.488,
+        "accepted_per_draft": 1.38
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 61.52,
+        "ms_per_draft": 35.963,
+        "accepted_per_draft": 1.212,
+        "runs_tps": [
+          60.18,
+          68.01,
+          57.32
+        ]
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 73.32,
+        "ms_per_draft": 38.687,
+        "accepted_per_draft": 1.847,
+        "runs_tps": [
+          57.41,
+          74.9,
+          98.58
+        ]
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 58.52,
+        "ms_per_draft": 33.532,
+        "accepted_per_draft": 0.966,
+        "runs_tps": [
+          78.4,
+          46.89,
+          58.2
+        ]
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 106.24,
+        "ms_per_draft": 34.798,
+        "accepted_per_draft": 2.755,
+        "runs_tps": [
+          105.46,
+          116.38,
+          98.38
+        ]
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 180.59,
+        "ms_per_draft": 42.876,
+        "accepted_per_draft": 6.851,
+        "runs_tps": [
+          180.52,
+          174.48,
+          187.23
+        ]
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 59.51,
+        "ms_per_draft": 36.473,
+        "accepted_per_draft": 1.189,
+        "runs_tps": [
+          56.75,
+          58.63,
+          63.55
+        ]
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 66.92,
+        "ms_per_draft": 35.235,
+        "accepted_per_draft": 1.379,
+        "runs_tps": [
+          73.94,
+          57.19,
+          72.38
+        ]
+      }
+    },
+    "long_draft": {
+      "steps": 29,
+      "gate_up_grid": [
+        96,
+        1,
+        1
+      ],
+      "down_grid": [
+        20,
+        1,
+        1
+      ],
+      "median_ten_gemms_us": 2252.5,
+      "median_scan_us": 2094.96
+    },
+    "long_cuda": {
+      "_skinny_fp8_block_kernel": {
+        "calls": 6748,
+        "mean_us": 42.757,
+        "sum_ms": 288.521,
+        "percent": 25.8
+      },
+      "NVFP4 experts": {
+        "calls": 2320,
+        "mean_us": 109.325,
+        "sum_ms": 253.634,
+        "percent": 22.68
+      },
+      "_fp8_head_kernel": {
+        "calls": 29,
+        "mean_us": 2151.447,
+        "sum_ms": 62.392,
+        "percent": 5.58
+      },
+      "_screen_kernel": {
+        "calls": 29,
+        "mean_us": 2386.14,
+        "sum_ms": 69.198,
+        "percent": 6.19
+      },
+      "_exact_kernel": {
+        "calls": 29,
+        "mean_us": 626.606,
+        "sum_ms": 18.172,
+        "percent": 1.63
+      }
+    },
+    "records_draft": {
+      "steps": 8,
+      "gate_up_grid": [
+        96,
+        1,
+        1
+      ],
+      "down_grid": [
+        20,
+        1,
+        1
+      ],
+      "median_ten_gemms_us": 2221.49,
+      "median_scan_us": 2070.92
+    },
+    "records_cuda": {
+      "_skinny_fp8_block_kernel": {
+        "calls": 1928,
+        "mean_us": 47.071,
+        "sum_ms": 90.754,
+        "percent": 24.24
+      },
+      "NVFP4 experts": {
+        "calls": 640,
+        "mean_us": 220.081,
+        "sum_ms": 140.852,
+        "percent": 37.62
+      },
+      "_fp8_head_kernel": {
+        "calls": 8,
+        "mean_us": 2158.763,
+        "sum_ms": 17.27,
+        "percent": 4.61
+      },
+      "_screen_kernel": {
+        "calls": 8,
+        "mean_us": 2248.862,
+        "sum_ms": 17.991,
+        "percent": 4.81
+      },
+      "_exact_kernel": {
+        "calls": 8,
+        "mean_us": 8.536,
+        "sum_ms": 0.068,
+        "percent": 0.02
+      }
+    }
+  },
+  "balanced_repeat": {
+    "stream": {
+      "all": {
+        "n": 21,
+        "decode_tps": 79.52,
+        "ms_per_draft": 35.078,
+        "accepted_per_draft": 1.816
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 99.98,
+        "ms_per_draft": 34.874,
+        "accepted_per_draft": 2.533
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 68.93,
+        "ms_per_draft": 35.185,
+        "accepted_per_draft": 1.441
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 64.81,
+        "ms_per_draft": 34.4,
+        "accepted_per_draft": 1.253,
+        "runs_tps": [
+          59.97,
+          86.39,
+          55.44
+        ]
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 76.65,
+        "ms_per_draft": 36.643,
+        "accepted_per_draft": 1.814,
+        "runs_tps": [
+          77.09,
+          79.46,
+          73.63
+        ]
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 66.64,
+        "ms_per_draft": 32.945,
+        "accepted_per_draft": 1.199,
+        "runs_tps": [
+          71.61,
+          55.94,
+          75.88
+        ]
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 105.09,
+        "ms_per_draft": 34.729,
+        "accepted_per_draft": 2.713,
+        "runs_tps": [
+          107.56,
+          100.31,
+          107.75
+        ]
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 182.38,
+        "ms_per_draft": 41.89,
+        "accepted_per_draft": 6.8,
+        "runs_tps": [
+          187.96,
+          178.84,
+          180.6
+        ]
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 76.37,
+        "ms_per_draft": 35.729,
+        "accepted_per_draft": 1.762,
+        "runs_tps": [
+          68.42,
+          67.79,
+          100.84
+        ]
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 60.76,
+        "ms_per_draft": 34.42,
+        "accepted_per_draft": 1.095,
+        "runs_tps": [
+          61.07,
+          61.29,
+          59.92
+        ]
+      }
+    },
+    "chat_answers_first_60_chars": [
+      "ZX-57-LB",
+      "Málaga",
+      "**3**",
+      "397",
+      "ofil",
+      "El niño y el árbol",
+      "2024-02-29",
+      "abcabcabc"
+    ],
+    "exact_chat_count": 7
+  },
+  "rank_65k": {
+    "stream": {
+      "all": {
+        "n": 21,
+        "decode_tps": 78.2,
+        "ms_per_draft": 34.772,
+        "accepted_per_draft": 1.741
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 102.24,
+        "ms_per_draft": 34.811,
+        "accepted_per_draft": 2.6
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 66.48,
+        "ms_per_draft": 34.754,
+        "accepted_per_draft": 1.323
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 64.28,
+        "ms_per_draft": 34.023,
+        "accepted_per_draft": 1.198,
+        "runs_tps": [
+          59.66,
+          65.91,
+          67.86
+        ]
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 74.45,
+        "ms_per_draft": 36.304,
+        "accepted_per_draft": 1.703,
+        "runs_tps": [
+          66.07,
+          77.65,
+          81.42
+        ]
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 69.58,
+        "ms_per_draft": 33.207,
+        "accepted_per_draft": 1.327,
+        "runs_tps": [
+          71.37,
+          54.14,
+          94.03
+        ]
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 105.01,
+        "ms_per_draft": 34.103,
+        "accepted_per_draft": 2.669,
+        "runs_tps": [
+          97.93,
+          107.79,
+          110.14
+        ]
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 183.54,
+        "ms_per_draft": 41.627,
+        "accepted_per_draft": 6.667,
+        "runs_tps": [
+          181.42,
+          184.74,
+          184.48
+        ]
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 65.2,
+        "ms_per_draft": 34.464,
+        "accepted_per_draft": 1.259,
+        "runs_tps": [
+          69.18,
+          57.51,
+          70.58
+        ]
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 63.13,
+        "ms_per_draft": 34.512,
+        "accepted_per_draft": 1.202,
+        "runs_tps": [
+          67.22,
+          81.18,
+          49.2
+        ]
+      }
+    },
+    "long_draft": {
+      "steps": 33,
+      "gate_up_grid": [
+        96,
+        1,
+        1
+      ],
+      "down_grid": [
+        20,
+        1,
+        1
+      ],
+      "median_ten_gemms_us": 2257.43,
+      "median_scan_us": 555.2
+    },
+    "long_cuda": {
+      "_skinny_fp8_block_kernel": {
+        "calls": 7953,
+        "mean_us": 42.004,
+        "sum_ms": 334.058,
+        "percent": 27.81
+      },
+      "NVFP4 experts": {
+        "calls": 2720,
+        "mean_us": 101.856,
+        "sum_ms": 277.049,
+        "percent": 23.07
+      },
+      "_fp8_head_kernel": {
+        "calls": 33,
+        "mean_us": 600.817,
+        "sum_ms": 19.827,
+        "percent": 1.65
+      },
+      "_screen_kernel": {
+        "calls": 34,
+        "mean_us": 2193.019,
+        "sum_ms": 74.563,
+        "percent": 6.21
+      },
+      "_exact_kernel": {
+        "calls": 34,
+        "mean_us": 564.435,
+        "sum_ms": 19.191,
+        "percent": 1.6
+      }
+    },
+    "records_draft": {
+      "steps": 9,
+      "gate_up_grid": [
+        96,
+        1,
+        1
+      ],
+      "down_grid": [
+        20,
+        1,
+        1
+      ],
+      "median_ten_gemms_us": 2262.71,
+      "median_scan_us": 551.93
+    },
+    "records_cuda": {
+      "_skinny_fp8_block_kernel": {
+        "calls": 2169,
+        "mean_us": 46.699,
+        "sum_ms": 101.29,
+        "percent": 25.54
+      },
+      "NVFP4 experts": {
+        "calls": 720,
+        "mean_us": 213.448,
+        "sum_ms": 153.683,
+        "percent": 38.75
+      },
+      "_fp8_head_kernel": {
+        "calls": 9,
+        "mean_us": 619.809,
+        "sum_ms": 5.578,
+        "percent": 1.41
+      },
+      "_screen_kernel": {
+        "calls": 9,
+        "mean_us": 2189.777,
+        "sum_ms": 19.708,
+        "percent": 4.97
+      },
+      "_exact_kernel": {
+        "calls": 9,
+        "mean_us": 8.697,
+        "sum_ms": 0.078,
+        "percent": 0.02
+      }
+    }
+  },
+  "latin_original_cutoffs": {
+    "stream": {
+      "all": {
+        "n": 21,
+        "decode_tps": 79.23,
+        "ms_per_draft": 34.369,
+        "accepted_per_draft": 1.748
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 104.21,
+        "ms_per_draft": 34.511,
+        "accepted_per_draft": 2.649
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 67.16,
+        "ms_per_draft": 34.301,
+        "accepted_per_draft": 1.316
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 59.77,
+        "ms_per_draft": 33.519,
+        "accepted_per_draft": 1.007,
+        "runs_tps": [
+          62.25,
+          60.57,
+          56.77
+        ]
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 76.73,
+        "ms_per_draft": 35.562,
+        "accepted_per_draft": 1.776,
+        "runs_tps": [
+          51.14,
+          75.89,
+          157.02
+        ]
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 78.39,
+        "ms_per_draft": 33.225,
+        "accepted_per_draft": 1.627,
+        "runs_tps": [
+          95.59,
+          73.57,
+          70.35
+        ]
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 93.94,
+        "ms_per_draft": 33.516,
+        "accepted_per_draft": 2.187,
+        "runs_tps": [
+          84.22,
+          102.97,
+          96.61
+        ]
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 185.63,
+        "ms_per_draft": 40.616,
+        "accepted_per_draft": 6.711,
+        "runs_tps": [
+          186.52,
+          180.4,
+          190.23
+        ]
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 78.27,
+        "ms_per_draft": 34.863,
+        "accepted_per_draft": 1.729,
+        "runs_tps": [
+          72.94,
+          73.9,
+          90.18
+        ]
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 58.75,
+        "ms_per_draft": 33.75,
+        "accepted_per_draft": 0.986,
+        "runs_tps": [
+          68.01,
+          53.4,
+          56.7
+        ]
+      }
+    },
+    "long_draft": {
+      "steps": 20,
+      "gate_up_grid": [
+        384,
+        1,
+        1
+      ],
+      "down_grid": [
+        32,
+        2,
+        1
+      ],
+      "median_ten_gemms_us": 1104.53,
+      "median_scan_us": 824.51
+    },
+    "long_cuda": {
+      "_skinny_fp8_block_kernel": {
+        "calls": 4779,
+        "mean_us": 43.182,
+        "sum_ms": 206.365,
+        "percent": 28.24
+      },
+      "NVFP4 experts": {
+        "calls": 1600,
+        "mean_us": 137.543,
+        "sum_ms": 220.069,
+        "percent": 30.12
+      },
+      "_fp8_head_kernel": {
+        "calls": 20,
+        "mean_us": 876.178,
+        "sum_ms": 17.524,
+        "percent": 2.4
+      },
+      "_screen_kernel": {
+        "calls": 20,
+        "mean_us": 2154.425,
+        "sum_ms": 43.088,
+        "percent": 5.9
+      },
+      "_exact_kernel": {
+        "calls": 20,
+        "mean_us": 292.141,
+        "sum_ms": 5.843,
+        "percent": 0.8
+      }
+    },
+    "records_draft": {
+      "steps": 8,
+      "gate_up_grid": [
+        384,
+        1,
+        1
+      ],
+      "down_grid": [
+        32,
+        2,
+        1
+      ],
+      "median_ten_gemms_us": 1090.03,
+      "median_scan_us": 817.33
+    },
+    "records_cuda": {
+      "_skinny_fp8_block_kernel": {
+        "calls": 2008,
+        "mean_us": 50.928,
+        "sum_ms": 102.264,
+        "percent": 29.13
+      },
+      "NVFP4 experts": {
+        "calls": 640,
+        "mean_us": 211.972,
+        "sum_ms": 135.662,
+        "percent": 38.64
+      },
+      "_fp8_head_kernel": {
+        "calls": 8,
+        "mean_us": 834.015,
+        "sum_ms": 6.672,
+        "percent": 1.9
+      },
+      "_screen_kernel": {
+        "calls": 8,
+        "mean_us": 2233.961,
+        "sum_ms": 17.872,
+        "percent": 5.09
+      },
+      "_exact_kernel": {
+        "calls": 8,
+        "mean_us": 7.98,
+        "sum_ms": 0.064,
+        "percent": 0.02
+      }
+    },
+    "benchy": {
+      "1": {
+        "aggregate": {
+          "mean": 72.35401908931351,
+          "std": 4.5491583523816965,
+          "values": [
+            69.2784546990411,
+            67.11459269970281,
+            69.73539559221517,
+            78.44150510297182,
+            78.75208073802295,
+            70.8020857039272
+          ]
+        },
+        "per_request_mean": 72.35401908931351
+      },
+      "2": {
+        "aggregate": {
+          "mean": 106.18248476049537,
+          "std": 4.445446049202742,
+          "values": [
+            105.61535283815839,
+            104.29638221279899,
+            105.60598687671697,
+            111.98551922489378,
+            110.99421094917427,
+            98.5974564612299
+          ]
+        },
+        "per_request_mean": 55.65962218604762
+      },
+      "4": {
+        "aggregate": {
+          "mean": 167.27520109539842,
+          "std": 9.724503887018846,
+          "values": [
+            178.34946711773333,
+            177.4549505515835,
+            153.1288644841567,
+            162.4982013363467,
+            173.70836762466845,
+            158.51135545790183
+          ]
+        },
+        "per_request_mean": 45.93160633736022
+      }
+    },
+    "short_greedy": {
+      "decode/python": {
+        "decode_tps": [
+          91.49039763993514,
+          114.66228795368336,
+          113.64962589941294
+        ],
+        "sha256": [
+          "d0befbb1cf59e73ac75b51da9021623606e7099b0c6177e298d4c360c3d3cb3a",
+          "cbb34de725ad2c9f45a9351e4c3942a145c905facee564e3eb06623137bd7dbd",
+          "4ccdd1413412d63bb8fe56d09c2aef5ad14e886969f91ce782c72883442a53a5"
+        ]
+      },
+      "decode/prose": {
+        "decode_tps": [
+          67.0433860469771,
+          56.29661271773534,
+          60.45211458019393
+        ],
+        "sha256": [
+          "1e73312b6ed2d5f4c4cc83fdf4cf320ab7362d627e184382e39ac171d7c285dd",
+          "eb9fd213742ffca965e195e05967ec28387a1cd74fbf055cd78e83bf76e138db",
+          "bcb5edc1ce57476cc01e0d2033b08b6e55d6ee1b3e45d9a30df4cba9e0e53b8e"
+        ]
+      },
+      "decode/json": {
+        "decode_tps": [
+          181.26939283513013,
+          178.5857939729573,
+          177.61498097735804
+        ],
+        "sha256": [
+          "308e0f80e2bd8958740dd20251189f79d522c53ca0c3d505d1f65f4d5213b6cd",
+          "308e0f80e2bd8958740dd20251189f79d522c53ca0c3d505d1f65f4d5213b6cd",
+          "308e0f80e2bd8958740dd20251189f79d522c53ca0c3d505d1f65f4d5213b6cd"
+        ]
+      }
+    },
+    "auto_tool_sku": true,
+    "retrieval_36144": true,
+    "chat_answers_first_60_chars": [
+      "ZX-57-LB",
+      "Málaga",
+      "**3**",
+      "397",
+      "rofi",
+      "El niño y el árbol",
+      "2024-02-29",
+      "abcabcabc"
+    ],
+    "exact_chat_count": 6,
+    "min_token_mask_cases": 6
+  },
+  "latin": {
+    "stream": {
+      "all": {
+        "n": 21,
+        "decode_tps": 77.43,
+        "ms_per_draft": 35.481,
+        "accepted_per_draft": 1.782
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 94.25,
+        "ms_per_draft": 36.33,
+        "accepted_per_draft": 2.494
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 68.29,
+        "ms_per_draft": 35.036,
+        "accepted_per_draft": 1.408
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 60.23,
+        "ms_per_draft": 33.976,
+        "accepted_per_draft": 1.054,
+        "runs_tps": [
+          64.51,
+          57.23,
+          59.4
+        ]
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 80.77,
+        "ms_per_draft": 36.38,
+        "accepted_per_draft": 1.979,
+        "runs_tps": [
+          73.54,
+          88.81,
+          81.4
+        ]
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 54.18,
+        "ms_per_draft": 35.369,
+        "accepted_per_draft": 0.92,
+        "runs_tps": [
+          64.31,
+          38.68,
+          71.6
+        ]
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 125.08,
+        "ms_per_draft": 36.072,
+        "accepted_per_draft": 3.638,
+        "runs_tps": [
+          129.94,
+          132.17,
+          114.63
+        ]
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 185.96,
+        "ms_per_draft": 40.543,
+        "accepted_per_draft": 6.776,
+        "runs_tps": [
+          191.07,
+          178.57,
+          188.72
+        ]
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 73.1,
+        "ms_per_draft": 35.632,
+        "accepted_per_draft": 1.623,
+        "runs_tps": [
+          68.13,
+          69.38,
+          83.67
+        ]
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 62.84,
+        "ms_per_draft": 34.668,
+        "accepted_per_draft": 1.183,
+        "runs_tps": [
+          58.81,
+          66.81,
+          63.43
+        ]
+      }
+    },
+    "long_draft": {
+      "steps": 19,
+      "gate_up_grid": [
+        384,
+        1,
+        1
+      ],
+      "down_grid": [
+        32,
+        2,
+        1
+      ],
+      "median_ten_gemms_us": 1082.72,
+      "median_scan_us": 820.93
+    },
+    "long_cuda": {
+      "_skinny_fp8_block_kernel": {
+        "calls": 4769,
+        "mean_us": 44.082,
+        "sum_ms": 210.225,
+        "percent": 27.48
+      },
+      "NVFP4 experts": {
+        "calls": 1600,
+        "mean_us": 158.896,
+        "sum_ms": 254.234,
+        "percent": 33.24
+      },
+      "_fp8_head_kernel": {
+        "calls": 19,
+        "mean_us": 851.098,
+        "sum_ms": 16.171,
+        "percent": 2.11
+      },
+      "_screen_kernel": {
+        "calls": 20,
+        "mean_us": 2118.3,
+        "sum_ms": 42.366,
+        "percent": 5.54
+      },
+      "_exact_kernel": {
+        "calls": 20,
+        "mean_us": 199.587,
+        "sum_ms": 3.992,
+        "percent": 0.52
+      }
+    },
+    "records_draft": {
+      "steps": 8,
+      "gate_up_grid": [
+        384,
+        1,
+        1
+      ],
+      "down_grid": [
+        32,
+        2,
+        1
+      ],
+      "median_ten_gemms_us": 1077.5,
+      "median_scan_us": 824.74
+    },
+    "records_cuda": {
+      "_skinny_fp8_block_kernel": {
+        "calls": 2008,
+        "mean_us": 53.73,
+        "sum_ms": 107.889,
+        "percent": 30.01
+      },
+      "NVFP4 experts": {
+        "calls": 640,
+        "mean_us": 216.924,
+        "sum_ms": 138.831,
+        "percent": 38.62
+      },
+      "_fp8_head_kernel": {
+        "calls": 8,
+        "mean_us": 841.003,
+        "sum_ms": 6.728,
+        "percent": 1.87
+      },
+      "_screen_kernel": {
+        "calls": 8,
+        "mean_us": 2409.109,
+        "sum_ms": 19.273,
+        "percent": 5.36
+      },
+      "_exact_kernel": {
+        "calls": 8,
+        "mean_us": 8.216,
+        "sum_ms": 0.066,
+        "percent": 0.02
+      }
+    },
+    "benchy": {
+      "1": {
+        "aggregate": {
+          "mean": 71.60707047545766,
+          "std": 6.4867690457094085,
+          "values": [
+            79.40155907744173,
+            80.43256027948253,
+            61.69897675932036,
+            69.9903157483606,
+            69.23460755388666,
+            68.88440343425403
+          ]
+        },
+        "per_request_mean": 71.60707047545766
+      },
+      "2": {
+        "aggregate": {
+          "mean": 103.88176476288383,
+          "std": 6.716742504423533,
+          "values": [
+            112.32517948393516,
+            99.52274911829552,
+            100.06812988927406,
+            112.67924649632975,
+            94.48248651957519,
+            104.21279706989321
+          ]
+        },
+        "per_request_mean": 54.4284804528595
+      },
+      "4": {
+        "aggregate": {
+          "mean": 176.65651688840032,
+          "std": 3.0796626036779955,
+          "values": [
+            176.30253737488192,
+            178.71149948901157,
+            173.73546834300896,
+            172.97244896861005,
+            176.07314687964634,
+            182.14400027524317
+          ]
+        },
+        "per_request_mean": 49.09418219121071
+      }
+    },
+    "short_greedy": {
+      "decode/python": {
+        "decode_tps": [
+          115.7125695729676,
+          125.49896549256833,
+          123.31405936875638
+        ],
+        "sha256": [
+          "768db2843c66e0b51dd54a39364367c63c89ad1f545e56c32209c00c4effdde8",
+          "1090f59df1b9d838f9f9eac2e124aa3e31bb38a9e183abbf4111b73738ab615e",
+          "ffe8079efd94cf236ea9d891c2d32dd8c0156cb27770c40e1291d0d8a3ba5255"
+        ]
+      },
+      "decode/prose": {
+        "decode_tps": [
+          67.39639951742257,
+          70.14287408061016,
+          70.23361456609874
+        ],
+        "sha256": [
+          "f8a69567366b7f9b8eee68e5657a976087528ddb28fb77460d90c4dd0b8f9fa0",
+          "23aff691d44daec2c6ad60978012e071cf7c8e64745fc823e2f2bf02af343a50",
+          "c9c49f91f5deae24cadba49b79920f5db439c0a008fbe31e55527d941c9b9bbc"
+        ]
+      },
+      "decode/json": {
+        "decode_tps": [
+          214.53684480858507,
+          211.09829483211547,
+          208.43943292342263
+        ],
+        "sha256": [
+          "308e0f80e2bd8958740dd20251189f79d522c53ca0c3d505d1f65f4d5213b6cd",
+          "308e0f80e2bd8958740dd20251189f79d522c53ca0c3d505d1f65f4d5213b6cd",
+          "308e0f80e2bd8958740dd20251189f79d522c53ca0c3d505d1f65f4d5213b6cd"
+        ]
+      }
+    },
+    "auto_tool_sku": true,
+    "retrieval_36144": true,
+    "chat_answers_first_60_chars": [
+      "Result: ZX-57-LB",
+      "Málaga",
+      "**4**\n\nThe set removes the duplicate `1`, leaving `{1, 2, 3,",
+      "397",
+      "rofi",
+      "El niño y el árbol",
+      "2024-02-29",
+      "abcabcabc"
+    ],
+    "exact_chat_count": 5,
+    "min_token_mask_cases": 6
+  },
+  "verify_thresholds": [
+    {
+      "t0": 0.3,
+      "t1": 0.1,
+      "all": {
+        "n": 21,
+        "decode_tps": 76.59,
+        "ms_per_draft": 34.711,
+        "accepted_per_draft": 1.691
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 99.83,
+        "ms_per_draft": 34.625,
+        "accepted_per_draft": 2.514
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 65.2,
+        "ms_per_draft": 34.753,
+        "accepted_per_draft": 1.286
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 62.39,
+        "ms_per_draft": 33.981,
+        "accepted_per_draft": 1.142
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 74.5,
+        "ms_per_draft": 36.38,
+        "accepted_per_draft": 1.761
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 69.3,
+        "ms_per_draft": 33.254,
+        "accepted_per_draft": 1.309
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 97.13,
+        "ms_per_draft": 34.102,
+        "accepted_per_draft": 2.347
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 187.75,
+        "ms_per_draft": 40.328,
+        "accepted_per_draft": 6.857
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 65.87,
+        "ms_per_draft": 34.813,
+        "accepted_per_draft": 1.303
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 59.83,
+        "ms_per_draft": 34.214,
+        "accepted_per_draft": 1.052
+      }
+    },
+    {
+      "t0": 0.1,
+      "t1": 0.03,
+      "all": {
+        "n": 21,
+        "decode_tps": 80.18,
+        "ms_per_draft": 35.806,
+        "accepted_per_draft": 1.917
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 99.54,
+        "ms_per_draft": 35.939,
+        "accepted_per_draft": 2.647
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 69.98,
+        "ms_per_draft": 35.736,
+        "accepted_per_draft": 1.535
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 61.06,
+        "ms_per_draft": 35.19,
+        "accepted_per_draft": 1.158
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 95.46,
+        "ms_per_draft": 38.735,
+        "accepted_per_draft": 2.767
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 66.65,
+        "ms_per_draft": 34.74,
+        "accepted_per_draft": 1.33
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 102.27,
+        "ms_per_draft": 35.603,
+        "accepted_per_draft": 2.695
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 186.68,
+        "ms_per_draft": 40.559,
+        "accepted_per_draft": 6.857
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 66.99,
+        "ms_per_draft": 35.424,
+        "accepted_per_draft": 1.403
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 65.01,
+        "ms_per_draft": 34.774,
+        "accepted_per_draft": 1.303
+      }
+    },
+    {
+      "t0": 0.03,
+      "t1": 0.01,
+      "all": {
+        "n": 21,
+        "decode_tps": 81.37,
+        "ms_per_draft": 37.168,
+        "accepted_per_draft": 2.058
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 107.57,
+        "ms_per_draft": 37.37,
+        "accepted_per_draft": 3.079
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 68.81,
+        "ms_per_draft": 37.073,
+        "accepted_per_draft": 1.572
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 61.5,
+        "ms_per_draft": 36.077,
+        "accepted_per_draft": 1.228
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 85.94,
+        "ms_per_draft": 39.087,
+        "accepted_per_draft": 2.423
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 71.46,
+        "ms_per_draft": 36.676,
+        "accepted_per_draft": 1.637
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 116.81,
+        "ms_per_draft": 36.46,
+        "accepted_per_draft": 3.304
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 187.42,
+        "ms_per_draft": 41.049,
+        "accepted_per_draft": 6.903
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 69.85,
+        "ms_per_draft": 37.316,
+        "accepted_per_draft": 1.617
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 62.81,
+        "ms_per_draft": 36.512,
+        "accepted_per_draft": 1.308
+      }
+    },
+    {
+      "t0": 0.003,
+      "t1": 0.001,
+      "all": {
+        "n": 21,
+        "decode_tps": 76.35,
+        "ms_per_draft": 38.261,
+        "accepted_per_draft": 1.953
+      },
+      "greedy": {
+        "n": 9,
+        "decode_tps": 93.66,
+        "ms_per_draft": 38.195,
+        "accepted_per_draft": 2.64
+      },
+      "sampled": {
+        "n": 12,
+        "decode_tps": 67.05,
+        "ms_per_draft": 38.297,
+        "accepted_per_draft": 1.583
+      },
+      "debug": {
+        "n": 3,
+        "decode_tps": 67.69,
+        "ms_per_draft": 37.682,
+        "accepted_per_draft": 1.561
+      },
+      "long": {
+        "n": 3,
+        "decode_tps": 81.02,
+        "ms_per_draft": 40.051,
+        "accepted_per_draft": 2.259
+      },
+      "prose": {
+        "n": 3,
+        "decode_tps": 60.61,
+        "ms_per_draft": 37.836,
+        "accepted_per_draft": 1.312
+      },
+      "python": {
+        "n": 3,
+        "decode_tps": 97.82,
+        "ms_per_draft": 37.508,
+        "accepted_per_draft": 2.731
+      },
+      "records": {
+        "n": 3,
+        "decode_tps": 188.39,
+        "ms_per_draft": 40.838,
+        "accepted_per_draft": 6.903
+      },
+      "sample": {
+        "n": 3,
+        "decode_tps": 60.95,
+        "ms_per_draft": 38.554,
+        "accepted_per_draft": 1.355
+      },
+      "spanish": {
+        "n": 3,
+        "decode_tps": 62.0,
+        "ms_per_draft": 37.35,
+        "accepted_per_draft": 1.345
+      }
+    }
+  ],
+  "chat_prompt_and_expected": [
+    [
+      "Extract only the backup ID inside brackets, no punctuation. Input: server [ZX-57-LB] was restored",
+      "ZX-57-LB"
+    ],
+    [
+      "Responde únicamente con el nombre de la ciudad y conserva las tildes. ¿Cuál es la capital de la provincia española de Málaga?",
+      "Málaga"
+    ],
+    [
+      "Answer with just the resulting decimal integer. What does Python len(set([1, 2, 1, 3, 5])) evaluate to?",
+      "4"
+    ],
+    [
+      "Responde solo con el resultado en cifras. ¿Cuánto es 17 multiplicado por 23 más 6?",
+      "397"
+    ],
+    [
+      "Return just the Python slice result without quotes: \"profiling\"[2:6]",
+      "ofil"
+    ],
+    [
+      "Responde únicamente con el valor del campo \"título\" en este JSON: {\"título\": \"El niño y el árbol\", \"autor\": \"Luis\"}",
+      "El niño y el árbol"
+    ],
+    [
+      "Output the ISO date string only. Which day follows 2024-02-28?",
+      "2024-02-29"
+    ],
+    [
+      "Output only the value of the Python expression \"abc\" * 3 as plain text with no quotes or formatting.",
+      "abcabcabc"
+    ]
+  ]
+}

@@ -20,7 +20,7 @@ DIGESTS = {
 }
 
 
-def transform(source, module, budget="512"):
+def transform(source, module, budget="512", *, latin=False):
     if sha256(source).hexdigest() != DIGESTS[module]:
         raise ValueError(f"unrecognized {module}")
     text = source.decode()
@@ -35,6 +35,14 @@ def transform(source, module, budget="512"):
             exact = torch.bmm(rows.float(), h.float().unsqueeze(-1)).squeeze(-1)"""),
             ("rescored in fp32 from ", "rescored from "),
         )
+        if latin:
+            # Install on the draft object only after its candidate self-check.
+            replacements += (
+                ("    draft.compute_candidates = head",
+                 "    from .thor_latin import install_draft_mlp\n"
+                 "    install_draft_mlp(draft)\n"
+                 "    draft.compute_candidates = head"),
+            )
     elif module == SIDE:
         # (M ceiling, N tile, K splits, stages, warps), measured per (N, K).
         # The existing dispatch falls back to CUTLASS above the final M ceiling.
@@ -127,7 +135,7 @@ def batch_config(args):
 
 def main():
     if not Path("/.dockerenv").is_file() or sys.argv[1:3] not in (
-        ["balanced", "serve"], ["batch", "serve"]
+        ["balanced", "serve"], ["batch", "serve"], ["latin", "serve"]
     ):
         sys.exit("Use run-qwen4-good.sh to start the disposable Thor container.")
     mode, args = sys.argv[1], sys.argv[2:]
@@ -135,9 +143,17 @@ def main():
     base = Path(sysconfig.get_path("purelib"))
     try:
         # Verify all sources before writing any. The shell launcher always uses --rm.
-        updates = {name: transform((base / name).read_bytes(), name) for name in modules}
+        updates = {
+            name: transform((base / name).read_bytes(), name, latin=mode == "latin")
+            for name in modules
+        }
         if mode == "batch":
             batch_config(args)
+        if mode == "latin":
+            import thor_latin
+
+            updates["mjolnir/thor_latin.py"] = Path(thor_latin.__file__).read_text()
+            thor_latin.configure_latin()
     except (ValueError, FileNotFoundError) as error:
         print(f"Qwen4 Thor tuning skipped ({error}). Using the original image kernels.", flush=True)
     else:

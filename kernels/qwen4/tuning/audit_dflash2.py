@@ -33,6 +33,8 @@ EVENTS = (
     r"Qwen4 Thor tuning applied to vllm/models/qwen4_exp/nvidia/ops/qsa_indexer\.py",
     r"Qwen4 Thor tuning applied to mjolnir/qwen4exp/screened_head\.py",
     r"Qwen4 Thor tuning applied to mjolnir/qwen4exp/skinny_gemm\.py",
+    r"Thor DFlash2 FP8 draft MLP enabled for \d+ projections",
+    r"Unexpected draft MLP layout, retaining BF16",
     r"Qwen4 Thor tuning skipped",
     r"GDN spec decode kernel: (?:cuda|triton)",
     r"FlashInferCuteDSLExperts \[w=nvfp4, a=nvfp4\]",

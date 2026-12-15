@@ -234,6 +234,189 @@ tokens per request. NVFP4 experts accounted for 34.45% of summed GPU kernel
 time and GDN decode for 7.4%. Kernel durations can overlap. Profiling ran
 separately from throughput measurements.
 
+### Experimental Latin draft on Thor
+
+```bash
+QWEN4_DFLASH_TUNING=latin ./run-qwen4-good.sh
+```
+
+This opt-in profile starts from balanced with seven DFlash2 proposals. It
+keeps the NVFP4 target, its full input and output vocabulary, KV and recurrent
+state precision, and rejection sampler. Both adaptive verification cutoffs
+are 0.03. This allows more positions to be checked when the draft is less
+confident. [thor_latin.py](thor_latin.py) builds a 98,304-ID list from
+the pinned tokenizer at startup. It keeps all raw bytes, special tokens,
+Latin merges through U+024F, general punctuation, and the first ASCII
+merges by BPE rank. It excludes Chinese character merges from proposal search.
+The target can still read and emit any original token. The filter also omits
+rare ASCII merges and other scripts, so acceptance can fall on those inputs.
+
+The five draft MLPs keep their BF16 weights and add FP8 copies of both
+projections. At up to 32 rows, Mjolnir's block FP8 kernel uses 128×128 weight
+scales and quantizes each activation row in groups of 128. Larger batches
+use the original method. No new checkpoint or persistent vocabulary file is
+needed. Changed proposals and rounding can change generated text. Use
+`./run-qwen4-good.sh` without the override to return to balanced.
+
+Check `./run-qwen4-good.sh --audit` for `vt shortlist 98304 x 2048` and
+`FP8 draft MLP enabled for 10 projections`. The VT startup probe draws from
+the original vocabulary, including excluded IDs. Its overlap metric measures
+candidate overlap on those probes. It cannot measure answer quality.
+
+To time seven single-request workloads on an otherwise idle server, run
+
+```bash
+python3 -B kernels/qwen4/tuning/bench_draft.py --out /tmp/qwen4-stream.json
+```
+
+The client warms the model, shuffles prompts, and collects decode timing,
+first-token latency, output hashes and draft counters. It aborts on detected
+competing traffic. With a separate profiler-enabled test server, `--profile`
+captures two more 48-token requests after timing. The normal launcher keeps
+profiling disabled. To check the actual draft weights on an idle GPU, stop
+the server first and run
+
+```bash
+docker run --rm --pull=never --runtime nvidia --network=none \
+  -e 'NVIDIA_REQUIRE_CUDA=cuda>=13.0' -e HF_HUB_CACHE=/weights -e HF_HUB_OFFLINE=1 \
+  -v "$HOME/.cache/huggingface/hub:/weights:ro" \
+  -v "$PWD/kernels/qwen4/tuning:/bench:ro" --entrypoint python3 \
+  vllmqwen-mjolnir:qwen4-pr92 -B /bench/check_latin.py
+```
+
+On the real draft weights, the worst relative L2 output error over 40 FP8
+projection checks was 3.74% against BF16 on random inputs. All ten BF16
+fallbacks matched exactly. These are projection checks, separate from the
+answer tests below.
+
+#### Draft profiling on December 15
+
+[Profile summaries and measured runs](results/dec15-thor-draft.json) use
+the same NVFP4 target, four slots, K=7 and 512K limit. The seven-workload
+comparison uses three 192-token requests per prompt. Python, PostgreSQL
+prose and JSON records are greedy. Debugging, Spanish prose, a cache
+explanation and an 8,192-token event log use temperature 1, top-k 20,
+top-p 0.95 and seeds 911–913. Decode rate divides the total tokens after
+the first token by total first-to-last-token time. Step time divides that
+time by the server's draft count. The first balanced and 65K trials
+also interleaved a Chinese prompt that is excluded from all these figures.
+The 65K trial kept 65,536 low-ranked and control IDs with BF16 draft MLPs.
+Different outputs and request order make these timing estimates noisy.
+
+In separate CUDA traces of 48-token JSONL requests, the ten draft MLP
+matrix multiplies per step fell from a median 2.22 to 1.08 ms. The draft
+vocabulary scan fell from 2.07 to 0.82 ms. These timings compare balanced
+to the final Latin profile and exclude the split-K
+reduction and selection overhead. The baseline trace spent 37.6% of summed
+kernel time on routed experts and 24.2% on the skinny FP8 projections.
+The corresponding shares on the 8K event log were 22.7% and 25.8%.
+The baseline and Latin runs produced identical 192-token JSONL sequences.
+Less predictable tasks can lose enough accepted proposals to offset the
+kernel savings.
+
+A separate full-vocabulary sweep held K=7 and the target fixed. It shuffled
+four pairs of Mjolnir adaptive verification cutoffs within each prompt and
+seed, using 160 output tokens for 84 requests. Lower cutoffs retain more
+candidate positions for verification and can increase work per step.
+The original 0.3 greedy and 0.1 sampled settings gave 76.6 tok/s. The best
+pair in that sweep, 0.03 and 0.01, gave 81.4 tok/s. It won 13 of 21 pairs.
+For a follow-up we used the best greedy and sampled cutoffs separately,
+both 0.03, with the Latin draft. This sweep did not change production
+verification settings for balanced or batch.
+
+| Draft | All | Python | Debug | Prose | JSONL | Spanish | Cache | Log (8K) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Balanced, first pass | 74.7 | 106.2 | 61.5 | 58.5 | 180.6 | 66.9 | 59.5 | 73.3 |
+| Balanced, repeat | 79.5 | 105.1 | 64.8 | 66.6 | 182.4 | 60.8 | 76.4 | 76.7 |
+| Lowest ranks, 65K | 78.2 | 105.0 | 64.3 | 69.6 | 183.5 | 63.1 | 65.2 | 74.5 |
+| Latin, original cutoffs | 79.2 | 93.9 | 59.8 | 78.4 | 185.6 | 58.8 | 78.3 | 76.7 |
+| Latin, both cutoffs 0.03 | 77.4 | 125.1 | 60.2 | 54.2 | 186.0 | 62.8 | 73.1 | 80.8 |
+
+The first three numeric columns below use the six-run llama-benchy setup above.
+The other three use the separate 256-token greedy prompts from that test.
+The balanced row comes from the earlier run on this board.
+
+| Draft | C1 | C2 | C4 | Python | Prose | JSONL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Balanced | 71.8 | 113.2 | 168.7 | 128.6 | 68.5 | 186.9 |
+| Latin, original cutoffs | 72.4 | 106.2 | 167.3 | 113.6 | 60.5 | 178.6 |
+| Latin, both cutoffs 0.03 | 71.6 | 103.9 | 176.7 | 123.3 | 70.1 | 211.1 |
+
+The launcher uses both cutoffs at 0.03 for `latin`. It had the best four-request
+throughput of the two Latin variants and the faster Python runs. Standard
+single-request performance was within the observed variation of balanced.
+The 211.1 tok/s result applies to predictable JSONL with identical output
+hashes, and the 192-token JSONL test showed a much smaller improvement.
+
+Both Latin configurations passed the automatic SKU tool call, schema-based
+retrieval at 36,144 input tokens, and six minimum-length masking checks.
+
+With thinking disabled and temperature zero, balanced matched 7 of 8
+short English, Spanish and Python answers exactly. The Latin draft with
+original cutoffs matched 6 of 8. The shipped Latin profile matched 5 of 8.
+Balanced got the set size wrong and the shipped Latin profile got the slice
+wrong. The latter also added extra text to the correct set size and ID.
+The JSON includes these prompts, expected answers and up to 60 characters
+of each reply. This small check cannot establish general quality parity.
+Keep balanced for exact-format tasks and validate against your own prompts
+before relying on the experimental profile. The next section repeats the
+comparison with a larger output budget and thinking enabled.
+
+### Chat quality and reasoning effort
+
+The pinned chat template defaults to high reasoning effort. The launcher
+leaves this setting up to each chat request. The earlier speed tests use
+raw completions or explicitly disable thinking for short answers. To try
+low effort on a running server, send this chat request.
+
+```bash
+curl -fsS http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen4","messages":[{"role":"user","content":"What is 17 times 23 plus 6?"}],"temperature":0,"max_tokens":1536,"chat_template_kwargs":{"reasoning_effort":"low"}}'
+```
+
+Omit the `chat_template_kwargs` field for the template default. Check whether
+your client sends `enable_thinking: false` if you see unexpectedly short
+answers. To test the running API without changing its configuration, run
+`./run-qwen4-good.sh --quality`. This sends 48 requests sequentially.
+
+[check_answers.py](check_answers.py) runs 16 short English, Spanish and
+Python questions once per setting at temperature zero with a 1,536-token
+allowance for each. It compares the final answer after trimming whitespace.
+Extra Markdown or explanations count as misses. The client discards the
+separate reasoning field. Add `--out /tmp/answers.json` when running the
+Python script directly to save timings and up to 120 characters per answer.
+The [local results](results/dec15-thor-answers.json) include model-generated
+tokens and full response time. Reasoning tokens count against the output
+budget. The three profiles share the same NVFP4 target and tokenizer.
+
+
+Here are exact matches and median wall time per request. Each mode used
+the same prompts in the same order, so later runs may benefit from cached
+prompt prefixes.
+
+| Profile | Off | Default high | Low |
+| --- | ---: | ---: | ---: |
+| Stock | 10/16, 0.18 s | 14/16, 0.57 s | 14/16, 0.41 s |
+| Balanced | 10/16, 0.18 s | 13/16, 0.77 s | 15/16, 0.42 s |
+| Latin | 9/16, 0.20 s | 14/16, 0.71 s | 16/16, 0.42 s |
+
+Stock made arithmetic and slicing mistakes with thinking off. Its two
+default-mode misses were both correct strings wrapped in Markdown. Low
+effort had one incorrect slice and one formatting miss. An earlier stock
+pass with a smaller 60-token cap in the off condition scored 9/16 off and
+13/16 on high. One answer hit that cap. No answers hit the cap in the
+equal-budget comparison above.
+
+On balanced, the three default-mode misses contained the correct value plus
+extra text or Markdown. The only low-effort miss was backticks around the
+correct string. With thinking off the model also computed wrong values.
+The Latin profile had two format misses at high effort and none at low
+effort. For these short tasks, try low effort before disabling thinking.
+The tests cover one run of each question. They cannot establish which
+effort is best for harder problems or isolate checkpoint quantization from
+other model behavior.
+
 ### Audit the running NVFP4 server
 
 Run `./run-qwen4-good.sh --audit` while serving traffic. It uses container
@@ -244,7 +427,7 @@ server root URL if the API is bound to a specific interface.
 
 The [December 15 stock snapshot](results/dec15-nvfp4-audit.json) covers the four-slot
 NVFP4 server started with 262,144 tokens per request before the tuning work.
-The launcher now defaults to 524,288. Look for the requested profile, four
+The launcher now defaults to 524,288. Look for the requested profile, the
 `Qwen4 Thor tuning applied` entries, the candidate self-check and the actual
 K in the adaptive verification line. The legacy match counters can stay at
 zero while the new kernels are active.
