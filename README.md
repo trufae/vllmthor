@@ -35,7 +35,9 @@ previous Qwen4 server, reclaims Thor memory with `sudo`, and starts four
 slots on **0.0.0.0:8000**. Each request defaults to a 512K context window
 (524,288 tokens including output). The API accepts requests without authentication.
 Use `QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh` for local access only.
-Once the server is ready, run `./run-qwen4-good.sh --bench` in a second terminal.
+Use `./run-qwen4-good.sh --audit` during traffic to check the running context
+limit, kernel choices, and draft acceptance. See the [DFlash2 audit](kernels/qwen4/tuning/README.md#audit-the-running-nvfp4-server)
+for the PTX comparison. Run `./run-qwen4-good.sh --bench` when the server is idle.
 
 The Ornith, LFM2.5, Inkling, and GLM profiles remain experimental. The throughput
 figures in the table come from different workloads.

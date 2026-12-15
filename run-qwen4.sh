@@ -62,6 +62,10 @@ DFlash2 options
   QWEN4_HOST               DFlash2 bind address, default 127.0.0.1.
   QWEN4_CUDA_COMPAT        Set 1 on Thor with a CUDA 13.0 driver to permit the
                            CUDA 13.2 image to use CUDA minor-version compatibility.
+  QWEN4EXP_LM_HEAD_SCREEN_STATS
+                           Seconds between target head usage logs. Default off.
+  DFlash2 uses Mjolnir's kernels. It ignores the original image's Python,
+  PTX and MoE tile overrides. Use ./run-qwen4-good.sh --audit to inspect it.
   The DFlash2 recipes default to 256K context, four slots, FP8 KV, and localhost.
   See kernels/qwen4/tuning/README.md for build and cache setup.
 
@@ -107,6 +111,9 @@ EOF
 
 run_dflash2() {
 	local recipe_name="$1" recipe_dir image hf_cache compile_cache
+	if [[ -n "${QWEN4_PTX_OVERRIDES:-}${QWEN4_PY_OVERRIDES:-}${QWEN4_MOE_CONFIG_DIR:-}" ]]; then
+		echo "DFlash2 uses Mjolnir's kernels. Ignoring legacy PTX, Python and MoE tile overrides." >&2
+	fi
 	local checkout="${QWEN4_MJOLNIR_DIR:-$HOME/.cache/vllmqwen/mjolnir}"
 	recipe_dir="$checkout/configs/Qwen/Qwen4-35B-A3B/$recipe_name"
 	if [[ ! -r "$recipe_dir/config.yaml" || ! -r "$recipe_dir/.env" ]]; then
@@ -130,6 +137,9 @@ run_dflash2() {
 	fi
 	if [[ -n "${QWEN4_GDN_STATE_DTYPE:-}" ]]; then
 		engine_args+=(--mamba-ssm-cache-dtype "$QWEN4_GDN_STATE_DTYPE")
+	fi
+	if [[ -n "${QWEN4EXP_LM_HEAD_SCREEN_STATS:-}" ]]; then
+		runtime_args+=(-e "QWEN4EXP_LM_HEAD_SCREEN_STATS=$QWEN4EXP_LM_HEAD_SCREEN_STATS")
 	fi
 	if [[ "$recipe_name" == NVFP4_SFP8_DFLASH2_FG ]]; then
 		# This vLLM build drops false values from YAML. Match the NVFP4 benchmark.

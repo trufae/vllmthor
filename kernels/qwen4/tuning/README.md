@@ -137,11 +137,105 @@ uvx llama-benchy@0.4.0 --base-url http://127.0.0.1:8000/v1 --model qwen4 \
   --runs 6 --latency-mode generation --no-cache --exact-tg
 ```
 
-We checked the NVFP4 launch arguments with the image's vLLM parser.
-The local server ran FP8. With that checkpoint's tokenizer, a 40,960-token
+The earlier local llama-benchy run used FP8. With that checkpoint's tokenizer, a 40,960-token
 limit, 4,096 batched tokens and one slot, llama-benchy averaged
 [45.6 tok/s over six runs](results/dec15-benchy-fp8-c1.json) at concurrency
 one. The greedy completion tests below use different prompts and sampling.
+
+### Audit the running NVFP4 server
+
+Run `./run-qwen4-good.sh --audit` while serving traffic. It uses container
+metadata, file hashes, filtered log entries, compiler cache files and
+`/metrics`. It submits no prompts and makes no GPU calls. For JSON, run
+`python3 -B kernels/qwen4/tuning/audit_dflash2.py`. Use `--url` with the
+server root URL if the API is bound to a specific interface.
+
+The [December 15 snapshot](results/dec15-nvfp4-audit.json) covers the four-slot
+NVFP4 server started with 262,144 tokens per request. The launcher now
+defaults to 524,288 at the next start.
+
+| Local work | Evidence from the running Mjolnir image |
+| --- | --- |
+| [Qwen4 Light](../../../kernel/qwen4-light/) | The archive has 59 PTX files. The shared cache contains 15 of its 20 Triton kernel names. Warmup and prior runs contribute entries. A name match cannot establish what ran on a request. |
+| [Greedy PTX](../overrides/greedy/) | The one edited specialization needs the 61-part `_argmax_finish` reduction. The launcher omits the hook and no cache key matched. |
+| [Python overrides](../../../kernel/fixes/) | All 13 corresponding files in the image have different hashes. DFlash2 starts Docker directly and bypasses the override mounts in `run.sh`. |
+| Expert, GDN and embedding work | Startup selected FlashInfer CuTe DSL NVFP4 experts, CUDA GDN speculative decode and an FP8 n-gram table on the GPU. The previous FP8 expert tiles, Triton GDN patch and pinned-host lookup target other paths. |
+| Hyperconnections | Mjolnir selected its small-batch FP8 kernels for 81 down and 81 up projections. |
+| Sparse attention | The main QSA KV cache uses FP8. The paged decode indexer uses BF16 compressed keys. The bounded scoring loop remains applicable. |
+
+**Draft projection.** Although the recipe requests an FP8 shortlist, the
+DFlash2 self-check logged 0.984 top-16 overlap and a maximum shared-score
+difference of 0.125. The image requires overlap above 0.95 and a difference
+below 0.05. It retained the full BF16 projection over a 248,320 by 2,048
+weight matrix (1.017 GB). The probe below compares two BF16 rescoring methods
+with the image's FP32 rescore. Keep the existing thresholds and check draft
+acceptance, latency and output quality before considering a serving change.
+
+**Target projection.** The target FP8 screen initialized independently.
+It supports eligible greedy and limited top-k batches. Sampling options,
+logits processors and structured output can force full projection. To see the
+actual split and fallback reasons, enable Mjolnir's counters at the next
+planned restart. The first command replaces the current server.
+
+```bash
+QWEN4EXP_LM_HEAD_SCREEN_STATS=30 ./run-qwen4-good.sh
+# In another terminal during traffic
+docker logs --tail 500 qwen4-vllm 2>&1 | grep -F '[screened-head] stats'
+```
+
+**Draft length.** Across 62,125 drafts the server accepted 1.334 of seven
+proposals on average. Positions 5–7 contributed 0.101 tokens per draft.
+Assuming one bonus token and unchanged acceptance for positions 1–4, a
+four-token draft would have to cut average step time by more than 4.33% to
+break even. The checkpoint specifies an eight-token block. The image derives
+the convolution width from the configured draft count and already masks
+some verification work with adaptive verification. A shorter draft still
+needs its own startup, correctness and serving tests on representative traffic.
+
+### Isolated DFlash2 tests
+
+[bench_dflash2.py](bench_dflash2.py) builds a temporary copy of the exact
+image's QSA indexer and changes only the decode scoring grid and loop.
+The SHA-256 guard rejects a changed upstream file. The stock grid uses
+1,026 scoring programs per request at 256K and 2,052 at 512K with 304
+compressed keys per page. At 8,192 visible tokens only 32 tiles score keys.
+The other programs read the length and return. A bounded grid gives each
+program more tiles at long context, which may cost throughput there.
+
+The CPU check below compared 1,726,376 visible scores exactly across five
+cases including the 2,048-token boundary, a five-query block, 256K and
+mixed requests up to 512K. Both variants compiled offline for SM110a with
+two warps and 26,624 bytes of shared memory at both limits. At 256K the
+eight-query stock PTX matched the cached version after excluding the PTX
+version directive. The CPU check stops before CUDA top-k.
+
+```bash
+docker run --rm --pull=never --runtime=runc --network=none --cpus=2 \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+  -v "$PWD/kernels/qwen4/tuning:/bench:ro" --entrypoint python3 \
+  vllmqwen-mjolnir:qwen4-pr92 -B /bench/check_dflash2.py
+```
+
+Reserve an idle GPU for the next command. It uses the pinned target's
+output weights and synthetic inputs, separate caches and CUDA graph replays.
+It leaves the server running. Check for zero running and waiting requests
+before starting and unchanged generation counters afterwards. The draft
+probe times all variants, including those that fail accuracy checks. The
+QSA probe requires exact ordered top-k IDs against stock for each test batch.
+These timings cover individual operations only.
+
+```bash
+out=$(mktemp -d)
+weights="${HF_CACHE:-$HOME/.cache/huggingface}/hub/models--RadixArk--Qwen4-35B-A3B-NVFP4"
+docker run --rm --pull=never --runtime=nvidia --network=none --shm-size=256m \
+  -e 'NVIDIA_REQUIRE_CUDA=cuda>=13.0' -e OMP_NUM_THREADS=2 -e MAX_JOBS=3 \
+  -e VLLM_TRITON_USE_TD=1 -e CUTE_DSL_ARCH=sm_110a -e HF_HUB_OFFLINE=1 \
+  -v "$weights:/weights:ro" -v "$PWD/kernels/qwen4/tuning:/bench:ro" \
+  -v "$out:/out" --entrypoint python3 vllmqwen-mjolnir:qwen4-pr92 \
+  -u /bench/bench_dflash2.py --out /out/probe.json \
+  --snapshot /weights/snapshots/7d83fac3c8f038eebf69d6373e332853fb5001a7
+echo "$out/probe.json"
+```
 
 ### December 15 single-stream measurements
 

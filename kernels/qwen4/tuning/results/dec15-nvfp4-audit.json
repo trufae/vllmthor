@@ -1,0 +1,144 @@
+{
+  "image_id": "sha256:9b659b4f7075fc880eb05289626ca41fc038a9dbc10fd7bfd0231fe63b9bc94b",
+  "started": "2026-12-15T12:16:08.985741426Z",
+  "recipe": "NVFP4_SFP8_DFLASH2_FG",
+  "max_model_len": 262144,
+  "max_num_seqs": 4,
+  "mount_destinations": [
+    "/cache",
+    "/data/models/huggingface",
+    "/recipe"
+  ],
+  "optimization_env": {
+    "QWEN4EXP_DFLASH2": "1",
+    "VLLM_THOR_DRAFT_CG_MIN_BATCH": "1",
+    "MJOLNIR_DFLASH2_CANDIDATE_HEAD": "fp8",
+    "MJOLNIR_SKIP_TARGET_DRAFT_METADATA": "1",
+    "MJOLNIR_ADAPTIVE_VERIFY": "1",
+    "VLLM_MOE_SKIP_PADDING": "1",
+    "QWEN4EXP_LM_HEAD_SCREENED": "1",
+    "QWEN4EXP_SIDE_FP8": "1",
+    "QWEN4EXP_SIDE_FP8_SKIP": "self_attn.indexer.index_qk_proj",
+    "QWEN4EXP_HC_FP8": "1",
+    "MJOLNIR_MXFP8_TACTIC": "256:8",
+    "QWEN4EXP_SKINNY_GEMM": "hc_down,hc_up",
+    "TRITON_CACHE_DIR": "/cache/triton"
+  },
+  "sources": {
+    "vllm/model_executor/layers/fused_moe/fused_moe.py": {
+      "installed": "1ee4c30018f577d3a88c4620e9bc49c4ff232cd83974aecb0a6865e03812663e",
+      "matches_fix": false
+    },
+    "vllm/model_executor/layers/fused_moe/moe_align_block_size.py": {
+      "installed": "2addb33632b611b4c0df21f2b874dc1124d2fc867785f19f05d4ce33d4b872c6",
+      "matches_fix": false
+    },
+    "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": {
+      "installed": "e7c69403cc027c9c5cfba66195369fd98835991cb3f2b4b24203bc25621ae2f2",
+      "matches_fix": false
+    },
+    "vllm/models/qwen4_exp/common/ops/ple.py": {
+      "installed": "02007290ab1a692d3a187501fb0943b7ce3676bc8ace463dedd98cd92e4cdd33",
+      "matches_fix": false
+    },
+    "vllm/models/qwen4_exp/nvidia/ngram_embedding.py": {
+      "installed": "24bf9e7e4cd2b894cfd3ac8fb5e8974801c882d6884b37e16f705005d5dec6fd",
+      "matches_fix": false
+    },
+    "vllm/models/qwen4_exp/nvidia/ops/cute_dsl/_hc_down_silu_mma.py": {
+      "installed": "0b8fde2bb81311391cc8dd2b27a7e2236706b5bcd81081d5b6a9553945e0b8be",
+      "matches_fix": false
+    },
+    "vllm/models/qwen4_exp/nvidia/ops/hc.py": {
+      "installed": "f784b61ee19acaca620d4bd2b008d4dadd4be4f954f0ee2d8a01bf64e33c1fe1",
+      "matches_fix": false
+    },
+    "vllm/models/qwen4_exp/nvidia/ops/qsa.py": {
+      "installed": "da2f898d2cdfcc5862f883592aede6136d7d1a53f33bf2143e6c4d45da342b1e",
+      "matches_fix": false
+    },
+    "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py": {
+      "installed": "f964ed5091f916ea3a8d3652db4b4c92f69d300f6a033408284e742a034c8679",
+      "matches_fix": false
+    },
+    "vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py": {
+      "installed": "f724ec6789a786234aa4e7b17f46689b46e2489f369ff6e3ac53f9c50d3520e3",
+      "matches_fix": false
+    },
+    "vllm/models/qwen4_exp/nvidia/qsa_indexer.py": {
+      "installed": "4d4a1028af0be52c6f6d351ee1f441d79b2735ae5afa086ab4d6af108198c024",
+      "matches_fix": false
+    },
+    "vllm/third_party/flash_linear_attention/ops/fused_sigmoid_gating.py": {
+      "installed": "000ab8996af9788fdb8843a6a3b91833e7a14c8acc0e1ea073a536330f64cb6f",
+      "matches_fix": false
+    },
+    "vllm/v1/worker/gpu/sample/greedy_argmax.py": {
+      "installed": "75c59c9563eea6351f6b8a2b7f8fbcc995d512578b7281bc5cf1efef9262260a",
+      "matches_fix": false
+    }
+  },
+  "startup": [
+    "GDN spec decode kernel: cuda",
+    "FlashInferCuteDSLExperts [w=nvfp4, a=nvfp4]",
+    "QWEN4_EXP_QSA_TRITON [kv_cache=fp8_e4m3]",
+    "Qwen4ExpPLEFp8EmbeddingMethod, weight_dtype=torch.float8_e4m3fn, weight_device=cuda:0, pinned=False",
+    "QWEN4EXP_SKINNY_GEMM: hc_down 81, hc_up 81",
+    "[screened-head] lm_head 248320 x 2048: FP8 screen ready",
+    "Mjolnir dflash2 candidates: self-check overlap 0.984, value diff 0.1250; left as is",
+    "MJOLNIR_ADAPTIVE_VERIFY: on (K=7, theta T=0 0.300, T>0 0.100)",
+    "Capturing CUDA graphs (FULL): 100%",
+    "Capturing dflash2 CUDA graphs (FULL): 100%",
+    "GPU KV cache size: 2,498,035 tokens"
+  ],
+  "latest_target_screen_stats": null,
+  "speculation_since_start": {
+    "drafts": 62125,
+    "draft_tokens": 434875,
+    "accepted_tokens": 82856,
+    "accepted_per_draft": 1.3336981891348088,
+    "accepted_by_position": {
+      "1": 38069,
+      "2": 21195,
+      "3": 11242,
+      "4": 6074,
+      "5": 3428,
+      "6": 1846,
+      "7": 1002
+    },
+    "marginal_acceptance": {
+      "1": 0.6127806841046277,
+      "2": 0.34116700201207245,
+      "3": 0.18095774647887325,
+      "4": 0.09777062374245472,
+      "5": 0.05517907444668008,
+      "6": 0.029714285714285714,
+      "7": 0.01612877263581489
+    }
+  },
+  "cache_not_launch_trace": {
+    "archive_symbols": 20,
+    "cached_variants_by_symbol": {
+      "_build_qsa_metadata_kernel": 4,
+      "_grouped_gemma_rmsnorm_kernel": 2,
+      "_hc_combine_kernel": 2,
+      "_hc_combine_norm_kernel": 2,
+      "_hc_gate_mix_kernel": 2,
+      "_hc_silu_kernel": 2,
+      "_ple_conv_kernel": 6,
+      "_ple_conv_writeback_kernel": 6,
+      "_ple_gate_kernel": 2,
+      "_ple_ngram_ids_kernel": 2,
+      "_qsa_merge_splitk_kernel": 8,
+      "_qsa_mqa_paged_prefill_kernel": 3,
+      "_qsa_mqa_paged_uniform_kernel": 16,
+      "_qsa_prepare_kernel": 3,
+      "_qsa_sparse_paged_gqa_splitk_kernel": 14
+    },
+    "qsa_index_key_dtypes": {
+      "bf16": 16
+    },
+    "compatible_override_keys": [],
+    "override_count": 1
+  }
+}

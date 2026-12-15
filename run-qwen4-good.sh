@@ -23,20 +23,28 @@ tokenizer="$hub/models--${target/\//--}/snapshots/$target_rev/tokenizer-compat"
 
 usage() {
 	cat <<'EOF'
-Usage: ./run-qwen4-good.sh [--bench | --help]
+Usage: ./run-qwen4-good.sh [--audit | --bench | --help]
   No flag   Download missing weights, stop the old Qwen4 server, reclaim
             memory with sudo, and serve on 0.0.0.0:8000 with four slots.
+  --audit   Inspect the running server's kernels and draft acceptance without
+            sending inference requests or restarting the server.
   --bench   Benchmark the running API at concurrency 1, 2 and 4.
 
 Run as your normal user. The API has no authentication by default.
 MAX_MODEL_LEN defaults to 524288 tokens (512K) per request, including output.
 Set QWEN4_HOST=127.0.0.1 for local access only. PORT defaults to 8000.
+Set QWEN4EXP_LM_HEAD_SCREEN_STATS=30 at launch to log target head usage
+and fallback reasons during traffic every 30 seconds.
 EOF
 }
 
 if (( $# > 1 )); then usage >&2; exit 2; fi
 case "${1:-}" in
 	-h|--help) usage; exit 0 ;;
+	--audit)
+		exec python3 -B "$SCRIPT_DIR/kernels/qwen4/tuning/audit_dflash2.py" \
+			--container "$CONTAINER_NAME" --summary
+		;;
 	--bench)
 		exec uvx llama-benchy@0.4.0 --base-url "http://127.0.0.1:$PORT/v1" \
 			--model "${SERVED_MODEL:-qwen4}" --tokenizer "$tokenizer" \
@@ -50,6 +58,11 @@ esac
 if [[ ! "$PORT" =~ ^[1-9][0-9]{0,4}$ || "$PORT" -gt 65535 ||
       ! "$MAX_CONCURRENT_REQUESTS" =~ ^[1-9][0-9]*$ ]]; then
 	echo "Invalid PORT or MAX_CONCURRENT_REQUESTS." >&2
+	exit 2
+fi
+
+if [[ ! "${QWEN4EXP_LM_HEAD_SCREEN_STATS:-0}" =~ ^(0|[1-9][0-9]*)$ ]]; then
+	echo "QWEN4EXP_LM_HEAD_SCREEN_STATS must be an integer number of seconds (0 disables)." >&2
 	exit 2
 fi
 
