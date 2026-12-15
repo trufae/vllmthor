@@ -32,7 +32,8 @@ dedicated `qwen4` and `inkling-2-mini` image tags.
 The Qwen4 DFlash2 modes require a [local Mjolnir checkout and image](kernels/qwen4/tuning/README.md#dflash2-on-thor).
 `./run-qwen4-good.sh` downloads missing snapshots with `uvx`, replaces the
 previous Qwen4 server, reclaims Thor memory with `sudo`, and starts four
-slots on **0.0.0.0:8000**. The API accepts requests without authentication.
+slots on **0.0.0.0:8000**. Each request defaults to a 512K context window
+(524,288 tokens including output). The API accepts requests without authentication.
 Use `QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh` for local access only.
 Once the server is ready, run `./run-qwen4-good.sh --bench` in a second terminal.
 

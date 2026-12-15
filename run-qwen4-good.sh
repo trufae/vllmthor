@@ -8,6 +8,7 @@ source "$SCRIPT_DIR/profiles.sh"
 export QWEN4_CUDA_COMPAT="${QWEN4_CUDA_COMPAT:-1}"
 export QWEN4_HOST="${QWEN4_HOST:-0.0.0.0}"
 export PORT="${PORT:-8000}"
+export MAX_MODEL_LEN="${MAX_MODEL_LEN:-524288}"
 export MAX_CONCURRENT_REQUESTS="${MAX_CONCURRENT_REQUESTS:-4}"
 export CONTAINER_NAME="${CONTAINER_NAME:-qwen4-vllm}"
 export SERVER_IMAGE="${SERVER_IMAGE:-${VLLM_IMAGE:-vllmqwen-mjolnir:qwen4-pr92}}"
@@ -28,6 +29,7 @@ Usage: ./run-qwen4-good.sh [--bench | --help]
   --bench   Benchmark the running API at concurrency 1, 2 and 4.
 
 Run as your normal user. The API has no authentication by default.
+MAX_MODEL_LEN defaults to 524288 tokens (512K) per request, including output.
 Set QWEN4_HOST=127.0.0.1 for local access only. PORT defaults to 8000.
 EOF
 }
@@ -114,5 +116,5 @@ done <<< "$running"
 
 echo "==> Reclaiming Thor memory"
 "${elevate[@]}" "$SCRIPT_DIR/reclaim-thor-memory.sh"
-echo "==> Serving Qwen4 NVFP4 + DFlash2 at $QWEN4_HOST:$PORT ($MAX_CONCURRENT_REQUESTS slots)"
+echo "==> Serving Qwen4 NVFP4 + DFlash2 at $QWEN4_HOST:$PORT ($MAX_CONCURRENT_REQUESTS slots, $MAX_MODEL_LEN tokens per request)"
 exec "$SCRIPT_DIR/run-qwen4.sh" --thor-dflash2-nvfp4
