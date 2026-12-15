@@ -18,6 +18,7 @@ dedicated `qwen4` and `inkling-2-mini` image tags.
 | `./run-qwen36.sh` | Qwen3.6-35B-A3B NVFP4 + DFlash | **24.3 GB** | **116.5 average; 139.1 peak tok/s** |
 | `./run-qwen4.sh` | Qwen4-35B-A3B FP8 + MTP | **60.2 GB** | Not published for Thor |
 | `./run-qwen4.sh --thor-dflash2` | Qwen4-35B-A3B FP8 + DFlash2, Mjolnir vLLM | **~61 GB** | **83.9–109.0 tok/s** c1 locally |
+| `./run-qwen4-good.sh` | Qwen4-35B-A3B NVFP4 + DFlash2, Mjolnir vLLM | **~48 GB** | [**197.7 tok/s** across four requests](https://github.com/GoBrrr-ai/mjolnir/pull/92) |
 | `./run-ornith.sh` | Ornith 1.5 35B-A3B NVFP4 + DFlash | **24.2 GB** | Not published for Thor |
 | `./run-nemotron.sh` | Nemotron Nano 9B v2 NVFP4 | **7.85 GB** | **30 tok/s** |
 | `./run-nemotron-lightning.sh` | Nemotron 3.5 Lightning NVFP4 + DSpark | **23.0 GB** | **123.01–138.02 tok/s** |
@@ -28,8 +29,12 @@ dedicated `qwen4` and `inkling-2-mini` image tags.
 | `./run-glm47flash.sh` | GLM-4.7-Flash 30B-A3B NVFP4 | **20.5 GB** | Not published for Thor |
 | `./run-glm45air.sh` | GLM-4.5-Air NVFP4 | **62 GB** | Not published for Thor |
 
-The experimental Qwen4 DFlash2 mode requires a local Mjolnir image and the
-pinned model snapshots. [Qwen4 setup and Thor measurements](kernels/qwen4/tuning/README.md#dflash2-on-thor)
+The Qwen4 DFlash2 modes require a [local Mjolnir checkout and image](kernels/qwen4/tuning/README.md#dflash2-on-thor).
+`./run-qwen4-good.sh` downloads missing snapshots with `uvx`, replaces the
+previous Qwen4 server, reclaims Thor memory with `sudo`, and starts four
+slots on **0.0.0.0:8000**. The API accepts requests without authentication.
+Use `QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh` for local access only.
+Once the server is ready, run `./run-qwen4-good.sh --bench` in a second terminal.
 
 The Ornith, LFM2.5, Inkling, and GLM profiles remain experimental. The throughput
 figures in the table come from different workloads.

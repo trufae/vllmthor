@@ -59,6 +59,7 @@ DFlash2 options
   HF_CACHE                 Host Hugging Face cache root. DFlash2 needs the
                            pinned target and draft snapshots under its hub directory.
   VLLM_CACHE               DFlash2 compile cache, default ~/.cache/vllm/qwen4-mjolnir.
+  QWEN4_HOST               DFlash2 bind address, default 127.0.0.1.
   QWEN4_CUDA_COMPAT        Set 1 on Thor with a CUDA 13.0 driver to permit the
                            CUDA 13.2 image to use CUDA minor-version compatibility.
   The DFlash2 recipes default to 256K context, four slots, FP8 KV, and localhost.
@@ -148,7 +149,7 @@ run_dflash2() {
 		-v "$compile_cache:/cache" \
 		--entrypoint vllm "$image" serve --config /recipe/config.yaml \
 		--download-dir /data/models/huggingface --served-model-name "${SERVED_MODEL:-qwen4}" \
-		--host 127.0.0.1 --port "${PORT:-8000}" \
+		--host "${QWEN4_HOST:-127.0.0.1}" --port "${PORT:-8000}" \
 		--max-model-len "${MAX_MODEL_LEN:-262144}" \
 		--max-num-seqs "${MAX_CONCURRENT_REQUESTS:-${MAX_NUM_SEQS:-4}}" \
 		--max-num-batched-tokens "${MAX_NUM_BATCHED_TOKENS:-8192}" \

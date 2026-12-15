@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# Start the four-slot Qwen4 NVFP4 + DFlash2 profile on Jetson AGX Thor.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/profiles.sh"
+
+export QWEN4_CUDA_COMPAT="${QWEN4_CUDA_COMPAT:-1}"
+export QWEN4_HOST="${QWEN4_HOST:-0.0.0.0}"
+export PORT="${PORT:-8000}"
+export MAX_CONCURRENT_REQUESTS="${MAX_CONCURRENT_REQUESTS:-4}"
+export CONTAINER_NAME="${CONTAINER_NAME:-qwen4-vllm}"
+export SERVER_IMAGE="${SERVER_IMAGE:-${VLLM_IMAGE:-vllmqwen-mjolnir:qwen4-pr92}}"
+export HF_CACHE="${HF_CACHE:-$HOME/.cache/huggingface}"
+
+hub="$HF_CACHE/hub"
+target=RadixArk/Qwen4-35B-A3B-NVFP4
+target_rev=7d83fac3c8f038eebf69d6373e332853fb5001a7
+draft=RadixArk/Qwen4-35B-A3B-Dflash2
+draft_rev=cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7
+tokenizer="$hub/models--${target/\//--}/snapshots/$target_rev/tokenizer-compat"
+
+usage() {
+	cat <<'EOF'
+Usage: ./run-qwen4-good.sh [--bench | --help]
+  No flag   Download missing weights, stop the old Qwen4 server, reclaim
+            memory with sudo, and serve on 0.0.0.0:8000 with four slots.
+  --bench   Benchmark the running API at concurrency 1, 2 and 4.
+
+Run as your normal user. The API has no authentication by default.
+Set QWEN4_HOST=127.0.0.1 for local access only. PORT defaults to 8000.
+EOF
+}
+
+if (( $# > 1 )); then usage >&2; exit 2; fi
+case "${1:-}" in
+	-h|--help) usage; exit 0 ;;
+	--bench)
+		exec uvx llama-benchy@0.4.0 --base-url "http://127.0.0.1:$PORT/v1" \
+			--model "${SERVED_MODEL:-qwen4}" --tokenizer "$tokenizer" \
+			--pp 2048 --tg 128 --depth 0 --concurrency 1 2 4 --runs 6 \
+			--latency-mode generation --no-cache --exact-tg
+		;;
+	"") ;;
+	*) usage >&2; exit 2 ;;
+esac
+
+if [[ ! "$PORT" =~ ^[1-9][0-9]{0,4}$ || "$PORT" -gt 65535 ||
+      ! "$MAX_CONCURRENT_REQUESTS" =~ ^[1-9][0-9]*$ ]]; then
+	echo "Invalid PORT or MAX_CONCURRENT_REQUESTS." >&2
+	exit 2
+fi
+
+recipe="${QWEN4_MJOLNIR_DIR:-$HOME/.cache/vllmqwen/mjolnir}/configs/Qwen/Qwen4-35B-A3B/NVFP4_SFP8_DFLASH2_FG"
+if [[ ! -r "$recipe/config.yaml" || ! -r "$recipe/.env" ]] ||
+   ! docker image inspect "$SERVER_IMAGE" >/dev/null; then
+	echo "Missing Mjolnir recipe or image. See kernels/qwen4/tuning/README.md for setup." >&2
+	exit 1
+fi
+
+# A snapshot directory alone can be left by an interrupted download.
+snapshot_ready() {
+	local snapshot="$1" file
+	shift
+	for file in "$@"; do
+		[[ -s "$snapshot/$file" ]] || return 1
+	done
+}
+
+ensure_snapshot() {
+	local repo="$1" revision="$2" bytes="$3" available cached=0
+	local model_dir="$hub/models--${repo/\//--}"
+	local snapshot="$model_dir/snapshots/$revision"
+	shift 3
+	snapshot_ready "$snapshot" "$@" && return 0
+
+	# Estimate the remaining space including resumable Hub downloads.
+	available="$(df -B1 --output=avail "$hub" | tail -1)"
+	if [[ -d "$model_dir/blobs" ]]; then
+		cached="$(du -sB1 "$model_dir/blobs" | cut -f1)"
+	fi
+	if (( available + cached < bytes )); then
+		echo "Insufficient disk space for $repo in $hub. Free space or set HF_CACHE." >&2
+		exit 1
+	fi
+	echo "==> Downloading $repo into $hub"
+	uvx --from huggingface-hub hf download "$repo" --revision "$revision" \
+		--cache-dir "$hub" --max-workers 2
+	if ! snapshot_ready "$snapshot" "$@"; then
+		echo "Incomplete download in $snapshot" >&2
+		exit 1
+	fi
+}
+
+mkdir -p -- "$hub" "${VLLM_CACHE:-$HOME/.cache/vllm/qwen4-mjolnir}"
+ensure_snapshot "$draft" "$draft_rev" 790333844 config.json model.safetensors
+ensure_snapshot "$target" "$target_rev" 46920516696 config.json generation_config.json \
+	hf_quant_config.json model.safetensors.index.json model-{00001..00011}-of-00011.safetensors \
+	tokenizer-compat/{tokenizer.json,tokenizer_config.json,chat_template.jinja,merges.txt,vocab.json}
+
+# Check sudo before taking down the current endpoint. Leave other profiles alone.
+elevate=()
+if (( EUID != 0 )); then
+	sudo -v
+	elevate=(sudo)
+fi
+running="$(docker ps --filter "label=$SERVER_LABEL=qwen4" --format '{{.ID}} {{.Names}}')"
+while read -r id name; do
+	if [[ "$name" == "$CONTAINER_NAME" || "$name" == vllmqwen-research-dflash ]]; then
+		echo "==> Stopping $name"
+		docker stop -- "$id"
+	fi
+done <<< "$running"
+
+echo "==> Reclaiming Thor memory"
+"${elevate[@]}" "$SCRIPT_DIR/reclaim-thor-memory.sh"
+echo "==> Serving Qwen4 NVFP4 + DFlash2 at $QWEN4_HOST:$PORT ($MAX_CONCURRENT_REQUESTS slots)"
+exec "$SCRIPT_DIR/run-qwen4.sh" --thor-dflash2-nvfp4
