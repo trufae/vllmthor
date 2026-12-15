@@ -17,6 +17,7 @@ dedicated `qwen4` and `inkling-2-mini` image tags.
 | `./run-qwen38.sh` | Qwen3.8-27B NVFP4 + DFlash2 | **30.3 GB** | **27.69–34.44 tok/s** |
 | `./run-qwen36.sh` | Qwen3.6-35B-A3B NVFP4 + DFlash | **24.3 GB** | **116.5 average; 139.1 peak tok/s** |
 | `./run-qwen4.sh` | Qwen4-35B-A3B FP8 + MTP | **60.2 GB** | Not published for Thor |
+| `./run-qwen4.sh --thor-dflash2` | Qwen4-35B-A3B FP8 + DFlash2, Mjolnir vLLM | **~61 GB** | **83.9–109.0 tok/s** c1 locally |
 | `./run-ornith.sh` | Ornith 1.5 35B-A3B NVFP4 + DFlash | **24.2 GB** | Not published for Thor |
 | `./run-nemotron.sh` | Nemotron Nano 9B v2 NVFP4 | **7.85 GB** | **30 tok/s** |
 | `./run-nemotron-lightning.sh` | Nemotron 3.5 Lightning NVFP4 + DSpark | **23.0 GB** | **123.01–138.02 tok/s** |
@@ -27,10 +28,11 @@ dedicated `qwen4` and `inkling-2-mini` image tags.
 | `./run-glm47flash.sh` | GLM-4.7-Flash 30B-A3B NVFP4 | **20.5 GB** | Not published for Thor |
 | `./run-glm45air.sh` | GLM-4.5-Air NVFP4 | **62 GB** | Not published for Thor |
 
-The Qwen4, Ornith, LFM2.5, Inkling, and GLM profiles are experimental because
-their exact checkpoints have not been validated or benchmarked on Jetson Thor.
-Published speeds come from different workloads and are not a controlled
-head-to-head comparison.
+The experimental Qwen4 DFlash2 mode requires a local Mjolnir image and the
+pinned model snapshots. [Qwen4 setup and Thor measurements](kernels/qwen4/tuning/README.md#dflash2-on-thor)
+
+The Ornith, LFM2.5, Inkling, and GLM profiles remain experimental. The throughput
+figures in the table come from different workloads.
 
 Bonsai 2 is not listed as a launcher yet because its custom CUDA runtimes have
 not been validated on Linux ARM64/Jetson Thor. See the

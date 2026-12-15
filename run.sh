@@ -188,6 +188,12 @@ case "$MODEL_PROFILE" in
 			--enable-auto-tool-choice
 			--tool-call-parser qwen4
 		)
+		if [ -n "${QWEN4_ENGRAM_CONFIG:-}" ]; then
+			model_args+=(--engram-config "$QWEN4_ENGRAM_CONFIG")
+		fi
+		if [ "${QWEN4_TEXT_ONLY:-0}" = 1 ]; then
+			model_args+=(--language-model-only)
+		fi
 		if [ -n "${QWEN4_GDN_STATE_DTYPE:-}" ]; then
 			model_args+=(--mamba-ssm-cache-dtype "$QWEN4_GDN_STATE_DTYPE")
 		fi

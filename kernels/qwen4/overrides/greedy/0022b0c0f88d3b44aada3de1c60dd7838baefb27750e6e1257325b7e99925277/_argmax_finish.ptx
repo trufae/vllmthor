@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: Apache-2.0
+// Qwen4's one-warp reduction over 61 partial maxima.
+.version 9.0
+.target sm_110a
+.address_size 64
+
+.visible .entry _argmax_finish(
+    .param .u64 .ptr .global .align 1 _argmax_finish_param_0,
+    .param .u64 .ptr .global .align 1 _argmax_finish_param_1,
+    .param .u64 .ptr .global .align 1 _argmax_finish_param_2,
+    .param .u64 .ptr .global .align 1 _argmax_finish_param_3,
+    .param .u64 .ptr .global .align 1 _argmax_finish_param_4
+)
+.reqntid 32
+{
+    .reg .b64 %values, %indices, %output, %row_offset, %address, %token_id;
+    .reg .b32 %row, %lane, %high_part, %part;
+    .reg .b32 %low, %high, %value, %sign_mask, %key, %winning_key, %index;
+    .reg .pred %has_high, %use_low, %zero, %winner, %is_first;
+
+    ld.param.u64 %values, [_argmax_finish_param_0];
+    mov.u32 %row, %ctaid.x;
+    mov.u32 %lane, %tid.x;
+    mul.wide.u32 %row_offset, %row, 244;
+    add.u64 %values, %values, %row_offset;
+    mad.wide.u32 %address, %lane, 4, %values;
+    ld.global.b32 %low, [%address];
+    add.u32 %high_part, %lane, 32;
+    setp.lt.u32 %has_high, %high_part, 61;
+    mov.b32 %high, 0xff800000;
+    @%has_high ld.global.b32 %high, [%address+128];
+
+    // The producer replaces NaNs with -inf. The lower part wins local ties,
+    // including signed zero and padding with -inf.
+    setp.ge.f32 %use_low, %low, %high;
+    selp.b32 %value, %low, %high, %use_low;
+    selp.b32 %part, %lane, %high_part, %use_low;
+    setp.eq.f32 %zero, %value, 0f00000000;
+    @%zero mov.b32 %value, 0;
+    shr.s32 %sign_mask, %value, 31;
+    or.b32 %sign_mask, %sign_mask, 0x80000000;
+    xor.b32 %key, %value, %sign_mask;
+    redux.sync.max.u32 %winning_key, %key, 0xffffffff;
+    setp.eq.u32 %winner, %key, %winning_key;
+    selp.b32 %part, %part, 0xffffffff, %winner;
+    redux.sync.min.u32 %part, %part, 0xffffffff;
+
+    setp.eq.u32 %is_first, %lane, 0;
+    @!%is_first ret;
+    ld.param.u64 %indices, [_argmax_finish_param_1];
+    ld.param.u64 %output, [_argmax_finish_param_2];
+    add.u64 %indices, %indices, %row_offset;
+    mad.wide.u32 %address, %part, 4, %indices;
+    ld.global.s32 %index, [%address];
+    cvt.s64.s32 %token_id, %index;
+    mad.wide.u32 %address, %row, 8, %output;
+    st.global.u64 [%address], %token_id;
+    ret;
+}

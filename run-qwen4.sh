@@ -7,15 +7,17 @@ FIXES_DIR="$SCRIPT_DIR/kernel/fixes"
 
 usage() {
 	cat <<'EOF'
-Usage: ./run-qwen4.sh [--thor-tuned | --qsa-fixes | --thor-fast | --help]
+Usage: ./run-qwen4.sh [--thor-tuned | --qsa-fixes | --thor-fast | --thor-dflash2 | --thor-dflash2-nvfp4 | --help]
 
-Serve Qwen4-35B-A3B-FP8 with vLLM on Jetson AGX Thor.
+Serve Qwen4-35B-A3B with vLLM on Jetson AGX Thor.
 
 Launch modes
   No flag        Use the image's kernels and MoE tile defaults.
   --thor-tuned   Load measured FP8 expert tiles and use the 512K memory settings below.
   --qsa-fixes    Load all bundled Python overrides with the default memory settings.
   --thor-fast    Combine --thor-tuned with the Python overrides from --qsa-fixes.
+  --thor-dflash2 Use the Mjolnir Thor build and RadixArk DFlash2 with FP8.
+  --thor-dflash2-nvfp4  Use the Mjolnir Thor build with RadixArk NVFP4 and DFlash2.
   -h, --help     Show this help and exit.
 
 Environment options
@@ -25,6 +27,9 @@ Environment options
   QWEN4_MTP_TOKENS          2 draft proposals per step. Set 0 to disable MTP.
   QWEN4_SPECULATIVE_CONFIG  vLLM JSON that overrides QWEN4_MTP_TOKENS.
                             Set it to an empty string to disable speculation.
+  QWEN4_ENGRAM_CONFIG       vLLM JSON for the n-gram embedding table. Use
+                            '{"cpu_offload":false}' to keep it on the GPU.
+  QWEN4_TEXT_ONLY           Set 1 to load only the language model.
   GPU_MEMORY_UTILIZATION    0.65 by default. Tuned modes use 0.55 at 512K.
   QWEN4_KV_CACHE_BYTES      Fixed KV cache size in bytes. Tuned modes default to
                             30291361043 (28.21 GiB) at 512K. vLLM sizes the cache
@@ -41,10 +46,23 @@ Kernel options
   QWEN4_PTX_OVERRIDES       Directory of compiled Triton PTX replacements.
                             See kernels/qwen4/README.md for the file layout.
   QWEN4_GDN_DECODE_KERNEL   triton (default) or cuda (experimental).
-  QWEN4_GDN_STATE_DTYPE     Checkpoint FP32 by default. bfloat16 is experimental.
+  QWEN4_GDN_STATE_DTYPE     Override the recurrent state dtype. The original FP8
+                            image uses checkpoint FP32 and Mjolnir recipes use BF16.
 
-  The launcher uses BF16 for the main KV cache and FP8 for the QSA index.
+  The original image uses BF16 for the main KV cache and FP8 for the QSA index.
   The experimental CUDA GDN and BF16 state settings changed numerical outputs.
+
+DFlash2 options
+  QWEN4_MJOLNIR_DIR        Mjolnir checkout, default ~/.cache/vllmqwen/mjolnir.
+  SERVER_IMAGE             Local image built from that checkout. DFlash2 modes
+                           default to vllmqwen-mjolnir:qwen4-pr92.
+  HF_CACHE                 Host Hugging Face cache root. DFlash2 needs the
+                           pinned target and draft snapshots under its hub directory.
+  VLLM_CACHE               DFlash2 compile cache, default ~/.cache/vllm/qwen4-mjolnir.
+  QWEN4_CUDA_COMPAT        Set 1 on Thor with a CUDA 13.0 driver to permit the
+                           CUDA 13.2 image to use CUDA minor-version compatibility.
+  The DFlash2 recipes default to 256K context, four slots, FP8 KV, and localhost.
+  See kernels/qwen4/tuning/README.md for build and cache setup.
 
 Measured performance on Thor
   Paired medians at 512K, MTP-2, an 8192-token batch budget and 28.21 GiB KV.
@@ -86,6 +104,57 @@ EOF
 	fi
 }
 
+run_dflash2() {
+	local recipe_name="$1" recipe_dir image hf_cache compile_cache
+	local checkout="${QWEN4_MJOLNIR_DIR:-$HOME/.cache/vllmqwen/mjolnir}"
+	recipe_dir="$checkout/configs/Qwen/Qwen4-35B-A3B/$recipe_name"
+	if [[ ! -r "$recipe_dir/config.yaml" || ! -r "$recipe_dir/.env" ]]; then
+		echo "Missing Qwen4 configuration in $recipe_dir. Set QWEN4_MJOLNIR_DIR to the Mjolnir PR #92 checkout." >&2
+		exit 2
+	fi
+	recipe_dir="$(realpath -e -- "$recipe_dir")"
+	image="${SERVER_IMAGE:-${VLLM_IMAGE:-vllmqwen-mjolnir:qwen4-pr92}}"
+	hf_cache="${HF_CACHE:-$HOME/.cache/huggingface}"
+	hf_cache="$(realpath -e -- "$hf_cache/hub")"
+	compile_cache="${VLLM_CACHE:-$HOME/.cache/vllm/qwen4-mjolnir}"
+	mkdir -p -- "$compile_cache"
+	compile_cache="$(realpath -e -- "$compile_cache")"
+	source "$SCRIPT_DIR/profiles.sh"
+	local -a tty_args=() runtime_args=(--runtime nvidia) engine_args=()
+	if [[ -t 0 && -t 1 ]]; then
+		tty_args=(-it)
+	fi
+	if [[ "${QWEN4_CUDA_COMPAT:-0}" == 1 ]]; then
+		runtime_args+=(-e 'NVIDIA_REQUIRE_CUDA=cuda>=13.0')
+	fi
+	if [[ -n "${QWEN4_GDN_STATE_DTYPE:-}" ]]; then
+		engine_args+=(--mamba-ssm-cache-dtype "$QWEN4_GDN_STATE_DTYPE")
+	fi
+	if [[ "$recipe_name" == NVFP4_SFP8_DFLASH2_FG ]]; then
+		# This vLLM build drops false values from YAML. Match the NVFP4 benchmark.
+		engine_args+=(--disable-flashinfer-autotune)
+	fi
+	exec docker run --pull=never --rm "${tty_args[@]}" \
+		--name "${CONTAINER_NAME:-qwen4-vllm}" --label "$SERVER_LABEL=qwen4" \
+		"${runtime_args[@]}" --network host --ipc=host \
+		-e HF_HUB_CACHE=/data/models/huggingface \
+		-e VLLM_CACHE_ROOT=/cache/vllm -e TRITON_CACHE_DIR=/cache/triton \
+		-e FLASHINFER_WORKSPACE_BASE=/cache/flashinfer \
+		-e VLLM_TRITON_USE_TD=1 -e CUDA_MANAGED_FORCE_DEVICE_ALLOC=1 \
+		-e CUTE_DSL_ARCH=sm_110a -e VLLM_DISABLED_KERNELS=CutlassFP8ScaledMMLinearKernel \
+		-e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+		--env-file "$recipe_dir/.env" \
+		-v "$hf_cache:/data/models/huggingface" -v "$recipe_dir:/recipe:ro" \
+		-v "$compile_cache:/cache" \
+		--entrypoint vllm "$image" serve --config /recipe/config.yaml \
+		--download-dir /data/models/huggingface --served-model-name "${SERVED_MODEL:-qwen4}" \
+		--host 127.0.0.1 --port "${PORT:-8000}" \
+		--max-model-len "${MAX_MODEL_LEN:-262144}" \
+		--max-num-seqs "${MAX_CONCURRENT_REQUESTS:-${MAX_NUM_SEQS:-4}}" \
+		--max-num-batched-tokens "${MAX_NUM_BATCHED_TOKENS:-8192}" \
+		--gpu-memory-utilization "${GPU_MEMORY_UTILIZATION:-0.80}" "${engine_args[@]}"
+}
+
 mode="${1:-}"
 if (( $# > 1 )); then
 	echo "Choose one launch mode. See ./run-qwen4.sh --help." >&2
@@ -96,6 +165,8 @@ case "$mode" in
 		usage
 		exit 0
 		;;
+	--thor-dflash2) run_dflash2 FP8_SFP8_DFLASH2_FG ;;
+	--thor-dflash2-nvfp4) run_dflash2 NVFP4_SFP8_DFLASH2_FG ;;
 	""|--thor-tuned|--qsa-fixes|--thor-fast) ;;
 	*)
 		printf 'Unknown option %s. See ./run-qwen4.sh --help.\n' "$mode" >&2

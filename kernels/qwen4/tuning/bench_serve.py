@@ -14,9 +14,13 @@ import time
 from urllib.request import Request, urlopen
 
 
+SPEC_COUNTERS = (
+    "spec_decode_num_drafts_total", "spec_decode_num_draft_tokens_total",
+    "spec_decode_num_accepted_tokens_total",
+)
 COUNTERS = {
+    *SPEC_COUNTERS,
     "prefix_cache_hits_total", "prefix_cache_queries_total", "generation_tokens_total",
-    "spec_decode_num_drafts_total", "spec_decode_num_accepted_tokens_total",
     "num_preemptions_total", "kv_cache_usage_perc", "num_requests_running",
     "num_requests_waiting",
 }
@@ -73,6 +77,7 @@ def stream(base_url, model, prompt, tokens, first_token=None, *, timeout=300):
     gaps = [b - a for a, b in zip(arrivals, arrivals[1:])]
     return {
         **usage, "ttft_s": arrivals[0] - start, "elapsed_s": finish - start,
+        "output_tok_s": usage["completion_tokens"] / (finish - start),
         "decode_tok_s": (usage["completion_tokens"] - 1) / (arrivals[-1] - arrivals[0]),
         "p95_stream_gap_ms": percentile(gaps, 0.95) * 1000,
         "output_sha256": hashlib.sha256("".join(pieces).encode()).hexdigest(),
@@ -113,6 +118,8 @@ def main():
     parser.add_argument("--model", default="qwen4")
     parser.add_argument("--long-tokens", type=int, default=64000)
     parser.add_argument("--repeats", type=int, default=2)
+    parser.add_argument("--decode-prompt", action="append", type=Path, default=[],
+                        help="Use a UTF-8 prompt file for short decode. Repeat for more workloads.")
     parser.add_argument("--mixed-repeats", type=int, default=1)
     parser.add_argument("--prompt-tag", help="Tag long prefixes to avoid existing prefix-cache hits")
     parser.add_argument("--request-timeout", type=float, default=300,
@@ -121,7 +128,10 @@ def main():
     modes.add_argument("--short-only", action="store_true")
     modes.add_argument("--mixed-only", action="store_true")
     args = parser.parse_args()
+    if len({path.stem for path in args.decode_prompt}) != len(args.decode_prompt):
+        parser.error("--decode-prompt files must have distinct names")
     scenarios = {}
+    speculative = {}
     readings = []
     stop = threading.Event()
     sampler = threading.Thread(target=sample_board, args=(stop, readings), daemon=True)
@@ -163,8 +173,28 @@ def main():
             suffix = tokenize(args.url, args.model, "\n\nBased on the records above, " + short_text)
 
         if not args.mixed_only:
-            for _ in range(args.repeats + 1):
-                record("decode", run("decode", short, 256))
+            prompts = [("decode", short)]
+            if args.decode_prompt:
+                prompts = [
+                    (f"decode/{path.stem}", tokenize(
+                        args.url, args.model, path.read_text(encoding="utf-8")
+                    ))
+                    for path in args.decode_prompt
+                ]
+            for name, prompt in prompts:
+                before_prompt = metrics(args.url)
+                for _ in range(args.repeats + 1):
+                    record(name, run(name, prompt, 256))
+                after_prompt = metrics(args.url)
+                if all(key in before_prompt and key in after_prompt for key in SPEC_COUNTERS):
+                    drafts, proposed, accepted = (
+                        after_prompt[key] - before_prompt[key] for key in SPEC_COUNTERS
+                    )
+                    if drafts > 0 and proposed > 0:
+                        speculative[name] = {
+                            "accepted_per_draft": accepted / drafts,
+                            "acceptance_rate": accepted / proposed,
+                        }
         if not args.short_only and not args.mixed_only:
             for index in range(args.repeats):
                 header = tag + tokenize(args.url, args.model, f"Independent logbook {index + 2000}.\n")
@@ -197,13 +227,14 @@ def main():
         after = metrics(args.url)
         summary = {
             name: {key: median(r[key] for r in results)
-                   for key in ("ttft_s", "decode_tok_s", "p95_stream_gap_ms")}
+                   for key in ("ttft_s", "decode_tok_s", "output_tok_s", "p95_stream_gap_ms")}
             for name, results in scenarios.items()
         }
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({
             "scenarios": scenarios, "summary": summary, "metrics_before": before,
             "metrics_after": after, "board_samples": readings,
+            "speculative": speculative,
         }, indent=2) + "\n")
 
 

@@ -62,6 +62,137 @@ different cold prefixes. [tune_moe.py](tune_moe.py) runs the kernel sweep
 inside the pinned image on an idle GPU. Full HTTP measurements are in
 [results](results/).
 
+Use `--short-only --decode-prompt code.txt --decode-prompt prose.txt` to
+compare single-stream decode on two prompt files. Each prompt gets a separate
+median for decode and end-to-end output throughput, completion digests, and
+draft acceptance when the server exposes the counters. Use the same files,
+sampling settings, and repeat count for each server.
+
+## DFlash2 on Thor
+
+The tightest published vLLM comparison on the same board used Mjolnir's
+Qwen4 branch with full decode graphs, the n-gram table in GPU memory,
+small-batch hyperconnection kernels, and RadixArk DFlash2 at depth seven.
+FP8 measured 65.2 tok/s at short context and 69.5 at 32K. RadixArk NVFP4
+measured 74.9 and 83.7 tok/s respectively, and 197.7 tok/s total across four
+short-context requests. The FP8 recipe scored 82.1 on its hard tool-call
+benchmark, versus 80.4 for NVFP4. [Mjolnir PR #92](https://github.com/GoBrrr-ai/mjolnir/pull/92)
+
+Build the image from the benchmarked branch. The November 30 published image
+predates Qwen4 support. The PR supplies the Qwen4-specific DFlash2 feature taps,
+QSA cache changes, and FlashInfer graph fixes.
+
+```bash
+mjolnir_dir="$HOME/.cache/vllmqwen/mjolnir"
+git clone --branch feat/qwen4-35b-a3b --single-branch https://github.com/pastoriomarco/mjolnir.git "$mjolnir_dir"
+git -C "$mjolnir_dir" checkout --detach 7a433c07de7cb54ed60aab3e7c2e9c26a0fbac05
+docker build -f "$mjolnir_dir/docker/vllm-thor/Dockerfile" \
+  -t vllmqwen-mjolnir:qwen4-pr92 "$mjolnir_dir"
+```
+
+Populate the existing Hugging Face cache when a pinned snapshot is missing.
+The FP8 launch needs these two snapshots.
+
+```bash
+uvx --from huggingface-hub hf download Qwen/Qwen4-35B-A3B-FP8 --revision 4d35041fcd017a5608bd83bb65388757919d029c
+uvx --from huggingface-hub hf download RadixArk/Qwen4-35B-A3B-Dflash2 --revision cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7
+QWEN4_MJOLNIR_DIR="$mjolnir_dir" ./run-qwen4.sh --thor-dflash2
+```
+
+Both modes use the upstream recipe's tokenizer and
+the local Hugging Face cache. vLLM uses that cache for its weight-loading
+lock, even when it runs offline. For a single-request benchmark, set
+`MAX_CONCURRENT_REQUESTS=1` and `MAX_MODEL_LEN=40960`.
+On a Thor with a CUDA 13.0 driver, set `QWEN4_CUDA_COMPAT=1` to allow the
+CUDA 13.2 image to use minor-version compatibility.
+
+### Run the four-request NVFP4 benchmark
+
+The published 197.7 tok/s is the mean total decode rate for four concurrent
+requests with no prior context. The same test averaged 53.5 tok/s per request.
+The NVFP4 snapshot requires about 43.7 GiB of disk space. It shares the
+DFlash2 draft and Docker image with FP8. Download the weights first, then
+stop any existing model server before starting this one.
+
+```bash
+uvx --from huggingface-hub hf download RadixArk/Qwen4-35B-A3B-NVFP4 --revision 7d83fac3c8f038eebf69d6373e332853fb5001a7
+uvx --from huggingface-hub hf download RadixArk/Qwen4-35B-A3B-Dflash2 --revision cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7
+```
+
+```bash
+QWEN4_CUDA_COMPAT=1 MAX_CONCURRENT_REQUESTS=4 ./run-qwen4.sh --thor-dflash2-nvfp4
+```
+
+In another terminal, wait for the API to become ready. Use the local
+`tokenizer-compat` directory to count tokens. Compare the total `tg128`
+throughput over six runs with Mjolnir's result. The launcher explicitly
+disables FlashInfer autotuning for NVFP4 because this vLLM build ignored
+the YAML setting in the FP8 run.
+
+```bash
+curl -fsS http://127.0.0.1:8000/v1/models
+tok="$HOME/.cache/huggingface/hub/models--RadixArk--Qwen4-35B-A3B-NVFP4/snapshots/7d83fac3c8f038eebf69d6373e332853fb5001a7/tokenizer-compat"
+uvx llama-benchy@0.4.0 --base-url http://127.0.0.1:8000/v1 --model qwen4 \
+  --tokenizer "$tok" --pp 2048 --tg 128 --depth 0 --concurrency 4 \
+  --runs 6 --latency-mode generation --no-cache --exact-tg
+```
+
+We checked the NVFP4 launch arguments with the image's vLLM parser.
+The local server ran FP8. With that checkpoint's tokenizer, a 40,960-token
+limit, 4,096 batched tokens and one slot, llama-benchy averaged
+[45.6 tok/s over six runs](results/dec15-benchy-fp8-c1.json) at concurrency
+one. The greedy completion tests below use different prompts and sampling.
+
+### December 15 single-stream measurements
+
+Each cell is the median decode rate over three 256-token greedy completions
+with one slot and a 40,960-token context limit. Both MTP arms used the
+December 7 FP8 draft update, tuned MoE tiles, BF16 KV, and FP32 recurrent state.
+
+| Backend | Python | Prose | JSONL |
+| --- | ---: | ---: | ---: |
+| Qwen4 image, MTP-2 | 44.1 tok/s | 40.7 tok/s | 47.3 tok/s |
+| Qwen4 image, MTP-2, `--thor-fast` kernels, device n-gram table, greedy PTX | 44.1 tok/s | 39.6 tok/s | 47.3 tok/s |
+| Mjolnir FP8, RadixArk DFlash2 K=7 | 83.9 tok/s | 91.8 tok/s | 109.0 tok/s |
+
+The local override bundle produced the same JSONL output as the control.
+Python and prose had different output digests. Both arms were repeatable
+internally on all three prompts. The PTX reduction passed its separate
+exact-index checks. The full bundle showed no decode gain on this suite.
+
+The DFlash2 run accepted 3.64, 4.86, and 6.88 of seven proposals per draft
+on the three prompts, respectively. End-to-end rates including the first
+token were 80.4, 84.4, and 101.6 tok/s. The run used the Mjolnir recipe's FP8
+KV and BF16 recurrent state. Python and prose differed from the MTP control
+at greedy sampling. The JSONL output matched and an automatic tool call
+returned the expected function name and arguments.
+
+On one 32,768-token prompt the first token took 8.16–8.26 s cold and
+0.26–0.28 s with a cached prefix across three runs per condition. Decode
+reached 59.7–67.3 tok/s cold and 62.3–67.7 tok/s cached. The long
+responses differed across repeated greedy requests in both conditions.
+In a separate retrieval check, raw completion found the code and added
+extra text. Schema-constrained chat returned the exact code from 36,144 input tokens.
+[Local request samples and prompts](results/dec15-short-decode.json)
+
+## Exact greedy PTX reduction
+
+The optional [greedy PTX replacement](../overrides/greedy/) uses hardware warp
+reductions for the maximum and for the lowest winning index. It matches one
+archived SM110 specialization with 61 partial maxima. The partial kernel
+normalizes NaNs to negative infinity. The final reduction handles masked
+parts and preserves the lowest-index tie rule, including ties at signed zero.
+Use it with the original Qwen4 image and the existing Python overrides.
+
+```bash
+QWEN4_PTX_OVERRIDES=./kernels/qwen4/overrides/greedy ./run-qwen4.sh --thor-fast
+```
+
+Run [bench_greedy.py](bench_greedy.py) inside the same image with the
+`kernel/fixes` greedy sampler mounted as in `--thor-fast`. Compare a run
+with the PTX hook enabled to one without it. The hook logs the matched
+specialization. The microbenchmark checks emitted token indices exactly.
+
 ## FP8 versus BF16
 
 [bench_precision.py](bench_precision.py) compared both precisions on the same
