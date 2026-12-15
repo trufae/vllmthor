@@ -211,6 +211,29 @@ running, the script reports that and exits successfully.
 
 ## Clean
 
+### Keep the four-slot Qwen4 server
+
+Run these commands as your normal user. The first previews the cleanup.
+The second removes the listed downloads and prunes package caches.
+
+```bash
+./clean-qwen4.py
+./clean-qwen4.py --apply
+```
+
+[The cleanup script](clean-qwen4.py) keeps the Mjolnir image, compile cache,
+NVFP4 checkpoint and DFlash2 draft. It leaves containers running. It checks a
+fixed list of older Hugging Face models, two GPT-OSS GGUF downloads and
+unused upstream vLLM image tags. It also clears pip downloads and uses
+`uv cache prune` for unused entries. Other models, Docker volumes, TensorRT
+builds and shared Ollama storage stay in place.
+
+The script uses local Docker, the Mjolnir image and `lsof`. Set `HF_CACHE` as
+you did at launch if you moved the Hugging Face cache. Avoid a blanket
+`hf cache prune` because both pinned snapshots can lack branch references.
+
+### Remove a profile
+
 `Ctrl-C` stops the server but keeps the image and model for the next run.
 List every downloaded model, largest first, before deciding what to remove:
 
