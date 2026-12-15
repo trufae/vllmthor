@@ -64,6 +64,7 @@ DFlash2 options
                            CUDA 13.2 image to use CUDA minor-version compatibility.
   QWEN4EXP_LM_HEAD_SCREEN_STATS
                            Seconds between target head usage logs. Default off.
+  QWEN4_DFLASH_TUNING      NVFP4 only. Select stock (default), balanced or batch.
   DFlash2 uses Mjolnir's kernels. It ignores the original image's Python,
   PTX and MoE tile overrides. Use ./run-qwen4-good.sh --audit to inspect it.
   The DFlash2 recipes default to 256K context, four slots, FP8 KV, and localhost.
@@ -128,7 +129,7 @@ run_dflash2() {
 	mkdir -p -- "$compile_cache"
 	compile_cache="$(realpath -e -- "$compile_cache")"
 	source "$SCRIPT_DIR/profiles.sh"
-	local -a tty_args=() runtime_args=(--runtime nvidia) engine_args=()
+	local -a tty_args=() runtime_args=(--runtime nvidia) engine_args=() server=(vllm "$image")
 	if [[ -t 0 && -t 1 ]]; then
 		tty_args=(-it)
 	fi
@@ -144,6 +145,14 @@ run_dflash2() {
 	if [[ "$recipe_name" == NVFP4_SFP8_DFLASH2_FG ]]; then
 		# This vLLM build drops false values from YAML. Match the NVFP4 benchmark.
 		engine_args+=(--disable-flashinfer-autotune)
+		case "${QWEN4_DFLASH_TUNING:-stock}" in
+			stock) ;;
+			balanced|batch)
+				runtime_args+=(-v "$SCRIPT_DIR/kernels/qwen4/tuning/thor_dflash2.py:/opt/thor_dflash2.py:ro")
+				server=(python3 "$image" /opt/thor_dflash2.py "$QWEN4_DFLASH_TUNING")
+				;;
+			*) echo "QWEN4_DFLASH_TUNING must be stock, balanced or batch." >&2; exit 2 ;;
+		esac
 	fi
 	exec docker run --pull=never --rm "${tty_args[@]}" \
 		--name "${CONTAINER_NAME:-qwen4-vllm}" --label "$SERVER_LABEL=qwen4" \
@@ -157,7 +166,7 @@ run_dflash2() {
 		--env-file "$recipe_dir/.env" \
 		-v "$hf_cache:/data/models/huggingface" -v "$recipe_dir:/recipe:ro" \
 		-v "$compile_cache:/cache" \
-		--entrypoint vllm "$image" serve --config /recipe/config.yaml \
+		--entrypoint "${server[@]}" serve --config /recipe/config.yaml \
 		--download-dir /data/models/huggingface --served-model-name "${SERVED_MODEL:-qwen4}" \
 		--host "${QWEN4_HOST:-127.0.0.1}" --port "${PORT:-8000}" \
 		--max-model-len "${MAX_MODEL_LEN:-262144}" \

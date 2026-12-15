@@ -11,14 +11,14 @@ dedicated `qwen4` and `inkling-2-mini` image tags.
 
 ## Available models
 
-| Start command | Model | Download | Published Thor speed |
+| Start command | Model | Download | Thor speed |
 | --- | --- | ---: | ---: |
 | `./run.sh` | Qwen3.8-27B NVFP4 + DFlash2 | **30.3 GB** | **27.69–34.44 tok/s** |
 | `./run-qwen38.sh` | Qwen3.8-27B NVFP4 + DFlash2 | **30.3 GB** | **27.69–34.44 tok/s** |
 | `./run-qwen36.sh` | Qwen3.6-35B-A3B NVFP4 + DFlash | **24.3 GB** | **116.5 average; 139.1 peak tok/s** |
 | `./run-qwen4.sh` | Qwen4-35B-A3B FP8 + MTP | **60.2 GB** | Not published for Thor |
 | `./run-qwen4.sh --thor-dflash2` | Qwen4-35B-A3B FP8 + DFlash2, Mjolnir vLLM | **~61 GB** | **83.9–109.0 tok/s** c1 locally |
-| `./run-qwen4-good.sh` | Qwen4-35B-A3B NVFP4 + DFlash2, Mjolnir vLLM | **~48 GB** | [**197.7 tok/s** across four requests](https://github.com/GoBrrr-ai/mjolnir/pull/92) |
+| `./run-qwen4-good.sh` | Qwen4-35B-A3B NVFP4 + DFlash2, Mjolnir vLLM | **~48 GB** | [**168.7 tok/s** balanced, **180.1 tok/s** batch, four requests](kernels/qwen4/tuning/README.md#local-512k-performance-on-thor) |
 | `./run-ornith.sh` | Ornith 1.5 35B-A3B NVFP4 + DFlash | **24.2 GB** | Not published for Thor |
 | `./run-nemotron.sh` | Nemotron Nano 9B v2 NVFP4 | **7.85 GB** | **30 tok/s** |
 | `./run-nemotron-lightning.sh` | Nemotron 3.5 Lightning NVFP4 + DSpark | **23.0 GB** | **123.01–138.02 tok/s** |
@@ -35,6 +35,12 @@ previous Qwen4 server, reclaims Thor memory with `sudo`, and starts four
 slots on **0.0.0.0:8000**. Each request defaults to a 512K context window
 (524,288 tokens including output). The API accepts requests without authentication.
 Use `QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh` for local access only.
+The default balanced profile uses seven draft tokens. For several simultaneous
+sampling requests try `QWEN4_DFLASH_TUNING=batch ./run-qwen4-good.sh`.
+It uses three drafts and can slow down predictable output such as JSONL.
+Use `QWEN4_DFLASH_TUNING=stock` to restore the original NVFP4 recipe.
+[Local 512K test results](kernels/qwen4/tuning/README.md#local-512k-performance-on-thor)
+show total and per-request rates.
 Use `./run-qwen4-good.sh --audit` during traffic to check the running context
 limit, kernel choices, and draft acceptance. See the [DFlash2 audit](kernels/qwen4/tuning/README.md#audit-the-running-nvfp4-server)
 for the PTX comparison. Run `./run-qwen4-good.sh --bench` when the server is idle.

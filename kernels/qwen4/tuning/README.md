@@ -1,6 +1,10 @@
 # Qwen4 tuning results on Jetson AGX Thor
 
-The tests used the same Qwen4-35B-A3B-FP8 checkpoint, vLLM image, and BF16 KV
+For `run-qwen4-good.sh`, see [local NVFP4 results](#local-512k-performance-on-thor).
+
+## Earlier FP8 and MTP tests
+
+The following tests used the same Qwen4-35B-A3B-FP8 checkpoint, vLLM image, and BF16 KV
 format as the [kernel archive](../README.md). Each test ran in isolation.
 
 | Configuration | Short decode | Cached 64K decode | Mixed decode | Cold 64K TTFT | Min. available RAM |
@@ -142,6 +146,94 @@ limit, 4,096 batched tokens and one slot, llama-benchy averaged
 [45.6 tok/s over six runs](results/dec15-benchy-fp8-c1.json) at concurrency
 one. The greedy completion tests below use different prompts and sampling.
 
+### Local 512K performance on Thor
+
+`./run-qwen4-good.sh` uses the balanced profile. Set
+`QWEN4_DFLASH_TUNING=batch` for several concurrent sampling requests or
+`QWEN4_DFLASH_TUNING=stock` to restore the original NVFP4 recipe.
+The direct `./run-qwen4.sh --thor-dflash2-nvfp4` command still defaults to
+stock. The server must restart to change profiles.
+
+We tested the same NVFP4 checkpoint and PR #92 image on Jetson AGX Thor in
+MAXN mode with four slots, a 524,288-token limit, a budget of 8,192 batched
+tokens, and FP8 KV. Each row used a fresh server. The first three columns are
+mean **total** decode tokens/s for six llama-benchy 0.4.0 runs after warmup,
+using 2,048 prompt tokens, 128 generated tokens, depth zero, no cache and
+`--exact-tg`. The client used seed 42 for prompt offsets and UUID suffixes.
+Server sampling remained stochastic. The remaining columns are median
+single-request greedy decode tokens/s for three 256-token completions per
+prompt. Python asks for a streaming merge, prose for a database migration
+guide, and JSONL for repeated event records.
+
+| Profile | C1 | C2 | C4 | Python | Prose | JSONL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stock, K=7 | 55.1 | 92.6 | 147.9 | 96.8 | 56.7 | 161.5 |
+| Head and indexer changes, K=7 | 74.6 | 113.7 | 163.1 | 115.7 | 57.8 | 180.1 |
+| Head and indexer changes, K=3 | 70.5 | 109.6 | 175.2 | 92.4 | 69.6 | 115.8 |
+| Balanced, K=7 | 71.8 | 113.2 | 168.7 | 128.6 | 68.5 | 186.9 |
+| Batch, K=3 | 72.3 | 105.9 | 180.1 | 98.8 | 67.6 | 114.8 |
+
+[Serving samples and profile summaries](results/dec15-thor-serving.json)
+include both per-request and aggregate means. At four requests, stock averaged
+40.8 tokens/s per request, balanced 46.3 and batch 48.4. The JSON keys in
+table order are `stock`, `tuned`, `k3`, `side7` and `side3`. The intermediate profiles
+show the effects of changing draft depth before adding the FP8 matrix
+kernels. Sampling variance is substantial, and some differences between
+tuned rows are smaller than the run-to-run standard deviations. The published
+197.7 tokens/s result uses a separate run and a 256K recipe. The tests here
+measure short prompts on a 512K server. Only the indexer microbenchmark
+exercised a full 512K context.
+
+All tested servers passed an automatic stock-lookup tool call and exact
+retrieval of a code from a 36,144-token input with a JSON schema. JSONL
+output hashes matched. Python and prose hashes varied even across repeated
+stock requests. In six additional short cases, the batch profile excluded
+the requested stop IDs throughout the minimum generation length. These
+checks cover specific behaviors and cannot establish
+overall quality parity.
+
+#### What changes in the container
+
+[thor_dflash2.py](thor_dflash2.py) checks the source hashes before applying
+the changes in the disposable container. An unknown source revision keeps
+the original recipe and logs a warning. The base image, checkout and model
+files stay unchanged. These are targeted ports to the current kernels.
+The original PTX hook remains off.
+
+- **DFlash2 candidate selection** uses a BF16 batched matrix multiply to
+  rescore the 32 FP8 candidates. The original FP32 rescore failed 8 of 35
+  K=7 probes. The BF16 variant passed every probe at K=7 and K=3 with zero
+  score difference on shared IDs. Top-16 ID overlap was at least 96.87%.
+  The original startup accuracy checks and rejection sampler remain active.
+  At seven rows, the projection and top-k took 2.26 ms versus 6.07 ms for
+  the full BF16 fallback.
+- **Target head** keeps the stop-token processor active for `min_tokens`.
+  It extends the screened width by the number of possible exclusions, so
+  top-20 sampling with two stop IDs screens at least 22 logits. Other
+  processors, structured outputs, logprobs and unsupported widths retain the
+  full projection. A stress test masked the highest-scoring tokens. No true
+  top-k entry was screened out. Ten of 30,600 sorted scores differed from
+  full projection, all at width 32. The new masked path caps the width at
+  22. The original unmasked width limit is unchanged.
+- **Sparse attention** reuses the bounded tile loop with a budget of 512
+  Triton programs shared across active requests. At four requests and 8K
+  context, K=7 selection fell from 53.33 to 38.55 µs. At 512K the two stock
+  K=3 replays took 733 and 756 µs, versus 752 µs for the bounded grid.
+  The GPU tests matched all visible scores and the sorted selected scores.
+  Stock top-k itself varies in order. With 513 visible groups for 512 slots,
+  tied scores sometimes change membership, including between stock runs.
+- **Side projections and shared experts** extend Mjolnir's small-batch
+  Triton matrix kernels to 160 projections across 40 layers. Tile choices
+  depend on the weight shape and number of rows. Most projections revert
+  to CUTLASS above 16 rows. The FP8 formats are unchanged. Accumulation
+  order can change BF16 rounding.
+
+The [kernel results](results/dec15-thor-kernels.json) include an additional
+four-request CUDA profile of the intermediate K=7 profile using 48 generated
+tokens per request. NVFP4 experts accounted for 34.45% of summed GPU kernel
+time and GDN decode for 7.4%. Kernel durations can overlap. Profiling ran
+separately from throughput measurements.
+
 ### Audit the running NVFP4 server
 
 Run `./run-qwen4-good.sh --audit` while serving traffic. It uses container
@@ -150,9 +242,12 @@ metadata, file hashes, filtered log entries, compiler cache files and
 `python3 -B kernels/qwen4/tuning/audit_dflash2.py`. Use `--url` with the
 server root URL if the API is bound to a specific interface.
 
-The [December 15 snapshot](results/dec15-nvfp4-audit.json) covers the four-slot
-NVFP4 server started with 262,144 tokens per request. The launcher now
-defaults to 524,288 at the next start.
+The [December 15 stock snapshot](results/dec15-nvfp4-audit.json) covers the four-slot
+NVFP4 server started with 262,144 tokens per request before the tuning work.
+The launcher now defaults to 524,288. Look for the requested profile, four
+`Qwen4 Thor tuning applied` entries, the candidate self-check and the actual
+K in the adaptive verification line. The legacy match counters can stay at
+zero while the new kernels are active.
 
 | Local work | Evidence from the running Mjolnir image |
 | --- | --- |
@@ -167,9 +262,9 @@ defaults to 524,288 at the next start.
 DFlash2 self-check logged 0.984 top-16 overlap and a maximum shared-score
 difference of 0.125. The image requires overlap above 0.95 and a difference
 below 0.05. It retained the full BF16 projection over a 248,320 by 2,048
-weight matrix (1.017 GB). The probe below compares two BF16 rescoring methods
-with the image's FP32 rescore. Keep the existing thresholds and check draft
-acceptance, latency and output quality before considering a serving change.
+weight matrix (1.017 GB). The new profiles use the batched BF16 rescore.
+The probe below compares it with a second BF16 method and the image's FP32
+rescore at the existing thresholds.
 
 **Target projection.** The target FP8 screen initialized independently.
 It supports eligible greedy and limited top-k batches. Sampling options,
@@ -189,8 +284,8 @@ Assuming one bonus token and unchanged acceptance for positions 1–4, a
 four-token draft would have to cut average step time by more than 4.33% to
 break even. The checkpoint specifies an eight-token block. The image derives
 the convolution width from the configured draft count and already masks
-some verification work with adaptive verification. A shorter draft still
-needs its own startup, correctness and serving tests on representative traffic.
+some verification work with adaptive verification. The batch profile tests three proposals. Its JSONL results illustrate the
+cost of cutting the draft on highly predictable text.
 
 ### Isolated DFlash2 tests
 
@@ -221,7 +316,9 @@ output weights and synthetic inputs, separate caches and CUDA graph replays.
 It leaves the server running. Check for zero running and waiting requests
 before starting and unchanged generation counters afterwards. The draft
 probe times all variants, including those that fail accuracy checks. The
-QSA probe requires exact ordered top-k IDs against stock for each test batch.
+QSA probe checks live scores and selected score multisets, and records ID
+differences against stock and a second stock replay. Pass `--depth 3` for
+the batch shapes or `--component screen` for the masked top-k stress test.
 These timings cover individual operations only.
 
 ```bash

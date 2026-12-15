@@ -1,0 +1,152 @@
+"""Install the measured Thor changes in the disposable Mjolnir container only."""
+
+from hashlib import sha256
+import os
+from pathlib import Path
+import sys
+import sysconfig
+import tempfile
+
+
+SIDE = "mjolnir/qwen4exp/skinny_gemm.py"
+HEAD = "mjolnir/dflash2_head.py"
+SCREEN = "mjolnir/qwen4exp/screened_head.py"
+INDEXER = "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py"
+DIGESTS = {
+    SIDE: "1d6dd5ad2f868e7f7330dc3ed969c745244a01c1850fec70dd8309a89ba43db3",
+    HEAD: "2f0dbf1e9fac6cbb0c0fa4651b2c348f332a680cb03d746bfd04e64b4aa160c1",
+    SCREEN: "61c9612270bd5213f63c7e5887a48a045bd64552c646f1ad4e459a1e2708c0e6",
+    INDEXER: "f964ed5091f916ea3a8d3652db4b4c92f69d300f6a033408284e742a034c8679",
+}
+
+
+def transform(source, module, budget="512"):
+    if sha256(source).hexdigest() != DIGESTS[module]:
+        raise ValueError(f"unrecognized {module}")
+    text = source.decode()
+    if module == HEAD:
+        # Match the BF16 full-head projection's operand and output dtypes.
+        # Leave the FP32/FP16 paths and the upstream self-check untouched.
+        replacements = (
+            ("        exact = torch.bmm(rows.float(), h.float().unsqueeze(-1)).squeeze(-1)  # [M, width] fp32",
+             """        if h.dtype == torch.bfloat16 and self.lp.head_dtype in (None, h.dtype):
+            exact = torch.bmm(h[:, None, :], rows.transpose(1, 2))[:, 0]
+        else:
+            exact = torch.bmm(rows.float(), h.float().unsqueeze(-1)).squeeze(-1)"""),
+            ("rescored in fp32 from ", "rescored from "),
+        )
+    elif module == SIDE:
+        # (M ceiling, N tile, K splits, stages, warps), measured per (N, K).
+        # The existing dispatch falls back to CUTLASS above the final M ceiling.
+        replacements = (
+            ('KINDS = ("hc_down", "hc_up", "shared")',
+             'KINDS = ("hc_down", "hc_up", "shared", "side")'),
+            ('    "shared": re.compile(',
+             r"""    "side": re.compile(_NOT_MTP + r"layers\.\d+\.(linear_attn\.(in_proj_qkvz|out_proj)|self_attn\.(qkv_proj|o_proj))$"),
+    "shared": re.compile("""),
+            ("    # shared expert gate_up / down",
+             """    (2048, 4096): ((8, 64, 1, 3, 4), (16, 128, 1, 3, 4)),
+    (12288, 2048): ((8, 32, 1, 5, 4), (16, 64, 1, 3, 4)),
+    (9216, 2048): ((16, 32, 1, 5, 4),),"""),
+            ("(8, 64, 2, 3, 4), (16, 64, 8, 3, 4), (32, 64, 2, 3, 4)",
+             "(16, 64, 4, 3, 4)"),
+        )
+    elif module == SCREEN:
+        # A min_tokens processor can only remove its stop IDs. Certifying
+        # k + count raw logits therefore covers every post-mask top-k token.
+        # Keep the actual vLLM processor and all other exclusion rules intact.
+        # The masked projection check saw rounding differences at width 32.
+        # Cap only the new masked path at the validated top-20 + 2 shape.
+        replacements = (
+            ("        stats = _STATS is not None",
+             """        if not hasattr(self, "screen_stop_count"):
+            self.screen_stop_count = np.zeros_like(self.needs_logits_processing, dtype=np.int32)
+        stop_count = 0
+        stats = _STATS is not None"""),
+            ("            if flagged and stats:",
+             """            if flagged:
+                if (not uses_processors and type(processor).__name__ == "LogitBiasState"
+                        and not sampling_params.logit_bias and not sampling_params.allowed_token_ids
+                        and sampling_params.min_tokens > 0 and sampling_params.structured_outputs is None):
+                    stop_count = len(sampling_params.all_stop_token_ids)
+                else:
+                    stop_count = 0
+            if flagged and stats:"""),
+            ("        self.uses_logits_processors[req_idx] = uses_processors",
+             "        self.screen_stop_count[req_idx] = stop_count\n"
+             "        self.uses_logits_processors[req_idx] = uses_processors"),
+            ("        if np.any(uses):",
+             """        extra = 0
+        if np.any(uses) and hasattr(sampler, "screen_stop_count"):
+            counts = sampler.screen_stop_count[idx_mapping_np][uses]
+            if counts.min() > 0:
+                extra = int(counts.max())
+        if np.any(uses) and not extra:"""),
+            ("            return self.min_top_k, None",
+             """            if extra and self.min_top_k + extra > min(22, self.max_top_k):
+                return None, "min_tokens_over_max"
+            return self.min_top_k + extra, None"""),
+            ("        return max(top_k, self.min_top_k), None",
+             """        required = max(top_k, self.min_top_k) + extra
+        if extra and required > min(22, self.max_top_k):
+            return None, "min_tokens_over_max"
+        return required, None"""),
+        )
+    else:
+        # Reuse the live-tile loop from kernel/fixes. Grid Y is the tile stride.
+        # Keep the new image's storage, attention and top-k implementations.
+        replacements = (
+            ("tile_start = tl.program_id(1) * TILES_PER_PROG", "tile_start = tl.program_id(1)"),
+            ("tl.minimum(tile_start + TILES_PER_PROG, tl.cdiv(max_visible, BLOCK_N))",
+             "tl.cdiv(max_visible, BLOCK_N)"),
+            ("tl.range(tile_start, tile_end, num_stages=STAGES)",
+             "tl.range(tile_start, tile_end, tl.num_programs(1), num_stages=STAGES)"),
+            ("    grid = (\n        num_requests,\n        triton.cdiv(columns, _DECODE_BLOCK_N * tiles_per_program),",
+             "    grid = (\n        num_requests,\n"
+             f"        min(triton.cdiv(columns, _DECODE_BLOCK_N), max(1, {budget} // num_requests)),"),
+        )
+    for before, after in replacements:
+        if text.count(before) != 1:
+            raise ValueError(f"unexpected match count in {module} for {before!r}")
+        text = text.replace(before, after)
+    compile(text, module, "exec")
+    return text
+
+
+def batch_config(args):
+    """Keep the original recipe read-only and preserve the remaining draft settings."""
+    i = args.index("--config") + 1
+    recipe = Path(args[i]).read_text()
+    original = "  num_speculative_tokens: 7\n"
+    if recipe.count(original) != 1:
+        raise ValueError("unexpected DFlash2 recipe")
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as config:
+        config.write(recipe.replace(original, "  num_speculative_tokens: 3\n"))
+    args[i] = config.name
+
+
+def main():
+    if not Path("/.dockerenv").is_file() or sys.argv[1:3] not in (
+        ["balanced", "serve"], ["batch", "serve"]
+    ):
+        sys.exit("Use run-qwen4-good.sh to start the disposable Thor container.")
+    mode, args = sys.argv[1], sys.argv[2:]
+    modules = (HEAD, INDEXER, SCREEN, SIDE)
+    base = Path(sysconfig.get_path("purelib"))
+    try:
+        # Verify all sources before writing any. The shell launcher always uses --rm.
+        updates = {name: transform((base / name).read_bytes(), name) for name in modules}
+        if mode == "batch":
+            batch_config(args)
+    except (ValueError, FileNotFoundError) as error:
+        print(f"Qwen4 Thor tuning skipped ({error}). Using the original image kernels.", flush=True)
+    else:
+        for name, text in updates.items():
+            (base / name).write_text(text)
+            print(f"Qwen4 Thor tuning applied to {name}", flush=True)
+        os.environ["QWEN4EXP_SKINNY_GEMM"] = "hc_down,hc_up,shared,side"
+    os.execvp("vllm", ["vllm", *args])
+
+
+if __name__ == "__main__":
+    main()

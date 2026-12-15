@@ -13,6 +13,7 @@ export MAX_CONCURRENT_REQUESTS="${MAX_CONCURRENT_REQUESTS:-4}"
 export CONTAINER_NAME="${CONTAINER_NAME:-qwen4-vllm}"
 export SERVER_IMAGE="${SERVER_IMAGE:-${VLLM_IMAGE:-vllmqwen-mjolnir:qwen4-pr92}}"
 export HF_CACHE="${HF_CACHE:-$HOME/.cache/huggingface}"
+export QWEN4_DFLASH_TUNING="${QWEN4_DFLASH_TUNING:-balanced}"
 
 hub="$HF_CACHE/hub"
 target=RadixArk/Qwen4-35B-A3B-NVFP4
@@ -35,6 +36,8 @@ MAX_MODEL_LEN defaults to 524288 tokens (512K) per request, including output.
 Set QWEN4_HOST=127.0.0.1 for local access only. PORT defaults to 8000.
 Set QWEN4EXP_LM_HEAD_SCREEN_STATS=30 at launch to log target head usage
 and fallback reasons during traffic every 30 seconds.
+QWEN4_DFLASH_TUNING selects balanced (default, seven draft tokens), batch
+(three draft tokens for concurrent sampling), or stock (original Mjolnir).
 EOF
 }
 
@@ -65,6 +68,17 @@ if [[ ! "${QWEN4EXP_LM_HEAD_SCREEN_STATS:-0}" =~ ^(0|[1-9][0-9]*)$ ]]; then
 	echo "QWEN4EXP_LM_HEAD_SCREEN_STATS must be an integer number of seconds (0 disables)." >&2
 	exit 2
 fi
+
+case "$QWEN4_DFLASH_TUNING" in
+	stock) ;;
+	balanced|batch)
+		if [[ ! -r "$SCRIPT_DIR/kernels/qwen4/tuning/thor_dflash2.py" ]]; then
+			echo "Missing Thor tuning module. Use QWEN4_DFLASH_TUNING=stock for the original recipe." >&2
+			exit 1
+		fi
+		;;
+	*) echo "QWEN4_DFLASH_TUNING must be stock, balanced or batch." >&2; exit 2 ;;
+esac
 
 recipe="${QWEN4_MJOLNIR_DIR:-$HOME/.cache/vllmqwen/mjolnir}/configs/Qwen/Qwen4-35B-A3B/NVFP4_SFP8_DFLASH2_FG"
 if [[ ! -r "$recipe/config.yaml" || ! -r "$recipe/.env" ]] ||

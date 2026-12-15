@@ -29,14 +29,21 @@ QWEN4EXP_SIDE_FP8 QWEN4EXP_SIDE_FP8_SKIP QWEN4EXP_HC_FP8 MJOLNIR_MXFP8_TACTIC
 QWEN4EXP_SKINNY_GEMM TRITON_CACHE_DIR
 """.split()
 EVENTS = (
+    r"Qwen4 Thor tuning applied to mjolnir/dflash2_head\.py",
+    r"Qwen4 Thor tuning applied to vllm/models/qwen4_exp/nvidia/ops/qsa_indexer\.py",
+    r"Qwen4 Thor tuning applied to mjolnir/qwen4exp/screened_head\.py",
+    r"Qwen4 Thor tuning applied to mjolnir/qwen4exp/skinny_gemm\.py",
+    r"Qwen4 Thor tuning skipped",
     r"GDN spec decode kernel: (?:cuda|triton)",
     r"FlashInferCuteDSLExperts \[w=nvfp4, a=nvfp4\]",
     r"QWEN4_EXP_QSA_TRITON \[kv_cache=\w+\]",
     r"Qwen4ExpPLEFp8EmbeddingMethod, weight_dtype=torch\.\w+, weight_device=cuda:\d+, pinned=\w+",
-    r"QWEN4EXP_SKINNY_GEMM: hc_down \d+, hc_up \d+",
+    r"QWEN4EXP_SKINNY_GEMM: hc_down \d+, hc_up \d+(?:, shared \d+, side \d+)?",
     r"\[screened-head\] lm_head \d+ x \d+: FP8 screen ready",
     r"Mjolnir dflash2 candidates: self-check overlap [\d.]+, value diff [\d.]+; left as is",
-    r"Mjolnir dflash2 candidates: (?:fp8|vt) shortlist \d+ x \d+ e4m3",
+    r"Mjolnir dflash2 candidates: (?:fp8|vt) shortlist \d+ x \d+ e4m3 "
+    r"\(\+[\d.]+ GiB\), top-\d+ of \d+ rescored (?:in fp32 )?from the bf16 head; "
+    r"self-check overlap [\d.]+, value diff [\d.e+-]+",
     r"MJOLNIR_ADAPTIVE_VERIFY: on \(K=\d+, theta T=0 [\d.]+, T>0 [\d.]+\)",
     r"Capturing CUDA graphs \(FULL\):\s*100%",
     r"Capturing dflash2 CUDA graphs \(FULL\):\s*100%",
@@ -145,6 +152,7 @@ def report(container, url):
     result = {
         "image_id": info["Image"], "started": info["State"]["StartedAt"],
         "recipe": Path(mounts["/recipe"]).name,
+        "requested_tuning": cmd[1] if cmd[0] == "/opt/thor_dflash2.py" else "stock",
         "max_model_len": int(cmd[cmd.index("--max-model-len") + 1]),
         "max_num_seqs": int(cmd[cmd.index("--max-num-seqs") + 1]),
         "mount_destinations": sorted(mounts),
@@ -165,9 +173,10 @@ def report(container, url):
 
 
 def summarize(result):
-    print(f"{result['recipe']}  {result['max_model_len']:,} tokens  {result['max_num_seqs']} slots")
+    print(f"{result['recipe']}  {result['max_model_len']:,} tokens  {result['max_num_seqs']} slots"
+          f"  requested tuning={result['requested_tuning']}")
     fixes = result["sources"]
-    print(f"Local Python fixes matching installed files: {sum(v['matches_fix'] for v in fixes.values())}/{len(fixes)}")
+    print(f"Legacy Python fixes matching installed files: {sum(v['matches_fix'] for v in fixes.values())}/{len(fixes)}")
     print("QWEN4_PTX_OVERRIDES:", result["optimization_env"].get("QWEN4_PTX_OVERRIDES", "unset"))
     cache = result.get("cache_not_launch_trace")
     if cache:
