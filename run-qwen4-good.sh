@@ -24,13 +24,23 @@ tokenizer="$hub/models--${target/\//--}/snapshots/$target_rev/tokenizer-compat"
 
 usage() {
 	cat <<'EOF'
-Usage: ./run-qwen4-good.sh [--exuo | --exuo-build | --audit | --bench | --bench-code | --bench-long | --quality | --help]
+Usage: ./run-qwen4-good.sh [--exuo | --exuo-build | --exuo-plan | --audit | --bench | --bench-code | --bench-long | --quality | --help]
   No flag   Download missing weights, stop the old Qwen4 server, reclaim
             memory with sudo, and serve on 0.0.0.0:8000 with four slots.
   --exuo    Build once and serve the experimental, text-only Latin coding
             target and matching DFlash2 draft. This changes model answers.
   --exuo-build  Export only, without touching a running server. Needs ../exuo
             (EXUO_ROOT) and 45 GiB free under QWEN4_EXUO_DIR's parent.
+  --exuo-plan  Count removed experts and retained choices affected without weights.
+  Exuo export options follow --exuo, --exuo-build or --exuo-plan
+    --threshold PERCENT     Strict cutoff 0..100. Default 80. 100 keeps all.
+    --ple-nvfp4             Requantize the hashed embedding table (lossy).
+  Additional serving options follow --exuo
+    --experts-per-token K   Serve with 4..8 active experts (8 by default).
+                            Reducing K changes answers without another export.
+    --full-edge-layers N    Keep eight active in the first and last N layers
+                            when reducing K. Default 0, maximum 19.
+    --router MODE           padded (default), compact, or aligned (experimental).
   --bench-code  Time coding completions with one and four clients on the live API.
   --audit   Inspect prefix reuse, kernels and draft acceptance without
             sending inference requests or restarting the server.
@@ -42,6 +52,7 @@ The Exuo bundle defaults to ~/.cache/vllmqwen/qwen4-exuo. Set QWEN4_RECLAIM=0
 to skip the privileged page-cache drop. Model snapshots are never modified.
 QWEN4_KV_CACHE_BYTES sets a fixed KV cache in bytes. Exuo defaults to 32 GiB.
 The original model uses automatic sizing unless the variable is set.
+Use QWEN4_TRACE_DIR with QWEN4_HOST=127.0.0.1 for Torch CUDA profiling.
 Run as your normal user. The API has no authentication by default.
 MAX_MODEL_LEN defaults to 524288 tokens (512K) per request, including output.
 Set QWEN4_HOST=127.0.0.1 for local access only. PORT defaults to 8000.
@@ -57,18 +68,56 @@ EOF
 }
 
 exuo=0
-if (( $# > 1 )); then usage >&2; exit 2; fi
+action="${1:-}"
+if (( $# > 1 )) && [[ "$action" != --exuo && "$action" != --exuo-build && "$action" != --exuo-plan ]]; then usage >&2; exit 2; fi
 case "${1:-}" in
 	-h|--help) usage; exit 0 ;;
-	--exuo|--exuo-build)
+	--exuo|--exuo-build|--exuo-plan)
 		exuo=1
+		shift
+		threshold=80
+		ple=fp8
+		active=8
+		edge=0
+		router=padded
+		while (( $# )); do
+			case "$1" in
+				--threshold)
+					[[ "${2:-}" =~ ^(0|[1-9][0-9]?|100)$ ]] || { echo "Expected --threshold 0..100" >&2; exit 2; }
+					threshold=$2; shift 2 ;;
+				--experts-per-token)
+					[[ "${2:-}" =~ ^[4-8]$ && "$action" == --exuo ]] || { echo "Use --exuo --experts-per-token 4..8" >&2; exit 2; }
+					active=$2; shift 2 ;;
+				--full-edge-layers)
+					[[ "${2:-}" =~ ^([0-9]|1[0-9])$ && "$action" == --exuo ]] || { echo "Use --exuo --full-edge-layers 0..19" >&2; exit 2; }
+					edge=$2; shift 2 ;;
+				--router)
+					[[ "${2:-}" =~ ^(compact|padded|aligned)$ && "$action" == --exuo ]] || { echo "Use --exuo --router compact|padded|aligned" >&2; exit 2; }
+					router=$2; shift 2 ;;
+				--ple-nvfp4) ple=nvfp4; shift ;;
+				*) usage >&2; exit 2 ;;
+			esac
+		done
+		exuo_dir="$SCRIPT_DIR/kernels/qwen4/exuo"
+		suffix=""
+		export_options=(--threshold "$threshold")
+		if [[ "$threshold" != 80 ]]; then suffix="-p$threshold"; fi
+		if [[ "$ple" == nvfp4 ]]; then suffix+="-ple4"; export_options+=(--ple-nvfp4); fi
+		export QWEN4_EXUO_TOP_K="$active"
+		export QWEN4_EXUO_FULL_EDGE="$edge"
+		export QWEN4_EXUO_ROUTER="$router"
 		export EXUO_ROOT="${EXUO_ROOT:-$SCRIPT_DIR/../exuo}"
-		export QWEN4_EXUO_DIR="${QWEN4_EXUO_DIR:-$HOME/.cache/vllmqwen/qwen4-exuo}"
+		export QWEN4_EXUO_DIR="${QWEN4_EXUO_DIR:-$HOME/.cache/vllmqwen/qwen4-exuo$suffix}"
+		if [[ "$action" == --exuo-plan ]]; then
+			echo "Selected bundle $QWEN4_EXUO_DIR (PLE $ple)"
+			exec uv run --no-project --with-requirements "$EXUO_ROOT/requirements.txt" python -B \
+				"$EXUO_ROOT/qwen4_export.py" --plan "$exuo_dir/routes.json" --threshold "$threshold"
+		fi
 		export VLLM_CACHE="${VLLM_CACHE:-$HOME/.cache/vllm/qwen4-exuo}"
 		# A previous engine can release tens of GiB during vLLM profiling on
 		# Thor. Reserve a fixed budget for the four 512K slots on this layout.
 		export QWEN4_KV_CACHE_BYTES="${QWEN4_KV_CACHE_BYTES:-34359738368}"
-		export GPU_MEMORY_UTILIZATION="${GPU_MEMORY_UTILIZATION:-0.50}"
+		export GPU_MEMORY_UTILIZATION="${GPU_MEMORY_UTILIZATION:-0.30}"
 		if [[ "$QWEN4_DFLASH_TUNING" != latin || ! -r "$EXUO_ROOT/qwen4_ple.py" ]]; then
 			echo "Exuo requires ../exuo (or EXUO_ROOT) and QWEN4_DFLASH_TUNING=latin." >&2
 			exit 2
@@ -151,7 +200,7 @@ case "$QWEN4_DFLASH_TUNING" in
 esac
 
 recipe="${QWEN4_MJOLNIR_DIR:-$HOME/.cache/vllmqwen/mjolnir}/configs/Qwen/Qwen4-35B-A3B/NVFP4_SFP8_DFLASH2_FG"
-if [[ "${1:-}" != --exuo-build ]] && { [[ ! -r "$recipe/config.yaml" || ! -r "$recipe/.env" ]] ||
+if [[ "$action" != --exuo-build ]] && { [[ ! -r "$recipe/config.yaml" || ! -r "$recipe/.env" ]] ||
    ! docker image inspect "$SERVER_IMAGE" >/dev/null; }; then
 	echo "Missing Mjolnir recipe or image. See kernels/qwen4/tuning/README.md for setup." >&2
 	exit 1
@@ -200,7 +249,6 @@ if (( ! exuo )) || [[ ! -e "$QWEN4_EXUO_DIR" ]]; then
 fi
 
 if (( exuo )); then
-	exuo_dir="$SCRIPT_DIR/kernels/qwen4/exuo"
 	if [[ ! -e "$QWEN4_EXUO_DIR" ]]; then
 		if [[ ! -r "$EXUO_ROOT/qwen4_export.py" ]]; then
 			echo "Missing $EXUO_ROOT/qwen4_export.py. Update the Exuo checkout or set EXUO_ROOT." >&2
@@ -212,17 +260,23 @@ if (( exuo )); then
 			exit 1
 		fi
 		uv run --no-project --with-requirements "$EXUO_ROOT/requirements.txt" python -B \
-			"$EXUO_ROOT/qwen4_export.py" --verify "$hub/models--${target/\//--}/snapshots/$target_rev" \
+			"$EXUO_ROOT/qwen4_export.py" --verify "${export_options[@]}" "$hub/models--${target/\//--}/snapshots/$target_rev" \
 			"$hub/models--${draft/\//--}/snapshots/$draft_rev" "$exuo_dir/routes.json" "$QWEN4_EXUO_DIR"
 	fi
-	python3 -B "$exuo_dir/runtime.py" "$QWEN4_EXUO_DIR"
-	[[ "$1" != --exuo-build ]] || exit 0
+	python3 -B "$exuo_dir/runtime.py" "$QWEN4_EXUO_DIR" "$threshold" "$ple"
+	[[ "$action" != --exuo-build ]] || exit 0
+	if (( active < 8 )); then echo "Experimental routing uses $active experts per token with $edge full layers at each end. Answers may change."; fi
+	if [[ $router == aligned ]]; then echo "Experimental aligned router can change expert selection."; fi
 	export QWEN4_EXUO=1
 else
 	unset QWEN4_EXUO
 fi
 
 # Check sudo before taking down the current endpoint. Leave other profiles alone.
+if [[ -n "${QWEN4_TRACE_DIR:-}" && "$QWEN4_HOST" != 127.0.0.1 ]]; then
+	echo "For profiling, use QWEN4_HOST=127.0.0.1." >&2
+	exit 2
+fi
 elevate=()
 if [[ ! "${QWEN4_RECLAIM:-1}" =~ ^[01]$ ]]; then
 	echo "QWEN4_RECLAIM must be 0 or 1." >&2

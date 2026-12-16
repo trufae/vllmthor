@@ -81,9 +81,23 @@ def measure(args, pool, batch):
         elapsed=elapsed,
         wall_tps=n / elapsed,
         samples=samples,
+        cached_tokens=delta("prefix_cache_hits"),
         drafts=delta("spec_decode_num_drafts"),
         accepted=delta("spec_decode_num_accepted_tokens"),
     )
+
+
+def reference_prefix(args):
+    """Prepare a shared prefix once and fingerprint the text across tokenizers."""
+    text = args.prefix_file.read_text()
+    ids = tokenize(args.url, args.model, text)[: args.prefix_tokens]
+    if len(ids) != args.prefix_tokens:
+        raise ValueError(f"Only {len(ids)} reference tokens available")
+    with post(args.url, "detokenize", dict(model=args.model, tokens=ids)) as response:
+        prefix = json.load(response)["prompt"]
+    if not prefix or not text.startswith(prefix):
+        raise ValueError("Reference did not round-trip. Try another prefix length.")
+    return ids, sha256(prefix.encode()).hexdigest()
 
 
 def main():
@@ -93,25 +107,61 @@ def main():
     parser.add_argument("--tokens", type=int, default=192)
     parser.add_argument("--repeats", type=int, default=2)
     parser.add_argument("--out", type=Path)
+    parser.add_argument(
+        "--prefix-file",
+        type=Path,
+        help="Warm a shared reference prefix from this file before timing coding tasks",
+    )
+    parser.add_argument(
+        "--prefix-tokens", type=int, help="Reference tokens before each task"
+    )
+    parser.add_argument(
+        "--profile-only",
+        action="store_true",
+        help="Capture two CUDA traces on a server started with QWEN4_TRACE_DIR",
+    )
     args = parser.parse_args()
     if args.tokens < 2 or args.repeats < 1:
         parser.error("need at least two tokens and one repeat")
-    prompts = [
-        tokenize(args.url, args.model, "Write Python code. " + task) for task in TASKS
-    ]
+    if (args.prefix_file is None) != (args.prefix_tokens is None) or (
+        args.prefix_tokens is not None and args.prefix_tokens < 1
+    ):
+        parser.error("use --prefix-file together with a positive --prefix-tokens")
     rows = []
+    report = dict(tokens=args.tokens, rows=rows)
+    prefix = []
+    separator = ""
+    if args.prefix_file:
+        prefix, digest = reference_prefix(args)
+        report.update(prefix_tokens=len(prefix), prefix_sha256=digest)
+        separator = "\n\n# End of reference code.\n\n"
+    prompts = [
+        prefix
+        + tokenize(args.url, args.model, separator + "Write Python code. " + task)
+        for task in TASKS
+    ]
+
+    def save():
+        if args.out:
+            args.out.write_text(json.dumps(report, indent=2) + "\n")
+
     with ThreadPoolExecutor(max_workers=4) as pool:
         for c in (1, 4):
             measure(args, pool, prompts[:c])
+        if args.profile_only:
+            for c in (4, 1):
+                post(args.url, "start_profile", {"profile_prefix": f"group{c}"}).close()
+                try:
+                    rows.append(measure(args, pool, prompts[:c]))
+                finally:
+                    post(args.url, "stop_profile", {}).close()
+            save()
+            return
         for r in range(args.repeats):
             for c in (1, 4) if r % 2 == 0 else (4, 1):
                 for offset in range(0, len(prompts), c):
                     rows.append(measure(args, pool, prompts[offset : offset + c]))
-                    if args.out:
-                        args.out.write_text(
-                            json.dumps(dict(tokens=args.tokens, rows=rows), indent=2)
-                            + "\n"
-                        )
+                    save()
                 group = [row for row in rows if row["clients"] == c]
                 samples = [s for row in group for s in row["samples"]]
                 decode = median(s["tps"] for s in samples)

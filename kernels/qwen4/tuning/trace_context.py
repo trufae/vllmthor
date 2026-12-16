@@ -11,6 +11,12 @@ from statistics import median
 
 
 def group(name):
+    if "vllm::moe::topkGating" in name:
+        return "Fused router selection"
+    if "vllm::moe::moeSoftmax" in name or "vllm::moe::moeTopK" in name:
+        return "Separate router softmax and top-k"
+    if "_lookup_nvfp4_ple_embedding_kernel" in name or "ple_ngram" in name:
+        return "PLE lookup and hashing"
     if "flashinferfused_moe" in name:
         return "NVFP4 experts"
     if "cutlass_3x_gemm_fp8" in name:

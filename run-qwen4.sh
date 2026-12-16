@@ -143,10 +143,21 @@ run_dflash2() {
 		model_mounts=(-v "$bundle/target:/model:ro" -v "$bundle/draft:/draft:ro"
 			-v "$exuo_root/qwen4_ple.py:/opt/qwen4_ple.py:ro"
 			-v "$SCRIPT_DIR/kernels/qwen4/exuo/runtime.py:/opt/thor_exuo.py:ro"
-			-e QWEN4_EXUO=1)
+			-e QWEN4_EXUO=1 -e "QWEN4_EXUO_TOP_K=${QWEN4_EXUO_TOP_K:-8}"
+			-e "QWEN4_EXUO_FULL_EDGE=${QWEN4_EXUO_FULL_EDGE:-0}"
+			-e "QWEN4_EXUO_ROUTER=${QWEN4_EXUO_ROUTER:-padded}")
 	fi
 	if [[ -n "${QWEN4_KV_CACHE_BYTES:-}" ]]; then
 		engine_args+=(--kv-cache-memory-bytes "$QWEN4_KV_CACHE_BYTES")
+	fi
+	if [[ -n "${QWEN4_TRACE_DIR:-}" ]]; then
+		if [[ "${QWEN4_HOST:-127.0.0.1}" != 127.0.0.1 ]]; then
+			echo "For profiling, use QWEN4_HOST=127.0.0.1." >&2
+			exit 2
+		fi
+		mkdir -p -- "$QWEN4_TRACE_DIR"
+		model_mounts+=(-v "$(realpath -e -- "$QWEN4_TRACE_DIR"):/trace")
+		engine_args+=(--profiler-config '{"profiler":"torch","torch_profiler_dir":"/trace","torch_profiler_activities":["CUDA"],"torch_profiler_with_stack":false}')
 	fi
 	if [[ -t 0 && -t 1 ]]; then
 		tty_args=(-it)
