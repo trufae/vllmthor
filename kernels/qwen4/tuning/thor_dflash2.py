@@ -166,6 +166,10 @@ def profile_config(args, mode):
     """Keep the original recipe read-only and preserve the remaining draft settings."""
     i = args.index("--config") + 1
     recipe = Path(args[i]).read_text()
+    if os.environ.get("QWEN4_EXUO") == "1":
+        import thor_exuo
+
+        recipe = thor_exuo.recipe(recipe)
     if mode == "batch":
         original, new = "  num_speculative_tokens: 7\n", "  num_speculative_tokens: 3\n"
     else:
@@ -206,6 +210,10 @@ def main():
                             compact=mode == "compact", decode=long_context)
             for name in modules
         }
+        if os.environ.get("QWEN4_EXUO") == "1":
+            import thor_exuo
+
+            updates.update(thor_exuo.patches(base))
         if fp8_draft:
             import thor_latin
 
@@ -222,6 +230,8 @@ def main():
                 thor_latin.configure_latin(compact=mode == "compact")
             args = custom_args
     except (ValueError, FileNotFoundError) as error:
+        if os.environ.get("QWEN4_EXUO") == "1":
+            raise
         print(f"Qwen4 Thor tuning skipped ({error}). Using the original image kernels.", flush=True)
     else:
         if long_context and "--mamba-ssm-cache-dtype" not in args:

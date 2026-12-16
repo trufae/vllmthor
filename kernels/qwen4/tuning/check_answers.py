@@ -109,11 +109,17 @@ def main():
         default=["off", "default", "low"],
     )
     parser.add_argument("--out", type=Path, help="Save per-question results as JSON")
+    parser.add_argument("--cases", type=Path, help="Exuo JSON cases as [group, prompt, expected] triples")
     args = parser.parse_args()
+    cases = CASES
+    if args.cases:
+        cases = [(prompt, expected) for _, prompt, expected in json.loads(args.cases.read_text())]
+        if not cases:
+            parser.error("--cases is empty")
     rows = []
     for mode in args.modes:
         batch = []
-        for index, (prompt, expected) in enumerate(CASES):
+        for index, (prompt, expected) in enumerate(cases):
             row = run(args, mode, prompt, expected)
             row["case"] = index
             rows.append(row)

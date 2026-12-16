@@ -130,7 +130,24 @@ run_dflash2() {
 	mkdir -p -- "$compile_cache"
 	compile_cache="$(realpath -e -- "$compile_cache")"
 	source "$SCRIPT_DIR/profiles.sh"
+	local -a model_mounts=(-v "$hf_cache:/data/models/huggingface")
 	local -a tty_args=() runtime_args=(--runtime nvidia) engine_args=() server=(vllm "$image")
+	if [[ "${QWEN4_EXUO:-0}" == 1 ]]; then
+		local bundle exuo_root
+		bundle="$(realpath -e -- "${QWEN4_EXUO_DIR:?Use run-qwen4-good.sh --exuo}")"
+		exuo_root="$(realpath -e -- "${EXUO_ROOT:?Missing Exuo checkout}")"
+		if [[ "$recipe_name" != NVFP4_SFP8_DFLASH2_FG || "${QWEN4_DFLASH_TUNING:-}" != latin ]]; then
+			echo "Exuo requires the Latin NVFP4 profile." >&2
+			exit 2
+		fi
+		model_mounts=(-v "$bundle/target:/model:ro" -v "$bundle/draft:/draft:ro"
+			-v "$exuo_root/qwen4_ple.py:/opt/qwen4_ple.py:ro"
+			-v "$SCRIPT_DIR/kernels/qwen4/exuo/runtime.py:/opt/thor_exuo.py:ro"
+			-e QWEN4_EXUO=1)
+	fi
+	if [[ -n "${QWEN4_KV_CACHE_BYTES:-}" ]]; then
+		engine_args+=(--kv-cache-memory-bytes "$QWEN4_KV_CACHE_BYTES")
+	fi
 	if [[ -t 0 && -t 1 ]]; then
 		tty_args=(-it)
 	fi
@@ -176,7 +193,7 @@ run_dflash2() {
 		-e CUTE_DSL_ARCH=sm_110a -e VLLM_DISABLED_KERNELS=CutlassFP8ScaledMMLinearKernel \
 		-e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 		--env-file "$recipe_dir/.env" \
-		-v "$hf_cache:/data/models/huggingface" -v "$recipe_dir:/recipe:ro" \
+		"${model_mounts[@]}" -v "$recipe_dir:/recipe:ro" \
 		-v "$compile_cache:/cache" \
 		--entrypoint "${server[@]}" serve --config /recipe/config.yaml \
 		--download-dir /data/models/huggingface --served-model-name "${SERVED_MODEL:-qwen4}" \

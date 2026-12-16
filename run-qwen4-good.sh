@@ -24,15 +24,24 @@ tokenizer="$hub/models--${target/\//--}/snapshots/$target_rev/tokenizer-compat"
 
 usage() {
 	cat <<'EOF'
-Usage: ./run-qwen4-good.sh [--audit | --bench | --bench-long | --quality | --help]
+Usage: ./run-qwen4-good.sh [--exuo | --exuo-build | --audit | --bench | --bench-code | --bench-long | --quality | --help]
   No flag   Download missing weights, stop the old Qwen4 server, reclaim
             memory with sudo, and serve on 0.0.0.0:8000 with four slots.
+  --exuo    Build once and serve the experimental, text-only Latin coding
+            target and matching DFlash2 draft. This changes model answers.
+  --exuo-build  Export only, without touching a running server. Needs ../exuo
+            (EXUO_ROOT) and 45 GiB free under QWEN4_EXUO_DIR's parent.
+  --bench-code  Time coding completions with one and four clients on the live API.
   --audit   Inspect prefix reuse, kernels and draft acceptance without
             sending inference requests or restarting the server.
   --bench   Benchmark the running API at concurrency 1, 2 and 4.
   --bench-long  Measure cold, repeated and edited prompts at 8K, 32K and 100K on an idle API.
   --quality Check 16 exact answers per reasoning setting on the running API.
 
+The Exuo bundle defaults to ~/.cache/vllmqwen/qwen4-exuo. Set QWEN4_RECLAIM=0
+to skip the privileged page-cache drop. Model snapshots are never modified.
+QWEN4_KV_CACHE_BYTES sets a fixed KV cache in bytes. Exuo defaults to 32 GiB.
+The original model uses automatic sizing unless the variable is set.
 Run as your normal user. The API has no authentication by default.
 MAX_MODEL_LEN defaults to 524288 tokens (512K) per request, including output.
 Set QWEN4_HOST=127.0.0.1 for local access only. PORT defaults to 8000.
@@ -47,9 +56,28 @@ QWEN4_THOR_LONG=0 restores the previous Latin kernels and cache policy.
 EOF
 }
 
+exuo=0
 if (( $# > 1 )); then usage >&2; exit 2; fi
 case "${1:-}" in
 	-h|--help) usage; exit 0 ;;
+	--exuo|--exuo-build)
+		exuo=1
+		export EXUO_ROOT="${EXUO_ROOT:-$SCRIPT_DIR/../exuo}"
+		export QWEN4_EXUO_DIR="${QWEN4_EXUO_DIR:-$HOME/.cache/vllmqwen/qwen4-exuo}"
+		export VLLM_CACHE="${VLLM_CACHE:-$HOME/.cache/vllm/qwen4-exuo}"
+		# A previous engine can release tens of GiB during vLLM profiling on
+		# Thor. Reserve a fixed budget for the four 512K slots on this layout.
+		export QWEN4_KV_CACHE_BYTES="${QWEN4_KV_CACHE_BYTES:-34359738368}"
+		export GPU_MEMORY_UTILIZATION="${GPU_MEMORY_UTILIZATION:-0.50}"
+		if [[ "$QWEN4_DFLASH_TUNING" != latin || ! -r "$EXUO_ROOT/qwen4_ple.py" ]]; then
+			echo "Exuo requires ../exuo (or EXUO_ROOT) and QWEN4_DFLASH_TUNING=latin." >&2
+			exit 2
+		fi
+		;;
+	--bench-code)
+		exec python3 -B "$SCRIPT_DIR/kernels/qwen4/exuo/bench_code.py" \
+			--url "http://127.0.0.1:$PORT" --model "${SERVED_MODEL:-qwen4}"
+		;;
 	--audit)
 		exec python3 -B "$SCRIPT_DIR/kernels/qwen4/tuning/audit_dflash2.py" \
 			--container "$CONTAINER_NAME" --summary
@@ -63,6 +91,10 @@ case "${1:-}" in
 			--url "http://127.0.0.1:$PORT" --model "${SERVED_MODEL:-qwen4}" --edit
 		;;
 	--bench)
+		mounted_model="$(docker inspect --format '{{range .Mounts}}{{if eq .Destination "/model"}}{{.Source}}{{end}}{{end}}' "$CONTAINER_NAME" 2>/dev/null || true)"
+		if [[ -n "$mounted_model" && -f "$mounted_model/decn.json" ]]; then
+			tokenizer="$mounted_model"
+		fi
 		exec uvx llama-benchy@0.4.0 --base-url "http://127.0.0.1:$PORT/v1" \
 			--model "${SERVED_MODEL:-qwen4}" --tokenizer "$tokenizer" \
 			--pp 2048 --tg 128 --depth 0 --concurrency 1 2 4 --runs 6 \
@@ -71,6 +103,11 @@ case "${1:-}" in
 	"") ;;
 	*) usage >&2; exit 2 ;;
 esac
+
+if [[ -n "${QWEN4_KV_CACHE_BYTES:-}" && ! "$QWEN4_KV_CACHE_BYTES" =~ ^[1-9][0-9]*$ ]]; then
+	echo "QWEN4_KV_CACHE_BYTES must be a positive integer." >&2
+	exit 2
+fi
 
 if [[ ! "$PORT" =~ ^[1-9][0-9]{0,4}$ || "$PORT" -gt 65535 ||
       ! "$MAX_CONCURRENT_REQUESTS" =~ ^[1-9][0-9]*$ ]]; then
@@ -114,8 +151,8 @@ case "$QWEN4_DFLASH_TUNING" in
 esac
 
 recipe="${QWEN4_MJOLNIR_DIR:-$HOME/.cache/vllmqwen/mjolnir}/configs/Qwen/Qwen4-35B-A3B/NVFP4_SFP8_DFLASH2_FG"
-if [[ ! -r "$recipe/config.yaml" || ! -r "$recipe/.env" ]] ||
-   ! docker image inspect "$SERVER_IMAGE" >/dev/null; then
+if [[ "${1:-}" != --exuo-build ]] && { [[ ! -r "$recipe/config.yaml" || ! -r "$recipe/.env" ]] ||
+   ! docker image inspect "$SERVER_IMAGE" >/dev/null; }; then
 	echo "Missing Mjolnir recipe or image. See kernels/qwen4/tuning/README.md for setup." >&2
 	exit 1
 fi
@@ -155,14 +192,43 @@ ensure_snapshot() {
 }
 
 mkdir -p -- "$hub" "${VLLM_CACHE:-$HOME/.cache/vllm/qwen4-mjolnir}"
-ensure_snapshot "$draft" "$draft_rev" 790333844 config.json model.safetensors
-ensure_snapshot "$target" "$target_rev" 46920516696 config.json generation_config.json \
-	hf_quant_config.json model.safetensors.index.json model-{00001..00011}-of-00011.safetensors \
-	tokenizer-compat/{tokenizer.json,tokenizer_config.json,chat_template.jinja,merges.txt,vocab.json}
+if (( ! exuo )) || [[ ! -e "$QWEN4_EXUO_DIR" ]]; then
+	ensure_snapshot "$draft" "$draft_rev" 790333844 config.json model.safetensors
+	ensure_snapshot "$target" "$target_rev" 46920516696 config.json generation_config.json \
+		hf_quant_config.json model.safetensors.index.json model-{00001..00011}-of-00011.safetensors \
+		tokenizer-compat/{tokenizer.json,tokenizer_config.json,chat_template.jinja,merges.txt,vocab.json}
+fi
+
+if (( exuo )); then
+	exuo_dir="$SCRIPT_DIR/kernels/qwen4/exuo"
+	if [[ ! -e "$QWEN4_EXUO_DIR" ]]; then
+		if [[ ! -r "$EXUO_ROOT/qwen4_export.py" ]]; then
+			echo "Missing $EXUO_ROOT/qwen4_export.py. Update the Exuo checkout or set EXUO_ROOT." >&2
+			exit 1
+		fi
+		mkdir -p -- "$(dirname -- "$QWEN4_EXUO_DIR")"
+		if (( $(df -B1 --output=avail "$(dirname -- "$QWEN4_EXUO_DIR")" | tail -1) < 45 * 1024**3 )); then
+			echo "Exuo needs 45 GiB free for a new checkpoint." >&2
+			exit 1
+		fi
+		uv run --no-project --with-requirements "$EXUO_ROOT/requirements.txt" python -B \
+			"$EXUO_ROOT/qwen4_export.py" --verify "$hub/models--${target/\//--}/snapshots/$target_rev" \
+			"$hub/models--${draft/\//--}/snapshots/$draft_rev" "$exuo_dir/routes.json" "$QWEN4_EXUO_DIR"
+	fi
+	python3 -B "$exuo_dir/runtime.py" "$QWEN4_EXUO_DIR"
+	[[ "$1" != --exuo-build ]] || exit 0
+	export QWEN4_EXUO=1
+else
+	unset QWEN4_EXUO
+fi
 
 # Check sudo before taking down the current endpoint. Leave other profiles alone.
 elevate=()
-if (( EUID != 0 )); then
+if [[ ! "${QWEN4_RECLAIM:-1}" =~ ^[01]$ ]]; then
+	echo "QWEN4_RECLAIM must be 0 or 1." >&2
+	exit 2
+fi
+if (( EUID != 0 )) && [[ "${QWEN4_RECLAIM:-1}" == 1 ]]; then
 	sudo -v
 	elevate=(sudo)
 fi
@@ -174,7 +240,9 @@ while read -r id name; do
 	fi
 done <<< "$running"
 
-echo "==> Reclaiming Thor memory"
-"${elevate[@]}" "$SCRIPT_DIR/reclaim-thor-memory.sh"
+if [[ "${QWEN4_RECLAIM:-1}" == 1 ]]; then
+	echo "==> Reclaiming Thor memory"
+	"${elevate[@]}" "$SCRIPT_DIR/reclaim-thor-memory.sh"
+fi
 echo "==> Serving Qwen4 NVFP4 + DFlash2 at $QWEN4_HOST:$PORT ($MAX_CONCURRENT_REQUESTS slots, $MAX_MODEL_LEN tokens per request)"
 exec "$SCRIPT_DIR/run-qwen4.sh" --thor-dflash2-nvfp4

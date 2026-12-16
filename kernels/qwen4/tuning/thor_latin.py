@@ -22,7 +22,10 @@ def latin_vocabulary(path, *, compact=False):
     raw = Path(path).read_bytes()
     if sha256(raw).hexdigest() != TOKENIZER_SHA:
         raise ValueError("unexpected tokenizer")
-    tokenizer = json.loads(raw)
+    return select_vocabulary(json.loads(raw), compact=compact)
+
+
+def select_vocabulary(tokenizer, *, compact=False):
     # Reverse the byte-level BPE tokenizer's printable character mapping.
     byte_ids = [
         i
@@ -55,9 +58,12 @@ def latin_vocabulary(path, *, compact=False):
 
 def configure_latin(*, compact=False):
     """Set up Mjolnir VocabTrim and retain more proposals for verification."""
-    ids = latin_vocabulary(
-        Path(os.environ["HF_HUB_CACHE"]) / TOKENIZER, compact=compact
-    )
+    if os.environ.get("QWEN4_EXUO") == "1":
+        ids = select_vocabulary(json.loads(Path("/model/tokenizer.json").read_bytes()))
+    else:
+        ids = latin_vocabulary(
+            Path(os.environ["HF_HUB_CACHE"]) / TOKENIZER, compact=compact
+        )
     size = COMPACT_ROWS if compact else CANDIDATES
     if len(ids) != size or len(set(ids)) != size:
         raise ValueError("unexpected draft vocabulary size")
