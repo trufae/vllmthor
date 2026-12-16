@@ -1,15 +1,18 @@
 # Qwen4 Exuo on Jetson AGX Thor
 
 The [original Latin profile](../tuning/README.md#latin-draft-on-thor) is still
-the default. For short coding completions, it ran as fast as the smaller
-model with one client and handled more tokens per second with four. Exuo
-saved 4.14 GB of checkpoint data and 1.65 GiB of reported model load memory.
+the default. See [the current results and commands](OPTIMIZATION.md) for
+the padded router, configurable pruning, fewer active experts, and an
+optional 34.57 GB checkpoint. The original measurements below used the
+compact router. The [expert report](results/experts.html) still applies
+at the default 80% cutoff.
 
 ## Run
 
 Use the [pinned Mjolnir image and recipe](../tuning/README.md#dflash2-on-thor)
-and a sibling Exuo checkout with `qwen4_export.py`, `verify_qwen4.py`
-and `qwen4_ple.py`. Set `EXUO_ROOT` to use another checkout.
+and a sibling Exuo checkout at revision `098aeb0` or later. The complete
+command-line guide lives in `../exuo/CLI.md` from the repository root.
+Set `EXUO_ROOT` to use another checkout.
 
 ```sh
 ./run-qwen4-good.sh --exuo-build    # optional, export and check without starting
@@ -32,7 +35,7 @@ lighter check of the revisions, pruning map, vocabulary geometry, trace
 digest and shard sizes. The container mounts the target and draft read-only.
 It requires the Latin profile and single-GPU operation.
 
-Exuo defaults to a fixed 32 GiB KV cache and `GPU_MEMORY_UTILIZATION=0.50`.
+Exuo defaults to a fixed 32 GiB KV cache and `GPU_MEMORY_UTILIZATION=0.30`.
 The cache size is explicit. The fraction affects the startup check and
 does not cap total unified memory. Memory from a previous server can be
 released during vLLM profiling on Thor. A fixed cache avoids inferring a
@@ -58,7 +61,7 @@ budget from that changing value. vLLM reported room for 2,824,846 tokens
   model still executes **eight routed experts per layer per token**.
   Cutting inactive weights does not buy a proportional reduction in math.
 
-## Speed and correctness
+## Speed and correctness of the original compact router
 
 Local Thor MAXN, NVFP4 target, DFlash2 with seven proposals and Latin
 tuning, 16 December 2026. Each column covers one server run. The two
@@ -168,14 +171,14 @@ is too sensitive to justify applying this pruning to the default model.
 
 ## Reproduce the measurements
 
-These commands assume Bash from the vllmqwen checkout and Exuo revision
-`41cffe7`. Start an idle endpoint with one of these commands. Stop it
-before moving to the next model.
+These commands use Bash and the current launcher to reproduce the earlier
+configuration (originally tested with Exuo `41cffe7`). Start an idle
+endpoint with one of these commands. Stop it before moving to the next model.
 
 ```sh
 QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh
 QWEN4_HOST=127.0.0.1 QWEN4_KV_CACHE_BYTES=34359738368 GPU_MEMORY_UTILIZATION=0.50 ./run-qwen4-good.sh
-QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh --exuo
+QWEN4_HOST=127.0.0.1 GPU_MEMORY_UTILIZATION=0.50 ./run-qwen4-good.sh --exuo --router compact
 ```
 
 From another terminal, with an idle test server on port 8000, run the

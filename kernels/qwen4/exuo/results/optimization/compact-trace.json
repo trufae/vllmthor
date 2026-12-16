@@ -1,0 +1,92 @@
+{
+  "group1_dp0_pp0_tp0_dcp0_ep0_rank0.1797458172853742637.pt.trace.json.gz": {
+    "sha256": "9d44ca49bca34cb170ad32c399550343298e016dd7c6eb49878eecb768ab56cd",
+    "steps": 18,
+    "median_step_ms": 41.514,
+    "prefill": {
+      "summed_ms": 83.128,
+      "percent": {
+        "NVFP4 experts": 50.12,
+        "CUTLASS FP8": 16.49,
+        "Other": 13.93,
+        "Small FP8 GEMMs and reductions": 8.35,
+        "GDN prefill and convolution": 5.14,
+        "Separate router softmax and top-k": 1.99,
+        "Hyperconnection mixing and norm": 1.97,
+        "Activation quantization": 1.04,
+        "QSA sparse attention": 0.45,
+        "Other QSA": 0.3,
+        "QSA index scores": 0.14,
+        "Top-512 selection": 0.06,
+        "PLE lookup and hashing": 0.01
+      }
+    },
+    "decode": {
+      "summed_ms": 791.916,
+      "percent": {
+        "NVFP4 experts": 33.07,
+        "Small FP8 GEMMs and reductions": 32.85,
+        "Other": 19.16,
+        "Target head": 3.23,
+        "GDN decode": 2.82,
+        "Hyperconnection mixing and norm": 2.22,
+        "QSA sparse attention": 1.99,
+        "Draft screen": 1.9,
+        "Separate router softmax and top-k": 1.63,
+        "Activation quantization": 0.39,
+        "Other QSA": 0.35,
+        "QSA index scores": 0.18,
+        "Top-512 selection": 0.12,
+        "Draft attention": 0.09,
+        "PLE lookup and hashing": 0.01
+      }
+    }
+  },
+  "group4_dp0_pp0_tp0_dcp0_ep0_rank0.1797458167564557454.pt.trace.json.gz": {
+    "sha256": "2e0b04f65abc301fe534ba8ee891d28ea1da03b8dce35228c4b3b715899347d1",
+    "steps": 27,
+    "median_step_ms": 58.06,
+    "prefill": {
+      "summed_ms": 131.051,
+      "percent": {
+        "NVFP4 experts": 55.69,
+        "Other": 14.77,
+        "CUTLASS FP8": 14.74,
+        "GDN prefill and convolution": 4.56,
+        "Small FP8 GEMMs and reductions": 2.93,
+        "Hyperconnection mixing and norm": 1.79,
+        "Activation quantization": 1.48,
+        "Target head": 1.19,
+        "Separate router softmax and top-k": 1.14,
+        "Draft screen": 0.62,
+        "QSA sparse attention": 0.6,
+        "Other QSA": 0.26,
+        "QSA index scores": 0.13,
+        "Top-512 selection": 0.05,
+        "Draft attention": 0.02,
+        "PLE lookup and hashing": 0.01
+      }
+    },
+    "decode": {
+      "summed_ms": 1667.895,
+      "percent": {
+        "NVFP4 experts": 48.23,
+        "CUTLASS FP8": 14.5,
+        "Other": 13.47,
+        "Small FP8 GEMMs and reductions": 8.77,
+        "GDN decode": 6.7,
+        "Target head": 2.83,
+        "Draft screen": 1.43,
+        "Hyperconnection mixing and norm": 1.36,
+        "Separate router softmax and top-k": 1.19,
+        "Activation quantization": 0.66,
+        "QSA sparse attention": 0.45,
+        "Other QSA": 0.18,
+        "Draft attention": 0.1,
+        "QSA index scores": 0.07,
+        "Top-512 selection": 0.05,
+        "PLE lookup and hashing": 0.0
+      }
+    }
+  }
+}

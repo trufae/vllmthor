@@ -37,12 +37,19 @@ slots on **0.0.0.0:8000**. Each request defaults to a 512K context window
 Use `QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh` for local access only.
 
 The optional [Exuo text-only export](kernels/qwen4/exuo/README.md)
-(`./run-qwen4-good.sh --exuo`) saves 4.14 GB across the two checkpoints.
-It changes answers and needs a sibling Exuo checkout. On the same short
-coding test with a 32 GiB KV cache, the original and Exuo reached 126.2
-and 126.3 tok/s for one client, respectively, and 254.2 and 239.0 tok/s
-total for four. Run `./run-qwen4-good.sh --bench-code` on an idle server
-to repeat the test. The [expert report](kernels/qwen4/exuo/results/experts.html)
+(`./run-qwen4-good.sh --exuo`) saves 4.14 GB across the two checkpoints
+and keeps eight routed experts active per layer. With a cached 102,400-token
+Python reference on Thor, the original and Exuo reached 125.2 and 133.7
+tok/s for one client and 228.5 and 233.9 tok/s total for four. These are
+single-server observations. Exuo changes answers and requires a sibling
+Exuo checkout (see `../exuo/CLI.md`).
+
+Use `./run-qwen4-good.sh --exuo-plan --threshold 85` to preview a different
+cutoff without loading weights. Adding `--ple-nvfp4` to `--exuo` reduces
+the default 43.53 GB pair to 34.57 GB. Adding `--experts-per-token 6` or
+`4` reduces computation and can hurt accuracy. See the
+[measurements, commands and quality checks](kernels/qwen4/exuo/OPTIMIZATION.md).
+The [expert report](kernels/qwen4/exuo/results/experts.html)
 shows which token pieces reached the 311 removed experts.
 
 The [default Latin profile](kernels/qwen4/tuning/README.md#latin-draft-on-thor)
