@@ -10,7 +10,7 @@ at the default 80% cutoff.
 ## Run
 
 Use the [pinned Mjolnir image and recipe](../tuning/README.md#dflash2-on-thor)
-and a sibling Exuo checkout at revision `098aeb0` or later. The complete
+and a sibling Exuo checkout at revision `c5595e5` or later. The complete
 command-line guide lives in `../exuo/CLI.md` from the repository root.
 Set `EXUO_ROOT` to use another checkout.
 
@@ -172,7 +172,7 @@ is too sensitive to justify applying this pruning to the default model.
 ## Reproduce the measurements
 
 These commands use Bash and the current launcher to reproduce the earlier
-configuration (originally tested with Exuo `41cffe7`). Start an idle
+configuration (originally tested with Exuo `4e054f6`). Start an idle
 endpoint with one of these commands. Stop it before moving to the next model.
 
 ```sh

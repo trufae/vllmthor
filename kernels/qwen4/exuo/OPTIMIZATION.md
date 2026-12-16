@@ -9,8 +9,8 @@ experts did well on short tasks but dropped to 129.3 tok/s on that
 prefix. Four reached 138.5 tok/s there with poorer answer checks.
 
 Use the [local Mjolnir setup](../tuning/README.md#dflash2-on-thor) and
-Exuo revision `098aeb0` or later in `../exuo`. See `../exuo/CLI.md`
-(updated at `6d6a286`) from the repository root for installation, export,
+Exuo revision `c5595e5` or later in `../exuo`. See `../exuo/CLI.md`
+(updated at `3474889`) from the repository root for installation, export,
 verification, calibration and rollback instructions. Run one server at a time.
 
 ```bash
