@@ -18,7 +18,7 @@ dedicated `qwen4` and `inkling-2-mini` image tags.
 | `./run-qwen36.sh` | Qwen3.6-35B-A3B NVFP4 + DFlash | **24.3 GB** | **116.5 average; 139.1 peak tok/s** |
 | `./run-qwen4.sh` | Qwen4-35B-A3B FP8 + MTP | **60.2 GB** | Not published for Thor |
 | `./run-qwen4.sh --thor-dflash2` | Qwen4-35B-A3B FP8 + DFlash2, Mjolnir vLLM | **~61 GB** | **83.9–109.0 tok/s** c1 locally |
-| `./run-qwen4-good.sh` | Qwen4-35B-A3B NVFP4 + DFlash2, Mjolnir vLLM | **~48 GB** | [**89.7 tok/s** at 100K, one request, **181.1 tok/s** total at 2K, four requests](kernels/qwen4/tuning/THOR_MEMORY.md#editing-long-prompts) |
+| `./run-qwen4-good.sh` | Qwen4-35B-A3B NVFP4 + DFlash2, Mjolnir vLLM | **~48 GB** | [Latin coding measurements on Thor](kernels/qwen4/exuo/TRIALS.md) |
 | `./run-ornith.sh` | Ornith 1.5 35B-A3B NVFP4 + DFlash | **24.2 GB** | Not published for Thor |
 | `./run-nemotron.sh` | Nemotron Nano 9B v2 NVFP4 | **7.85 GB** | **30 tok/s** |
 | `./run-nemotron-lightning.sh` | Nemotron 3.5 Lightning NVFP4 + DSpark | **23.0 GB** | **123.01–138.02 tok/s** |
@@ -36,17 +36,23 @@ slots on **0.0.0.0:8000**. Each request defaults to a 512K context window
 (524,288 tokens including output). The API accepts requests without authentication.
 Use `QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh` for local access only.
 
-The optional [Exuo text-only export](kernels/qwen4/exuo/README.md)
-(`./run-qwen4-good.sh --exuo`) saves 4.14 GB across the two checkpoints
-and keeps eight routed experts active per layer. With a cached 102,400-token
-Python reference on Thor, the original and Exuo reached 125.2 and 133.7
-tok/s for one client and 228.5 and 233.9 tok/s total for four. These are
-single-server observations. Exuo changes answers and requires a sibling
-Exuo checkout (see `../exuo/CLI.md`).
+The full target with Latin DFlash2 had the fastest average time on the
+[96-request workload](kernels/qwen4/exuo/TRIALS.md). With no arguments
+or `--original`, the 512K Latin launch now uses the same fixed 32 GiB KV
+cache as the trials. Set `GPU_MEMORY_UTILIZATION=0.80` alone to restore
+automatic sizing on the full model.
+
+The fastest stripped setting for this mix was `--exuo --ple-nvfp4`.
+For faster short coding completions, try `--exuo-fast`. To keep eight
+active experts on the smaller model use `--exuo --router aligned`. The
+[Exuo text-only export](kernels/qwen4/exuo/README.md) saves 4.14 GB
+across the two checkpoints and can change answers. It needs `../exuo`
+or `EXUO_ROOT`, and 45 GiB of additional space for the initial export.
+Use `--exuo` for the padded router. See `../exuo/CLI.md` for setup.
 
 Use `./run-qwen4-good.sh --exuo-plan --threshold 85` to preview a different
 cutoff without loading weights. Adding `--ple-nvfp4` to `--exuo` reduces
-the default 43.53 GB pair to 34.57 GB. Adding `--experts-per-token 6` or
+the 43.53 GB Exuo pair to 34.57 GB. Adding `--experts-per-token 6` or
 `4` reduces computation and can hurt accuracy. See the
 [measurements, commands and quality checks](kernels/qwen4/exuo/OPTIMIZATION.md).
 The [expert report](kernels/qwen4/exuo/results/experts.html)
@@ -54,7 +60,7 @@ shows which token pieces reached the 311 removed experts.
 
 The [default Latin profile](kernels/qwen4/tuning/README.md#latin-draft-on-thor)
 uses seven proposals, an FP8 draft and Triton draft attention. Its 98,304-ID
-shortlist affects proposals only. The main model keeps the complete vocabulary.
+shortlist affects proposals only. With `--original` the main model keeps the complete vocabulary.
 Latin also retains intermediate prefix checkpoints, fuses normalization with
 FP8 quantization for long prompts and tunes the small decode matrices.
 The [100K edit benchmark](kernels/qwen4/tuning/THOR_MEMORY.md#editing-long-prompts)
@@ -62,7 +68,7 @@ showed the first token arriving in about 3.9 seconds after a late edit,
 down from 18–21 seconds. Generation speed varied across runs.
 The [Thor tuning lessons](kernels/qwen4/tuning/THOR_LESSONS.md) explain
 how to check cache reuse, kernel selection and answer quality.
-Use `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh` to compare with the previous Latin setup.
+Use `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh --original` to compare with the previous Latin setup.
 Set `QWEN4_DFLASH_TUNING=balanced` for the previous default or `batch` for
 three proposals per step. Shorter drafts can slow down predictable JSONL.
 

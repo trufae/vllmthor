@@ -6,7 +6,7 @@ eight tokens near the end saved 14–17 seconds before the first output token.
 For new prompts we saved 0.8–2.3 seconds. We could not establish a general
 increase in generation speed.
 
-These December 15, 2026 tests used the settings of `./run-qwen4-good.sh`
+These December 15, 2026 tests used the settings of `./run-qwen4-good.sh --original`
 at `e60eada` on a 128 GB Thor in MAXN mode. The private test server
 listened on loopback. It used Mjolnir PR #92,
 Qwen4-35B-A3B NVFP4, the Latin DFlash2 draft with seven proposals, FP8

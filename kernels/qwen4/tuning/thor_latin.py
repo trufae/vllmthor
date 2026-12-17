@@ -65,6 +65,11 @@ def configure_latin(*, compact=False):
             Path(os.environ["HF_HUB_CACHE"]) / TOKENIZER, compact=compact
         )
     size = COMPACT_ROWS if compact else CANDIDATES
+    threshold = 0.03
+    if os.environ.get("QWEN4_EXUO") == "1":
+        threshold = int(os.environ.get("QWEN4_EXUO_VERIFY_PERCENT", "3")) / 100
+        if not 0 <= threshold <= 1:
+            raise ValueError("Invalid verification threshold")
     if len(ids) != size or len(set(ids)) != size:
         raise ValueError("unexpected draft vocabulary size")
     with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as vocab:
@@ -73,8 +78,8 @@ def configure_latin(*, compact=False):
         MJOLNIR_DFLASH2_CANDIDATE_HEAD="vt",
         MJOLNIR_DFLASH2_CANDIDATE_VOCAB=vocab.name,
         MJOLNIR_DFLASH2_CANDIDATE_VOCAB_SIZE=str(size),
-        MJOLNIR_ADAPTIVE_VERIFY_THETA0="0.03",
-        MJOLNIR_ADAPTIVE_VERIFY_THETA1="0.03",
+        MJOLNIR_ADAPTIVE_VERIFY_THETA0=str(threshold),
+        MJOLNIR_ADAPTIVE_VERIFY_THETA1=str(threshold),
     )
 
 

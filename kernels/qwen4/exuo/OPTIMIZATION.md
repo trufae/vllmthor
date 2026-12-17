@@ -2,7 +2,9 @@
 
 ## Choose a profile
 
-For long coding sessions, start with **`./run-qwen4-good.sh --exuo`**.
+See [the launch comparison and new experiments](TRIALS.md) for the default and optional policies.
+
+The earlier long coding tests used **`./run-qwen4-good.sh --exuo`**.
 It kept eight experts active, got 16/16 exact coding answers on both
 launches, and reached 133.7 tok/s on a cached 100K prefix. Six active
 experts did well on short tasks but dropped to 129.3 tok/s on that
@@ -14,15 +16,18 @@ Exuo revision `c5595e5` or later in `../exuo`. See `../exuo/CLI.md`
 verification, calibration and rollback instructions. Run one server at a time.
 
 ```bash
-./run-qwen4-good.sh                                           # original Latin profile
+./run-qwen4-good.sh --exuo-fast                               # combined coding trial
+./run-qwen4-good.sh --exuo --router aligned                   # Exuo, 8 active, aligned router
+./run-qwen4-good.sh --original                                # original Latin profile
 ./run-qwen4-good.sh --exuo                                    # text only, 8 active
 ./run-qwen4-good.sh --exuo --experts-per-token 6              # less computation
 ./run-qwen4-good.sh --exuo --experts-per-token 4              # aggressive
 ./run-qwen4-good.sh --exuo --ple-nvfp4                        # smaller storage
 ```
 
-With no arguments the launcher keeps the original weights and vocabulary.
-Exuo is opt-in. The server defaults to four slots, 524,288 tokens per request
+With no arguments the launcher uses the full model with the Latin draft
+and the 32 GiB cache from the [new comparison](TRIALS.md). Other draft
+tuning modes also use the full checkpoint. The server defaults to four slots, 524,288 tokens per request
 including output, and an unauthenticated listener on **0.0.0.0:8000**.
 Use `QWEN4_HOST=127.0.0.1` for local access. Start commands can replace the
 named Qwen4 server and drop the OS page cache. Set `QWEN4_RECLAIM=0` to skip
@@ -112,8 +117,8 @@ The padded router won at four clients against compact on both workloads.
 Compact had slightly higher median single-client decode. Their long
 single-client wall rates differed by less than 1%. A changed draft
 acceptance rate can outweigh hundreds of microseconds of kernel savings.
-The pinned Exuo default keeps eight active and pads only the logits.
-The original still runs by default without `--exuo`.
+Explicit `--exuo` keeps eight active and pads only the logits.
+Use `--original` to reproduce the unpruned runs.
 
 The coding and general scores give exact strings equal weight. On the
 four-expert repeat, four coding misses contained the expected answer with

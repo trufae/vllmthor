@@ -13,7 +13,7 @@ removes another 403 MiB of FP8 vocabulary weights.
 
 ## What that means for serving
 
-Use `./run-qwen4-good.sh` for the default Latin draft. For the previous
+Use `./run-qwen4-good.sh --original` for the full target with the Latin draft. For the previous
 default use `QWEN4_DFLASH_TUNING=balanced ./run-qwen4-good.sh`. In both
 profiles the main model can still
 read and generate the entire vocabulary. Other scripts and rare identifiers
@@ -552,7 +552,7 @@ were needed for this round.
 ### Reproducing the checks
 
 Use the default launcher for the new settings. For a comparison restart
-with `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh`. With each server idle run
+with `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh --original`. With each server idle run
 
 ```bash
 ./run-qwen4-good.sh --audit

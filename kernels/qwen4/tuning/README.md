@@ -151,7 +151,9 @@ one. The greedy completion tests below use different prompts and sampling.
 
 ### Local 512K performance on Thor
 
-`./run-qwen4-good.sh` uses the [Latin profile](#latin-draft-on-thor).
+`./run-qwen4-good.sh` uses the full model with the
+[Latin draft](#latin-draft-on-thor) and a 32 GiB KV cache at 512K.
+See the [comparison with text-only Exuo](../exuo/TRIALS.md) for newer measurements.
 Set `QWEN4_DFLASH_TUNING=balanced` to restore the previous default,
 `QWEN4_DFLASH_TUNING=batch` for several concurrent sampling requests or
 `QWEN4_DFLASH_TUNING=stock` to restore the original NVFP4 recipe.
@@ -260,18 +262,18 @@ separately from throughput measurements.
 ### Latin draft on Thor
 
 The default launcher includes [long-prompt optimizations](THOR_MEMORY.md#editing-long-prompts)
-on the pinned NVFP4 image. `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh`
+on the pinned NVFP4 image. `QWEN4_THOR_LONG=0 ./run-qwen4-good.sh --original`
 keeps the Latin draft and switches off the new cache and kernel changes
 for an A/B test. The other tuning profiles retain their previous behavior.
 
 ```bash
-./run-qwen4-good.sh
+./run-qwen4-good.sh --original
 ```
 
 See [where Latin saves memory](THOR_MEMORY.md#where-latin-saves-memory)
 for the byte counts, CUDA trace measurements and proposed follow-up tests.
 
-The default `latin` profile starts from balanced with seven DFlash2 proposals. It
+With `--original`, the `latin` profile uses seven DFlash2 proposals. It
 keeps the NVFP4 target, its full input and output vocabulary, KV and recurrent
 state precision, and rejection sampler. Both adaptive verification cutoffs
 are 0.03. This allows more positions to be checked when the draft is less

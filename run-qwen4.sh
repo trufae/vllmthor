@@ -145,7 +145,14 @@ run_dflash2() {
 			-v "$SCRIPT_DIR/kernels/qwen4/exuo/runtime.py:/opt/thor_exuo.py:ro"
 			-e QWEN4_EXUO=1 -e "QWEN4_EXUO_TOP_K=${QWEN4_EXUO_TOP_K:-8}"
 			-e "QWEN4_EXUO_FULL_EDGE=${QWEN4_EXUO_FULL_EDGE:-0}"
+			-e "QWEN4_EXUO_ADAPTIVE=${QWEN4_EXUO_ADAPTIVE:-0}"
+			-e "QWEN4_EXUO_STREAM_TILES=${QWEN4_EXUO_STREAM_TILES:-0}"
+			-e "QWEN4_EXUO_VERIFY_COST=${QWEN4_EXUO_VERIFY_COST:-0}"
+			-e "QWEN4_EXUO_VERIFY_PERCENT=${QWEN4_EXUO_VERIFY_PERCENT:-3}"
 			-e "QWEN4_EXUO_ROUTER=${QWEN4_EXUO_ROUTER:-padded}")
+		if [[ "${QWEN4_EXUO_INT3:-0}" == 1 ]]; then
+			model_mounts+=(-e QWEN4_EXUO_INT3=1 -v "$SCRIPT_DIR/kernels/qwen4/exuo/ple_int3.py:/opt/ple_int3.py:ro")
+		fi
 	fi
 	if [[ -n "${QWEN4_KV_CACHE_BYTES:-}" ]]; then
 		engine_args+=(--kv-cache-memory-bytes "$QWEN4_KV_CACHE_BYTES")

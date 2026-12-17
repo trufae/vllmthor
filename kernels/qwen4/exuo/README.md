@@ -1,7 +1,8 @@
 # Qwen4 Exuo on Jetson AGX Thor
 
-The [original Latin profile](../tuning/README.md#latin-draft-on-thor) is still
-the default. See [the current results and commands](OPTIMIZATION.md) for
+The default is the [full target with Latin DFlash2](../tuning/README.md#latin-draft-on-thor).
+For faster fixed-length coding on the smaller model use `--exuo --router aligned`.
+See [the latest measurements](TRIALS.md) and [earlier experiments](OPTIMIZATION.md) for
 the padded router, configurable pruning, fewer active experts, and an
 optional 34.57 GB checkpoint. The original measurements below used the
 compact router. The [expert report](results/experts.html) still applies
@@ -16,8 +17,10 @@ Set `EXUO_ROOT` to use another checkout.
 
 ```sh
 ./run-qwen4-good.sh --exuo-build    # optional, export and check without starting
-./run-qwen4-good.sh --exuo          # build if missing, then serve
-./run-qwen4-good.sh                 # switch back to the original
+./run-qwen4-good.sh --exuo          # eight active experts, padded router
+./run-qwen4-good.sh --exuo-fast     # adaptive routing and verification
+./run-qwen4-good.sh --exuo --router aligned  # eight active experts, aligned router
+./run-qwen4-good.sh                 # full model, same as --original
 ```
 
 Run one server at a time. Both profiles listen on **0.0.0.0:8000** with
@@ -66,7 +69,7 @@ budget from that changing value. vLLM reported room for 2,824,846 tokens
 Local Thor MAXN, NVFP4 target, DFlash2 with seven proposals and Latin
 tuning, 16 December 2026. Each column covers one server run. The two
 32 GiB runs used the same cache setting. The stock cache column is the
-original model with its usual automatic sizing. [Raw measurements](results/)
+original model with automatic sizing as used at the time. [Raw measurements](results/)
 use the prefixes `base`, `matched` and `exuo`, respectively.
 
 | Measurement | Original, auto | Original, 32 GiB | Exuo, 32 GiB |
@@ -176,8 +179,8 @@ configuration (originally tested with Exuo `4e054f6`). Start an idle
 endpoint with one of these commands. Stop it before moving to the next model.
 
 ```sh
-QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh
-QWEN4_HOST=127.0.0.1 QWEN4_KV_CACHE_BYTES=34359738368 GPU_MEMORY_UTILIZATION=0.50 ./run-qwen4-good.sh
+QWEN4_HOST=127.0.0.1 ./run-qwen4-good.sh --original
+QWEN4_HOST=127.0.0.1 QWEN4_KV_CACHE_BYTES=34359738368 GPU_MEMORY_UTILIZATION=0.50 ./run-qwen4-good.sh --original
 QWEN4_HOST=127.0.0.1 GPU_MEMORY_UTILIZATION=0.50 ./run-qwen4-good.sh --exuo --router compact
 ```
 

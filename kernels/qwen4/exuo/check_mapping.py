@@ -44,7 +44,7 @@ def audit(source, target, texts):
     return dict(candidates=len(candidates), files=files)
 
 
-def sample_table(source, target):
+def sample_table(source, target, compare_int3=False):
     # Decode a window at a different offset in each shard, independently of
     # the export lookup table. This is a numeric check, not an accuracy score.
     old, new = (dict(safetensors(path)) for path in (source, target))
@@ -60,6 +60,7 @@ def sample_table(source, target):
     rng = np.random.default_rng(42)
     rows = 0
     xx = xy = yy = 0.0
+    squared_error = {"uniform": 0.0, "nonuniform": 0.0}
     for i in range(formats["split_ngram_parts"]):
         name = f"{ple.PREFIX}.shard_{i}.weight"
         count = old[name][0][0]
@@ -67,6 +68,19 @@ def sample_table(source, target):
         s = slice(start, min(start + 1024, count))
         raw = old[name][2].reshape(count, 128)[s]
         x = np.where(raw & 128, -1.0, 1.0) * e4[raw & 127] * global_old
+        if compare_int3:
+            magnitude = np.abs(x).reshape(-1, 16)
+            peak = magnitude.max(axis=1, keepdims=True)
+            for name3, levels in zip(
+                squared_error, ([0, 1, 2, 3], [1, 3, 6, 10]), strict=True
+            ):
+                levels = np.asarray(levels)
+                midpoint = levels[:-1] + levels[1:]
+                codes = np.searchsorted(
+                    midpoint, 2 * levels[-1] * magnitude / np.where(peak > 0, peak, 1)
+                )
+                quantized = peak * levels[codes] / levels[-1]
+                squared_error[name3] += float(np.square(magnitude - quantized).sum())
         if fp4:
             packed = new[name][2].reshape(count, 64)[s]
             codes = np.stack((packed & 15, packed >> 4), axis=-1).reshape(-1, 128)
@@ -83,11 +97,16 @@ def sample_table(source, target):
         xx += float(np.sum(x * x))
         xy += float(np.sum(x * y))
         yy += float(np.sum(y * y))
-    return dict(
+    result = dict(
         rows=rows,
         cosine=xy / (xx * yy) ** 0.5,
         relative_l2=(max(0.0, xx + yy - 2 * xy) / xx) ** 0.5,
     )
+    if compare_int3:
+        result["int3_relative_l2"] = {
+            name: (error / xx) ** 0.5 for name, error in squared_error.items()
+        }
+    return result
 
 
 if __name__ == "__main__":
@@ -96,9 +115,14 @@ if __name__ == "__main__":
     parser.add_argument("bundle", type=Path)
     parser.add_argument("--text", type=Path, nargs="+", default=[])
     parser.add_argument("--sample-ple", action="store_true")
+    parser.add_argument(
+        "--compare-int3",
+        action="store_true",
+        help="also simulate both three-bit codebooks on the original FP8 rows",
+    )
     args = parser.parse_args()
     target = args.bundle / "target"
     result = audit(args.source, target, args.text)
-    if args.sample_ple:
-        result["ple"] = sample_table(args.source, target)
+    if args.sample_ple or args.compare_int3:
+        result["ple"] = sample_table(args.source, target, args.compare_int3)
     print(json.dumps(result, indent=2))

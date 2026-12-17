@@ -8,6 +8,9 @@ import sys
 
 MODEL = "vllm/models/qwen4_exp/nvidia/model.py"
 PLE = "vllm/models/qwen4_exp/nvidia/ngram_embedding.py"
+COMMON_PLE = "vllm/models/qwen4_exp/common/ngram_embedding.py"
+COMMON_PLE_SHA = "a339fec0afa5efb2890394e5142d577cddae52316d0508f3ad10f3a9de2505cf"
+PLE_SHA = "24bf9e7e4cd2b894cfd3ac8fb5e8974801c882d6884b37e16f705005d5dec6fd"
 MODEL_SHA = "c8783cd2971a051c795b3cb9e7faf9da2ff06a90b31cff979c2891a4dffe2d9f"
 ROUTERS = "vllm/model_executor/layers/fused_moe/router/"
 TOPK = ROUTERS + "fused_topk_router.py"
@@ -18,7 +21,7 @@ TARGET_REV = "7d83fac3c8f038eebf69d6373e332853fb5001a7"
 DRAFT_REV = "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7"
 
 
-def check(bundle, trace, threshold=80, ple="fp8"):
+def check(bundle, trace, threshold=80, ple="fp8", characters="none"):
     def read(name):
         return json.loads((bundle / name).read_bytes())
 
@@ -26,7 +29,8 @@ def check(bundle, trace, threshold=80, ple="fp8"):
     target = read("target/config.json")
     text = target["text_config"]
     draft = read("draft/config.json")
-    ids = read("target/decn.json")["new_to_old"]
+    mapping = read("target/decn.json")
+    ids = mapping["new_to_old"]
     experts = read("target/experts.json")["new_to_old"]
     index = read("target/model.safetensors.index.json")
     mask = draft["dflash_config"]["mask_token_id"]
@@ -45,9 +49,11 @@ def check(bundle, trace, threshold=80, ple="fp8"):
     if (
         info.get("threshold_percent", 80) != threshold
         or info.get("ple_dtype", "fp8") != ple
+        or info.get("keep_characters", "none") != characters
+        or mapping.get("keep_characters", "none") != characters
     ):
         raise ValueError(
-            "Bundle has a different threshold or PLE format. Select a new QWEN4_EXUO_DIR."
+            "Bundle has a different threshold, character selection or PLE format. Select a new QWEN4_EXUO_DIR."
         )
     if not (
         info["target_revision"] == TARGET_REV
@@ -126,7 +132,7 @@ def recipe(text):
     return "".join(lines)
 
 
-def router_patches(base, model, mode):
+def router_patches(base, model, mode, adaptive=0):
     """Keep the original dispatch for prefill. Restore fused top-k on decode."""
     updates = {MODEL: model}
 
@@ -189,9 +195,67 @@ def router_patches(base, model, mode):
         )
     elif mode != "compact":
         raise ValueError("Unknown Exuo router")
+    if adaptive:
+        # Patch only softmax after the compiled router has applied its pad mask.
+        original = "    return topk_weights, topk_indices\n\n\ndef vllm_topk_sigmoid"
+        if TOPK not in updates:
+            replace(TOPK, TOPK_SHA, original, original)
+        if updates[TOPK].count(original) != 1:
+            raise ValueError("Unexpected softmax router")
+        updates[TOPK] = updates[TOPK].replace(
+            original,
+            "    from mjolnir.thor_verify import budget_experts\n"
+            f"    budget_experts(topk_weights, topk_indices, {adaptive})\n" + original,
+        )
     for path, code in updates.items():
         compile(code, path, "exec")
     return updates
+
+
+def int3_patches(base, updates):
+    """Repack only the resident FP8 table, one shard at a time during loading."""
+    for name, digest in [(PLE, PLE_SHA), (COMMON_PLE, COMMON_PLE_SHA)]:
+        if sha256((base / name).read_bytes()).hexdigest() != digest:
+            raise ValueError("Unexpected Qwen4 PLE implementation")
+    code = (base / COMMON_PLE).read_text()
+    before = "                input_size_per_partition,\n                torch.float8_e4m3fn,"
+    if code.count(before) != 1:
+        raise ValueError("Unexpected PLE allocation")
+    code = code.replace(before, "                56,\n                torch.uint8,")
+    start = code.index(
+        "    def dequantize(", code.index("class Qwen4ExpPLEFp8EmbeddingMethod")
+    )
+    end = code.index("# NVFP4 packs", start)
+    updates[COMMON_PLE] = (
+        code[:start]
+        + """    def embedding(self, layer, input_):
+        from mjolnir.ple_int3 import lookup
+        return lookup(layer, input_)
+
+    def dequantize(self, layer, embeddings, output_dtype):
+        return embeddings.to(output_dtype)
+
+
+"""
+        + code[end:]
+    )
+    anchor = "                expected_shape = (expected_rows, parameter.shape[1])"
+    if updates[PLE].count(anchor) != 1:
+        raise ValueError("Unexpected PLE shard loader")
+    updates[PLE] = updates[PLE].replace(
+        anchor,
+        """                from mjolnir.ple_int3 import pack_shard
+                if not (isinstance(embedding, Qwen4ExpPLEDeviceEmbedding)
+                        and isinstance(method, Qwen4ExpPLEFp8EmbeddingMethod)
+                        and embedding.tp_size == 1 and suffix == "weight"):
+                    raise ValueError("INT3 requires a resident single-device FP8 PLE table")
+                loaded_weight = pack_shard(loaded_weight, parameter.device)
+"""
+        + anchor,
+    )
+    updates["mjolnir/ple_int3.py"] = Path(__file__).with_name("ple_int3.py").read_text()
+    for name in (PLE, COMMON_PLE, "mjolnir/ple_int3.py"):
+        compile(updates[name], name, "exec")
 
 
 def patches(base):
@@ -225,15 +289,25 @@ def patches(base):
     model = raw.decode().replace(original, replacement)
     if replacement not in model:
         raise ValueError("Missing Exuo MoE adapter")
-    updates = router_patches(base, model, os.environ.get("QWEN4_EXUO_ROUTER", "padded"))
+    adaptive = int(os.environ.get("QWEN4_EXUO_ADAPTIVE", 0))
+    if adaptive and (active != 8 or edge or not 50 <= adaptive <= 99):
+        raise ValueError("Expected 50..99 percent with top eight and no edge override")
+    updates = router_patches(
+        base, model, os.environ.get("QWEN4_EXUO_ROUTER", "padded"), adaptive
+    )
     updates[PLE] = patch((base / PLE).read_text())
+    if os.environ.get("QWEN4_EXUO_INT3") == "1":
+        int3_patches(base, updates)
     return updates
 
 
 if __name__ == "__main__":
     check(
         Path(sys.argv[1]),
-        Path(__file__).with_name("routes.json"),
+        Path(sys.argv[4])
+        if len(sys.argv) > 4
+        else Path(__file__).with_name("routes.json"),
         int(sys.argv[2]) if len(sys.argv) > 2 else 80,
         sys.argv[3] if len(sys.argv) > 3 else "fp8",
+        sys.argv[5] if len(sys.argv) > 5 else "none",
     )
